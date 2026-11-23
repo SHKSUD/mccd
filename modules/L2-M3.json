@@ -83,6 +83,22 @@
         "Know the appropriate operator response"
       ],
       "content": "MoRo is designed to manage its own low-battery state - prioritizing a return to charging before depletion becomes operationally disruptive. If you notice a unit behaving unusually and a low-battery indicator is present, treat it as context for what you're observing rather than an emergency requiring intervention beyond normal reporting."
+    },
+    {
+      "sectionId": 7,
+      "eyebrow": "Level 2 - Module 3 - Section 07",
+      "title": "Practical Exercise: Docking & Charging Verification",
+      "learningObjectives": [
+        "Perform pre-docking checks and assign a dock-and-charge mission in Fleet Manager",
+        "Verify active wireless charging and safe undocking clearance before returning MoRo to service"
+      ],
+      "content": "In the L2 practical assessment, operators demonstrate safe, repeatable docking and charging in four steps: (1) Pre-dock check — confirm the dock zone is clear of debris or pedestrians and alignment markers are unobstructed; (2) Assign dock mission — send MoRo to the charging dock via Fleet Manager and verify ±1 cm alignment on the wireless pad; (3) Verify active charging — confirm both Fleet Manager telemetry and the unit's status indicator show active charging (not stalled or faulted) per DiFacto's hardware guide; and (4) Safe undock — confirm a clear exit path before releasing the unit for its next mission.",
+      "keyTerms": [
+        {
+          "term": "docking verification",
+          "note": "Confirming physical alignment (±1 cm) and active charge telemetry in Fleet Manager before leaving a docked unit."
+        }
+      ]
     }
   ],
   "quiz": {
