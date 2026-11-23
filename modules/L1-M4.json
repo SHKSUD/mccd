@@ -124,6 +124,26 @@
           "note": "A sound-based signal MoRo uses to communicate states requiring faster attention than a visual check allows."
         }
       ]
+    },
+    {
+      "sectionId": 7,
+      "eyebrow": "Level 1 · Module 4 · Section 07",
+      "title": "OSHA Workplace Safety & Risk-Assessment Basics",
+      "learningObjectives": [
+        "Identify workplace safety habits aligned with OSHA floor-safety principles",
+        "Apply a simple 3-step risk check before entering a shared robot zone"
+      ],
+      "content": "Alongside ISO 3691-4 and ANSI B56.5, everyday floor coexistence follows standard OSHA workplace safety practices: keep pedestrian walkways and robot travel lanes clearly separated, wear site-required PPE, stay clear of pinch points at docking or machine-handoff stations, and never touch a stopped unit. Before walking near an active MoRo lane, run a quick 3-step risk check: (1) Spot the hazard (blind corners, narrow passages, wet or reflective floors, overhanging loads), (2) Keep clear outside the 2-meter interactive zone, and (3) Report any obstruction or unsafe condition to the operator or supervisor before entering.",
+      "keyTerms": [
+        {
+          "term": "OSHA floor safety",
+          "note": "Workplace safety practices covering marked aisles, PPE, pinch-point awareness, and hazard reporting around automated equipment."
+        },
+        {
+          "term": "3-step risk check",
+          "note": "Spot the hazard, keep clear of the interactive zone, and report unsafe conditions before entering a robot lane."
+        }
+      ]
     }
   ],
   "quiz": {

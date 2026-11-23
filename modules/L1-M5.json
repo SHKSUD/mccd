@@ -83,6 +83,22 @@
           "note": "Reporting an issue to the appropriate point of contact rather than resolving it yourself."
         }
       ]
+    },
+    {
+      "sectionId": 6,
+      "eyebrow": "Level 1 · Module 5 · Section 06",
+      "title": "Live Floor Demo Plan (Facilitator Guide)",
+      "learningObjectives": [
+        "Describe the standard 15-minute live floor demonstration sequence",
+        "State the ground rule keeping trainees behind floor markings during live operation"
+      ],
+      "content": "Level 1 includes a standardized 15-minute live floor demonstration using the A-250-MMT lab unit, a barriered or floor-taped 2-meter interactive zone, and Fleet Manager displayed for the group. The facilitator walks through four steps in order: (1) pre-start visual path and sensor check, (2) running a short point-to-point mission, (3) demonstrating interactive-zone slowdown (observed safely from behind the barrier), and (4) pointing out the unit E-stop location and alarm behavior. Trainees must remain behind the floor markings throughout the demo while the facilitator maintains direct E-stop control.",
+      "keyTerms": [
+        {
+          "term": "live demo zone",
+          "note": "The marked or barriered floor area where the A-250-MMT lab unit runs supervised demonstrations while trainees observe from outside."
+        }
+      ]
     }
   ],
   "quiz": {
