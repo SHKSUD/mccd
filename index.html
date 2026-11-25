@@ -2139,7 +2139,46 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
         body.home-b.home-mode:not(.ob-mode) .foot-welcome { display: block; }
         body.home-b.home-mode:not(.ob-mode) .foot-link { color: #245A96; }
         body.home-b.home-mode:not(.ob-mode) .foot-welcome + .section-footer { margin-top: 8px !important; }
-    </style>
+    
+/* ── VAULT STYLES ── */
+.drawer-vault svg { color: var(--b-blue); margin: 0; }
+.vault-wrap { padding: 4px 0 40px; }
+.vault-topbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+.vault-lock-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; font-size: 13px; font-weight: 600; color: #b4540e; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 6px; cursor: pointer; transition: var(--transition); }
+.vault-lock-btn:hover { background: #ffedd5; border-color: #fdba74; }
+.vault-lock-box { max-width: 440px; margin: 40px auto; padding: 36px 28px; background: #fff; border: 1px solid var(--divider); border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); text-align: center; }
+.vault-lock-icon { width: 56px; height: 56px; margin: 0 auto 16px; background: #eff6ff; color: #2563eb; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.vault-lock-box h3 { font-size: 19px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+.vault-lock-box p { font-size: 13px; color: var(--muted); margin-bottom: 22px; line-height: 1.5; }
+.vault-pin-form { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+.vault-pin-input { width: 180px; font-size: 24px; font-weight: 700; text-align: center; letter-spacing: 8px; padding: 10px 16px; border: 2px solid var(--divider); border-radius: 8px; font-family: monospace; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+.vault-pin-input:focus { border-color: var(--b-blue); box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+.vault-error-msg { font-size: 13px; color: #dc2626; font-weight: 600; margin-top: 6px; }
+.vault-sec { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--divider); }
+.vault-sec:first-of-type { margin-top: 16px; border-top: none; padding-top: 0; }
+.vault-sec-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
+.vault-sec-title { font-size: 17px; font-weight: 700; color: var(--navy); display: flex; align-items: center; gap: 8px; margin: 0; }
+.vault-sec-desc { font-size: 13px; color: var(--muted); margin: 0; }
+.vault-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+.vault-card { background: #fff; border: 1px solid var(--divider); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; transition: border-color 0.2s, box-shadow 0.2s; }
+.vault-card:hover { border-color: #cbd5e1; box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
+.vault-card-top { display: flex; flex-direction: column; gap: 6px; }
+.vault-card-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 2px; }
+.vault-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+.vault-badge-zip { background: #fef3c7; color: #92400e; }
+.vault-badge-pdf { background: #fee2e2; color: #991b1b; }
+.vault-badge-doc { background: #dbeafe; color: #1e40af; }
+.vault-badge-xls { background: #dcfce7; color: #166534; }
+.vault-badge-meta { background: #f1f5f9; color: #475569; }
+.vault-card-title { font-size: 14px; font-weight: 700; color: #0f172a; line-height: 1.4; }
+.vault-card-desc { font-size: 12px; color: #64748b; line-height: 1.45; }
+.vault-card-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 10px; border-top: 1px dashed #e2e8f0; }
+.vault-dl-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; font-size: 12px; font-weight: 600; text-decoration: none; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; color: #1e293b; transition: all 0.15s; }
+.vault-dl-btn:hover { background: #0f172a; color: #fff; border-color: #0f172a; }
+.vault-dl-btn.primary { background: #1e40af; color: #fff; border-color: #1e40af; }
+.vault-dl-btn.primary:hover { background: #1e3a8a; border-color: #1e3a8a; }
+
+</style>
 </head>
 <body>
 
@@ -2451,7 +2490,7 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
         </div>
     </section>
 
-    <p class="foot-welcome"><button class="foot-link" id="footGlossary" onclick="loadGlossary()">Glossary</button><span class="foot-sep" aria-hidden="true">&middot;</span><button class="foot-link" id="footVideos" onclick="loadVideos()">Videos</button><span class="foot-sep" aria-hidden="true">&middot;</span><button class="foot-link" id="footOffline" onclick="openInstallPanel(event)">Use offline</button><span class="foot-sep" aria-hidden="true">&middot;</span><button class="foot-link" id="footWelcome" onclick="showWelcome()">Welcome screen</button><span class="foot-sep" aria-hidden="true">&middot;</span><a class="foot-link" id="footFeedback" href="#" hidden onclick="return sendFeedback(event)">Tell us what you are stuck on</a><span class="foot-sep" id="footFeedbackSep" aria-hidden="true" hidden>&middot;</span><a class="foot-link" href="https://www.difacto.com/" target="_top" rel="noopener" data-difacto-site onclick="return leaveForDifacto(event)">DiFacto website</a></p>
+    <p class="foot-welcome"><button class="foot-link" id="footGlossary" onclick="loadGlossary()">Glossary</button><span class="foot-sep" aria-hidden="true">&middot;</span><button class="foot-link" id="footVideos" onclick="loadVideos()">Videos</button><span class="foot-sep" aria-hidden="true">&middot;</span><button class="foot-link" id="footVault" onclick="loadVault()">Vault</button><span class="foot-sep" aria-hidden="true">&middot;</span><button class="foot-link" id="footOffline" onclick="openInstallPanel(event)">Use offline</button><span class="foot-sep" aria-hidden="true">&middot;</span><button class="foot-link" id="footWelcome" onclick="showWelcome()">Welcome screen</button><span class="foot-sep" aria-hidden="true">&middot;</span><a class="foot-link" id="footFeedback" href="#" hidden onclick="return sendFeedback(event)">Tell us what you are stuck on</a><span class="foot-sep" id="footFeedbackSep" aria-hidden="true" hidden>&middot;</span><a class="foot-link" href="https://www.difacto.com/" target="_top" rel="noopener" data-difacto-site onclick="return leaveForDifacto(event)">DiFacto website</a></p>
     <footer class="section-footer" style="margin-top:48px;">
         <p>&copy; 2026 DiFacto Robotics &amp; Automation &middot; <a href="https://www.difacto.com" target="_blank" rel="noopener">www.difacto.com</a></p>
     </footer>
@@ -2560,7 +2599,8 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
     <div class="drawer-tools">
         <div class="drawer-quick"><button class="drawer-home" id="drawerHome" onclick="menuGoHome()"><svg class="home-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>My learning</button>
         <button class="drawer-home drawer-glossary" id="drawerGlossary" onclick="menuGoGlossary()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5V21.5"/><path d="M9 8h7"/></svg>Glossary</button>
-        <button class="drawer-home drawer-videos" id="drawerVideos" onclick="menuGoVideos()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg>Videos</button></div>
+        <button class="drawer-home drawer-videos" id="drawerVideos" onclick="menuGoVideos()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg>Videos</button>
+        <button class="drawer-home drawer-vault" id="drawerVault" onclick="menuGoVault()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1"/></svg>Vault</button></div>
         <input type="text" id="drawerNameInput" class="drawer-name" placeholder="Enter your name" maxlength="40" oninput="saveLearnerName(this.value)" autocomplete="off">
         <input type="search" id="drawerSearch" class="drawer-search" placeholder="Search modules and terms..." oninput="renderCourseMenu(this.value)" autocomplete="off">
     </div>
@@ -2771,6 +2811,7 @@ function init() {
         if (params.get('welcome')) { try { sessionStorage.setItem('moroObForce', '1'); sessionStorage.setItem('moroWelcomeRevisit', '1'); } catch (e) {} }
         if (params.get('glossary')) loadGlossary(params.get('glossary') === '1' ? null : params.get('glossary'));
         else if (params.get('videos')) loadVideos();
+        else if (params.get('vault')) loadVault();
         else if (eid) loadExam(eid);
         else if (mid) loadModule(mid);
         else showHome();
@@ -3064,6 +3105,438 @@ function ensureVideos() {
     return videosLoading;
 }
 function openLessonAt(moduleId, section) { Promise.resolve(loadModule(moduleId)).then(() => { if (section > 0) goSection(section); }); }
+
+// ═══════════════════════════════════════════════════
+// VAULT REPOSITORY & PIN 4488 GATE
+// ═══════════════════════════════════════════════════
+const VAULT_PIN = '4488';
+function isVaultUnlocked() {
+    try { return sessionStorage.getItem('moro_vault_pin') === VAULT_PIN; } catch (e) { return false; }
+}
+function unlockVault(pin) {
+    if (String(pin).trim() === VAULT_PIN) {
+        try { sessionStorage.setItem('moro_vault_pin', VAULT_PIN); } catch (e) {}
+        return true;
+    }
+    return false;
+}
+function lockVault() {
+    try { sessionStorage.removeItem('moro_vault_pin'); } catch (e) {}
+    loadVault();
+}
+function menuGoVault() { closeCourseMenu(); loadVault(); }
+
+async function loadVault() {
+    if (!okToLeaveExam()) return;
+    closePathway(true);
+    pushRoute('?vault=1');
+    setPageTitle('Vault');
+    await swapView(() => {
+        document.body.classList.remove('home-mode', 'ob-mode');
+        if (document.body.classList.contains('focus-mode')) setFocusMode(false);
+        document.getElementById('homeView').style.display = 'none';
+        document.getElementById('moduleView').style.display = 'block';
+        document.getElementById('progressWrap').style.display = 'none';
+        document.getElementById('homeBtn').style.display = 'block';
+        currentModule = null; examRun = null; currentExam = null; updateRibbon();
+        document.getElementById('headerLevel').textContent = 'Vault';
+        document.getElementById('sidebarModuleLabel').textContent = 'Vault';
+        document.getElementById('statusDot').className = 'status-dot active';
+        document.getElementById('statusLabel').textContent = isVaultUnlocked() ? 'Confidential' : 'Restricted';
+        const ctx = document.getElementById('backCtx'); if (ctx) ctx.textContent = 'Vault';
+        applyReadPrefs();
+    });
+
+    if (!isVaultUnlocked()) {
+        renderVaultLock();
+    } else {
+        renderVaultUnlocked();
+    }
+}
+
+function renderVaultLock() {
+    document.getElementById('sidebarNav').innerHTML = `
+        <div class="nav-item active"><div class="nav-num">🔒</div><div class="nav-text">Authentication</div></div>
+    `;
+    document.getElementById('mainContent').innerHTML = `
+        <div class="view active" id="vaultRoot">
+            <div class="eyebrow-row"><div class="section-eyebrow" style="color:var(--orange-ink);">Restricted Archive</div></div>
+            <div class="section-title" role="heading" aria-level="1">Project Vault</div>
+            <p class="body-text">Internal repository containing commercial proposals, statements of work, financials, change orders, and full module archives.</p>
+            <div class="vault-lock-box">
+                <div class="vault-lock-icon">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1"/></svg>
+                </div>
+                <h3>Enter Passcode</h3>
+                <p>Please enter your 4-digit access code to unlock the project vault.</p>
+                <form class="vault-pin-form" onsubmit="handleVaultPinSubmit(event)">
+                    <input type="password" id="vaultPinInput" class="vault-pin-input" maxlength="6" placeholder="••••" autocomplete="off" autofocus>
+                    <button type="submit" class="btn btn-primary" style="padding:10px 24px; font-size:14px; font-weight:600;">Unlock Vault</button>
+                    <div id="vaultPinError" class="vault-error-msg" hidden></div>
+                </form>
+            </div>
+        </div>
+    `;
+    setTimeout(() => {
+        const inp = document.getElementById('vaultPinInput');
+        if (inp) inp.focus();
+    }, 80);
+}
+
+function handleVaultPinSubmit(ev) {
+    if (ev) ev.preventDefault();
+    const pin = (document.getElementById('vaultPinInput').value || '').trim();
+    if (unlockVault(pin)) {
+        document.getElementById('statusLabel').textContent = 'Confidential';
+        renderVaultUnlocked();
+    } else {
+        const err = document.getElementById('vaultPinError');
+        if (err) {
+            err.hidden = false;
+            err.textContent = 'Incorrect passcode. Access denied.';
+        }
+        const inp = document.getElementById('vaultPinInput');
+        if (inp) {
+            inp.value = '';
+            inp.focus();
+            inp.style.borderColor = '#dc2626';
+            setTimeout(() => { if (inp) inp.style.borderColor = ''; }, 1500);
+        }
+    }
+}
+
+function vaultJump(id) {
+    const el = document.getElementById(id);
+    if (el) {
+        el.scrollIntoView({ block: 'start' });
+        const h = el.querySelector('h2');
+        if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+    }
+}
+
+function filterVault(q) {
+    q = (q || '').trim().toLowerCase();
+    let hits = 0;
+    document.querySelectorAll('#vaultList .vault-card').forEach(card => {
+        const text = (card.dataset.s || card.textContent).toLowerCase();
+        const show = !q || text.includes(q);
+        card.style.display = show ? '' : 'none';
+        if (show) hits++;
+    });
+    document.querySelectorAll('#vaultList .vault-sec').forEach(sec => {
+        const visibleCards = sec.querySelectorAll('.vault-card:not([style*="display: none"])');
+        sec.style.display = visibleCards.length > 0 ? '' : 'none';
+    });
+    const cnt = document.getElementById('vaultCount');
+    if (cnt) cnt.textContent = q ? `${hits} item${hits === 1 ? '' : 's'} found` : 'All items';
+}
+
+function renderVaultUnlocked() {
+    document.getElementById('sidebarNav').innerHTML = `
+        <div class="nav-item" onclick="vaultJump('vault-archives')"><div class="nav-num">📦</div><div class="nav-text">Master ZIPs</div></div>
+        <div class="nav-item" onclick="vaultJump('vault-proposals')"><div class="nav-num">📄</div><div class="nav-text">Proposals & SOW</div></div>
+        <div class="nav-item" onclick="vaultJump('vault-spreadsheets')"><div class="nav-num">📊</div><div class="nav-text">Spreadsheets & Fees</div></div>
+        <div class="nav-item" onclick="vaultJump('vault-cards')"><div class="nav-num">📑</div><div class="nav-text">Module Cards (L1–L5)</div></div>
+    `;
+
+    document.getElementById('mainContent').innerHTML = `
+        <div class="view active" id="vaultRoot">
+            <div class="eyebrow-row"><div class="section-eyebrow" style="color:#166534;">Unlocked Vault</div></div>
+            <div class="vault-topbar">
+                <div>
+                    <div class="section-title" role="heading" aria-level="1" style="margin-bottom:6px;">Project Vault &amp; Archives</div>
+                    <p class="body-text" style="max-width:640px; margin:0;">Internal commercial proposals, statements of work, pricing schedules, change trackers, and complete module card packages.</p>
+                </div>
+                <button class="vault-lock-btn" onclick="lockVault()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    Lock Vault
+                </button>
+            </div>
+
+            <div class="gl-search" role="search" style="margin-bottom:24px;">
+                <label for="vaultQ" class="sr-only">Search vault documents</label>
+                <input type="search" id="vaultQ" placeholder="Filter documents (e.g. SOW, pricing, L2, xlsx, zip)..." oninput="filterVault(this.value)" autocomplete="off">
+                <div class="gl-count" id="vaultCount" aria-live="polite">All items</div>
+            </div>
+
+            <div id="vaultList">
+                <!-- SECTION 1: MASTER ZIP PACKAGES -->
+                <section class="vault-sec" id="vault-archives">
+                    <div class="vault-sec-head">
+                        <h2 class="vault-sec-title">📦 Master ZIP Packages</h2>
+                        <span class="vault-sec-desc">Comprehensive offline archives &amp; source packages</span>
+                    </div>
+                    <div class="vault-grid">
+                        <div class="vault-card" data-s="new scope documents zip full proposal agreement spreadsheet module cards">
+                            <div class="vault-card-top">
+                                <div class="vault-card-badges">
+                                    <span class="vault-badge vault-badge-zip">ZIP Archive</span>
+                                    <span class="vault-badge vault-badge-meta">970 KB</span>
+                                </div>
+                                <div class="vault-card-title">MoRo New Scope Documents (Full Archive)</div>
+                                <div class="vault-card-desc">Complete bundled archive containing Proposals, Change Orders, Financial Spreadsheets, and Module Cards L1–L5.</div>
+                            </div>
+                            <div class="vault-card-actions">
+                                <a class="vault-dl-btn primary" href="vault/zips/MoRo_New_Scope_Documents.zip" download>Download ZIP</a>
+                            </div>
+                        </div>
+
+                        <div class="vault-card" data-s="22nd nov master zip upload sow additional scope">
+                            <div class="vault-card-top">
+                                <div class="vault-card-badges">
+                                    <span class="vault-badge vault-badge-zip">ZIP Archive</span>
+                                    <span class="vault-badge vault-badge-meta">1.05 MB</span>
+                                </div>
+                                <div class="vault-card-title">22nd Nov Master Upload Package</div>
+                                <div class="vault-card-desc">Master client upload bundle containing the latest SOW Additional Scope (PDF &amp; DOCX) + new scope documents package.</div>
+                            </div>
+                            <div class="vault-card-actions">
+                                <a class="vault-dl-btn primary" href="vault/zips/22nd_nov.zip" download>Download ZIP</a>
+                            </div>
+                        </div>
+
+                        <div class="vault-card" data-s="module cards all v2 zip 41 modules l1 l2 l3 l4 l5">
+                            <div class="vault-card-top">
+                                <div class="vault-card-badges">
+                                    <span class="vault-badge vault-badge-zip">ZIP Archive</span>
+                                    <span class="vault-badge vault-badge-meta">1.57 MB</span>
+                                </div>
+                                <div class="vault-card-title">MoRo Module Cards All (v2 Package)</div>
+                                <div class="vault-card-desc">Standardized 10-field module cards for all 41 modules across Levels 1, 2, 3A, 3B, 4A, 4B, and 5 (PDF &amp; Word).</div>
+                            </div>
+                            <div class="vault-card-actions">
+                                <a class="vault-dl-btn primary" href="vault/zips/MoRo_Module_Cards_All_v2.zip" download>Download ZIP</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 2: PROPOSALS & AGREEMENTS -->
+                <section class="vault-sec" id="vault-proposals">
+                    <div class="vault-sec-head">
+                        <h2 class="vault-sec-title">📄 Proposals, Agreements &amp; Plans</h2>
+                        <span class="vault-sec-desc">Executive documents, change orders &amp; response records</span>
+                    </div>
+                    <div class="vault-grid">
+                        <div class="vault-card" data-s="statement of work additional scope sow agreement contract difacto">
+                            <div class="vault-card-top">
+                                <div class="vault-card-badges">
+                                    <span class="vault-badge vault-badge-pdf">PDF</span>
+                                    <span class="vault-badge vault-badge-doc">DOCX</span>
+                                </div>
+                                <div class="vault-card-title">MoRo Statement of Work (Additional Scope)</div>
+                                <div class="vault-card-desc">Formal SOW extension document covering Section B additions, delivery governance, and terms.</div>
+                            </div>
+                            <div class="vault-card-actions">
+                                <a class="vault-dl-btn" href="vault/proposals/MoRo_Statement_of_Work_Additional_Scope.pdf" target="_blank">View PDF (142 KB)</a>
+                                <a class="vault-dl-btn" href="vault/proposals/MoRo_Statement_of_Work_Additional_Scope.docx" download>Word (.docx)</a>
+                            </div>
+                        </div>
+
+                        <div class="vault-card" data-s="scope pricing execution plan financial roadmap phase roadmap difacto doers digital">
+                            <div class="vault-card-top">
+                                <div class="vault-card-badges">
+                                    <span class="vault-badge vault-badge-pdf">PDF</span>
+                                    <span class="vault-badge vault-badge-doc">DOCX</span>
+                                </div>
+                                <div class="vault-card-title">MoRo Scope, Pricing &amp; Execution Plan</div>
+                                <div class="vault-card-desc">Detailed 4-step phased commercial roadmap, Section A SOW basis, and Section B line-item effort estimates.</div>
+                            </div>
+                            <div class="vault-card-actions">
+                                <a class="vault-dl-btn" href="vault/proposals/MoRo_Scope_Pricing_and_Execution_Plan.pdf" target="_blank">View PDF (107 KB)</a>
+                                <a class="vault-dl-btn" href="vault/proposals/MoRo_Scope_Pricing_and_Execution_Plan.docx" download>Word (.docx)</a>
+                            </div>
+                        </div>
+
+                        <div class="vault-card" data-s="change order 01 co authorization robotics automation scope">
+                            <div class="vault-card-top">
+                                <div class="vault-card-badges">
+                                    <span class="vault-badge vault-badge-pdf">PDF</span>
+                                    <span class="vault-badge vault-badge-doc">DOCX</span>
+                                </div>
+                                <div class="vault-card-title">MoRo Change Order 01</div>
+                                <div class="vault-card-desc">Formal change authorization for specialized robotics, sensor calibration, and kit integration scope.</div>
+                            </div>
+                            <div class="vault-card-actions">
+                                <a class="vault-dl-btn" href="vault/proposals/MoRo_Change_Order_01.pdf" target="_blank">View PDF (66 KB)</a>
+                                <a class="vault-dl-btn" href="vault/proposals/MoRo_Change_Order_01.docx" download>Word (.docx)</a>
+                            </div>
+                        </div>
+
+                        <div class="vault-card" data-s="response to review feedback client notes difacto comments kali charan">
+                            <div class="vault-card-top">
+                                <div class="vault-card-badges">
+                                    <span class="vault-badge vault-badge-pdf">PDF</span>
+                                    <span class="vault-badge vault-badge-doc">DOCX</span>
+                                </div>
+                                <div class="vault-card-title">MoRo Response to Review Feedback</div>
+                                <div class="vault-card-desc">Line-by-line response and mapping for DiFacto pilot review items across Section A and Section B.</div>
+                            </div>
+                            <div class="vault-card-actions">
+                                <a class="vault-dl-btn" href="vault/proposals/MoRo_Response_to_Review_Feedback.pdf" target="_blank">View PDF (48 KB)</a>
+                                <a class="vault-dl-btn" href="vault/proposals/MoRo_Response_to_Review_Feedback.docx" download>Word (.docx)</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 3: FINANCIALS & SPREADSHEETS -->
+                <section class="vault-sec" id="vault-spreadsheets">
+                    <div class="vault-sec-head">
+                        <h2 class="vault-sec-title">📊 Spreadsheets &amp; Trackers</h2>
+                        <span class="vault-sec-desc">Cost modeling, effort estimates, and audit trackers</span>
+                    </div>
+                    <div class="vault-grid">
+                        <div class="vault-card" data-s="new work effort time fees xlsx excel financial fee budget estimate">
+                            <div class="vault-card-top">
+                                <div class="vault-card-badges">
+                                    <span class="vault-badge vault-badge-xls">Excel (.xlsx)</span>
+                                    <span class="vault-badge vault-badge-meta">10 KB</span>
+                                </div>
+                                <div class="vault-card-title">MoRo New Work Effort, Time &amp; Fees</div>
+                                <div class="vault-card-desc">Detailed effort calculation worksheet, resource loading, timeline projections, and fee breakdown.</div>
+                            </div>
+                            <div class="vault-card-actions">
+                                <a class="vault-dl-btn primary" href="vault/spreadsheets/MoRo_New_Work_Effort_Time_Fees.xlsx" download>Download Spreadsheet</a>
+                            </div>
+                        </div>
+
+                        <div class="vault-card" data-s="corrections change tracker xlsx audit sow clause mapping line items">
+                            <div class="vault-card-top">
+                                <div class="vault-card-badges">
+                                    <span class="vault-badge vault-badge-xls">Excel (.xlsx)</span>
+                                    <span class="vault-badge vault-badge-meta">10 KB</span>
+                                </div>
+                                <div class="vault-card-title">MoRo Corrections &amp; Change Tracker</div>
+                                <div class="vault-card-desc">Master tracking spreadsheet mapping every feedback line item to SOW buckets, status, and owner.</div>
+                            </div>
+                            <div class="vault-card-actions">
+                                <a class="vault-dl-btn primary" href="vault/spreadsheets/MoRo_Corrections_Change_Tracker.xlsx" download>Download Spreadsheet</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 4: MODULE CARDS BY LEVEL -->
+                <section class="vault-sec" id="vault-cards">
+                    <div class="vault-sec-head">
+                        <h2 class="vault-sec-title">📑 Standardized Module Cards (L1 – L5)</h2>
+                        <span class="vault-sec-desc">10-field standardized curriculum specification cards by level</span>
+                    </div>
+                    <div class="vault-grid">
+                        <div class="vault-card" data-s="level 1 l1 module cards operator fundamentals introduction">
+                            <div class="vault-card-top">
+                                <div class="vault-card-badges">
+                                    <span class="vault-badge vault-badge-pdf">PDF</span>
+                                    <span class="vault-badge vault-badge-doc">DOCX</span>
+                                </div>
+                                <div class="vault-card-title">Level 1 Module Cards (Operator Fundamentals)</div>
+                                <div class="vault-card-desc">Modules L1-M1 through L1-M4: Safety, hardware walkthrough, basic moves, and warehouse rules.</div>
+                            </div>
+                            <div class="vault-card-actions">
+                                <a class="vault-dl-btn" href="vault/module_cards/MoRo_Module_Cards_L1_v2.pdf" target="_blank">PDF (281 KB)</a>
+                                <a class="vault-dl-btn" href="vault/module_cards/MoRo_Module_Cards_L1_v2.docx" download>Word (.docx)</a>
+                            </div>
+                        </div>
+
+                        <div class="vault-card" data-s="level 2 l2 module cards super user operations docking charging">
+                            <div class="vault-card-top">
+                                <div class="vault-card-badges">
+                                    <span class="vault-badge vault-badge-pdf">PDF</span>
+                                    <span class="vault-badge vault-badge-doc">DOCX</span>
+                                </div>
+                                <div class="vault-card-title">Level 2 Module Cards (Super User Operations)</div>
+                                <div class="vault-card-desc">Modules L2-M1 through L2-M6: Mission dispatch, map navigation, docking, battery management, and fault handling.</div>
+                            </div>
+                            <div class="vault-card-actions">
+                                <a class="vault-dl-btn" href="vault/module_cards/MoRo_Module_Cards_L2_v2.pdf" target="_blank">PDF (298 KB)</a>
+                                <a class="vault-dl-btn" href="vault/module_cards/MoRo_Module_Cards_L2_v2.docx" download>Word (.docx)</a>
+                            </div>
+                        </div>
+
+                        <div class="vault-card" data-s="level 3a l3a module cards maintenance mechanical electrical safety">
+                            <div class="vault-card-top">
+                                <div class="vault-card-badges">
+                                    <span class="vault-badge vault-badge-pdf">PDF</span>
+                                    <span class="vault-badge vault-badge-doc">DOCX</span>
+                                </div>
+                                <div class="vault-card-title">Level 3A Module Cards (Maintenance &amp; Diagnostics)</div>
+                                <div class="vault-card-desc">Modules L3A-M1 through L3A-M6: PM schedules, mechanical systems, sensor calibration, electrical circuits, and safety circuits.</div>
+                            </div>
+                            <div class="vault-card-actions">
+                                <a class="vault-dl-btn" href="vault/module_cards/MoRo_Module_Cards_L3A_v2.pdf" target="_blank">PDF (282 KB)</a>
+                                <a class="vault-dl-btn" href="vault/module_cards/MoRo_Module_Cards_L3A_v2.docx" download>Word (.docx)</a>
+                            </div>
+                        </div>
+
+                        <div class="vault-card" data-s="level 3b l3b module cards software fleet networking wms">
+                            <div class="vault-card-top">
+                                <div class="vault-card-badges">
+                                    <span class="vault-badge vault-badge-pdf">PDF</span>
+                                    <span class="vault-badge vault-badge-doc">DOCX</span>
+                                </div>
+                                <div class="vault-card-title">Level 3B Module Cards (Software &amp; Fleet Operations)</div>
+                                <div class="vault-card-desc">Modules L3B-M1 through L3B-M6: Fleet Manager configuration, network topology, traffic rules, and ERP/WMS API integration.</div>
+                            </div>
+                            <div class="vault-card-actions">
+                                <a class="vault-dl-btn" href="vault/module_cards/MoRo_Module_Cards_L3B_v2.pdf" target="_blank">PDF (266 KB)</a>
+                                <a class="vault-dl-btn" href="vault/module_cards/MoRo_Module_Cards_L3B_v2.docx" download>Word (.docx)</a>
+                            </div>
+                        </div>
+
+                        <div class="vault-card" data-s="level 4a l4a module cards deployment engineering site commissioning mapping">
+                            <div class="vault-card-top">
+                                <div class="vault-card-badges">
+                                    <span class="vault-badge vault-badge-pdf">PDF</span>
+                                    <span class="vault-badge vault-badge-doc">DOCX</span>
+                                </div>
+                                <div class="vault-card-title">Level 4A Module Cards (Deployment Engineering)</div>
+                                <div class="vault-card-desc">Modules L4A-M1 through L4A-M6: Site survey, LiDAR SLAM mapping, reflector placement, mission routing, and acceptance testing.</div>
+                            </div>
+                            <div class="vault-card-actions">
+                                <a class="vault-dl-btn" href="vault/module_cards/MoRo_Module_Cards_L4A_v2.pdf" target="_blank">PDF (266 KB)</a>
+                                <a class="vault-dl-btn" href="vault/module_cards/MoRo_Module_Cards_L4A_v2.docx" download>Word (.docx)</a>
+                            </div>
+                        </div>
+
+                        <div class="vault-card" data-s="level 4b l4b module cards advanced applications top module mmt lifter plc">
+                            <div class="vault-card-top">
+                                <div class="vault-card-badges">
+                                    <span class="vault-badge vault-badge-pdf">PDF</span>
+                                    <span class="vault-badge vault-badge-doc">DOCX</span>
+                                </div>
+                                <div class="vault-card-title">Level 4B Module Cards (Applications &amp; Integration)</div>
+                                <div class="vault-card-desc">Modules L4B-M1 through L4B-M5: CERT top module integration (MMT &amp; Lifter), PLC handshake, and conveyor automation.</div>
+                            </div>
+                            <div class="vault-card-actions">
+                                <a class="vault-dl-btn" href="vault/module_cards/MoRo_Module_Cards_L4B_v2.pdf" target="_blank">PDF (246 KB)</a>
+                                <a class="vault-dl-btn" href="vault/module_cards/MoRo_Module_Cards_L4B_v2.docx" download>Word (.docx)</a>
+                            </div>
+                        </div>
+
+                        <div class="vault-card" data-s="level 5 l5 module cards train the trainer master instructor audit pedagogy">
+                            <div class="vault-card-top">
+                                <div class="vault-card-badges">
+                                    <span class="vault-badge vault-badge-pdf">PDF</span>
+                                    <span class="vault-badge vault-badge-doc">DOCX</span>
+                                </div>
+                                <div class="vault-card-title">Level 5 Module Cards (Train the Trainer)</div>
+                                <div class="vault-card-desc">Modules L5-M1 through L5-M8: Adult learning, practical evaluation, academy audit, and certification administration.</div>
+                            </div>
+                            <div class="vault-card-actions">
+                                <a class="vault-dl-btn" href="vault/module_cards/MoRo_Module_Cards_L5_v2.pdf" target="_blank">PDF (287 KB)</a>
+                                <a class="vault-dl-btn" href="vault/module_cards/MoRo_Module_Cards_L5_v2.docx" download>Word (.docx)</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    `;
+    focusHeading();
+}
+
+
 async function loadVideos() {
     if (!okToLeaveExam()) return;
     closePathway(true);
@@ -4883,8 +5356,8 @@ function toggleDrawerLevel(e, summary) {
 
 function openCourseMenu(focusLevel) {
     closeReadPanel(); closeInstallPanel();   // one panel at a time
-    { const b = document.body, here = b.classList.contains('home-mode') && !b.classList.contains('ob-mode') ? 'home' : (document.getElementById('glList') ? 'glossary' : (document.getElementById('vlList') ? 'videos' : ''));
-      [['drawerHome', 'home'], ['drawerGlossary', 'glossary'], ['drawerVideos', 'videos']].forEach(([id, k]) => { const el = document.getElementById(id); if (!el) return; el.classList.toggle('is-here', here === k); if (here === k) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); }); }
+    { const b = document.body, here = b.classList.contains('home-mode') && !b.classList.contains('ob-mode') ? 'home' : (document.getElementById('glList') ? 'glossary' : (document.getElementById('vlList') ? 'videos' : (document.getElementById('vaultRoot') ? 'vault' : '')));
+      [['drawerHome', 'home'], ['drawerGlossary', 'glossary'], ['drawerVideos', 'videos'], ['drawerVault', 'vault']].forEach(([id, k]) => { const el = document.getElementById(id); if (!el) return; el.classList.toggle('is-here', here === k); if (here === k) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); }); }
     ensureGlossary().catch(() => {});   // warm the glossary so searching terms in the menu is instant
     const search = document.getElementById('drawerSearch');
     search.value = '';
@@ -5298,6 +5771,7 @@ window.addEventListener('popstate', () => {
         if (params.get('welcome')) { try { sessionStorage.setItem('moroObForce', '1'); sessionStorage.setItem('moroWelcomeRevisit', '1'); } catch (e) {} }
         if (params.get('glossary')) loadGlossary(params.get('glossary') === '1' ? null : params.get('glossary'));
         else if (params.get('videos')) loadVideos();
+        else if (params.get('vault')) loadVault();
         else if (eid) loadExam(eid);
         else if (mid) loadModule(mid);
         else showHome();
