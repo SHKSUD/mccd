@@ -784,13 +784,13 @@
     {
       "key": "cert-top-module",
       "term": "CERT top module (MMT & Lifter)",
-      "note": "The most complex payload configuration: it lifts a load vertically and also rotates it.",
+      "note": "Active top modules mounted on the MoRo mobile base — MMT (Mobile Machine Tending) and Lifter — for vertical rack lifting or cell-to-cell parts transfer.",
       "firstModule": "L4B-M3",
       "modules": [
         "L4B-M3"
       ],
       "others": [],
-      "definition": "Confirmed active payload modules mounted on MoRo, including the Material Movement Trolley (MMT) and Lifter."
+      "definition": "Confirmed active payload modules mounted on MoRo, including the MMT (Mobile Machine Tending) and Lifter."
     },
     {
       "key": "localization",

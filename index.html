@@ -558,110 +558,60 @@
         }
         .btn-secondary:hover { border-color: var(--navy); }
 
-        /* ── IN-APP FEEDBACK MODAL (Gemini Navy Gradient) ── */
-        .fb-modal-overlay { position: fixed; inset: 0; z-index: 4000; background: rgba(5, 11, 32, 0.62); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 16px; }
+        /* ── IN-APP FEEDBACK MODAL (Unified DiFacto Navy + MoRo Blue) ── */
+        .fb-modal-overlay { position: fixed; inset: 0; z-index: 4000; background: rgba(10, 29, 68, 0.58); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 16px; }
         .fb-modal-overlay[hidden] { display: none; }
         .fb-modal {
             width: min(540px, 100%);
             max-height: 90vh;
             overflow-y: auto;
-            background:
-                radial-gradient(85% 65% at 12% 6%, rgba(66, 133, 244, 0.28), transparent 60%),
-                radial-gradient(75% 60% at 92% 14%, rgba(155, 114, 255, 0.24), transparent 60%),
-                radial-gradient(80% 60% at 50% 105%, rgba(0, 180, 216, 0.16), transparent 65%),
-                #070F2B;
-            border: 1px solid rgba(157, 188, 255, 0.22);
-            border-radius: 20px;
-            box-shadow: 0 24px 64px rgba(3, 8, 26, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            background: #0A1D44;
+            border: 1px solid rgba(148, 163, 184, 0.24);
+            border-radius: 18px;
+            box-shadow: 0 24px 64px rgba(5, 14, 34, 0.55);
             padding: 24px 26px;
-            color: #F5F7FF;
+            color: #F8FAFC;
         }
         .fb-modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-        .fb-modal-eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.9px; background: linear-gradient(90deg, #7FA6F7 0%, #B794FF 60%, #FF86BD 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
-        .fb-modal-title { font-family: 'Merriweather', serif; font-size: 18.5px; font-weight: 700; color: #F5F7FF; line-height: 1.3; margin-top: 3px; }
-        .fb-modal-close { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; font-size: 20px; color: #A3B4DA; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 50%; cursor: pointer; transition: var(--transition); }
-        .fb-modal-close:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.14); border-color: rgba(157, 188, 255, 0.35); }
-        .fb-meta-bar { font-size: 12.5px; color: #C9D6F5; padding: 8px 12px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.10); border-radius: 10px; margin-bottom: 16px; }
+        .fb-modal-eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.9px; color: #F59E56; }
+        .fb-modal-title { font-family: inherit; font-size: 18.5px; font-weight: 700; color: #FFFFFF; line-height: 1.3; margin-top: 3px; }
+        .fb-modal-close { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex-shrink: 0; font-size: 22px; color: #CBD5E1; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 50%; cursor: pointer; transition: var(--transition); }
+        .fb-modal-close:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.35); }
+        .fb-meta-bar { font-size: 12.5px; color: #DBEAFE; padding: 8px 12px; background: rgba(46, 109, 180, 0.22); border: 1px solid rgba(91, 155, 230, 0.28); border-radius: 10px; margin-bottom: 16px; }
         .fb-group { margin-bottom: 15px; }
-        .fb-group label { display: block; font-size: 12.5px; font-weight: 600; color: #D7E2FF; margin-bottom: 7px; letter-spacing: 0.15px; }
-        .fb-rating-row { display: flex; gap: 8px; }
-        .fb-rating-btn { flex: 1; min-height: 40px; padding: 8px 10px; font-family: inherit; font-size: 13px; font-weight: 600; color: #D7E2FF; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 10px; cursor: pointer; transition: var(--transition); }
-        .fb-rating-btn:hover { color: #FFFFFF; background: rgba(157, 188, 255, 0.12); border-color: rgba(157, 188, 255, 0.42); }
-        .fb-rating-btn.selected { color: #FFFFFF; background: linear-gradient(90deg, #2F66E6, #6A4DF0); border-color: transparent; box-shadow: 0 6px 20px rgba(94, 110, 255, 0.38); }
+        .fb-group label { display: block; font-size: 12.5px; font-weight: 600; color: #E2E8F0; margin-bottom: 7px; letter-spacing: 0.15px; }
+        .fb-rating-row { display: flex; gap: 8px; flex-wrap: wrap; }
+        .fb-rating-btn { flex: 1 1 120px; min-height: 42px; padding: 8px 10px; font-family: inherit; font-size: 13px; font-weight: 600; color: #E2E8F0; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 10px; cursor: pointer; transition: var(--transition); }
+        .fb-rating-btn:hover { color: #FFFFFF; background: rgba(46, 109, 180, 0.25); border-color: #5B9BE6; }
+        .fb-rating-btn.selected { color: #FFFFFF; background: #2E6DB4; border-color: #5B9BE6; box-shadow: 0 4px 14px rgba(46, 109, 180, 0.4); }
         .fb-ux-row { display: flex; flex-wrap: wrap; gap: 7px; }
-        .fb-ux-chip { padding: 6px 12px; font-family: inherit; font-size: 12px; font-weight: 500; color: #C9D6F5; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px; cursor: pointer; transition: var(--transition); }
-        .fb-ux-chip:hover { color: #FFFFFF; background: rgba(157, 188, 255, 0.12); border-color: rgba(157, 188, 255, 0.42); }
-        .fb-ux-chip.selected { color: #FFFFFF; background: rgba(91, 155, 255, 0.25); border-color: #7FA6F7; box-shadow: 0 0 0 1px rgba(127, 166, 247, 0.35); }
-        .fb-textarea { width: 100%; min-height: 86px; padding: 10px 12px; font-family: inherit; font-size: 13.5px; color: #F5F7FF; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 10px; resize: vertical; }
-        .fb-textarea::placeholder, .fb-input::placeholder { color: #7E91BD; }
-        .fb-textarea:focus, .fb-input:focus { outline: none; border-color: #7FA6F7; box-shadow: 0 0 0 3px rgba(91, 155, 255, 0.24); background: rgba(255, 255, 255, 0.08); }
-        .fb-input { width: 100%; min-height: 40px; padding: 8px 12px; font-family: inherit; font-size: 13.5px; color: #F5F7FF; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 10px; }
+        .fb-ux-chip { min-height: 36px; padding: 7px 13px; font-family: inherit; font-size: 12.5px; font-weight: 600; color: #CBD5E1; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px; cursor: pointer; transition: var(--transition); }
+        .fb-ux-chip:hover { color: #FFFFFF; background: rgba(46, 109, 180, 0.22); border-color: #5B9BE6; }
+        .fb-ux-chip.selected { color: #FFFFFF; background: rgba(46, 109, 180, 0.42); border-color: #8DBAF2; }
+        .fb-textarea { width: 100%; min-height: 86px; padding: 10px 12px; font-family: inherit; font-size: 14px; color: #F8FAFC; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 10px; resize: vertical; }
+        .fb-textarea::placeholder, .fb-input::placeholder { color: #94A3B8; }
+        .fb-textarea:focus, .fb-input:focus { outline: none; border-color: #5B9BE6; box-shadow: 0 0 0 3px rgba(91, 155, 230, 0.25); background: rgba(255, 255, 255, 0.1); }
+        .fb-input { width: 100%; min-height: 42px; padding: 8px 12px; font-family: inherit; font-size: 14px; color: #F8FAFC; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 10px; }
         .fb-foot-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
-        .fb-btn-cancel { background: rgba(255, 255, 255, 0.08); color: #D7E2FF; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px; padding: 10px 18px; font-weight: 600; font-size: 13.5px; cursor: pointer; transition: var(--transition); }
-        .fb-btn-cancel:hover { background: rgba(255, 255, 255, 0.14); color: #FFFFFF; }
-        .fb-btn-send { background: linear-gradient(90deg, #2F66E6, #6A4DF0); color: #FFFFFF; border: 0; border-radius: 999px; padding: 10px 22px; font-weight: 600; font-size: 13.5px; cursor: pointer; box-shadow: 0 8px 24px rgba(94, 110, 255, 0.42); transition: var(--transition); }
-        .fb-btn-send:hover { background: linear-gradient(90deg, #2958CC, #5B3FDC); transform: translateY(-1px); box-shadow: 0 10px 28px rgba(94, 110, 255, 0.55); }
+        .fb-btn-cancel { min-height: 42px; background: rgba(255, 255, 255, 0.08); color: #E2E8F0; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 999px; padding: 10px 18px; font-weight: 600; font-size: 13.5px; cursor: pointer; transition: var(--transition); }
+        .fb-btn-cancel:hover { background: rgba(255, 255, 255, 0.15); color: #FFFFFF; }
+        .fb-btn-send { min-height: 42px; background: #2E6DB4; color: #FFFFFF; border: 1px solid #3B82F6; border-radius: 999px; padding: 10px 22px; font-weight: 600; font-size: 13.5px; cursor: pointer; box-shadow: 0 6px 18px rgba(46, 109, 180, 0.38); transition: var(--transition); }
+        .fb-btn-send:hover { background: #245A96; border-color: #245A96; transform: translateY(-1px); }
         .fb-success-box { text-align: center; padding: 24px 10px; }
-        .fb-success-box h4 { font-size: 18px; font-weight: 700; color: #F5F7FF; margin-bottom: 6px; }
-        .fb-success-box p { font-size: 13.5px; color: #A3B4DA; margin-bottom: 18px; }
+        .fb-success-box h4 { font-size: 18px; font-weight: 700; color: #FFFFFF; margin-bottom: 6px; }
+        .fb-success-box p { font-size: 13.5px; color: #CBD5E1; margin-bottom: 18px; line-height: 1.5; }
         .fb-success-icon { width: 52px; height: 52px; border-radius: 50%; background: rgba(46, 204, 113, 0.18); color: #6EE7B7; border: 1px solid rgba(110, 231, 183, 0.35); display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 14px; }
         .btn-feedback {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--y-blue-d, var(--navy));
-            background: rgba(46, 109, 180, 0.06);
-            border: 1px solid rgba(46, 109, 180, 0.22);
-            padding: 8px 15px;
-            border-radius: 999px;
-            cursor: pointer;
-            margin-top: 14px;
-            text-decoration: none;
-            transition: var(--transition);
+            display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600;
+            color: var(--y-blue-d, var(--navy)); background: rgba(46, 109, 180, 0.07);
+            border: 1px solid rgba(46, 109, 180, 0.24); padding: 9px 16px; border-radius: 999px;
+            cursor: pointer; margin-top: 14px; text-decoration: none; transition: var(--transition);
         }
-        .btn-feedback:hover {
-            color: #FFFFFF;
-            border-color: transparent;
-            background: linear-gradient(90deg, #2F66E6, #6A4DF0);
-            box-shadow: 0 6px 18px rgba(47, 102, 230, 0.25);
-        }
-        .btn-feedback svg {
-            flex-shrink: 0;
-            color: currentColor;
-        }
-        .btn-feedback:focus-visible {
-            outline: 2px solid var(--y-blue, var(--orange-ink));
-            outline-offset: 2px;
-        }
+        .btn-feedback:hover { color: #FFFFFF; border-color: #2E6DB4; background: #2E6DB4; box-shadow: 0 4px 14px rgba(46, 109, 180, 0.22); }
+        .btn-feedback svg { flex-shrink: 0; color: currentColor; }
+        .btn-feedback:focus-visible { outline: 3px solid var(--y-blue, var(--orange-ink)); outline-offset: 2px; }
         .fb-btn-send:disabled { opacity: 0.65; cursor: wait; transform: none; }
-        .fb-fab { display: none; }
-        @media (max-width: 1099px) {
-            .fb-fab {
-                position: fixed;
-                right: 14px;
-                top: calc(var(--header-h, 57px) + 54px);
-                z-index: 45;
-                display: inline-flex;
-                align-items: center;
-                gap: 6px;
-                padding: 8px 13px;
-                font-family: inherit;
-                font-size: 12px;
-                font-weight: 600;
-                color: #F5F7FF;
-                background: linear-gradient(90deg, #1E3A8A, #4F46E5);
-                border: 1px solid rgba(157, 188, 255, 0.35);
-                border-radius: 999px;
-                box-shadow: 0 6px 20px rgba(7, 15, 43, 0.28);
-                cursor: pointer;
-                transition: top 0.25s ease, transform 0.15s ease, box-shadow 0.15s ease;
-            }
-            body.header-hidden .fb-fab { top: 58px; }
-            .fb-fab:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(7, 15, 43, 0.42); }
-            .fb-fab[hidden], body.home-mode .fb-fab, body.ob-mode .fb-fab, body:not(.inner-y) .fb-fab { display: none; }
-        }
+        .fb-fab { display: none !important; }
 
         .btn:disabled { opacity: 0.4; cursor: not-allowed; }
         .btn:disabled:hover { transform: none; box-shadow: none; }
@@ -1434,7 +1384,8 @@
     
         /* ── TOUCH SCREENS (iPad, phones): 44px targets, 16px inputs so iOS does not zoom on focus ── */
         @media (pointer: coarse) {
-            .btn, .menu-btn, #homeBtn, .name-chip, .drawer-home, .drawer-lock, .drawer-close, .back-link, .b-link, .bd-lv, .ex-btn, .ob-skip, .drawer-item { min-height: 44px !important; }
+            .btn, .menu-btn, #homeBtn, .name-chip, .drawer-home, .drawer-lock, .drawer-close, .back-link, .b-link, .bd-lv, .ex-btn, .ob-skip, .drawer-item, .fb-modal-close, .fb-ux-chip, .fb-rating-btn, .moro-tab, .moro-led-btn, .moro-chk-reset, .focus-inline, .fb-inline, #fbBarBtn, .gl-clear-btn { min-height: 44px !important; }
+            .fb-modal-close { min-width: 44px !important; }
             .drawer-name, .drawer-search { min-height: 44px !important; }
             input[type="text"], input[type="search"], textarea, select { font-size: 16px !important; }
             .header-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 6px; }
@@ -1775,12 +1726,12 @@
         html.pre-ob .header, html.pre-ob #homeView, html.pre-ob .skip-link { visibility: hidden; }
         /* ── LEARNING OBJECTIVES FADE IN, SLOWLY so the eye goes there first: 1.05 s per line, the second 0.36 s after the first, once per section; off for reduced motion and in Focus mode ── */
         @media (prefers-reduced-motion: no-preference) {
-            #mainContent .view .content-list > li { animation: moroObjIn 1.6s ease-out both; }
-            #mainContent .view .content-list > li:nth-child(2) { animation-delay: 0.55s; }
+            #mainContent .view .content-list > li { animation: moroObjIn 0.22s ease-out both; }
+            #mainContent .view .content-list > li:nth-child(2) { animation-delay: 0.05s; }
             @keyframes moroObjIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
         }
         body.focus-mode #mainContent .view .content-list > li { animation: none; }
-        html.vid-demo #footVideos, html.vid-demo #footVideos + .foot-sep, html.vid-demo #drawerVideos { display: none !important; }   /* demo mode: no library entry points */
+        /* Videos tab visible in v1.2 — filtered cleanly to approved product-centric videos */
         /* ── TIME, OUTCOME AND NEEDS; VIDEO LIBRARY ── */
         .sec-time { font-weight: 500; color: var(--y-mute, var(--muted)); }
         .b-card-outcome { margin: 8px 0 0; font-size: 14px; line-height: 1.45; }
@@ -2178,7 +2129,141 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
 .vault-dl-btn.primary { background: #1e40af; color: #fff; border-color: #1e40af; }
 .vault-dl-btn.primary:hover { background: #1e3a8a; border-color: #1e3a8a; }
 
-</style>
+        /* ── 10-FIELD MODULE SPEC CARD (TIER 3) ── */
+        .mod-spec-card { margin: 14px 0 22px; border: 1px solid #D8E1EC; border-radius: 10px; background: #F8FAFC; overflow: hidden; }
+        .mod-spec-card > summary { list-style: none; cursor: pointer; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13.5px; font-weight: 700; color: var(--navy); background: #F1F5F9; transition: background 0.15s; user-select: none; }
+        .mod-spec-card > summary::-webkit-details-marker { display: none; }
+        .mod-spec-card > summary:hover { background: #E7EEF7; }
+        .mod-spec-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .mod-spec-badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #DBEAFE; color: #1E40AF; letter-spacing: 0.3px; }
+        .mod-spec-chev { font-size: 12px; color: #475569; transition: transform 0.2s; }
+        .mod-spec-card[open] .mod-spec-chev { transform: rotate(180deg); }
+        .mod-spec-body { padding: 12px 16px 14px; background: #FFFFFF; border-top: 1px solid #E2E8F0; }
+        .mod-spec-grid { display: grid; grid-template-columns: 185px 1fr; gap: 0; font-size: 13px; line-height: 1.5; }
+        .mod-spec-row { display: contents; }
+        .mod-spec-k { padding: 8px 10px 8px 0; font-weight: 700; color: var(--navy); border-bottom: 1px solid #F1F5F9; }
+        .mod-spec-v { padding: 8px 0 8px 10px; color: #334155; border-bottom: 1px solid #F1F5F9; white-space: pre-line; }
+        .mod-spec-row:last-child .mod-spec-k, .mod-spec-row:last-child .mod-spec-v { border-bottom: none; }
+        @media (max-width: 640px) { .mod-spec-grid { grid-template-columns: 1fr; } .mod-spec-k { padding: 8px 0 2px; border-bottom: none; } .mod-spec-v { padding: 0 0 8px; } }
+        /* ── MORO INTERACTIVE PRODUCT WIDGETS (BRIEF 2.0) ── */
+        .moro-widget { margin: 18px 0 24px; border: 1px solid #D8E1EC; border-radius: 12px; background: #FFFFFF; box-shadow: 0 2px 10px rgba(10,29,68,0.04); overflow: hidden; }
+        .moro-w-head { padding: 12px 16px; background: #0A1D44; color: #FFFFFF; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .moro-w-title { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+        .moro-w-tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(212,101,26,0.22); color: #FDBA74; letter-spacing: 0.3px; }
+        .moro-w-body { padding: 16px; }
+        .moro-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+        .moro-tab { padding: 7px 14px; border-radius: 8px; border: 1px solid #CBD5E1; background: #F8FAFC; color: #1E293B; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+        .moro-tab:hover { border-color: #94A3B8; background: #F1F5F9; }
+        .moro-tab.active { background: #0A1D44; color: #FFFFFF; border-color: #0A1D44; }
+        .moro-spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
+        .moro-spec-box { padding: 10px 12px; border-radius: 8px; background: #F8FAFC; border: 1px solid #E2E8F0; }
+        .moro-spec-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: #64748B; margin-bottom: 3px; }
+        .moro-spec-val { font-size: 13.5px; font-weight: 700; color: #0A1D44; line-height: 1.35; }
+        .moro-led-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; margin-bottom: 14px; }
+        .moro-led-btn { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 8px; border: 1.5px solid #E2E8F0; background: #F8FAFC; cursor: pointer; font-size: 13px; font-weight: 700; color: #1E293B; transition: all 0.15s; font-family: inherit; text-align: left; }
+        .moro-led-btn:hover { background: #F1F5F9; }
+        .moro-led-btn.active { border-color: #0A1D44; background: #EFF6FF; color: #0A1D44; }
+        .moro-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+        .moro-triage-panel { padding: 12px 14px; border-radius: 8px; background: #F8FAFC; border-left: 4px solid #0A1D44; font-size: 13.5px; line-height: 1.5; color: #1E293B; }
+        .moro-triage-panel p { margin: 0 0 6px; }
+        .moro-triage-panel p:last-child { margin-bottom: 0; }
+        .moro-chk-list { display: flex; flex-direction: column; gap: 8px; }
+        .moro-chk-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 8px; border: 1px solid #E2E8F0; background: #F8FAFC; cursor: pointer; font-size: 13.5px; line-height: 1.45; color: #1E293B; transition: all 0.15s; }
+        .moro-chk-item:hover { background: #F1F5F9; }
+        .moro-chk-item.done { background: #F0FDF4; border-color: #BBF7D0; color: #166534; }
+        .moro-chk-item input { margin-top: 3px; width: 16px; height: 16px; accent-color: #166534; cursor: pointer; flex-shrink: 0; }
+        .moro-chk-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 12.5px; color: #475569; flex-wrap: wrap; gap: 8px; }
+        .moro-chk-reset { padding: 5px 12px; border-radius: 6px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; }
+        .moro-chk-reset:hover { background: #F1F5F9; }
+        .moro-spec-layout { display: grid; grid-template-columns: 230px 1fr; gap: 16px; align-items: center; }
+        .moro-img-frame { border-radius: 10px; padding: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid #E2E8F0; min-height: 195px; }
+        .moro-img-frame.light { background: linear-gradient(145deg, #F8FAFC, #EDF2F7); }
+        .moro-img-frame.dark { background: #000000; border-color: #1E293B; }
+        .moro-img-frame img { max-width: 100%; max-height: 185px; width: auto; height: auto; object-fit: contain; display: block; }
+        .moro-img-cap { margin-top: 8px; font-size: 11px; font-weight: 600; text-align: center; color: #64748B; }
+        .moro-img-frame.dark .moro-img-cap { color: #CBD5E1; }
+        .moro-dual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+        .moro-dual-card { border: 1px solid #E2E8F0; border-radius: 10px; overflow: hidden; background: #FFFFFF; }
+        .moro-dual-meta { padding: 10px 12px; font-size: 12.5px; color: #334155; line-height: 1.45; }
+        .moro-dual-meta strong { display: block; color: #0A1D44; font-size: 13.5px; margin-bottom: 3px; }
+        @media (max-width: 680px) { .moro-spec-layout { grid-template-columns: 1fr; } }
+
+        /* ── PHASE 1 UX OVERHAUL: DARK TOKENS, INLINE FEEDBACK, UNDO TOAST, EMPTY CLEAR ── */
+        .eyebrow-actions { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .fb-inline { display: none; align-items: center; gap: 6px; padding: 6px 12px; font-family: inherit; font-size: 12.5px; font-weight: 600; color: var(--y-blue-d, var(--navy)); background: rgba(46, 109, 180, 0.08); border: 1px solid rgba(46, 109, 180, 0.24); border-radius: 999px; cursor: pointer; transition: var(--transition); }
+        .fb-inline:hover { background: #2E6DB4; border-color: #2E6DB4; color: #FFFFFF; }
+        .fb-inline:focus-visible { outline: 3px solid var(--y-blue, var(--orange-ink)); outline-offset: 2px; }
+        @media (min-width: 901px) { body:not(.home-mode):not(.ob-mode):not(.focus-mode) .fb-inline { display: inline-flex; } }
+        #fbBarBtn { display: inline-flex; align-items: center; gap: 5px; margin-left: 8px; min-height: 36px; padding: 6px 11px; font-size: 12.5px; font-weight: 600; color: var(--y-blue-d, var(--navy)); background: rgba(46, 109, 180, 0.08); border: 1px solid rgba(46, 109, 180, 0.24); border-radius: 999px; cursor: pointer; white-space: nowrap; }
+        .back-link { white-space: nowrap; }
+        @media (max-width: 480px) { .back-ctx { display: none; } .sticky-actions .btn { font-size: 13.5px !important; line-height: 1.25; padding: 10px 12px !important; } }
+        #fbBarBtn[hidden] { display: none !important; }
+        #fbBarBtn:hover { background: #2E6DB4; border-color: #2E6DB4; color: #FFFFFF; }
+        .quiz-msg { margin: 0 0 14px; padding: 12px 16px; border-radius: 12px; background: rgba(179, 38, 30, 0.08); border: 1px solid rgba(179, 38, 30, 0.24); color: #B3261E; font-size: 14px; font-weight: 600; }
+        .quiz-msg[hidden] { display: none; }
+        .question-block.unanswered-ring { border-color: #DC2626 !important; box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14); }
+        .undo-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 3200; display: inline-flex; align-items: center; gap: 12px; padding: 10px 16px; background: #0A1D44; color: #FFFFFF; border-radius: 999px; box-shadow: 0 10px 28px rgba(10, 29, 68, 0.32); font-size: 13.5px; font-weight: 500; }
+        .undo-toast[hidden] { display: none !important; }
+        .undo-toast button { background: #2E6DB4; color: #FFFFFF; border: 0; border-radius: 999px; padding: 5px 12px; font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; min-height: 32px; }
+        .undo-toast button:hover { background: #3B82F6; }
+        .gl-clear-btn { margin-top: 10px; display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 8px 16px; font-family: inherit; font-size: 13px; font-weight: 600; color: var(--y-blue-d, var(--navy)); background: var(--white); border: 1px solid var(--y-line, var(--divider)); border-radius: 999px; cursor: pointer; }
+        .gl-clear-btn:hover { border-color: #2E6DB4; color: #2E6DB4; }
+
+        @media screen {
+            body.read-dark:not(.home-mode):not(.ob-mode) .mod-spec-card { border-color: #2B303A; background: #171A20; }
+            body.read-dark:not(.home-mode):not(.ob-mode) .mod-spec-card > summary { background: #1F232B; color: #EEF0F4; }
+            body.read-dark:not(.home-mode):not(.ob-mode) .mod-spec-card > summary:hover { background: #262B36; }
+            body.read-dark:not(.home-mode):not(.ob-mode) .mod-spec-badge { background: rgba(91, 155, 230, 0.18); color: #8DBAF2; }
+            body.read-dark:not(.home-mode):not(.ob-mode) .mod-spec-chev { color: #A0A7B4; }
+            body.read-dark:not(.home-mode):not(.ob-mode) .mod-spec-body { background: #171A20; border-top-color: #2B303A; }
+            body.read-dark:not(.home-mode):not(.ob-mode) .mod-spec-k { color: #EEF0F4; border-bottom-color: #232833; }
+            body.read-dark:not(.home-mode):not(.ob-mode) .mod-spec-v { color: #CBD5E1; border-bottom-color: #232833; }
+
+            body.read-dark:not(.home-mode):not(.ob-mode) .moro-widget,
+            body.read-dark:not(.home-mode):not(.ob-mode) .moro-dual-card { background: #171A20; border-color: #2B303A; }
+            body.read-dark:not(.home-mode):not(.ob-mode) .moro-w-head { background: #1F232B; border-bottom: 1px solid #2B303A; }
+            body.read-dark:not(.home-mode):not(.ob-mode) .moro-tab,
+            body.read-dark:not(.home-mode):not(.ob-mode) .moro-spec-box,
+            body.read-dark:not(.home-mode):not(.ob-mode) .moro-led-btn,
+            body.read-dark:not(.home-mode):not(.ob-mode) .moro-triage-panel,
+            body.read-dark:not(.home-mode):not(.ob-mode) .moro-chk-item { background: #1F232B; border-color: #2B303A; color: #E2E8F0; }
+            body.read-dark:not(.home-mode):not(.ob-mode) .moro-tab:hover,
+            body.read-dark:not(.home-mode):not(.ob-mode) .moro-led-btn:hover,
+            body.read-dark:not(.home-mode):not(.ob-mode) .moro-chk-item:hover { background: #262B36; }
+            body.read-dark:not(.home-mode):not(.ob-mode) .moro-tab.active,
+            body.read-dark:not(.home-mode):not(.ob-mode) .moro-led-btn.active { background: #2E6DB4; border-color: #2E6DB4; color: #FFFFFF; }
+            body.read-dark:not(.home-mode):not(.ob-mode) .moro-spec-val,
+            body.read-dark:not(.home-mode):not(.ob-mode) .moro-dual-meta strong { color: #EEF0F4; }
+            body.read-dark:not(.home-mode):not(.ob-mode) .moro-spec-lbl,
+            body.read-dark:not(.home-mode):not(.ob-mode) .moro-dual-meta,
+            body.read-dark:not(.home-mode):not(.ob-mode) .moro-chk-foot,
+            body.read-dark:not(.home-mode):not(.ob-mode) .moro-img-cap { color: #A0A7B4; }
+            body.read-dark:not(.home-mode):not(.ob-mode) .moro-img-frame.light { background: #232834; border-color: #2B303A; }
+            body.read-dark:not(.home-mode):not(.ob-mode) .moro-chk-item.done { background: rgba(46, 125, 50, 0.16); border-color: rgba(76, 175, 80, 0.35); color: #9BE0A1; }
+            body.read-dark:not(.home-mode):not(.ob-mode) .moro-chk-reset { background: #171A20; border-color: #3A404B; color: #E2E8F0; }
+
+            body.read-dark:not(.home-mode):not(.ob-mode) .vault-lock-box,
+            body.read-dark:not(.home-mode):not(.ob-mode) .vault-card { background: #171A20; border-color: #2B303A; }
+            body.read-dark:not(.home-mode):not(.ob-mode) .vault-card-title,
+            body.read-dark:not(.home-mode):not(.ob-mode) .vault-sec-title,
+            body.read-dark:not(.home-mode):not(.ob-mode) .vault-lock-box h3 { color: #EEF0F4; }
+            body.read-dark:not(.home-mode):not(.ob-mode) .vault-card-desc,
+            body.read-dark:not(.home-mode):not(.ob-mode) .vault-sec-desc,
+            body.read-dark:not(.home-mode):not(.ob-mode) .vault-lock-box p { color: #A0A7B4; }
+            body.read-dark:not(.home-mode):not(.ob-mode) .vault-pin-input { background: #1F232B; border-color: #3A404B; color: #EEF0F4; }
+            body.read-dark:not(.home-mode):not(.ob-mode) .vault-dl-btn:not(.primary) { background: #1F232B; border-color: #3A404B; color: #E2E8F0; }
+            body.read-dark:not(.home-mode):not(.ob-mode) .vault-card-actions { border-top-color: #2B303A; }
+
+            body.read-dark:not(.home-mode):not(.ob-mode) .fb-inline,
+            body.read-dark:not(.home-mode):not(.ob-mode) #fbBarBtn,
+            body.read-dark:not(.home-mode):not(.ob-mode) .btn-feedback { color: #8DBAF2; background: rgba(91, 155, 230, 0.12); border-color: rgba(91, 155, 230, 0.28); }
+            body.read-dark:not(.home-mode):not(.ob-mode) .fb-inline:hover,
+            body.read-dark:not(.home-mode):not(.ob-mode) #fbBarBtn:hover,
+            body.read-dark:not(.home-mode):not(.ob-mode) .btn-feedback:hover { background: #2E6DB4; border-color: #2E6DB4; color: #FFFFFF; }
+            body.read-dark:not(.home-mode):not(.ob-mode) .quiz-msg { background: rgba(255, 99, 90, 0.14); border-color: rgba(255, 99, 90, 0.32); color: #FFA39B; }
+            body.read-dark:not(.home-mode):not(.ob-mode) .gl-clear-btn { background: #1F232B; border-color: #3A404B; color: #8DBAF2; }
+        }
+    </style>
 </head>
 <body>
 
@@ -2191,7 +2276,7 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
         </a>
         <div class="separator"></div>
         <div class="hdr-title">
-            <a class="hdr-link hdr-link-moro" href="./?welcome=1" onclick="showWelcome(); return false;" aria-label="MoRo IMR Training Academy. Go to the welcome page.">
+            <a class="hdr-link hdr-link-moro" href="./" onclick="goHome(); return false;" aria-label="MoRo IMR Training Academy. Go to My learning.">
                 <div class="course-name"><span class="course-name-old">MoRo IMR Training Academy</span><img class="hdr-moro" alt="" aria-hidden="true" width="113" height="56" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHEAAAA4CAYAAADKKRd0AAAZ4UlEQVR42u18a5Rc1XXmt88599azWw8kgdS0MDjEttoB25IlwJ50i4VtvZDtlVRnnHFmxhkbVh44xEQtYZK5VWFw1BIM8YNxRJzMJPHymK7E2OgBJngkYdCDkSB2aJkYW4YsFtiSFpK6u173nrP3/LhVrapStV62gAk6a93Vvbrv69zv7H32/s63D33083sujar8VkW4DNC9gMwH0cVgvlgI3QClAUkAAAQAYIkoAsSKwILIEYRFIAQCSAhCJAQiEQIRACE0NyGn/aSJwtLuLWvf98ncyIguDg46nKIFgahCHrJ6w9NzSbkHRSgNsACs6qdYk+wyUXn8gc3rrr0zNyK6OEinvOe/lWYe/INrXgLwUuMPN23a5708jmkCnuFBzWLgUojME1KXgbiXQPMEmAfQPGVM1iTSUMqAtAFEIMIQdpMHO9vxwcIOidS0BTeu372tOHjtN0730Q/0FQk0yBjeNexnZi0Oy8dBymu5n/YSiDA+HwAOje4gvEmaAYTqFgYQyf03L4oAHKkfz095pQit2PjUxVyuzIFU54NUL0H1gvgyiL4EwvNAuEhEZhIRnXy5CABFWn8pd8+uHQtG88cQBAqFAref27DUG4efXGWS2Y/XJl61AJRwC+bW2dAQJMKbrBmABHQyQMjnaRmWZ3UymmVIZ5w2SRLrg5VjMJuNT4UiVCEOx5RL7BfldgOA9T3ynE1a0DSQmk7k/rcyXq+LQmkGk4jgbOj8zLS51dKrdxcKhd/uD7abnWgDMQjUgtGc5L70bLZWLn9BnBWBKAKptrdWBCgB0ZsQxA6NSACICRZapWZWQdyt2c0WZS4Gca8GzWfgEsBdKgpzWNnp2vNSyvhIKg0QgZyFOAsXMdhG6GSNRKTD8pgziewnVm3Y8/UtQ9c82j4/9mNAFQpkVw0/eWciM/PyqHTcEpHBhXYaEOttS2F1GUAZwMsA/mmq8xZu2ufNOjwxK53qmlOzY71CukcJegCZD6U/SqBuESfoaCVCYBEFfDkXPHv1gtG+MuKASHK5EV0sLLWrN+5eonTilqgy5kDQF2A7CxAbrjXIgw4cKJJd3HNRyPI2pfzZYJ5FRFkRSdKxSEnCj6ytWSJdJUgoil4kphfA7oNkvG62riOEBFIuqlo/M+2Kijt6Z+F2+sN+bDc7IQ65IvoXiBHe82XytBYbOgLoAmxnCyKRFOrJRf+C7a/OmT37GRtWu9jZWdB6jlh+C5S6FCxXEtFlEJkP0DzjJxNesgth6eiU7rTpGTosjzuTTH161Ya9I1uGluzOBc/6xcHB8MYNu4b89PR3h6VjjkhdsMJzArGp7SwstQAm6scrU52Xy43o6vt6Z9mxysUEekh5/mXORkyAmgpGEQGRUkrkL3L37LoGew6EH7l77y8LdD6qlrhDIHOhnQuILfNYkKcAeRzoAzVysjl9A1IcBBeL5FDEzwD8bPWG3RNEqs4U0El5BuoWSgTtwor1M9OvqpaOrd1cHMyvXrT7y14qnQorE46oCcSm6y60cwaRBAVIAYXTgvwM9qrOHlQBikicbQKEdFSdECLcunp49zRl/OujyoQQkW4GkIxHwg4QuYAgpnZvP2cjQaHAhQJxx0hJaQjbMXH2X5XnE2QSDRK2BFLTdCJ9K9uw1eKERRmf2EYHhblE6oKHPY8gni5WIgioqpSsEZYISskkMwsChMWGFdfqMkXI+MJsj4PoM82j4gKIr0MTZoAwPYv0Vudq9/mpbgXAtcLcmg+KCHvJrBKRvKrVntZeIiPMHSbaCyC+lo1rUuuqSjkfVscPKeMpAbgj6IAzflqHpWPPvae05AsumbqEiC7Mia83iARwlST12LoPHBd2a7WXVE1zYxuGVPeafEuhQAwJjUwBIL0JkX1dIwNFygJCm9dc8zdh+fgOL5nVItK+HOX8VJe2tfLfPjR03WMxUr6d0lWDEhdAfO1tUkAkSvxPswvDOinTsCZWxlO2OnHY6MyaIJDTvq8oyl4A8XVoN23a531r3aJ/dmH1814qqxtBjoiI9pKKnb39wTXvOnQAo6fNa+lNGK2+IUA8+thBDgJRRHJnVB5/UZkECUvFS2Z0WB57fPO66/46NzKi0XfA4UJ7Y4JYXDAqB/qK9NDa948L82e8ZFonstNTbCMBRbcAEBQBFC8A9oYFEQCKg4MOIrR53bXfqBw/8vvO1jZGUfU3Nw/96veDIFDF4uAFK5yivbFWyIkEENpyO93XTNQUiPgXcfsgCFoG7YG+PgJyLed0EljN6TssxcEcAyRvVhBZIFz/CYCERBRkqgCEpD/YbiY/Hk2hgIsTRRFA6rFM/ByZOrApdBBhnU2LFXl4w4H5WoCYMnEir4gURBgEBWdrCWdVR8qsvm55qjSClPEJIgSlYi6WnW+8JCKMJ9rAJhDJh+99ZrqNoq+CkG6QCiJSApEDA6QJEKlAUBaIigkGslDqJRLe5RJHvlscpFps0aI6k/v/VkEU/hdbqzhnQxeLi5EiUgkAZZUhe063dBw6hD8VZwVOqgDVBMJRreyD1AsNK26+ppwgP2Gx0iS7IBwBiME/oRmZgoYlAkchlL3kuRvv2bfp5X/Zf1+hQFEuN6LfKPM0NbNVQR50oK9Ih0ZnnzOp3P7xMAo9/mqWumbOF+AAKrjCpGYnFQ4fxiGgGp+f6xh6Nt5jTt+AFEfz0tCkBoGoA927EwAwI+vbo48dZOSAQ6OjNIB86xJY3RKXff7p2boWPQ/SWYgTkTilJDq9axSI0iahtJ+CrZaeYjv+n7etG/jBz2ORQRCoHRhQU33DYi7HoDNz2/9frQAEgagDfUU6neS/kzutg3iQlM4K2w7Ku3bOlVq+T32+dV4q63EUHYar3rB56NrvIxCFMwZSqD/YoXfmB9yZABT3F3S6eZhW3vNMD7vKWxR5c8G2B6DZALoF6CbAA2BAJBBxIHICRARYkXoNxgn9OAiSBCQDocnFXDnVQJmKxCYSAUgpXRPhl0jwjJdI7H3wD65+qQFMrlhUccTY/K3jwOlcQKQ2CY9AIMyOJv3u5P2sSWaMDSs/NsZb9K1j3xxDPi+nA6Xd/d74uV2/5Dz9HgV6pwjPjt9cHSOlXyQtPxTG97f80aIjU13fOtwaksTu3YnxajILj7sN3ByGzCHSvWC+DIp6hN3lROoSgcwxfiqt/RSMn8KkAE0EzLFgmOt1GGBuBJEnPjTR2clj4qAFNqyME+j/EPCVzX+0aMuJaPE0RTNnAqKICKja9ljPJDPG1SpxX1pO5yiRnemFE8fXb127+PbTvUfj//3BSDbbfcXHlOA/sMgSk0gliXTrGISAbQRnoyNK0RMM+drE2PiDOwtL7VSFR+fkTj987zPTa7Y2zzDNZUIvAZcD6IGgF4S5AlxEIjOhVFJpLwZaYkDFWYjwWQU0IkJKaa0TKUAEztrHIltZ++211z192oqqU4AoENZeQrkw/AmL/KpSZMNSpJAGPOdlleYbof0/JeFUHUhqvJDSHpijIzU2Vz62btHxxnNOBjB+v5Xrn/yQ8lJ/rhOpt4uLYMNqbOkdrhGIUsoo7ScBEDiqPe1cdMe2oSWPxPUqeWn2ONTBMicDHIzOTpW9xDSryTPQShkWrnHoyIZd02ZWDh0+XG1OB3IjonFoNFWq1C4iG80io+Y54fkauofZXQGiHoL0guiyc4hJRSReNPZSWc1RWLMuvO3hoWvuO2WkeFoQk4qj6g+3Dl3ztk6Xr9jw1MeNn/o7G54km2RlfMXOLt265r07Og2mhgUuH959m/FTdxMAF1XryjBROFXdSFxxxABgEikNEFxUvWvrmsV/HAdUmATSnDQIiNAQC68efoIc+UlNrkesm89C8+Dp+Rp0ablcmp1Npy5euWFvt4hkQJQs/eQpIYIAEkJRVURqJFRlYktxVkcQSp0JXs0T5OQvdQl/VJlwpJSfSE//0vLhvbOLa5fk+4Pt5nT55dTRJ9HCTfu8/TcttMiDkIcEedAO7FDbhhZ/dcXw7nXGT/XZqNoMJGsvQcyupzmSbrT+YLspDpJdObw772VmBFHlOAsziJShdvvp1F86IVGxtQqDSBKZGXes2LDn4sIQfapOPLjT5okPrX3/OIBxAD/u9P9Vwb60TdmZGnqekJtLgl4mmq9JzWPwpQSaQ5CLIJhB2nham3i+7FSzGGtJHQCjjEexU2AwW4agRbZIRFqYJSoft8nstGDFn+06vu326+79eXK37Mvj9eBEgEKseu8PtisEgSKlv6eM30dRjVv5ZoIw0xRzoF22fvfveOnpQVQesxDRRIraPQsBirShmAgRiIvq30F0w1Jjza1IbeLVKNE185Mrhne9Uhyk/9qw/tMl+yfc64Ei1RbNu1hIz3KssxAxDAdS7OBQJVI/ZiM/MCIRayJVcb7VapaCnqNIZjK7G0npG9lZ7iCCckp72iTSJqqOg110uF6FnDV+uouUgq1MSPNIJSKCiI4qE1YnUnd/6HN79xQ/u2T3mVQdd3S5gOkPtmPilf10xQ3CBx+7Xw1gwO0sLGUMr1zANkK9pK4Rgyhna0TAT5vz41xuRBcHya24+6nrlPK+GFVLDsK6OZoTCBOU8tNZ7aIa2IZHGa5CkJQy/gztJ01UnYAIN1k+EZGYsHTcGj/zJyuG920vDi7anhsRbc7A00y619yC7WPltM4ouG72TA85uZyU1wNxV0CkRwkuYWCWJp9Udxd840GEEZaOgYTBNkQnAL1kVtuwesTVyv+DWH3LJvlHJmmsOkbTbVh+ryL1Ce2nPswuArtIJkc0EbGzZIyvtJb7+oPtixeM7jj75JvgdhaWTkan++8HALj9uBmr7tn3aaXMu1pdqYhSWrmwOqGt/DMAFEdHBSJUzOflAxu/nQHzXyujtI1qrrkORYRZe0klzJGtTvwvAX3NRd6omcUlE7pUVA4XCPPHiNRva+MnbFhhmhTYEolwfRxFX8oFz767mEP0C032Vw8/0cUiM1ibuXC6hwi9AF8hRJ9QSnUJt5a3iTB7qS5lw+qjztr/8si6a16a6t6rhp/6DTLmfhHprrscahkIqS7tKqV/v2Xt4gdaQv5TBTYiooxP4qJXSOgPhYSFUad4pZsU/Zr2k8tdWG3h5OoDT7la6eEtQ0tWNpibxry8YsPeWxKZaV8IJ45ZNNVSiggbP6WY7Qtw9je3DC3ZPVV/lw/vXaSM+TutvbfbWqkJyPj5fnqaDivjv7VtaPFXzTkEidRMz83pG5AFo5BCgbhpDv3XyY+/ft980nSTiJW2PD+2wFpl50+ff3rV/vtvjhZu2uetenmhK+QhDYFbrgh1aHQHbVm7+IHlf/bkYeOnHxGldJ0ooBNen4VJfg/AA8XR/JnRVUQkLgKRmqsTqa+3OCClIcyIywraiQEwKaWt8H3xklbMlu/MD7iF8/Z5OGZ/14VVabuQtZeAsHslrNU+8Ohnr/vRwk37vCseO8jFkRxP9newqA7OuEI9vHbRvpX/bdcNLim7tJfobSlIIgI7KxD+dBDI136xtFu9TDx3oI8OLZjtAbDZdPo2PzttfVg6bk8EUiJxkkslFnrntjULXzxtwhw86xcL7wyXr991ZyIz/Y/D8phrqdEggkBC0vSOrZ9ZfHCy/v8MGRsRuHaOoV62o9uCL5vousirjh3++21rr801aLcT+eD/Xaw8vdfZ1vJ2iLBJZlRUmfi1beuu/UYuGPGLhcFwqv4u3LTP23/zomjZ5574oJ/KfttGtfaqMgGRCNR1v9iVfYprMIrFQTen73C0s7DUCsmvCLdPU+RMMkPsor/Ztmbhi/Vw/JTBSDHfFwVBoFwF90aViVeVNro5NBcW5/lpH1auBuIy8bN7dejmA4BpAxCkNXmpbq828epXOHnRx4NAFPJxvNBIMYRcv/ZToKZ1UIGwTqRUVJ14Ztu6674RV0BPDSAA7L95UZQbGdGPfPb9j9pa9QkvkVbNA00EbPyUAvPK8ybPKObqvKbgLexsC4cqEMXOQsR8CyI0p29AzmSAHDjQR48WrnuVxX1X+yk0K8aJIKQNYvZIaOKVLjpzRkoEgAVg2y1y8pW1ZlLmeFgd/72taxZ/6pFb31aL3X4b40LoaxfcEYiV8UFKPQQIDi04s1WieGAIEdE3SZvY2ZxYOycRBiBLzp/Gpt45IpoZL+w3NiQSUaSVDcthQtFBEMmCM5zD4s4LKeB5iheD28hugEHzAJL9cxc6AIJ8ngCQCys0ZQCuNHmpLuOluoxJpHQHJboo0oqtHStNlO4PAlG5X39A1/tIAGjOgcMS95rmCTOkfU8SEQD83Nkv65GQoh/GKc6Je1Kco4Igc19PjQ1XPO0ATFnlOJV8A7LHTQUIwKY/2G66sN9PjUit4ab9TFeEicpJzJb2EsQ2fMGWJ9YBDkLqepPM3BRVS9xU2Kri7Vqm92bAdxeG6Na2h6JBMggkC+HOPkDUORERzjmrjNQNgU7iWc8fiPWAQoAj8UpHw2qImJ1oL5FUteqlgLyY6ytS8YxHJgCing7LWNpWSyCh38pk0itYnCm9sNeuHN4bIzdeMUKSBjMmgxqCxCxYdGTL2sUP1Omyf8gC12sv+VZnT+SGRKSjypgAcsvK4b1LO60Vxn2Ut7qohpNL2wkE1RsHfztwxu5UhPTdT12mPB8UVScZI5m8J4XnzZ3253c0goLnSekWZTYROe0nwUTXAyRnpCQQoeLoqPynYHtSwP0uqkJaPxSJMEjrmdpLXKk9/3LjJa/UieRVOpG8SvvJBTEgcrL1Ckx/sN30B9uTOwtLLYRuU9rQSaIrESKQmrxny5H6FZ1IXkVKZ+K5qjmvBAk7OLbLQSR113sGg3ZAQCTs+EOxi27ZI0+UViKgH59/3anQ/g5/VS6sgIg++YGN/5QZwAC3ywlPSjHyRQ+FAh9KJT/mpbp7XRS5Ths5CFtxUZWdDdlGVbZhJT6iCp/CQ8vOwlK7Mz9Qy42M6K1rFz8UVSa2+amuTgU+mLxnh0OEpVPka2slMX5yYNXwrvcUi4Ouoeib0gjqEfuyux5foI2/3NZKQnTS5hNESnaeNxAHMMAAoEV2RrUSo5VuUy4KnZfM9npcvTfWqeQRd6xtR8YgUDdt2ucVC4PhijufvEx7/nq2NSaaKvIkIpAiQMU/TxxnIVYh5dxtLqpWSWlCm/m237ftGTSFTkdIaSPK/GV/8D+TOwtL7cKb9nmQ9h0ohRrMz8KbNnnaT96vPD8hcZ42uXyslFK2WikpYOv51djUE+Hlw7t3+snsv4uqZW7OvQRwXiKjbVi5e+ua9w5NfqwgUAHyaA7hl921Z4FJmL9XxnuHDSsdtkQ5+7pEQZxruaj6zNY1SxY25rXGR1y5ftd6LztjbRhvRaZPcsUylfOhBjKq9Q1jmpGj6sMyhv+4pVCXX9RZsOb+3rD+H6clvRl/q73U6qgy3kpsANZLdZuoMlbcOrRk8LyCOLkounH3ct/PbouqpfaXARDTb1Gt8oQG1oMzjz+09h3jk1qUjXsuZzEfJ023KWWm2bDcwiM2Il0ipc5WpyDMMMkMXLX8vS1Di981GZyIEPKg1ennMo7GRrWf6nVR9QRdO8mkqla7q/+9vnIEdhGfDGRM+Luo+gKg7gL4m81amo98ce9FrqpXCckd2k9dGcXbv+g2poaVMkosL9qydtHT513t1iCHVwzv2eanu5dH5bEWUniyY4m0FghcWHsJkOchGAPkUiF6h5/qSttaCewct88LAmGtfeVsVCEIy9lITghsvJRyYeV7W9dec92JCLN5Vf6p3/ASqb+yYZkhohtulwQCxGLiZnccjwAaF8DTxutxNjzJa8QrGQmlTAK2OnEEkB9C5DBAs0D0yyaZmc02gotXQNpXfWwiO93Uxo/+xbZ11/5OLjeiXyMQISs2Pj1fEZ4mohnORi1utQEGAGjtK2U8gFS86W1UA7M7WXVWFyz5mRleVDq+lUT/LgBY2LNaikoYRVxz4eY7rv3ZVGnDsmD7pdyVIWXjoCVhamTJ43TkTxxtu8KkrHTZedH42MueSlPRz0z7YFg6GlHzDrsNXkJElPG0Nh5AsQ7J2RBsrQPFkXCr5xDnJdPahtXntHQtfnf57aVCvj2IOG9uNSaHl23Y80HPSz4szip2tpNrBQAWqddXxJtPUyeNqAisn5nm2Urpe2L9pVtvv+ro+Qqvz7X24iOf23uR8/R3dCpzdVg6HhHBnNQXEREihsScPIkodN7k12ovaSB81EW1921bd+2kePk1Ew833NOy9U/+uuelvkraJGytbOvu8Qyj5LqkgUj5melkKxM7q1Id/Mc17zuUGxnRxVyO6zTb2bXT6UanSn/y+amEs8jlRlSxOOiW3fX4bJPMfN1LZq8PS8cBiIWIPlPdZszlCvxUl3Y2fJUrpY9sveP9321WMLymCvBG1Lds/XevMV7mK14y02drZThb43gHeFB95FNTZB5vcC2A0lqZRAYuqll29s/TEz+5o1gYDIMgUD9vxdN5mksUCgXuDwLT3bX6T0TRkPFTSVstxdoh1Pd9pma1ucSVXkJCBG0SaYAUOKp9x0Vjt2xbN/CDdgnKay7jb1jkquChtHT1/D6BPqW0+iVSGuxsvAG8cExzKAVSGqRMvN10VDsOqM0qsv/9odsXP9P8ofBGbU161GUb9yww5N0qIh/Vnj+LgEnhWJ3lASkNpQ1IabioZgXyJLF8ccvQ4n8AOivBX5dajOYXWRbs6TZd3nIRXkaQd4vIPBGZTnH5wDGQ/hmR/ACg74jih7d+ZvHBE4MBb9jCz3YHmxsR1SDjV96zqwcq8SGycoMQXw2WHgDTAFgIHQHJj4jU46T8zZtvu3pPSy7Zoe7j/wFrw9WUhLA0KAAAAABJRU5ErkJggg=="><span class="hdr-academy">Academy</span></div>
             </a>
             <div class="course-level" id="headerLevel">My learning</div>
@@ -2500,7 +2585,7 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
 <!-- MODULE VIEW                                    -->
 <!-- ═══════════════════════════════════════════════ -->
 <div id="moduleView" style="display:none;">
-    <nav class="back-bar" id="backBar" aria-label="Back to My learning"><button class="back-link" onclick="goHome()"><svg class="home-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>My learning</button><span class="back-right"><span class="back-ctx" id="backCtx"></span><button class="btn btn-secondary read-btn" id="readBtnBar" onclick="toggleReadPanel(event)" aria-haspopup="dialog" aria-expanded="false" aria-controls="readPanel" aria-label="Reading options" title="Reading options">Aa</button></span></nav>
+    <nav class="back-bar" id="backBar" aria-label="Back to My learning"><button class="back-link" onclick="goHome()"><svg class="home-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>My learning</button><span class="back-right"><span class="back-ctx" id="backCtx"></span><button type="button" id="fbBarBtn" onclick="openFeedbackModal()" aria-label="Give feedback on this section" hidden><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Feedback</button><button class="btn btn-secondary read-btn" id="readBtnBar" onclick="toggleReadPanel(event)" aria-haspopup="dialog" aria-expanded="false" aria-controls="readPanel" aria-label="Reading options" title="Reading options">Aa</button></span></nav>
     <button class="nav-collapse" id="navCollapse" onclick="setSidebarCollapsed(true)" aria-label="Hide the module list" title="Hide the module list"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 17l-5-5 5-5"/><path d="M18 17l-5-5 5-5"/></svg></button>
     <button class="sidebar-expand" id="sidebarExpand" onclick="setSidebarCollapsed(false)" aria-label="Show the module list" title="Show the module list"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 17l5-5-5-5"/><path d="M6 17l5-5-5-5"/></svg></button>
     <div class="layout">
@@ -2703,7 +2788,7 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
         <div id="fbSuccessBody" class="fb-success-box" hidden>
             <div class="fb-success-icon">✓</div>
             <h4>Thank You!</h4>
-            <p>Your feedback has been saved and will be reviewed by the team.</p>
+            <p id="fbSuccessMsg">Your feedback has been saved and will be reviewed by the team.</p>
             <button type="button" class="fb-btn-send" onclick="closeFeedbackModal()">Back to lesson</button>
         </div>
     </div>
@@ -2715,6 +2800,7 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
 <nav class="mod-edge" id="modEdge" aria-label="Other modules" hidden></nav>
 <nav class="sec-rail" id="secRail" aria-label="Sections in this lesson" hidden></nav>
 <div class="slide-hint" id="slideHint" aria-hidden="true"></div>
+<div class="undo-toast" id="quizUndoToast" role="status" aria-live="polite" hidden><span>Answers cleared.</span><button type="button" onclick="undoResetQuiz()">Undo</button></div>
 
 <script>
 // ═══════════════════════════════════════════════════
@@ -2777,7 +2863,7 @@ const MODULE_TITLES = {
     'L4B': [
         'CNC Machine Tending Integration',
         'PLC Integration for Advanced Workflows',
-        'Lift & Rotate Complex Configurations',
+        'CERT Top Module Integration (MMT & Lifter)',
         'Advanced Fleet Optimization',
         'Capstone Project (Peer Reviewed)'
     ],
@@ -2813,7 +2899,7 @@ function init() {
         else if (params.get('videos')) loadVideos();
         else if (params.get('vault')) loadVault();
         else if (eid) loadExam(eid);
-        else if (mid) loadModule(mid);
+        else if (mid) loadModule(mid, params.get('sec'));
         else showHome();
     } finally { navFromHistory = false; }
 }
@@ -2956,7 +3042,9 @@ function updateModEdge() {
 function updateRibbon() {
     updateRail(); updateModEdge();
     const fab = document.getElementById('fbFab');
-    if (fab) fab.hidden = !(currentModule && inReading());
+    if (fab) fab.hidden = true;
+    const fbBar = document.getElementById('fbBarBtn');
+    if (fbBar) fbBar.hidden = !(currentModule && inReading());
     const r = document.getElementById('slideRibbon'); if (!r) return;
     if (!currentModule) { r.hidden = true; r.innerHTML = ''; return; }
     const n = currentModule.sections.length, idx = currentSectionIndex === 'quiz' ? n : currentSectionIndex, visited = (getModuleProgress(currentModule.moduleId).visited || []);
@@ -3080,7 +3168,7 @@ function renderGlossary(g, focusKey) {
         <div class="section-title" role="heading" aria-level="1">Glossary</div>
         <p class="body-text">Every key term in the course, in plain language. Open a module from "Used in" to see the term in context.</p>
         <div class="gl-search" role="search"><label for="glQ" class="sr-only">Search the glossary</label><input type="search" id="glQ" placeholder="Search terms, for example E-stop" oninput="filterGlossary(this.value)" autocomplete="off"><div class="gl-count" id="glCount" role="status" aria-live="polite">${g.terms.length} terms</div></div>
-        <div id="glList">${list}<div class="gl-empty" id="glEmpty" hidden>No term matches your search.</div></div></div>`;
+        <div id="glList">${list}<div class="gl-empty" id="glEmpty" hidden><p>No term matches your search.</p><button type="button" class="gl-clear-btn" onclick="clearGlossarySearch()">Clear search</button></div></div></div>`;
     focusHeading();
     if (focusKey && focusKey !== '1') { const el = document.getElementById('g-' + focusKey); if (el) { el.classList.add('gl-target'); setTimeout(() => el.scrollIntoView({ block: 'center' }), 60); } }
 }
@@ -3093,6 +3181,7 @@ function filterGlossary(q) {
     if (em) em.hidden = shown > 0;
 }
 function glossJump(L) { const el = document.getElementById('gl-' + (L === '#' ? 'num' : L)); if (el) { el.scrollIntoView({ block: 'start' }); const h = el.querySelector('h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } } }
+function clearGlossarySearch() { const q = document.getElementById('glQ'); if (q) { q.value = ''; filterGlossary(''); q.focus(); } }
 function menuGoGlossary(key) { closeCourseMenu(); loadGlossary(key); }
 
 // ═══════════════════════════════════════════════════
@@ -3580,7 +3669,8 @@ async function loadVideos() {
 }
 function vlLevelName(k) { if (k === 'Start') return 'Start here'; const l = levelById(k); return l ? `Level ${k.slice(1)} \u00B7 ${l.name}` : k; }
 function renderVideos(data) {
-    const groups = {}; data.videos.forEach(v => { (groups[v.level] = groups[v.level] || []).push(v); });
+    const visible = data.videos.filter(v => videoVisible(v.id));
+    const groups = {}; visible.forEach(v => { (groups[v.level] = groups[v.level] || []).push(v); });
     const keys = ['Start', ...LEVELS.map(l => l.id)].filter(k => groups[k]);
     document.getElementById('sidebarNav').innerHTML = keys.map(k => `<div class="nav-item" id="vl-nav-${k}" onclick="vlJump('${k}')"><div class="nav-num">${k === 'Start' ? '\u25B6' : k}</div><div class="nav-text">${groups[k].length} video${groups[k].length === 1 ? '' : 's'}</div></div>`).join('');
     const item = v => { const ctx = v.module ? `${v.module.replace('-M', ' \u00B7 M')} \u00B7 ${v.sectionTitle}` : ''; return `<div class="vl-item" data-s="${escapeHtml((v.title + ' ' + ctx + ' ' + (v.transcript || '')).toLowerCase())}">${videoCardHTML({ ...v, ctx, lesson: v.module ? { id: v.module, section: v.section } : null })}</div>`; };
@@ -3588,9 +3678,9 @@ function renderVideos(data) {
     document.getElementById('mainContent').innerHTML = `<div class="view active">
         <div class="eyebrow-row"><div class="section-eyebrow">Reference</div></div>
         <div class="section-title" role="heading" aria-level="1">Videos</div>
-        <p class="body-text">Short animated explainers, about 30 seconds each, with captions on screen. They are placeholders: real footage of MoRo will replace them. Each one links to its lesson.</p>
-        <div class="gl-search" role="search"><label for="vlQ" class="sr-only">Search the videos</label><input type="search" id="vlQ" placeholder="Search videos, for example E-stop" oninput="filterVideos(this.value)" autocomplete="off"><div class="gl-count" id="vlCount" aria-live="polite">${data.videos.length} videos</div></div>
-        <div id="vlList">${list}<div class="gl-empty" id="vlEmpty" hidden>No video matches your search.</div></div></div>`;
+        <p class="body-text">Short animated explainers, about 30 seconds each, with captions on screen. Each video links directly to its MoRo lesson.</p>
+        <div class="gl-search" role="search"><label for="vlQ" class="sr-only">Search the videos</label><input type="search" id="vlQ" placeholder="Search videos, for example E-stop" oninput="filterVideos(this.value)" autocomplete="off"><div class="gl-count" id="vlCount" aria-live="polite">${visible.length} videos</div></div>
+        <div id="vlList">${list}<div class="gl-empty" id="vlEmpty" hidden><p>No video matches your search.</p><button type="button" class="gl-clear-btn" onclick="clearVideosSearch()">Clear search</button></div></div></div>`;
     focusHeading();
 }
 function filterVideos(q) {
@@ -3602,6 +3692,7 @@ function filterVideos(q) {
     if (em) em.hidden = shown > 0;
 }
 function vlJump(k) { const el = document.getElementById('vl-' + k); if (el) { el.scrollIntoView({ block: 'start' }); const h = el.querySelector('h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } } }
+function clearVideosSearch() { const q = document.getElementById('vlQ'); if (q) { q.value = ''; filterVideos(''); q.focus(); } }
 function menuGoVideos() { closeCourseMenu(); loadVideos(); }
 function sendFeedback(ev) { if (ev) ev.preventDefault(); if (!FEEDBACK_EMAIL) return false; window.location.href = 'mailto:' + FEEDBACK_EMAIL + '?subject=' + encodeURIComponent('MoRo Academy: what I am stuck on') + '&body=' + encodeURIComponent('What I am stuck on:\n\n'); return false; }
 let activeFbSection = '';
@@ -3719,15 +3810,32 @@ function submitInAppFeedback() {
         localStorage.setItem(key, JSON.stringify(list));
     } catch (e) {}
 
-    // Post directly to Google Sheet Webhook (Silent, 100% free background sync)
     const webhookUrl = 'https://script.google.com/macros/s/AKfycbxma7HhQLvtRx1Md3WKArJi-XPHS-VkHqlo_1YaDbKNrWp4jAjTVBLRl3q3FTRBFHuC/exec';
-    const done = () => {
+    const finishFb = (queuedOffline) => {
         fbSubmitting = false;
         if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = 'Send Feedback'; }
         clearFbDraft();
+        const msgEl = document.getElementById('fbSuccessMsg');
+        if (msgEl) {
+            msgEl.textContent = queuedOffline
+                ? "Saved on this device — you're offline right now, so it will sync automatically as soon as you reconnect."
+                : 'Your feedback has been saved and will be reviewed by the team.';
+        }
         document.getElementById('fbFormBody').hidden = true;
         document.getElementById('fbSuccessBody').hidden = false;
     };
+    const enqueueFb = () => {
+        try {
+            const q = JSON.parse(localStorage.getItem('moroFbQueue') || '[]');
+            q.push(entry);
+            localStorage.setItem('moroFbQueue', JSON.stringify(q));
+        } catch (e) {}
+        finishFb(true);
+    };
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        enqueueFb();
+        return;
+    }
     try {
         fetch(webhookUrl, {
             method: 'POST',
@@ -3735,11 +3843,32 @@ function submitInAppFeedback() {
             keepalive: true,
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(entry)
-        }).then(done, done);
+        }).then(() => finishFb(false), () => enqueueFb());
     } catch (e) {
-        done();
+        enqueueFb();
     }
 }
+
+function flushFbQueue() {
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+    let q = [];
+    try { q = JSON.parse(localStorage.getItem('moroFbQueue') || '[]'); } catch (e) { return; }
+    if (!Array.isArray(q) || !q.length) return;
+    const webhookUrl = 'https://script.google.com/macros/s/AKfycbxma7HhQLvtRx1Md3WKArJi-XPHS-VkHqlo_1YaDbKNrWp4jAjTVBLRl3q3FTRBFHuC/exec';
+    const remaining = [];
+    Promise.all(q.map(item => fetch(webhookUrl, {
+        method: 'POST', mode: 'no-cors', keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(item)
+    }).catch(() => { remaining.push(item); }))).then(() => {
+        try {
+            if (remaining.length) localStorage.setItem('moroFbQueue', JSON.stringify(remaining));
+            else localStorage.removeItem('moroFbQueue');
+        } catch (e) {}
+    });
+}
+window.addEventListener('online', flushFbQueue);
+
 function moduleFeedbackBtn(secTitle) {
     const safeTitle = (secTitle || '').replace(/'/g, "\\'");
     return `<div style="margin-top:16px; display:flex; justify-content:flex-start;">
@@ -3766,7 +3895,7 @@ function isAppleTouch() { return /iPad|iPhone|iPod/.test(navigator.userAgent || 
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 window.addEventListener('appinstalled', () => { installEvt = null; const p = document.getElementById('installPanel'); if (p && !p.hidden) renderInstallPanel(); });
 function offlineItems() {
-    const items = ['modules-index.json', 'glossary.json'];
+    const items = ['modules-index.json', 'glossary.json', 'module-cards.json', 'videos-index.json', 'images/moro-a250-lifter.png', 'images/moro-a250-mmt.png'];
     Object.keys(MODULE_TITLES).forEach(l => (MODULE_TITLES[l] || []).forEach((t, i) => { if (t !== null) items.push(`modules/${l}-M${i + 1}.json`); }));
     Object.keys(EXAM_META).forEach(l => items.push(`exams/${l}.json`));
     return items;
@@ -3852,7 +3981,10 @@ function initHeaderAutoHide() {
     const h = document.querySelector('.header'); if (h) h.addEventListener('focusin', () => setHeaderHidden(false));
 }
 // ── Focus mode: a visible button beside the heading, and the F key ──
-function focusBtnHtml() { return '<button type="button" class="focus-inline" onclick="setFocusMode(true)" aria-label="Focus mode: hide the menus and read without distractions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>Focus</button>'; }
+function focusBtnHtml(withFeedback) {
+    const fb = withFeedback ? '<button type="button" class="fb-inline" onclick="openFeedbackModal()" aria-label="Give feedback on this section"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Feedback</button>' : '';
+    return `<span class="eyebrow-actions">${fb}<button type="button" class="focus-inline" onclick="setFocusMode(true)" aria-label="Focus mode: hide the menus and read without distractions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>Focus</button></span>`;
+}
 const calmMotion = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 let routedOnce = false;
 // Page-turn: a short cross-fade between whole screens, using the browser's view transitions where they exist.
@@ -3929,10 +4061,11 @@ function goHome() {
 // ═══════════════════════════════════════════════════
 // MODULE LOADER
 // ═══════════════════════════════════════════════════
-async function loadModule(moduleId) {
+async function loadModule(moduleId, secParam) {
     if (!okToLeaveExam()) return;
     closePathway(true);
-    pushRoute(`?module=${moduleId}`);
+    const secQuery = secParam ? `&sec=${encodeURIComponent(secParam)}` : '';
+    pushRoute(`?module=${moduleId}${secQuery}`);
     setPageTitle(moduleId);
     await swapView(() => {
         document.body.classList.remove('home-mode', 'ob-mode');
@@ -3960,10 +4093,18 @@ async function loadModule(moduleId) {
         setPageTitle(`${moduleId} \u00B7 ${data.title}`);
         const ctx = document.getElementById('backCtx'); if (ctx) ctx.textContent = `${data.levelName || data.level} \u00B7 Module ${data.moduleNumber} of ${builtTitles(data.level).length}`;
         const progress = getModuleProgress(moduleId);
-        const resumeIndex = Math.min(progress.lastSection, data.sections.length - 1);
-        currentSectionIndex = resumeIndex;
+        let resumeIndex = Math.min(progress.lastSection, data.sections.length - 1);
+        let startQuiz = false;
+        if (secParam === 'quiz') {
+            startQuiz = true;
+        } else if (secParam && /^\d+$/.test(String(secParam))) {
+            const reqIdx = parseInt(secParam, 10) - 1;
+            if (reqIdx >= 0 && reqIdx < data.sections.length) resumeIndex = reqIdx;
+        }
+        currentSectionIndex = startQuiz ? 'quiz' : resumeIndex;
         quizAnswers = {};
         renderModule(data, resumeIndex, progress.visited);
+        if (startQuiz) goSection('quiz');
         updateRibbon();
         setResume(moduleId, 'continue');
         focusHeading();
@@ -4023,6 +4164,10 @@ function renderModule(data, resumeIndex, visitedSections) {
 // ═══════════════════════════════════════════════════
 function goSection(index) {
     currentSectionIndex = index;
+    if (currentModule && !navFromHistory) {
+        const secParam = index === 'quiz' ? '&sec=quiz' : (index > 0 ? `&sec=${index + 1}` : '');
+        try { history.replaceState({}, '', `?module=${currentModule.moduleId}${secParam}`); } catch (e) {}
+    }
     if (index === 'quiz') {
         renderQuiz();
     } else {
@@ -4096,14 +4241,19 @@ function renderSection(index) {
         ? `<div class="video-embed"><iframe src="${sec.videoUrl}" frameborder="0" allowfullscreen loading="lazy"></iframe></div>`
         : '');
 
+    const specCardHTML = isFirst ? moduleSpecCardHTML(data.moduleId) : '';
+    const productWidgetHTML = moroProductWidgetHTML(data.moduleId, index);
+
     document.getElementById('mainContent').innerHTML = `
         <div class="view active">
-            <div class="eyebrow-row"><div class="section-eyebrow">Section ${index + 1} of ${data.sections.length}<span class="sec-time"> \u00B7 about ${readMinutes(sec)} min read</span></div>${focusBtnHtml()}</div>
+            <div class="eyebrow-row"><div class="section-eyebrow">Section ${index + 1} of ${data.sections.length}<span class="sec-time"> \u00B7 about ${readMinutes(sec)} min read</span></div>${focusBtnHtml(true)}</div>
             <div class="section-title" role="heading" aria-level="1">${sec.title}</div>
             <div class="section-rule"></div>
+            ${specCardHTML}
             ${objectivesHTML}
             ${videoHTML}
             <p class="body-text">${sec.content}</p>
+            ${productWidgetHTML}
             ${keyTermsHTML}
             <div class="btn-row sticky-actions">
                 ${prevBtn}
@@ -4111,6 +4261,159 @@ function renderSection(index) {
             </div>
             ${moduleFeedbackBtn(sec.title)}
         </div>`;
+    if (isFirst) hydrateModuleSpecCard(data.moduleId);
+}
+
+// ── MoRo Product-Centric Interactive Widgets (Brief 2.0) ──
+const MORO_SPECS = {
+    'A-250-MMT': { model: 'MoRo A-250-MMT', payload: '250 kg', accuracy: '±1 cm', nav: 'LiDAR SLAM (ANT)', software: 'Fleet Manager', top: 'CERT MMT (Training Unit)', role: 'Academy lab unit & mobile machine-tending / tray transport', img: 'images/moro-a250-mmt.png', theme: 'dark', cap: 'MoRo A-250-MMT (CERT Lab Unit)' },
+    'A-500':     { model: 'MoRo A-500', payload: '500 kg', accuracy: '±1 cm', nav: 'LiDAR SLAM (ANT)', software: 'Fleet Manager', top: 'CERT MMT & Lifter', role: 'Mid-payload line feeding & cell-to-cell transfer', img: 'images/moro-a250-lifter.png', theme: 'light', cap: 'MoRo Lifter Architecture (A-250 Lifter shown)' },
+    'A-1000':    { model: 'MoRo A-1000', payload: '1,000 kg', accuracy: '±1 cm', nav: 'LiDAR SLAM (ANT)', software: 'Fleet Manager', top: 'CERT Lifter (Heavy Rack)', role: 'Heavy-duty pallet & rack logistics across wide aisles', img: 'images/moro-a250-lifter.png', theme: 'light', cap: 'MoRo Heavy Lifter Series (A-250 Lifter shown)' }
+};
+const MORO_LEDS = {
+    green: { label: 'Solid Green', color: '#16A34A', meaning: 'Normal autonomous travel or mission ready.', action: 'Keep clear of the marked travel lane and allow MoRo to complete its route.', escalate: 'No escalation needed.' },
+    amber: { label: 'Flashing Amber', color: '#D97706', meaning: 'Warning zone triggered, turning, or docking approach.', action: 'Step outside the safety scanner field and wait for MoRo to resume speed or dock.', escalate: 'Escalate to L2 Operator if unit remains paused with a clear aisle.' },
+    red:   { label: 'Solid Red / E-Stop', color: '#DC2626', meaning: 'Protective stop, E-stop pressed, or active safety fault.', action: 'Verify the perimeter is safe. Do NOT push the robot manually. Twist-release E-stop only after confirming the area is clear.', escalate: 'Log fault and escalate to L3A Maintenance if reset fails.' },
+    blue:  { label: 'Pulsing Blue', color: '#2563EB', meaning: 'Docked at charging station and actively charging battery.', action: 'Do not disturb charging contacts or block the undocking exit lane.', escalate: 'Escalate to L2/L3A if battery % does not climb after 10 minutes.' }
+};
+const MORO_DOCK_STEPS = [
+    'Confirm charging station floor zone is clean, dry, and clear of obstacles or pallet overhang.',
+    'Check A-250-MMT battery state of charge in Fleet Manager and verify charging contacts are free of debris.',
+    'Command the docking mission and observe smooth slow-down into the ±1 cm alignment envelope.',
+    'Verify status LEDs transition from Flashing Amber (approach) to Pulsing Blue (active charging).',
+    'Confirm positive charging current and rising battery % on the Fleet Manager dashboard.',
+    'Before releasing back to production, verify the exit path is clear and run an autonomous undock check.'
+];
+function renderMoroSpecInner(s) {
+    return `<div class="moro-spec-layout">
+        <div class="moro-img-frame ${s.theme}"><img src="${s.img}" alt="${s.model}" loading="lazy"><div class="moro-img-cap">${s.cap}</div></div>
+        <div class="moro-spec-grid">
+            <div class="moro-spec-box"><div class="moro-spec-lbl">Model</div><div class="moro-spec-val">${s.model}</div></div>
+            <div class="moro-spec-box"><div class="moro-spec-lbl">Rated Payload</div><div class="moro-spec-val">${s.payload}</div></div>
+            <div class="moro-spec-box"><div class="moro-spec-lbl">Positioning Accuracy</div><div class="moro-spec-val">${s.accuracy}</div></div>
+            <div class="moro-spec-box"><div class="moro-spec-lbl">Software Platform</div><div class="moro-spec-val">${s.software}</div></div>
+            <div class="moro-spec-box"><div class="moro-spec-lbl">CERT Top Modules</div><div class="moro-spec-val">${s.top}</div></div>
+            <div class="moro-spec-box"><div class="moro-spec-lbl">Primary Role</div><div class="moro-spec-val">${s.role}</div></div>
+        </div>
+    </div>`;
+}
+function switchMoroSpec(key) {
+    const s = MORO_SPECS[key]; if (!s) return;
+    document.querySelectorAll('.moro-spec-tab').forEach(b => b.classList.toggle('active', b.dataset.k === key));
+    const el = document.getElementById('moroSpecBody'); if (!el) return;
+    el.innerHTML = renderMoroSpecInner(s);
+}
+function switchMoroLed(key) {
+    const l = MORO_LEDS[key]; if (!l) return;
+    document.querySelectorAll('.moro-led-btn').forEach(b => b.classList.toggle('active', b.dataset.k === key));
+    const el = document.getElementById('moroLedPanel'); if (!el) return;
+    el.style.borderLeftColor = l.color;
+    el.innerHTML = `<p><strong>Status Meaning:</strong> ${l.meaning}</p><p><strong>Operator Action:</strong> ${l.action}</p><p><strong>Escalation:</strong> ${l.escalate}</p>`;
+}
+function toggleMoroChk(cb) {
+    const item = cb.closest('.moro-chk-item');
+    if (item) item.classList.toggle('done', cb.checked);
+    const total = document.querySelectorAll('#moroDockChk input[type="checkbox"]').length;
+    const done = document.querySelectorAll('#moroDockChk input[type="checkbox"]:checked').length;
+    const lbl = document.getElementById('moroChkCount');
+    if (lbl) lbl.textContent = `${done} of ${total} steps verified${done === total ? ' — Ready for sign-off!' : ''}`;
+}
+function resetMoroChk() {
+    document.querySelectorAll('#moroDockChk input[type="checkbox"]').forEach(cb => { cb.checked = false; toggleMoroChk(cb); });
+}
+function moroProductWidgetHTML(moduleId, secIdx) {
+    if (moduleId === 'L1-M1' && secIdx === 0) {
+        const s = MORO_SPECS['A-250-MMT'];
+        return `<div class="moro-widget">
+            <div class="moro-w-head"><div class="moro-w-title">&#129302; Interactive MoRo Lineup &amp; Spec Switcher</div><span class="moro-w-tag">MoRo Product Spec</span></div>
+            <div class="moro-w-body">
+                <div class="moro-tabs">
+                    <button type="button" class="moro-tab moro-spec-tab active" data-k="A-250-MMT" onclick="switchMoroSpec('A-250-MMT')">A-250-MMT (Lab Unit)</button>
+                    <button type="button" class="moro-tab moro-spec-tab" data-k="A-500" onclick="switchMoroSpec('A-500')">A-500 (500 kg)</button>
+                    <button type="button" class="moro-tab moro-spec-tab" data-k="A-1000" onclick="switchMoroSpec('A-1000')">A-1000 (1,000 kg)</button>
+                </div>
+                <div id="moroSpecBody">${renderMoroSpecInner(s)}</div>
+            </div>
+        </div>`;
+    }
+    if (moduleId === 'L4B-M3' && secIdx === 0) {
+        return `<div class="moro-widget">
+            <div class="moro-w-head"><div class="moro-w-title">&#128295; Official MoRo CERT Top Modules (MMT &amp; Lifter)</div><span class="moro-w-tag">Hardware Reference</span></div>
+            <div class="moro-w-body">
+                <div class="moro-dual-grid">
+                    <div class="moro-dual-card">
+                        <div class="moro-img-frame dark" style="border:none;border-radius:0;"><img src="images/moro-a250-mmt.png" alt="MoRo A-250-MMT" loading="lazy"></div>
+                        <div class="moro-dual-meta"><strong>CERT MMT (A-250-MMT)</strong>Mobile Machine Tending platform combining the MoRo A-250 AMR base with an integrated MMT top module for cell-to-cell parts handover.</div>
+                    </div>
+                    <div class="moro-dual-card">
+                        <div class="moro-img-frame light" style="border:none;border-radius:0;"><img src="images/moro-a250-lifter.png" alt="MoRo A-250 Lifter" loading="lazy"></div>
+                        <div class="moro-dual-meta"><strong>CERT Lifter Top Module</strong>Integrated vertical bellows lift deck mounted on the MoRo AMR chassis for autonomous under-ride rack pickup, ±1 cm docking, and point-to-point transport.</div>
+                    </div>
+                </div>
+            </div>
+        </div>`;
+    }
+    if ((moduleId === 'L1-M4' || moduleId === 'L2-M4') && secIdx === 0) {
+        const l = MORO_LEDS.green;
+        return `<div class="moro-widget">
+            <div class="moro-w-head"><div class="moro-w-title">&#128678; Interactive MoRo LED Status &amp; Floor Triage</div><span class="moro-w-tag">Tap a Light</span></div>
+            <div class="moro-w-body">
+                <div class="moro-led-row">
+                    ${Object.entries(MORO_LEDS).map(([k, v]) => `<button type="button" class="moro-led-btn${k === 'green' ? ' active' : ''}" data-k="${k}" onclick="switchMoroLed('${k}')"><span class="moro-dot" style="background:${v.color}"></span>${v.label}</button>`).join('')}
+                </div>
+                <div class="moro-triage-panel" id="moroLedPanel" style="border-left-color:${l.color}">
+                    <p><strong>Status Meaning:</strong> ${l.meaning}</p>
+                    <p><strong>Operator Action:</strong> ${l.action}</p>
+                    <p><strong>Escalation:</strong> ${l.escalate}</p>
+                </div>
+            </div>
+        </div>`;
+    }
+    if (moduleId === 'L2-M3' && secIdx === 6) {
+        return `<div class="moro-widget" id="moroDockChk">
+            <div class="moro-w-head"><div class="moro-w-title">&#9889; A-250-MMT Docking &amp; Charging Practical Checklist</div><span class="moro-w-tag">Hands-On Floor Tool</span></div>
+            <div class="moro-w-body">
+                <div class="moro-chk-list">
+                    ${MORO_DOCK_STEPS.map((st, i) => `<label class="moro-chk-item"><input type="checkbox" onchange="toggleMoroChk(this)"><span><strong>Step ${i + 1}:</strong> ${st}</span></label>`).join('')}
+                </div>
+                <div class="moro-chk-foot">
+                    <span id="moroChkCount">0 of ${MORO_DOCK_STEPS.length} steps verified</span>
+                    <button type="button" class="moro-chk-reset" onclick="resetMoroChk()">Reset Checklist</button>
+                </div>
+            </div>
+        </div>`;
+    }
+    return '';
+}
+
+// ── 10-Field Module Specification Card (Tier 3) ──
+let moduleCardsData = null, moduleCardsLoading = null;
+function ensureModuleCards() {
+    if (moduleCardsData) return Promise.resolve(moduleCardsData);
+    if (!moduleCardsLoading) moduleCardsLoading = fetch('./module-cards.json').then(r => { if (!r.ok) throw new Error('cards'); return r.json(); }).then(d => { moduleCardsData = d; return d; }).catch(() => { moduleCardsLoading = null; return null; });
+    return moduleCardsLoading;
+}
+function renderModuleSpecRows(fields) {
+    return `<div class="mod-spec-grid">${fields.map(f => `<div class="mod-spec-row"><div class="mod-spec-k">${escapeHtml(f.field)}</div><div class="mod-spec-v">${escapeHtml(f.entry)}</div></div>`).join('')}</div>`;
+}
+function moduleSpecCardHTML(moduleId) {
+    const fields = moduleCardsData && moduleCardsData.cards && moduleCardsData.cards[moduleId];
+    const body = fields ? renderModuleSpecRows(fields) : '<div style="font-size:13px;color:#64748b;">Loading 10-field module specification...</div>';
+    return `<details class="mod-spec-card" id="modSpecCard">
+        <summary>
+            <span class="mod-spec-left"><span>&#128203; Module Specification Card (10-Field Standard)</span><span class="mod-spec-badge">${escapeHtml(moduleId)}</span></span>
+            <span class="mod-spec-chev" aria-hidden="true">&#9662;</span>
+        </summary>
+        <div class="mod-spec-body" id="modSpecBody">${body}</div>
+    </details>`;
+}
+function hydrateModuleSpecCard(moduleId) {
+    if (moduleCardsData && moduleCardsData.cards && moduleCardsData.cards[moduleId]) return;
+    ensureModuleCards().then(d => {
+        const el = document.getElementById('modSpecBody');
+        if (!el || !d || !d.cards || !d.cards[moduleId]) return;
+        el.innerHTML = renderModuleSpecRows(d.cards[moduleId]);
+    });
 }
 
 // ═══════════════════════════════════════════════════
@@ -4120,7 +4423,7 @@ function renderSection(index) {
 // ═══ WHICH VIDEOS THE VISITOR SEES ═══
 // 'demo' shows only DEMO_VIDEOS (for the client preview). Every video file stays in the repository and in the build.
 // To show all videos: set VIDEO_MODE to 'all', or open the site with ?vid=all (this browser tab only). ?vid=demo goes back.
-const VIDEO_MODE = 'demo', DEMO_VIDEOS = ['V001', 'V007'];
+const VIDEO_MODE = 'demo', DEMO_VIDEOS = ['V002', 'V003', 'V005', 'V006', 'V007', 'V009', 'V010', 'V014', 'V015', 'V016', 'V017', 'V018', 'V019', 'V021', 'V023', 'V027'];
 (function () { try { const q = new URLSearchParams(location.search).get('vid'); if (q === 'all') sessionStorage.setItem('moroAllVideos', '1'); else if (q === 'demo') sessionStorage.removeItem('moroAllVideos'); } catch (e) {} })();
 function videosAll() { if (VIDEO_MODE === 'all') return true; try { return sessionStorage.getItem('moroAllVideos') === '1' || localStorage.getItem('moroAllVideos') === '1'; } catch (e) { return false; } }
 function videoVisible(id) { return videosAll() || DEMO_VIDEOS.includes(id); }
@@ -4199,7 +4502,7 @@ function renderQuiz() {
 
     document.getElementById('mainContent').innerHTML = `
         <div class="view active">
-            <div class="eyebrow-row"><div class="section-eyebrow">Knowledge check</div>${focusBtnHtml()}</div>
+            <div class="eyebrow-row"><div class="section-eyebrow">Knowledge check</div>${focusBtnHtml(true)}</div>
             <div class="section-title" role="heading" aria-level="1">Knowledge Check</div>
             <div class="section-meta">${total} questions &nbsp;·&nbsp; Pass mark: ${pass}% &nbsp;·&nbsp; Retakes: unlimited</div>
 
@@ -4210,6 +4513,7 @@ function renderQuiz() {
             </div>
 
             ${questionsHTML}
+            <div class="quiz-msg" id="quizMsg" role="alert" hidden></div>
 
             <div class="btn-row sticky-actions">
                 <button class="btn btn-secondary" onclick="resetQuiz()">Clear Answers</button>
@@ -5691,21 +5995,40 @@ function submitQuiz() {
     const total = quiz.questions.length;
     const pass = quiz.passingScore || 80;
     const needed = Math.ceil(total * pass / 100);
-    let score = 0;
+    const qMsg = document.getElementById('quizMsg');
 
+    document.querySelectorAll('#mainContent .question-block').forEach(b => b.classList.remove('unanswered-ring'));
+    const missing = [];
+    quiz.questions.forEach((q, i) => {
+        if (!document.querySelector(`input[name="q${i}"]:checked`)) missing.push(i);
+    });
+    if (missing.length) {
+        if (qMsg) {
+            qMsg.hidden = false;
+            qMsg.textContent = `${missing.length} ${missing.length === 1 ? 'question still needs' : 'questions still need'} an answer before submitting.`;
+        }
+        const firstInput = document.getElementById(`q${missing[0]}o0`);
+        if (firstInput) {
+            const blk = firstInput.closest('.question-block');
+            if (blk) {
+                blk.classList.add('unanswered-ring');
+                blk.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            try { firstInput.focus({ preventScroll: true }); } catch (e) {}
+        }
+        return;
+    }
+    if (qMsg) { qMsg.hidden = true; qMsg.textContent = ''; }
+
+    let score = 0;
     quiz.questions.forEach((q, i) => {
         const sel = document.querySelector(`input[name="q${i}"]:checked`);
         const fb = document.getElementById(`f${i}`);
         fb.className = 'feedback';
-        if (!sel) {
-            fb.classList.add('show', 'incorrect');
-            fb.textContent = 'Please select an answer.';
-        } else {
-            const ok = parseInt(sel.value) === q.correctAnswer;
-            fb.classList.add('show', ok ? 'correct' : 'incorrect');
-            fb.textContent = quizFeedbackText(q, ok);
-            if (ok) score++;
-        }
+        const ok = parseInt(sel.value, 10) === q.correctAnswer;
+        fb.classList.add('show', ok ? 'correct' : 'incorrect');
+        fb.textContent = quizFeedbackText(q, ok);
+        if (ok) score++;
         requestAnimationFrame(() => fb.classList.add('fade-in'));
     });
 
@@ -5761,11 +6084,37 @@ function submitQuiz() {
     card.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
+let lastQuizSnapshot = null, quizUndoTimer = null;
+function hideQuizUndoToast() {
+    const toast = document.getElementById('quizUndoToast');
+    if (toast) toast.hidden = true;
+    if (quizUndoTimer) { clearTimeout(quizUndoTimer); quizUndoTimer = null; }
+}
+function undoResetQuiz() {
+    if (Array.isArray(lastQuizSnapshot)) {
+        lastQuizSnapshot.forEach(id => { const el = document.getElementById(id); if (el) el.checked = true; });
+    }
+    lastQuizSnapshot = null;
+    hideQuizUndoToast();
+}
 function resetQuiz() {
-    document.querySelectorAll('input[type="radio"]').forEach(el => el.checked = false);
-    document.querySelectorAll('.feedback').forEach(el => el.className = 'feedback');
+    const checked = Array.from(document.querySelectorAll('#mainContent .question-block input[type="radio"]:checked')).map(el => el.id).filter(Boolean);
+    document.querySelectorAll('#mainContent .question-block input[type="radio"]').forEach(el => { el.checked = false; });
+    document.querySelectorAll('#mainContent .question-block').forEach(b => b.classList.remove('unanswered-ring'));
+    document.querySelectorAll('#mainContent .feedback').forEach(el => { el.className = 'feedback'; });
+    const qMsg = document.getElementById('quizMsg');
+    if (qMsg) { qMsg.hidden = true; qMsg.textContent = ''; }
     const card = document.getElementById('scoreCard');
     if (card) card.classList.remove('show');
+    if (checked.length) {
+        lastQuizSnapshot = checked;
+        const toast = document.getElementById('quizUndoToast');
+        if (toast) {
+            toast.hidden = false;
+            if (quizUndoTimer) clearTimeout(quizUndoTimer);
+            quizUndoTimer = setTimeout(hideQuizUndoToast, 5500);
+        }
+    }
 }
 
 // ═══════════════════════════════════════════════════
@@ -5789,7 +6138,7 @@ window.addEventListener('popstate', () => {
         else if (params.get('videos')) loadVideos();
         else if (params.get('vault')) loadVault();
         else if (eid) loadExam(eid);
-        else if (mid) loadModule(mid);
+        else if (mid) loadModule(mid, params.get('sec'));
         else showHome();
     } finally { navFromHistory = false; }
 });
@@ -5852,7 +6201,7 @@ bindPathwayDrag();
     document.body.classList.add('ob-edge');   // arrows at the right edge are the default; ?arrows=center puts them under the sentence, ?arrows=edge restores the default
     try { const q = new URLSearchParams(window.location.search).get('arrows'); if (q === 'center') localStorage.setItem('moroArrows', 'center'); else if (q === 'edge' || q === 'default') localStorage.removeItem('moroArrows'); document.body.classList.toggle('ob-edge', localStorage.getItem('moroArrows') !== 'center'); } catch (e) { /* storage unavailable: keep the default */ }
 })();
-loadReadPrefs(); applyReadPrefs(); initSlides(); initHeaderAutoHide(); registerServiceWorker();
+loadReadPrefs(); applyReadPrefs(); initSlides(); initHeaderAutoHide(); registerServiceWorker(); flushFbQueue();
 document.querySelectorAll('[data-difacto-site]').forEach(a => { a.href = DIFACTO_SITE_URL; });
 if (FEEDBACK_EMAIL) { ['footFeedback', 'footFeedbackSep'].forEach(i => { const e = document.getElementById(i); if (e) e.hidden = false; }); }   // one place to change the DiFacto address
 try { const mq = window.matchMedia('(prefers-color-scheme: dark)'); if (mq.addEventListener) mq.addEventListener('change', applyReadPrefs); else if (mq.addListener) mq.addListener(applyReadPrefs); } catch (e) {}
