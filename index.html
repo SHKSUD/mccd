@@ -1780,7 +1780,7 @@
             @keyframes moroObjIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
         }
         body.focus-mode #mainContent .view .content-list > li { animation: none; }
-        html.vid-demo #footVideos, html.vid-demo #footVideos + .foot-sep, html.vid-demo #drawerVideos { display: none !important; }   /* demo mode: no library entry points */
+        /* Videos tab visible in v1.2 — filtered cleanly to approved product-centric videos */
         /* ── TIME, OUTCOME AND NEEDS; VIDEO LIBRARY ── */
         .sec-time { font-weight: 500; color: var(--y-mute, var(--muted)); }
         .b-card-outcome { margin: 8px 0 0; font-size: 14px; line-height: 1.45; }
@@ -2155,6 +2155,36 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
         .mod-spec-v { padding: 8px 0 8px 10px; color: #334155; border-bottom: 1px solid #F1F5F9; white-space: pre-line; }
         .mod-spec-row:last-child .mod-spec-k, .mod-spec-row:last-child .mod-spec-v { border-bottom: none; }
         @media (max-width: 640px) { .mod-spec-grid { grid-template-columns: 1fr; } .mod-spec-k { padding: 8px 0 2px; border-bottom: none; } .mod-spec-v { padding: 0 0 8px; } }
+        /* ── MORO INTERACTIVE PRODUCT WIDGETS (BRIEF 2.0) ── */
+        .moro-widget { margin: 18px 0 24px; border: 1px solid #D8E1EC; border-radius: 12px; background: #FFFFFF; box-shadow: 0 2px 10px rgba(10,29,68,0.04); overflow: hidden; }
+        .moro-w-head { padding: 12px 16px; background: #0A1D44; color: #FFFFFF; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .moro-w-title { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+        .moro-w-tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(212,101,26,0.22); color: #FDBA74; letter-spacing: 0.3px; }
+        .moro-w-body { padding: 16px; }
+        .moro-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+        .moro-tab { padding: 7px 14px; border-radius: 8px; border: 1px solid #CBD5E1; background: #F8FAFC; color: #1E293B; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+        .moro-tab:hover { border-color: #94A3B8; background: #F1F5F9; }
+        .moro-tab.active { background: #0A1D44; color: #FFFFFF; border-color: #0A1D44; }
+        .moro-spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
+        .moro-spec-box { padding: 10px 12px; border-radius: 8px; background: #F8FAFC; border: 1px solid #E2E8F0; }
+        .moro-spec-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: #64748B; margin-bottom: 3px; }
+        .moro-spec-val { font-size: 13.5px; font-weight: 700; color: #0A1D44; line-height: 1.35; }
+        .moro-led-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; margin-bottom: 14px; }
+        .moro-led-btn { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 8px; border: 1.5px solid #E2E8F0; background: #F8FAFC; cursor: pointer; font-size: 13px; font-weight: 700; color: #1E293B; transition: all 0.15s; font-family: inherit; text-align: left; }
+        .moro-led-btn:hover { background: #F1F5F9; }
+        .moro-led-btn.active { border-color: #0A1D44; background: #EFF6FF; color: #0A1D44; }
+        .moro-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+        .moro-triage-panel { padding: 12px 14px; border-radius: 8px; background: #F8FAFC; border-left: 4px solid #0A1D44; font-size: 13.5px; line-height: 1.5; color: #1E293B; }
+        .moro-triage-panel p { margin: 0 0 6px; }
+        .moro-triage-panel p:last-child { margin-bottom: 0; }
+        .moro-chk-list { display: flex; flex-direction: column; gap: 8px; }
+        .moro-chk-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 8px; border: 1px solid #E2E8F0; background: #F8FAFC; cursor: pointer; font-size: 13.5px; line-height: 1.45; color: #1E293B; transition: all 0.15s; }
+        .moro-chk-item:hover { background: #F1F5F9; }
+        .moro-chk-item.done { background: #F0FDF4; border-color: #BBF7D0; color: #166534; }
+        .moro-chk-item input { margin-top: 3px; width: 16px; height: 16px; accent-color: #166534; cursor: pointer; flex-shrink: 0; }
+        .moro-chk-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 12.5px; color: #475569; flex-wrap: wrap; gap: 8px; }
+        .moro-chk-reset { padding: 5px 12px; border-radius: 6px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; }
+        .moro-chk-reset:hover { background: #F1F5F9; }
     </style>
 </head>
 <body>
@@ -3107,7 +3137,8 @@ async function loadVideos() {
 }
 function vlLevelName(k) { if (k === 'Start') return 'Start here'; const l = levelById(k); return l ? `Level ${k.slice(1)} \u00B7 ${l.name}` : k; }
 function renderVideos(data) {
-    const groups = {}; data.videos.forEach(v => { (groups[v.level] = groups[v.level] || []).push(v); });
+    const visible = data.videos.filter(v => videoVisible(v.id));
+    const groups = {}; visible.forEach(v => { (groups[v.level] = groups[v.level] || []).push(v); });
     const keys = ['Start', ...LEVELS.map(l => l.id)].filter(k => groups[k]);
     document.getElementById('sidebarNav').innerHTML = keys.map(k => `<div class="nav-item" id="vl-nav-${k}" onclick="vlJump('${k}')"><div class="nav-num">${k === 'Start' ? '\u25B6' : k}</div><div class="nav-text">${groups[k].length} video${groups[k].length === 1 ? '' : 's'}</div></div>`).join('');
     const item = v => { const ctx = v.module ? `${v.module.replace('-M', ' \u00B7 M')} \u00B7 ${v.sectionTitle}` : ''; return `<div class="vl-item" data-s="${escapeHtml((v.title + ' ' + ctx + ' ' + (v.transcript || '')).toLowerCase())}">${videoCardHTML({ ...v, ctx, lesson: v.module ? { id: v.module, section: v.section } : null })}</div>`; };
@@ -3115,8 +3146,8 @@ function renderVideos(data) {
     document.getElementById('mainContent').innerHTML = `<div class="view active">
         <div class="eyebrow-row"><div class="section-eyebrow">Reference</div></div>
         <div class="section-title" role="heading" aria-level="1">Videos</div>
-        <p class="body-text">Short animated explainers, about 30 seconds each, with captions on screen. They are placeholders: real footage of MoRo will replace them. Each one links to its lesson.</p>
-        <div class="gl-search" role="search"><label for="vlQ" class="sr-only">Search the videos</label><input type="search" id="vlQ" placeholder="Search videos, for example E-stop" oninput="filterVideos(this.value)" autocomplete="off"><div class="gl-count" id="vlCount" aria-live="polite">${data.videos.length} videos</div></div>
+        <p class="body-text">Short animated explainers, about 30 seconds each, with captions on screen. Each video links directly to its MoRo lesson.</p>
+        <div class="gl-search" role="search"><label for="vlQ" class="sr-only">Search the videos</label><input type="search" id="vlQ" placeholder="Search videos, for example E-stop" oninput="filterVideos(this.value)" autocomplete="off"><div class="gl-count" id="vlCount" aria-live="polite">${visible.length} videos</div></div>
         <div id="vlList">${list}<div class="gl-empty" id="vlEmpty" hidden>No video matches your search.</div></div></div>`;
     focusHeading();
 }
@@ -3624,6 +3655,7 @@ function renderSection(index) {
         : '');
 
     const specCardHTML = isFirst ? moduleSpecCardHTML(data.moduleId) : '';
+    const productWidgetHTML = moroProductWidgetHTML(data.moduleId, index);
 
     document.getElementById('mainContent').innerHTML = `
         <div class="view active">
@@ -3634,6 +3666,7 @@ function renderSection(index) {
             ${objectivesHTML}
             ${videoHTML}
             <p class="body-text">${sec.content}</p>
+            ${productWidgetHTML}
             ${keyTermsHTML}
             <div class="btn-row sticky-actions">
                 ${prevBtn}
@@ -3642,6 +3675,112 @@ function renderSection(index) {
             ${moduleFeedbackBtn(sec.title)}
         </div>`;
     if (isFirst) hydrateModuleSpecCard(data.moduleId);
+}
+
+// ── MoRo Product-Centric Interactive Widgets (Brief 2.0) ──
+const MORO_SPECS = {
+    'A-250-MMT': { model: 'MoRo A-250-MMT', payload: '250 kg', accuracy: '±1 cm', nav: 'LiDAR SLAM (ANT)', software: 'Fleet Manager', top: 'CERT MMT (Training Unit)', role: 'Academy lab unit & light-duty tray/parts transport' },
+    'A-500':     { model: 'MoRo A-500', payload: '500 kg', accuracy: '±1 cm', nav: 'LiDAR SLAM (ANT)', software: 'Fleet Manager', top: 'CERT MMT & Lifter', role: 'Mid-payload line feeding & cell-to-cell transfer' },
+    'A-1000':    { model: 'MoRo A-1000', payload: '1,000 kg', accuracy: '±1 cm', nav: 'LiDAR SLAM (ANT)', software: 'Fleet Manager', top: 'CERT Lifter (Heavy Rack)', role: 'Heavy-duty pallet & rack logistics across wide aisles' }
+};
+const MORO_LEDS = {
+    green: { label: 'Solid Green', color: '#16A34A', meaning: 'Normal autonomous travel or mission ready.', action: 'Keep clear of the marked travel lane and allow MoRo to complete its route.', escalate: 'No escalation needed.' },
+    amber: { label: 'Flashing Amber', color: '#D97706', meaning: 'Warning zone triggered, turning, or docking approach.', action: 'Step outside the safety scanner field and wait for MoRo to resume speed or dock.', escalate: 'Escalate to L2 Operator if unit remains paused with a clear aisle.' },
+    red:   { label: 'Solid Red / E-Stop', color: '#DC2626', meaning: 'Protective stop, E-stop pressed, or active safety fault.', action: 'Verify the perimeter is safe. Do NOT push the robot manually. Twist-release E-stop only after confirming the area is clear.', escalate: 'Log fault and escalate to L3A Maintenance if reset fails.' },
+    blue:  { label: 'Pulsing Blue', color: '#2563EB', meaning: 'Docked at charging station and actively charging battery.', action: 'Do not disturb charging contacts or block the undocking exit lane.', escalate: 'Escalate to L2/L3A if battery % does not climb after 10 minutes.' }
+};
+const MORO_DOCK_STEPS = [
+    'Confirm charging station floor zone is clean, dry, and clear of obstacles or pallet overhang.',
+    'Check A-250-MMT battery state of charge in Fleet Manager and verify charging contacts are free of debris.',
+    'Command the docking mission and observe smooth slow-down into the ±1 cm alignment envelope.',
+    'Verify status LEDs transition from Flashing Amber (approach) to Pulsing Blue (active charging).',
+    'Confirm positive charging current and rising battery % on the Fleet Manager dashboard.',
+    'Before releasing back to production, verify the exit path is clear and run an autonomous undock check.'
+];
+function switchMoroSpec(key) {
+    const s = MORO_SPECS[key]; if (!s) return;
+    document.querySelectorAll('.moro-spec-tab').forEach(b => b.classList.toggle('active', b.dataset.k === key));
+    const el = document.getElementById('moroSpecBody'); if (!el) return;
+    el.innerHTML = `<div class="moro-spec-grid">
+        <div class="moro-spec-box"><div class="moro-spec-lbl">Model</div><div class="moro-spec-val">${s.model}</div></div>
+        <div class="moro-spec-box"><div class="moro-spec-lbl">Rated Payload</div><div class="moro-spec-val">${s.payload}</div></div>
+        <div class="moro-spec-box"><div class="moro-spec-lbl">Positioning Accuracy</div><div class="moro-spec-val">${s.accuracy}</div></div>
+        <div class="moro-spec-box"><div class="moro-spec-lbl">Software Platform</div><div class="moro-spec-val">${s.software}</div></div>
+        <div class="moro-spec-box"><div class="moro-spec-lbl">CERT Top Modules</div><div class="moro-spec-val">${s.top}</div></div>
+        <div class="moro-spec-box"><div class="moro-spec-lbl">Primary Role</div><div class="moro-spec-val">${s.role}</div></div>
+    </div>`;
+}
+function switchMoroLed(key) {
+    const l = MORO_LEDS[key]; if (!l) return;
+    document.querySelectorAll('.moro-led-btn').forEach(b => b.classList.toggle('active', b.dataset.k === key));
+    const el = document.getElementById('moroLedPanel'); if (!el) return;
+    el.style.borderLeftColor = l.color;
+    el.innerHTML = `<p><strong>Status Meaning:</strong> ${l.meaning}</p><p><strong>Operator Action:</strong> ${l.action}</p><p><strong>Escalation:</strong> ${l.escalate}</p>`;
+}
+function toggleMoroChk(cb) {
+    const item = cb.closest('.moro-chk-item');
+    if (item) item.classList.toggle('done', cb.checked);
+    const total = document.querySelectorAll('#moroDockChk input[type="checkbox"]').length;
+    const done = document.querySelectorAll('#moroDockChk input[type="checkbox"]:checked').length;
+    const lbl = document.getElementById('moroChkCount');
+    if (lbl) lbl.textContent = `${done} of ${total} steps verified${done === total ? ' — Ready for sign-off!' : ''}`;
+}
+function resetMoroChk() {
+    document.querySelectorAll('#moroDockChk input[type="checkbox"]').forEach(cb => { cb.checked = false; toggleMoroChk(cb); });
+}
+function moroProductWidgetHTML(moduleId, secIdx) {
+    if (moduleId === 'L1-M1' && secIdx === 0) {
+        const s = MORO_SPECS['A-250-MMT'];
+        return `<div class="moro-widget">
+            <div class="moro-w-head"><div class="moro-w-title">&#129302; Interactive MoRo Lineup &amp; Spec Switcher</div><span class="moro-w-tag">MoRo Product Spec</span></div>
+            <div class="moro-w-body">
+                <div class="moro-tabs">
+                    <button type="button" class="moro-tab moro-spec-tab active" data-k="A-250-MMT" onclick="switchMoroSpec('A-250-MMT')">A-250-MMT (Lab Unit)</button>
+                    <button type="button" class="moro-tab moro-spec-tab" data-k="A-500" onclick="switchMoroSpec('A-500')">A-500 (500 kg)</button>
+                    <button type="button" class="moro-tab moro-spec-tab" data-k="A-1000" onclick="switchMoroSpec('A-1000')">A-1000 (1,000 kg)</button>
+                </div>
+                <div id="moroSpecBody"><div class="moro-spec-grid">
+                    <div class="moro-spec-box"><div class="moro-spec-lbl">Model</div><div class="moro-spec-val">${s.model}</div></div>
+                    <div class="moro-spec-box"><div class="moro-spec-lbl">Rated Payload</div><div class="moro-spec-val">${s.payload}</div></div>
+                    <div class="moro-spec-box"><div class="moro-spec-lbl">Positioning Accuracy</div><div class="moro-spec-val">${s.accuracy}</div></div>
+                    <div class="moro-spec-box"><div class="moro-spec-lbl">Software Platform</div><div class="moro-spec-val">${s.software}</div></div>
+                    <div class="moro-spec-box"><div class="moro-spec-lbl">CERT Top Modules</div><div class="moro-spec-val">${s.top}</div></div>
+                    <div class="moro-spec-box"><div class="moro-spec-lbl">Primary Role</div><div class="moro-spec-val">${s.role}</div></div>
+                </div></div>
+            </div>
+        </div>`;
+    }
+    if ((moduleId === 'L1-M4' || moduleId === 'L2-M4') && secIdx === 0) {
+        const l = MORO_LEDS.green;
+        return `<div class="moro-widget">
+            <div class="moro-w-head"><div class="moro-w-title">&#128678; Interactive MoRo LED Status &amp; Floor Triage</div><span class="moro-w-tag">Tap a Light</span></div>
+            <div class="moro-w-body">
+                <div class="moro-led-row">
+                    ${Object.entries(MORO_LEDS).map(([k, v]) => `<button type="button" class="moro-led-btn${k === 'green' ? ' active' : ''}" data-k="${k}" onclick="switchMoroLed('${k}')"><span class="moro-dot" style="background:${v.color}"></span>${v.label}</button>`).join('')}
+                </div>
+                <div class="moro-triage-panel" id="moroLedPanel" style="border-left-color:${l.color}">
+                    <p><strong>Status Meaning:</strong> ${l.meaning}</p>
+                    <p><strong>Operator Action:</strong> ${l.action}</p>
+                    <p><strong>Escalation:</strong> ${l.escalate}</p>
+                </div>
+            </div>
+        </div>`;
+    }
+    if (moduleId === 'L2-M3' && secIdx === 6) {
+        return `<div class="moro-widget" id="moroDockChk">
+            <div class="moro-w-head"><div class="moro-w-title">&#9889; A-250-MMT Docking &amp; Charging Practical Checklist</div><span class="moro-w-tag">Hands-On Floor Tool</span></div>
+            <div class="moro-w-body">
+                <div class="moro-chk-list">
+                    ${MORO_DOCK_STEPS.map((st, i) => `<label class="moro-chk-item"><input type="checkbox" onchange="toggleMoroChk(this)"><span><strong>Step ${i + 1}:</strong> ${st}</span></label>`).join('')}
+                </div>
+                <div class="moro-chk-foot">
+                    <span id="moroChkCount">0 of ${MORO_DOCK_STEPS.length} steps verified</span>
+                    <button type="button" class="moro-chk-reset" onclick="resetMoroChk()">Reset Checklist</button>
+                </div>
+            </div>
+        </div>`;
+    }
+    return '';
 }
 
 // ── 10-Field Module Specification Card (Tier 3) ──
@@ -3681,7 +3820,7 @@ function hydrateModuleSpecCard(moduleId) {
 // ═══ WHICH VIDEOS THE VISITOR SEES ═══
 // 'demo' shows only DEMO_VIDEOS (for the client preview). Every video file stays in the repository and in the build.
 // To show all videos: set VIDEO_MODE to 'all', or open the site with ?vid=all (this browser tab only). ?vid=demo goes back.
-const VIDEO_MODE = 'demo', DEMO_VIDEOS = ['V001', 'V007'];
+const VIDEO_MODE = 'demo', DEMO_VIDEOS = ['V002', 'V003', 'V005', 'V006', 'V007', 'V009', 'V010', 'V014', 'V015', 'V016', 'V017', 'V018', 'V019', 'V021', 'V023', 'V027'];
 (function () { try { const q = new URLSearchParams(location.search).get('vid'); if (q === 'all') sessionStorage.setItem('moroAllVideos', '1'); else if (q === 'demo') sessionStorage.removeItem('moroAllVideos'); } catch (e) {} })();
 function videosAll() { if (VIDEO_MODE === 'all') return true; try { return sessionStorage.getItem('moroAllVideos') === '1' || localStorage.getItem('moroAllVideos') === '1'; } catch (e) { return false; } }
 function videoVisible(id) { return videosAll() || DEMO_VIDEOS.includes(id); }
