@@ -790,7 +790,7 @@
         "L4B-M3"
       ],
       "others": [],
-      "definition": "Confirmed active payload modules mounted on MoRo, including the Material Movement Trolley (MMT) and Lifter."
+      "definition": "Confirmed active payload modules mounted on MoRo, including the MMT (Mobile Machine Tending) and Lifter."
     },
     {
       "key": "localization",
