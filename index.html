@@ -2185,6 +2185,18 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
         .moro-chk-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 12.5px; color: #475569; flex-wrap: wrap; gap: 8px; }
         .moro-chk-reset { padding: 5px 12px; border-radius: 6px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; }
         .moro-chk-reset:hover { background: #F1F5F9; }
+        .moro-spec-layout { display: grid; grid-template-columns: 230px 1fr; gap: 16px; align-items: center; }
+        .moro-img-frame { border-radius: 10px; padding: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid #E2E8F0; min-height: 195px; }
+        .moro-img-frame.light { background: linear-gradient(145deg, #F8FAFC, #EDF2F7); }
+        .moro-img-frame.dark { background: #000000; border-color: #1E293B; }
+        .moro-img-frame img { max-width: 100%; max-height: 185px; width: auto; height: auto; object-fit: contain; display: block; }
+        .moro-img-cap { margin-top: 8px; font-size: 11px; font-weight: 600; text-align: center; color: #64748B; }
+        .moro-img-frame.dark .moro-img-cap { color: #CBD5E1; }
+        .moro-dual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+        .moro-dual-card { border: 1px solid #E2E8F0; border-radius: 10px; overflow: hidden; background: #FFFFFF; }
+        .moro-dual-meta { padding: 10px 12px; font-size: 12.5px; color: #334155; line-height: 1.45; }
+        .moro-dual-meta strong { display: block; color: #0A1D44; font-size: 13.5px; margin-bottom: 3px; }
+        @media (max-width: 680px) { .moro-spec-layout { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
@@ -3679,9 +3691,9 @@ function renderSection(index) {
 
 // ── MoRo Product-Centric Interactive Widgets (Brief 2.0) ──
 const MORO_SPECS = {
-    'A-250-MMT': { model: 'MoRo A-250-MMT', payload: '250 kg', accuracy: '±1 cm', nav: 'LiDAR SLAM (ANT)', software: 'Fleet Manager', top: 'CERT MMT (Training Unit)', role: 'Academy lab unit & light-duty tray/parts transport' },
-    'A-500':     { model: 'MoRo A-500', payload: '500 kg', accuracy: '±1 cm', nav: 'LiDAR SLAM (ANT)', software: 'Fleet Manager', top: 'CERT MMT & Lifter', role: 'Mid-payload line feeding & cell-to-cell transfer' },
-    'A-1000':    { model: 'MoRo A-1000', payload: '1,000 kg', accuracy: '±1 cm', nav: 'LiDAR SLAM (ANT)', software: 'Fleet Manager', top: 'CERT Lifter (Heavy Rack)', role: 'Heavy-duty pallet & rack logistics across wide aisles' }
+    'A-250-MMT': { model: 'MoRo A-250-MMT', payload: '250 kg', accuracy: '±1 cm', nav: 'LiDAR SLAM (ANT)', software: 'Fleet Manager', top: 'CERT MMT (Training Unit)', role: 'Academy lab unit & mobile machine-tending / tray transport', img: 'images/moro-a250-mmt.png', theme: 'dark', cap: 'MoRo A-250-MMT (CERT Lab Unit)' },
+    'A-500':     { model: 'MoRo A-500', payload: '500 kg', accuracy: '±1 cm', nav: 'LiDAR SLAM (ANT)', software: 'Fleet Manager', top: 'CERT MMT & Lifter', role: 'Mid-payload line feeding & cell-to-cell transfer', img: 'images/moro-a250-lifter.png', theme: 'light', cap: 'MoRo Lifter Architecture (A-250 Lifter shown)' },
+    'A-1000':    { model: 'MoRo A-1000', payload: '1,000 kg', accuracy: '±1 cm', nav: 'LiDAR SLAM (ANT)', software: 'Fleet Manager', top: 'CERT Lifter (Heavy Rack)', role: 'Heavy-duty pallet & rack logistics across wide aisles', img: 'images/moro-a250-lifter.png', theme: 'light', cap: 'MoRo Heavy Lifter Series (A-250 Lifter shown)' }
 };
 const MORO_LEDS = {
     green: { label: 'Solid Green', color: '#16A34A', meaning: 'Normal autonomous travel or mission ready.', action: 'Keep clear of the marked travel lane and allow MoRo to complete its route.', escalate: 'No escalation needed.' },
@@ -3697,18 +3709,24 @@ const MORO_DOCK_STEPS = [
     'Confirm positive charging current and rising battery % on the Fleet Manager dashboard.',
     'Before releasing back to production, verify the exit path is clear and run an autonomous undock check.'
 ];
+function renderMoroSpecInner(s) {
+    return `<div class="moro-spec-layout">
+        <div class="moro-img-frame ${s.theme}"><img src="${s.img}" alt="${s.model}" loading="lazy"><div class="moro-img-cap">${s.cap}</div></div>
+        <div class="moro-spec-grid">
+            <div class="moro-spec-box"><div class="moro-spec-lbl">Model</div><div class="moro-spec-val">${s.model}</div></div>
+            <div class="moro-spec-box"><div class="moro-spec-lbl">Rated Payload</div><div class="moro-spec-val">${s.payload}</div></div>
+            <div class="moro-spec-box"><div class="moro-spec-lbl">Positioning Accuracy</div><div class="moro-spec-val">${s.accuracy}</div></div>
+            <div class="moro-spec-box"><div class="moro-spec-lbl">Software Platform</div><div class="moro-spec-val">${s.software}</div></div>
+            <div class="moro-spec-box"><div class="moro-spec-lbl">CERT Top Modules</div><div class="moro-spec-val">${s.top}</div></div>
+            <div class="moro-spec-box"><div class="moro-spec-lbl">Primary Role</div><div class="moro-spec-val">${s.role}</div></div>
+        </div>
+    </div>`;
+}
 function switchMoroSpec(key) {
     const s = MORO_SPECS[key]; if (!s) return;
     document.querySelectorAll('.moro-spec-tab').forEach(b => b.classList.toggle('active', b.dataset.k === key));
     const el = document.getElementById('moroSpecBody'); if (!el) return;
-    el.innerHTML = `<div class="moro-spec-grid">
-        <div class="moro-spec-box"><div class="moro-spec-lbl">Model</div><div class="moro-spec-val">${s.model}</div></div>
-        <div class="moro-spec-box"><div class="moro-spec-lbl">Rated Payload</div><div class="moro-spec-val">${s.payload}</div></div>
-        <div class="moro-spec-box"><div class="moro-spec-lbl">Positioning Accuracy</div><div class="moro-spec-val">${s.accuracy}</div></div>
-        <div class="moro-spec-box"><div class="moro-spec-lbl">Software Platform</div><div class="moro-spec-val">${s.software}</div></div>
-        <div class="moro-spec-box"><div class="moro-spec-lbl">CERT Top Modules</div><div class="moro-spec-val">${s.top}</div></div>
-        <div class="moro-spec-box"><div class="moro-spec-lbl">Primary Role</div><div class="moro-spec-val">${s.role}</div></div>
-    </div>`;
+    el.innerHTML = renderMoroSpecInner(s);
 }
 function switchMoroLed(key) {
     const l = MORO_LEDS[key]; if (!l) return;
@@ -3739,14 +3757,24 @@ function moroProductWidgetHTML(moduleId, secIdx) {
                     <button type="button" class="moro-tab moro-spec-tab" data-k="A-500" onclick="switchMoroSpec('A-500')">A-500 (500 kg)</button>
                     <button type="button" class="moro-tab moro-spec-tab" data-k="A-1000" onclick="switchMoroSpec('A-1000')">A-1000 (1,000 kg)</button>
                 </div>
-                <div id="moroSpecBody"><div class="moro-spec-grid">
-                    <div class="moro-spec-box"><div class="moro-spec-lbl">Model</div><div class="moro-spec-val">${s.model}</div></div>
-                    <div class="moro-spec-box"><div class="moro-spec-lbl">Rated Payload</div><div class="moro-spec-val">${s.payload}</div></div>
-                    <div class="moro-spec-box"><div class="moro-spec-lbl">Positioning Accuracy</div><div class="moro-spec-val">${s.accuracy}</div></div>
-                    <div class="moro-spec-box"><div class="moro-spec-lbl">Software Platform</div><div class="moro-spec-val">${s.software}</div></div>
-                    <div class="moro-spec-box"><div class="moro-spec-lbl">CERT Top Modules</div><div class="moro-spec-val">${s.top}</div></div>
-                    <div class="moro-spec-box"><div class="moro-spec-lbl">Primary Role</div><div class="moro-spec-val">${s.role}</div></div>
-                </div></div>
+                <div id="moroSpecBody">${renderMoroSpecInner(s)}</div>
+            </div>
+        </div>`;
+    }
+    if (moduleId === 'L4B-M3' && secIdx === 0) {
+        return `<div class="moro-widget">
+            <div class="moro-w-head"><div class="moro-w-title">&#128295; Official MoRo CERT Top Modules (MMT &amp; Lifter)</div><span class="moro-w-tag">Hardware Reference</span></div>
+            <div class="moro-w-body">
+                <div class="moro-dual-grid">
+                    <div class="moro-dual-card">
+                        <div class="moro-img-frame dark" style="border:none;border-radius:0;"><img src="images/moro-a250-mmt.png" alt="MoRo A-250-MMT" loading="lazy"></div>
+                        <div class="moro-dual-meta"><strong>CERT MMT (A-250-MMT)</strong>Mobile Machine Tending platform combining the MoRo A-250 AMR base with an integrated collaborative manipulator arm for cell-to-cell parts handover.</div>
+                    </div>
+                    <div class="moro-dual-card">
+                        <div class="moro-img-frame light" style="border:none;border-radius:0;"><img src="images/moro-a250-lifter.png" alt="MoRo A-250 Lifter" loading="lazy"></div>
+                        <div class="moro-dual-meta"><strong>CERT Lifter Top Module</strong>Integrated vertical bellows lift deck mounted on the MoRo AMR chassis for autonomous under-ride rack pickup, ±1 cm docking, and point-to-point transport.</div>
+                    </div>
+                </div>
             </div>
         </div>`;
     }
