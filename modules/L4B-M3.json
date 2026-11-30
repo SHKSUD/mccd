@@ -17,11 +17,11 @@
         "Understand why CERT top modules (MMT and Lifter) require dedicated integration engineering",
         "Recognize how this builds on payload fundamentals from L2-M2"
       ],
-      "content": "Of the confirmed payload configurations introduced in L2-M2, DiFacto's CERT top modules - specifically the Material Movement Trolley (MMT) and Lifter modules - introduce active mechanical actuation on top of the mobile base. This module provides the advanced integration training these top modules require, beyond general operator payload awareness.",
+      "content": "Of the confirmed payload configurations introduced in L2-M2, DiFacto's CERT top modules - specifically the MMT (Mobile Machine Tending) and Lifter modules - introduce active mechanical actuation on top of the mobile base. This module provides the advanced integration training these top modules require, beyond general operator payload awareness.",
       "keyTerms": [
         {
           "term": "CERT top module",
-          "note": "DiFacto's confirmed active payload interfaces, including MMT (Material Movement Trolley) and Lifter modules."
+          "note": "DiFacto's confirmed active payload interfaces, including MMT (Mobile Machine Tending) and Lifter modules."
         }
       ]
     },
