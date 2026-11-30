@@ -1,0 +1,1728 @@
+{
+  "version": "v2",
+  "total": 41,
+  "cards": {
+    "L1-M1": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L1-M1: What is MoRo?"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 1.5 hrs.\nSuggested split: theory 1 hrs, practical 0.5 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• None\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• One MoRo unit (A-250-MMT), photos of the A-250 and A-1000 if units are not available, the ANT dashboard on a screen, a marked demo area with barriers or floor markings."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• ANT Lite or Server, and the version, to be confirmed. Standardized as Fleet Manager.\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Explain what an Intelligent Mobile Robot (IMR) is\n• State MoRo's official definition and what each part of it means\n• Identify the three MoRo variants and their typical applications\n• Explain how MoRo determines its position without floor markers\n• State the interactive zone distance used in this course (currently 2 meters)\n• Explain how MoRo changes the nature of floor work\n• Explain the operational problem MoRo is designed to solve\n• Identify what MoRo can and cannot do"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: IMR (Intelligent Mobile Robot), AGV (Automated Guided Vehicle), CNC (Computer Numerical Control), autonomous, payload, variant, LiDAR, SLAM (Simultaneous Localization and Mapping), mission, interactive zone.\n• Sections: Meeting MoRo; What MoRo Is — Capabilities and Limits; The Three MoRo Variants; How MoRo Navigates; Safety Overview; Why This Matters to Your Role."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L1-LAB1: Meet MoRo on the floor\nSet-up: One MoRo unit (A-250-MMT), photos of the A-250 and A-1000 if units are not available, the ANT dashboard on a screen, a marked demo area with barriers or floor markings.\n1. Brief the ground rules: learners stay behind the marking for the whole lab.\n2. Show the three variants (A-250, A-500, A-1000). Ask which suits heavy transfer, which suits machine tending, and why they share one navigation approach.\n3. Walk through the startup sequence on the unit: a visual check that the path is clear and sensors are unobstructed, power on, the internal diagnostic, the ready state, and only then assigning a mission.\n4. Run one mission from the dashboard. Point out that most day-to-day interaction is supervisory: watch, confirm actions, step in only when needed.\n5. Show the dashboard areas: fleet status, mission status, system settings. Exact ANT layout to be confirmed.\n6. Show the status indicators on the unit and say what they are for: seeing the unit's state at a glance. Indicator meanings are not yet confirmed: do not teach colors until DiFacto supplies the reference.\n7. Ask two learners to explain back: why we wait for the ready state before assigning a mission.\nExpected result: Learners recognize the three variants, see MoRo run a mission, and know the startup sequence and what the control interface looks like.\nSafety: Learners stay outside the marked area. The facilitator knows where the E-stop is and how it is used. E-stop location, activation and reset to be confirmed.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• No scored practical at L1 (Assessment Framework). Facilitator sign-off on observed participation: stayed behind the markings, answered the explain-back questions, reported one observation."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 8 items for this module, 4 per attempt. Level pass mark 70% (Assessment Framework)."
+      }
+    ],
+    "L1-M2": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L1-M2: How Does MoRo Navigate?"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 1.5 hrs.\nSuggested split: theory 1 hrs, practical 0.5 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L1-M1 (60%)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• One MoRo unit A-250-MMT, to be confirmed, the map view on a screen, a marked area, printed photos of a glass wall and a reflective surface."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• State MoRo's core identity from Module 1\n• Define LiDAR and explain its basic operating principle\n• Define SLAM and its two component processes\n• State MoRo's positioning accuracy by variant (±1 cm across the A-250, A-500, and A-1000 variants)\n• Explain the general process of building an initial map\n• Explain the practical implication of sensor-based navigation for floor personnel\n• Explain why navigation is the technology worth examining next\n• Explain what LiDAR can and cannot reliably detect"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: AGV (Automated Guided Vehicle), LiDAR, SLAM (Simultaneous Localization and Mapping), localization, positioning accuracy.\n• Sections: From What to How; LiDAR — How MoRo Senses Its Surroundings; SLAM — Locating Itself While Mapping; Positioning Accuracy; Map Creation and Updates; What This Means for You."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L1-LAB3: How MoRo finds its way new lab sheet, to be added to the Lab Procedures Pack\nSet-up: One MoRo unit A-250-MMT, to be confirmed, the map view on a screen, a marked area, printed photos of a glass wall and a reflective surface.\n1. Show the map of the demo area on the screen. Ask learners what is missing compared with a floor that uses tape or magnets.\n2. Run one short mission. Learners watch from behind the marking while the facilitator explains that MoRo senses its surroundings with LiDAR and compares what it sees with the map.\n3. Explain SLAM in two parts, locating itself and mapping, done together, so no fixed infrastructure is needed.\n4. Show the photos and ask which surfaces MoRo may not sense reliably (glass walls, reflective surfaces). Whether this may be shown live: to be confirmed. Use photos only until then.\n5. With the unit stopped, the facilitator moves a rack or pallet. Ask what must happen to the map: it must be updated when the layout changes. Update procedure to be confirmed.\n6. Explain-back: each learner says in one sentence how MoRo finds its way without tape.\nExpected result: Learners can say what LiDAR senses, how SLAM lets MoRo navigate without floor tape, and why a map must be kept current.\nSafety: Learners stay behind the markings. The facilitator moves objects only with the unit stopped. Safe unit state to be confirmed.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• No scored practical at L1 (Assessment Framework). Facilitator sign-off on observed participation: stayed behind the markings, answered the explain-back questions, reported one observation."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 8 items for this module, 4 per attempt. Level pass mark 70% (Assessment Framework)."
+      }
+    ],
+    "L1-M3": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L1-M3: Control Interfaces & Operations"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 2 hrs.\nSuggested split: theory 1 hrs, practical 1 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L1-M2 (60%)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• One MoRo unit (A-250-MMT), photos of the A-250 and A-1000 if units are not available, the ANT dashboard on a screen, a marked demo area with barriers or floor markings."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• ANT Lite or Server, and the version, to be confirmed. Standardized as Fleet Manager.\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Explain what the ANT interface is, and that you do not need a technical background to use it\n• Identify the main categories of information on the dashboard\n• List the startup sequence: visual check, power on, wait for the ready state, then assign a mission\n• Explain when manual override is appropriate versus autonomous operation\n• Describe the basic mission lifecycle: load, start, monitor, pause, resume\n• Identify what MoRo's status indicators communicate at a glance\n• Identify the difference between monitoring MoRo and actively controlling it\n• State where to find MoRo's current status versus its assigned tasks"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: HMI (Human-Machine Interface), ANT, supervisory control, fleet status, mission status, internal diagnostic, ready state, manual override, autonomous mode, E-stop (emergency stop), status indicator.\n• Sections: Meeting the Human-Machine Interface; Reading the Dashboard; Startup Sequence; Manual Override & Emergency Stop; Mission Lifecycle; Status Indicators."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L1-LAB1: Meet MoRo on the floor\nSet-up: One MoRo unit (A-250-MMT), photos of the A-250 and A-1000 if units are not available, the ANT dashboard on a screen, a marked demo area with barriers or floor markings.\n1. Brief the ground rules: learners stay behind the marking for the whole lab.\n2. Show the three variants (A-250, A-500, A-1000). Ask which suits heavy transfer, which suits machine tending, and why they share one navigation approach.\n3. Walk through the startup sequence on the unit: a visual check that the path is clear and sensors are unobstructed, power on, the internal diagnostic, the ready state, and only then assigning a mission.\n4. Run one mission from the dashboard. Point out that most day-to-day interaction is supervisory: watch, confirm actions, step in only when needed.\n5. Show the dashboard areas: fleet status, mission status, system settings. Exact ANT layout to be confirmed.\n6. Show the status indicators on the unit and say what they are for: seeing the unit's state at a glance. Indicator meanings are not yet confirmed: do not teach colors until DiFacto supplies the reference.\n7. Ask two learners to explain back: why we wait for the ready state before assigning a mission.\nExpected result: Learners recognize the three variants, see MoRo run a mission, and know the startup sequence and what the control interface looks like.\nSafety: Learners stay outside the marked area. The facilitator knows where the E-stop is and how it is used. E-stop location, activation and reset to be confirmed.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• No scored practical at L1 (Assessment Framework). Facilitator sign-off on observed participation: stayed behind the markings, answered the explain-back questions, reported one observation."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 8 items for this module, 4 per attempt. Level pass mark 70% (Assessment Framework)."
+      }
+    ],
+    "L1-M4": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L1-M4: Safety Protocols & E-Stop"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 1.5 hrs.\nSuggested split: theory 1 hrs, practical 0.5 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L1-M3 (60%)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• One MoRo unit, floor tape, a marked area, the E-stop information card, scenario cards."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Name the two safety standards MoRo's safety systems are engineered against\n• State the interactive zone distance used in this course (currently 2 meters)\n• State what emergency stop does and when to use it\n• Identify personal behaviors that support safe coexistence with MoRo\n• State the appropriate response to unexpected MoRo behavior\n• Identify that MoRo uses audible alarms to communicate specific states\n• Explain why standards-based compliance matters, not just built-in caution\n• Explain how MoRo's behavior changes within this zone"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: ISO 3691-4, ANSI B56.5, interactive zone, E-stop, situational awareness, audible alarm.\n• Sections: Governing Safety Standards; The Interactive Zone; Emergency Stop; Operator Responsibility; Responding to Unexpected Behavior; Audible Alarms."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L1-LAB2: Safe coexistence walk-through\nSet-up: One MoRo unit, floor tape, a marked area, the E-stop information card, scenario cards.\n1. Mark the interactive zone distance used in this course on the floor (currently 2 meters to be confirmed). Explain what it is: the area where MoRo's behavior adjusts automatically with proximity.\n2. Explain that within the zone MoRo slows or stops as needed. Show this on a slide or the video. Decision: may it be shown live with a person approaching, and how? Not to be shown live until DiFacto approves.\n3. Role-play scenario 1: \"MoRo stops in the aisle for no clear reason.\" Learners say what they do: do not touch it, it may resume moving, alert the operator or supervisor.\n4. Role-play scenario 2: \"You hear an alarm.\" Learners say: move clear and notify the operator.\n5. Show the E-stop: what it does (halts all operation) and when it is used (an immediate concern, then report it). Where it is, how it is activated and how it is reset: to be confirmed.\n6. Practice the working-alongside habits: give MoRo room, move with steady intent, do not squeeze past it, do not rest items on it, do not test its sensors out of curiosity.\n7. Each learner reports one small observation to the facilitator in one sentence, so reporting becomes a habit.\nExpected result: Learners know the zones and the everyday rules for sharing a floor with MoRo, and what to do when something is not right.\nSafety: No learner enters the zone while MoRo is running unless DiFacto has approved it. The facilitator can stop the activity at any time.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• No scored practical at L1 (Assessment Framework). Facilitator sign-off on observed participation: stayed behind the markings, answered the explain-back questions, reported one observation."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 8 items for this module, 4 per attempt. Level pass mark 70% (Assessment Framework)."
+      }
+    ],
+    "L1-M5": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L1-M5: Teamwork & Coexistence"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 1 hr.\nSuggested split: theory 0.5 hrs, practical 0.5 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L1-M4 (60%)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• One MoRo unit, floor tape, a marked area, the E-stop information card, scenario cards."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Explain the basic ground rules of sharing floor space with MoRo\n• Explain MoRo as a reliable automated system, not a decision-maker in the human sense\n• Explain how predictable human movement supports smooth MoRo operation\n• Identify simple workplace habits that support safe, efficient coexistence\n• State what kinds of observations are worth reporting\n• Identify that coexistence is a shared responsibility, not just MoRo's\n• Avoid common misconceptions about MoRo's operation"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: programmed logic, escalation.\n• Sections: Working Alongside MoRo; What MoRo Is — and Isn't; Signaling Your Intentions; Everyday Etiquette; When to Escalate."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L1-LAB2: Safe coexistence walk-through\nSet-up: One MoRo unit, floor tape, a marked area, the E-stop information card, scenario cards.\n1. Mark the interactive zone distance used in this course on the floor (currently 2 meters to be confirmed). Explain what it is: the area where MoRo's behavior adjusts automatically with proximity.\n2. Explain that within the zone MoRo slows or stops as needed. Show this on a slide or the video. Decision: may it be shown live with a person approaching, and how? Not to be shown live until DiFacto approves.\n3. Role-play scenario 1: \"MoRo stops in the aisle for no clear reason.\" Learners say what they do: do not touch it, it may resume moving, alert the operator or supervisor.\n4. Role-play scenario 2: \"You hear an alarm.\" Learners say: move clear and notify the operator.\n5. Show the E-stop: what it does (halts all operation) and when it is used (an immediate concern, then report it). Where it is, how it is activated and how it is reset: to be confirmed.\n6. Practice the working-alongside habits: give MoRo room, move with steady intent, do not squeeze past it, do not rest items on it, do not test its sensors out of curiosity.\n7. Each learner reports one small observation to the facilitator in one sentence, so reporting becomes a habit.\nExpected result: Learners know the zones and the everyday rules for sharing a floor with MoRo, and what to do when something is not right.\nSafety: No learner enters the zone while MoRo is running unless DiFacto has approved it. The facilitator can stop the activity at any time.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• No scored practical at L1 (Assessment Framework). Facilitator sign-off on observed participation: stayed behind the markings, answered the explain-back questions, reported one observation."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 3 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 8 items for this module, 4 per attempt. Level pass mark 70% (Assessment Framework)."
+      }
+    ],
+    "L2-M1": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L2-M1: Missions & Task Programming"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 2 hrs.\nSuggested split: theory 1 hrs, practical 1 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L1-M5 (60%), L1 certification complete\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• One MoRo unit, ANT dashboard, a marked route with a defined origin and destination, a lab log."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• ANT Lite or Server, and the version, to be confirmed. Standardized as Fleet Manager.\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Explain the shift in responsibility from L1 to L2\n• Define a mission in operational terms\n• State what to confirm before assigning a mission\n• Explain what effective monitoring involves\n• Explain why new or modified missions require validation before routine use\n• Identify general categories of mission failure\n• Identify what operating MoRo actually involves day to day\n• Explain the basic components of mission structure"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: ANT, mission.\n• Sections: From Awareness to Operation; What Is a Mission?; Assigning and Starting a Mission; Monitoring Execution; Validating New or Modified Missions; When Missions Fail."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L2-LAB1: Startup, pre-checks and a monitored mission\nSet-up: One MoRo unit, ANT dashboard, a marked route with a defined origin and destination, a lab log.\n1. Visual check: the path is clear and the sensors are unobstructed. Say it aloud.\n2. Power on. Wait while MoRo runs its internal diagnostic. Do not assign anything until it reports the ready state.\n3. Confirm the two pre-checks aloud: ready state, and an intended path that is genuinely clear.\n4. Assign a mission with a clear origin, destination and completion condition. ANT assignment steps to be confirmed.\n5. Before it moves, state what normal progress looks like for this mission.\n6. Monitor: watch for any deviation, such as an unexpected pause, a stall, or a mission taking noticeably longer.\n7. At completion, record the result and timing in the lab log. Swap roles.\nExpected result: Learners perform the startup sequence, confirm the pre-checks, assign a mission, and monitor it against what normal looks like.\nSafety: The facilitator is present at all times and learners keep clear of the route while the unit moves.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• L2 practical rubric (Assessment Framework 6.1): criterion 1 pre-checks (MUST-PASS), criterion 2 monitoring, criterion 5 safe conduct (MUST-PASS)."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 10 items for this module, 5 per attempt. Level pass mark 80% (Assessment Framework)."
+      }
+    ],
+    "L2-M2": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L2-M2: Payload Handling & Coordination"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 1.5 hrs.\nSuggested split: theory 1 hrs, practical 0.5 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L2-M1 (60%)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• Configuration cards, a payload fixture, the unit, an attachment if available.\n• A fixed-machine fixture or CNC (or a simulator). Fixture to be confirmed with DiFacto."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Explain the range of payload configurations MoRo supports\n• State that a payload attachment must be confirmed secure and correctly configured before a mission is assigned\n• Explain the concept of a handshake in machine coordination\n• Explain how a loaded payload changes MoRo's operating behavior\n• Explain the general principle of timing in machine-to-machine handoffs\n• Identify common categories of payload-related issues\n• Identify that payload type affects operational procedure\n• State why attachment verification matters before mission assignment"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: payload configuration, CNC (Computer Numerical Control), handshake.\n• Sections: Why Payload Handling Matters; Attachment and Setup; Handshake Signals; Safety With Loaded Payloads; Coordinating With Fixed Machines; Troubleshooting Payload Issues."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L2-LAB2: Payload configurations and the loaded unit and L2-LAB3: Handoff with a fixed machine and the stalled handshake\nSet-up: Configuration cards, a payload fixture, the unit, an attachment if available.\n1. Match cards to the confirmed payload configurations (CERT MMT, CERT Lifter, and conveyor) and to the handling need each suits.\n2. Confirm the attachment is secure and correctly configured for the task. Verification steps per attachment type are pending and must be supplied by DiFacto.\n3. Case discussion: an attachment looks misaligned. Learners say what to do: do not force it, note the issue and escalate.\n4. Watch a loaded unit move from the marked area, if a payload is available. Discuss how weight shifts the center of gravity and affects stopping and stability, especially with lifting.\n5. State the rule: never adjust or steady a load manually while MoRo is moving. Give a loaded unit additional clearance. Clearance distance to be confirmed.\nExpected result: Learners identify the confirmed payload configurations (CERT MMT, Lifter, and conveyor), know what to confirm about an attachment, and know how a loaded unit changes safe behavior around it.\nSafety: No learner touches a load or an attachment while the unit is moving. Safe unit state for handling attachments to be confirmed.\nSet-up: A fixed-machine fixture or CNC (or a simulator). Fixture to be confirmed with DiFacto.\n1. Explain the handshake: a sequence of signals confirming readiness, completion and any error state, so neither system acts before the other is genuinely ready.\n2. Observe a MoRo handoff with the fixed machine from the marked area. Stay for the whole handoff.\n3. Confirm the state both systems show before assuming the exchange succeeded. Where each state is shown: to be confirmed.\n4. The facilitator creates a stalled exchange (it pauses and does not progress). How to induce it safely: to be confirmed.\n5. Learners recognize it and flag it. They do not try to manage the signal sequence.\n6. Discuss who they tell and what they report.\nExpected result: Learners stay through a handoff, confirm both systems' state before assuming success, and recognize and flag a stalled handshake.\nSafety: Learners stay clear of the handoff area while the unit and the machine are active. Where it is safe to stand: to be confirmed.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Criterion 4 handoff awareness (if a fixture is used), criterion 5 safe conduct (MUST-PASS)."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 10 items for this module, 5 per attempt. Level pass mark 80% (Assessment Framework)."
+      }
+    ],
+    "L2-M3": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L2-M3: Battery Management & Charging"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 1 hr.\nSuggested split: theory 0.5 hrs, practical 0.5 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L2-M2 (60%)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• A unit with a wireless charging dock."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Identify MoRo's battery chemistry\n• State MoRo's confirmed runtime and charging specifications\n• Explain the general requirement for successful wireless charging\n• Explain general principles for maintaining battery health over time\n• Explain what battery health monitoring involves at the operator level\n• Explain MoRo's general behavior when battery runs low\n• Explain why this chemistry was chosen\n• Explain the wireless charging approach"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: LFP (Lithium Iron Phosphate).\n• Sections: MoRo's Power System; Runtime and Charging; Charging Dock Placement and Alignment; Extending Battery Life; Monitoring Battery Health; Low Battery Procedures."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L2-LAB4: Charging dock and battery indicators\nSet-up: A unit with a wireless charging dock.\n1. Recap the battery facts from the lesson: all models use LFP batteries, 8 hours of runtime, wireless charging in under 1 hour.\n2. Watch MoRo align with the dock and charge with no plug.\n3. Find the charging and low-battery indicators. Indicator reference to be confirmed.\n4. Scenario: a unit behaves unusually and shows a low-battery indicator. Learners treat the low battery as context and report what they observe in the normal way. It is not an emergency.\n5. Habit: use charging windows during the shift rather than waiting until a unit is critically low.\n6. Learners do not open the unit or inspect the battery pack. Proposed rule: DiFacto to confirm.\nExpected result: Learners see wireless charging in action and know how to treat a low-battery indicator.\nSafety: Keep the area around the dock clear. Whether people or objects may be at or on the dock during charging: to be confirmed.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Criterion 5 safe conduct (MUST-PASS), criterion 6 reporting. A battery-specific criterion to be added once DiFacto confirms the docking steps."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 10 items for this module, 5 per attempt. Level pass mark 80% (Assessment Framework)."
+      }
+    ],
+    "L2-M4": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L2-M4: Fleet Management (Multi-Robot)"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 1 hr.\nSuggested split: theory 0.5 hrs, practical 0.5 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L2-M3 (60%)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• Two units if available (otherwise a recorded dashboard session), the fleet view in ANT. Fleet view layout to be confirmed."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• ANT Lite or Server, and the version, to be confirmed. Standardized as Fleet Manager.\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Explain why multiple MoRo units are deployed together\n• Explain the general principle of multi-robot collision avoidance\n• Explain the general principle of how work gets distributed across units\n• Explain the concept of reserved routes and shared paths\n• Explain what a deadlock is in a multi-robot context\n• Explain the general concept of a fleet-wide dashboard view\n• Identify the operational shift from single-unit to fleet thinking\n• Identify that this is handled automatically, not by the operator"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: ANT, shared path, reserved route, deadlock.\n• Sections: From One Unit to a Fleet; Collision Avoidance Across Units; Task Assignment Across a Fleet; Zone Management; Deadlock Situations; Monitoring Multiple Units."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L2-LAB5: Two-unit fleet view and deadlock recognition\nSet-up: Two units if available (otherwise a recorded dashboard session), the fleet view in ANT. Fleet view layout to be confirmed.\n1. Start two units on separate missions.\n2. In the fleet view, identify each unit's status and mission.\n3. Watch the units avoid each other. This is handled by Fleet Manager, not by the operator and not by each unit alone.\n4. On the map, point out a shared path (several units, coordinated automatically) and a reserved route (prioritized for specific traffic patterns).\n5. Show or describe a deadlock: two or more units each waiting on the other. Fleet Manager is designed to resolve it, typically by directing one unit to reroute. If it lasts longer than expected, flag it. How long \"longer than expected\" is: to be confirmed.\n6. Monitor patterns across units, not one unit continuously: what does normal look like for the group, and which unit deviates?\nExpected result: Learners read the fleet view, recognize shared paths and reserved routes, and recognize a deadlock.\nSafety: Learners never move a stalled unit by hand. Proposed rule: DiFacto to confirm what to do at a deadlock.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Criterion 2 monitoring, criterion 5 safe conduct (MUST-PASS)."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 10 items for this module, 5 per attempt. Level pass mark 80% (Assessment Framework)."
+      }
+    ],
+    "L2-M5": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L2-M5: Troubleshooting & Error Codes"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 2 hrs.\nSuggested split: theory 1 hrs, practical 1 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L2-M4 (60%)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• The unit, an approved fault list, the escalation card (Appendix B), the lab log."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• ANT Lite or Server, and the version, to be confirmed. Standardized as Fleet Manager.\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Explain the scope of operator-level troubleshooting\n• Explain a basic structured approach to noticing and describing a problem at operator level\n• Identify general symptoms of a sensor-related issue\n• Identify general symptoms of a connectivity-related issue\n• State the categories of mission failure introduced in L2-M1\n• Explain the general threshold for escalation versus self-resolution\n• Identify the boundary between operator response and technician diagnosis\n• State what information to gather before escalating"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: ANT.\n• Sections: Why Troubleshooting Matters at This Level; A Structured Approach to Diagnosis; Sensor-Related Issues; Communication Errors; Mission Failures Revisited; When to Escalate."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L2-LAB6: Fault recovery drills and escalation\nSet-up: The unit, an approved fault list, the escalation card (Appendix B), the lab log.\n1. The facilitator sets one fault from the approved list. Faults and how to induce them safely: decision D8 in the Assessment Framework.\n2. The learner recognizes the problem and says what they see.\n3. The learner notes three things: what MoRo was doing just before, what its status shows now, and whether anything has changed around it.\n4. The learner checks for an obvious cause, such as something physically blocking a sensor, but does not clean or adjust a sensor.\n5. The learner assesses whether it is safe to reassign or retry, and escalates when the cause is unclear, using the escalation card.\n6. Repeat for a mission failure: note whether it failed at the start, mid-route, or at the destination.\n7. Repeat for a dashboard that stops responding: note when it started, and escalate. It may be a connectivity issue.\n8. Rotate learners.\nExpected result: Learners recognize a problem, gather the right details, and escalate instead of attempting a repair.\nSafety: The facilitator is present at all times. An unexpected stop may be a real detection, so no learner overrides it.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Criterion 3 fault recovery (both faults), criterion 5 safe conduct (MUST-PASS), criterion 6 reporting."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 10 items for this module, 5 per attempt. Level pass mark 80% (Assessment Framework)."
+      }
+    ],
+    "L2-M6": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L2-M6: Advanced Missions & Optimization"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 2 hrs.\nSuggested split: theory 1 hrs, practical 1 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L2-M5 (60%)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• The unit, one point-to-point mission, one prepared mission with a loop or a condition."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• ANT Lite or Server, and the version, to be confirmed. Standardized as Fleet Manager.\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Explain how mission complexity can extend beyond simple point-to-point tasks\n• Explain the concept of missions with conditional logic\n• Explain basic performance metrics relevant to mission execution\n• Explain at a conceptual level how routing choices affect efficiency\n• Explain that MoRo records operational data automatically\n• Identify the full scope of what L1-L2 has covered\n• Identify this module's place as the capstone of L2\n• Explain how conditional logic and repeating patterns differ from simple point-to-point missions"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: ANT, conditional logic, cycle time, throughput.\n• Sections: Beyond Basic Missions; Complex Mission Patterns; Thinking About Performance; Route and Speed Considerations; Data Logging; Completing L1-L2."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L2-LAB7: Advanced missions and cycle time\nSet-up: The unit, one point-to-point mission, one prepared mission with a loop or a condition.\n1. Run a simple point-to-point mission and time it from start to finish. This is its cycle time.\n2. Run the prepared mission with a loop or a condition. The instructor explains what it repeats or which path it takes.\n3. Discuss: routes and speeds are chosen on purpose. A route that looks inefficient may reflect limits you cannot see.\n4. Repeat the first mission after a small change that slows it. Learners notice it is noticeably longer and mention it.\n5. Explain that operational data is logged automatically and needs no operator action.\nExpected result: Learners see how loops and conditions differ from a point-to-point mission, measure cycle time, and know when to mention a slower mission.\nSafety: Learners watch from the marked area. They do not create or edit conditional missions: that is a programmer task.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Criterion 2 monitoring, criterion 6 reporting."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 10 items for this module, 5 per attempt. Level pass mark 80% (Assessment Framework)."
+      }
+    ],
+    "L3A-M1": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L3A-M1: Technician Role & Maintenance Fundamentals"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 5 hrs.\nSuggested split: theory 3 hrs, practical 2 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L2-M6 (60%), L2 certification complete\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• Event cards, a sample maintenance record, the unit (not to be worked on)."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• The Academy web app; maintenance record forms CMMS use to be confirmed.\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Explain how the Technician role differs from the Operator role\n• Distinguish between preventive, predictive, and corrective maintenance\n• Identify the general categories of components a Technician maintains\n• Explain the role of maintenance records in technician work\n• Explain how safety procedures during maintenance differ from operational safety\n• Explain the progression through the remaining L3A modules\n• Identify the scope of responsibility this track covers\n• Explain why a mix of approaches is used rather than one alone"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: IMR (Intelligent Mobile Robot), preventive maintenance, predictive maintenance, corrective maintenance, LOTO (lockout/tagout).\n• Sections: From Operator to Technician; Categories of Maintenance Work; MoRo's Maintainable Components; Reading Maintenance Documentation; Safety During Maintenance Work; What This Track Builds Toward."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L3A-LAB1: Maintenance categories and safe isolation walkthrough\nSet-up: Event cards, a sample maintenance record, the unit (not to be worked on).\n1. Sort twelve maintenance events into preventive, predictive and corrective. Discuss why a mature program relies primarily on preventive and predictive work.\n2. Review a sample maintenance record: what was done, when, and why. Discuss how patterns across a unit's history reveal what one event cannot.\n3. Walk through the principle of lockout/tagout: confirming the unit is de-energized and physically secured before physical maintenance work. The MoRo procedure is not yet confirmed.\n4. Discuss operational safety (stay clear of an active unit) versus maintenance safety (confirm de-energized and locked out first).\nExpected result: Technicians sort work into preventive, predictive and corrective categories, understand why records matter, and understand the principle of lockout/tagout.\nSafety: No physical maintenance work on the unit in this lab until DiFacto confirms the MoRo lockout/tagout procedure, including battery work.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• L3A practical rubric (Assessment Framework 6.2): criterion 1 safe working (MUST-PASS), criterion 5 records."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 7 items for this module, 4 per attempt. Level pass mark 75% (Assessment Framework)."
+      }
+    ],
+    "L3A-M2": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L3A-M2: Preventive Maintenance Procedures"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 6 hrs.\nSuggested split: theory 3.5 hrs, practical 2.5 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L3A-M1 (60%)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• Training unit, the checklist for this point in the schedule, tools. Checklist items and intervals to be supplied by DiFacto."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• Diagnostic interface and ANT versions to be confirmed.\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Explain the economic logic of preventive maintenance\n• Explain the general principle behind maintenance scheduling intervals\n• Explain the general categories of mechanical inspection\n• Explain the general scope of sensor maintenance\n• Explain the general workflow of a preventive maintenance visit\n• Explain how a preventive check can surface a predictive or corrective need\n• Identify the relationship between scheduled maintenance and uptime\n• Identify that schedules are typically based on usage, not just calendar time"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: Maintenance interval, Operating hours, Calibration, Firmware, Maintenance checklist.\n• Sections: Why Preventive Maintenance Matters; Building a Maintenance Schedule; Mechanical Component Checks; Sensor and Software Checks; Performing and Recording a Maintenance Visit; When Preventive Maintenance Reveals a Problem."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L3A-LAB2: Preventive maintenance visit\nSet-up: Training unit, the checklist for this point in the schedule, tools. Checklist items and intervals to be supplied by DiFacto.\n1. Isolate the unit using the confirmed procedure. Procedure pending.\n2. Select the checklist for this point in the schedule. An early-life check differs from a check at much higher operating hours.\n3. Inspect mechanical components for wear: wheels, fasteners, drive components. Inspect each item properly; do not mark from memory. Wear tolerances to be confirmed.\n4. Clean the LiDAR and other sensors and verify calibration. Cleaning method and verification steps to be confirmed.\n5. Check the software version. Supported version and who authorizes updates to be confirmed.\n6. Record what was done, when, and any deviation.\n7. If a developing issue appears, shift to the predictive and diagnostic approach. Whether the unit stays in service: to be confirmed.\nExpected result: Technicians perform a genuine, documented preventive visit against a checklist.\nSafety: Physical steps only after isolation is confirmed. Time pressure never justifies skipping a safety step.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Criterion 3 inspection quality, criterion 5 records, criterion 1 safe working (MUST-PASS)."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 7 items for this module, 4 per attempt. Level pass mark 75% (Assessment Framework)."
+      }
+    ],
+    "L3A-M3": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L3A-M3: Predictive Maintenance & Inspection Checklists"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 5 hrs.\nSuggested split: theory 3 hrs, practical 2 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L3A-M2 (60%)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• Four sets of recorded inspection values for one component (provided by the instructor), an inspection checklist template."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• Inspection record forms; the diagnostic interface.\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Distinguish predictive maintenance from the preventive maintenance covered in Module 2\n• Explain general categories of early warning signs\n• Explain the purpose of a structured inspection checklist\n• State that reading a trend across inspections is a skill that comes with experience\n• Explain that the decision to act sits between acting on every fluctuation and acting too late\n• Explain how predictive observation connects to the diagnostic methodology in later modules\n• Explain why predictive maintenance requires closer observation, not just scheduling\n• Identify that predictive indicators are often subtle, not dramatic"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: Predictive maintenance, Degradation, Vibration, Trend, Inspection checklist.\n• Sections: Predictive Versus Preventive; Signs Worth Watching For; Using Inspection Checklists Effectively; Interpreting Trend Data; Deciding When to Act; Connecting to Diagnostic Work."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L3A-LAB3: Predictive inspection and reading a trend\nSet-up: Four sets of recorded inspection values for one component (provided by the instructor), an inspection checklist template.\n1. Give each learner four inspection records. Some show pass/fail only, some show actual values.\n2. Ask which records show a trend. Learners see that a pass/fail record cannot.\n3. Identify gradual signs: a component slightly noisier, a charging cycle slightly longer, a sensor reading within range but moving one way.\n4. Decide: act now, keep watching, or ignore. Discuss the two errors: acting on every minor fluctuation, and acting too late.\n5. Complete the inspection checklist the same way every time, recording actual values.\nExpected result: Technicians record actual values, read a trend across inspections, and decide whether to act or keep watching.\nSafety: Data exercise. If real inspection is added later, noticing noise or vibration near a running unit needs safe conditions. To be defined by DiFacto.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Criterion 3 inspection quality, criterion 4 judgment, criterion 5 records."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 7 items for this module, 3 per attempt. Level pass mark 75% (Assessment Framework)."
+      }
+    ],
+    "L3A-M4": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L3A-M4: Battery Health Diagnostics & Replacement"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 6 hrs.\nSuggested split: theory 3.5 hrs, practical 2.5 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L3A-M3 (60%)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• The diagnostic interface, a unit with logged battery data, scenario cards."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• Diagnostic interface, battery data screens to be confirmed.\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• State the battery fundamentals covered at L2\n• Explain the general concept of battery capacity degradation\n• Explain general categories of battery-related diagnostic signals\n• Explain how the technician-level diagnostic interface applies specifically to battery health\n• Explain the general criteria for recommending battery replacement\n• Explain general safety considerations specific to battery handling\n• Explain the deeper diagnostic responsibility at Technician level\n• Identify this as a normal, expected process rather than a fault"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: LFP (Lithium Iron Phosphate), capacity degradation, Diagnostic interface, Charge cycle, Cell-level data, Lockout/tagout (LOTO).\n• Sections: From Awareness to Diagnosis; How Battery Health Degrades Over Time; Diagnostic Indicators of Battery Issues; Using the Diagnostic Interface for Battery Data; Deciding on Replacement; Safe Battery Handling."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L3A-LAB4: Battery health review\nSet-up: The diagnostic interface, a unit with logged battery data, scenario cards.\n1. Open the diagnostic interface and find the battery data: charge cycle history, temperature behavior during charging, and cell-level data where available. Screens and data points to be confirmed.\n2. Decide whether the decline is gradual and expected, or a sudden change in charging or runtime behavior.\n3. Compare remaining capacity with the unit's actual runtime need, not only the original specification.\n4. Decide: replace now, or monitor. Replacement thresholds to be confirmed.\n5. Scenario cards (no real battery handling): physical damage, unusual heat, or swelling. Learners say: stop handling the battery and escalate immediately.\nExpected result: Technicians assess battery health from diagnostic data and know when to stop and escalate.\nSafety: No battery handling in this lab. LFP batteries are generally safer than many lithium chemistries but still need care. Lockout/tagout for battery work and the escalation contact: to be confirmed.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Criterion 1 safe working (MUST-PASS, battery handling), criterion 4 judgment."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 7 items for this module, 4 per attempt. Level pass mark 75% (Assessment Framework)."
+      }
+    ],
+    "L3A-M5": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L3A-M5: Diagnostic Procedures"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 6 hrs.\nSuggested split: theory 3.5 hrs, practical 2.5 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L3A-M4 (60%)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• Scenario cards, the diagnostic interface, the fault code tree. Fault code reference to be confirmed."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• Diagnostic interface and the fault code tree reference to be supplied.\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Explain the shift in diagnostic responsibility from L2 to L3A\n• Explain the general purpose of the diagnostic interface, distinct from the operator-level ANT dashboard\n• Explain the general structure of a fault code hierarchy\n• Explain the difference between a symptom and a root cause\n• Explain why diagnostic documentation matters beyond the immediate fix\n• State the criteria for escalating beyond technician-level repair\n• Identify this module's role in the Technician track\n• State what kind of information the diagnostic view exposes"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: ANT, diagnostic interface, fault code tree, root cause.\n• Sections: From Operator Awareness to Technician Diagnosis; The Diagnostic Tool Interface; Reading a Fault Code Tree; Root Cause Methodology; Documenting a Diagnosis; The Escalation Decision."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L3A-LAB5: Structured diagnosis\nSet-up: Scenario cards, the diagnostic interface, the fault code tree. Fault code reference to be confirmed.\n1. Give a symptom card: \"MoRo stops repeatedly in one area.\"\n2. Confirm the symptom can be reproduced. Conditions for reproducing on a live unit: to be confirmed.\n3. Identify which subsystem is involved.\n4. Narrow down within it using the fault code tree and the diagnostic interface together.\n5. State the root cause and the symptom separately. Explain why fixing only the symptom means the issue returns.\n6. Write the diagnostic record.\n7. Apply the three escalation criteria: a hardware issue beyond field-serviceable scope; no confident root cause after structured diagnosis; a pattern suggesting a design or manufacturing issue.\nExpected result: Technicians separate a symptom from a root cause and follow a structured approach to an escalation decision.\nSafety: No unit state is changed without isolation where the lesson requires it. When diagnosis is done live and when LOTO applies: to be confirmed.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Criterion 2 structured diagnosis, criterion 4 judgment, criterion 5 records."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 7 items for this module, 4 per attempt. Level pass mark 75% (Assessment Framework)."
+      }
+    ],
+    "L3A-M6": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L3A-M6: Troubleshooting Decision Trees"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 6 hrs.\nSuggested split: theory 3.5 hrs, practical 2.5 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L3A-M5 (60%)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• A navigation troubleshooting tree. The actual trees are being developed with DiFacto engineering."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• The troubleshooting decision trees (document).\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Explain how this module builds on the root cause methodology from Module 5\n• Explain the general format of a troubleshooting decision tree\n• Explain the general branch logic for navigation-related symptoms\n• Explain the general branch logic for mechanical and power-related symptoms\n• Explain what to do when following a decision tree doesn't lead to a clear cause\n• Explain how field experience feeds back into improving decision trees over time\n• Identify the purpose of a decision tree as a diagnostic aid\n• Identify how branching works within the structure"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: decision tree, Branch point, Symptom, Intermittent, Root cause.\n• Sections: From Methodology to Structured Tools; How a Decision Tree Is Structured; Navigation-Related Decision Trees; Mechanical and Power Decision Trees; When a Decision Tree Doesn't Resolve the Issue; Contributing to Decision Tree Improvement."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L3A-LAB6: Decision tree walk-through\nSet-up: A navigation troubleshooting tree. The actual trees are being developed with DiFacto engineering.\n1. Start from a broad symptom category.\n2. Answer each branch from what you observe: Is the issue isolated to one map area or everywhere? Has anything physically changed in that area? Does it appear with specific lighting or surface conditions?\n3. Resist skipping ahead to a cause that seems likely.\n4. If the tree ends without a confident root cause, escalate using the criteria from L3A-M5.\n5. Write down one improvement to the tree from your experience. Discuss how field experience feeds back into updating trees.\nExpected result: Technicians follow a decision tree honestly and escalate when it does not produce a confident cause.\nSafety: A tree does not replace judgment. Which steps are mandatory and what unit state each step needs: to be confirmed.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Criterion 2 structured diagnosis, criterion 4 judgment."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 7 items for this module, 3 per attempt. Level pass mark 75% (Assessment Framework)."
+      }
+    ],
+    "L3A-M7": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L3A-M7: Maintenance Simulation & Field Drill"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 6 hrs.\nSuggested split: theory 3.5 hrs, practical 2.5 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L3A-M6 (60%)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• A training unit or a simulated unit, drill scenarios. Scenarios and facility requirements are being finalized with DiFacto operations."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• Diagnostic interface; training unit or simulator.\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Explain the purpose of a timed field drill as a capstone assessment\n• Explain the general format of the field drill\n• Explain how time pressure affects diagnostic work\n• Explain the shift from guided learning to independent performance\n• Explain that safety protocols don't relax under time pressure\n• Explain how this module completes the L3A certification requirement\n• Identify the difference between knowing procedures and performing them under pressure\n• State what's being assessed beyond the final fix"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: IMR (Intelligent Mobile Robot), Field-serviceable, Escalation, E-stop (emergency stop), Lockout/tagout (LOTO).\n• Sections: Why This Module Exists; Drill Structure; Working Under Time Pressure; Working Independently; Safety Under Pressure; Completing L3A Certification."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L3A-LAB7: Maintenance simulation and field drill\nSet-up: A training unit or a simulated unit, drill scenarios. Scenarios and facility requirements are being finalized with DiFacto operations.\n1. Receive the scenario with no step-by-step guidance.\n2. Confirm the category of fault first, then narrow down systematically. Do not guess under time pressure.\n3. Complete lockout/tagout before any physical work.\n4. Use proper E-stop procedure during testing and careful handling around powered systems. Definitions pending.\n5. Decide whether the issue is within field-serviceable scope. If not, escalate using the L3A-M5 criteria.\n6. Document the diagnosis and the work.\n7. Debrief against the L3A practical rubric in the Assessment Framework.\nExpected result: Technicians perform a timed, independent diagnostic and maintenance drill with the structured method and all safety steps.\nSafety: Safety is assessed as part of the drill. A technically correct fix reached by bypassing a safety procedure does not pass. An assessor is present and can stop the drill.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• All six criteria. Criterion 1 safe working is MUST-PASS and criterion 6 (method under time pressure) is scored."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 8 items for this module, 3 per attempt. Level pass mark 75% (Assessment Framework)."
+      }
+    ],
+    "L3B-M1": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L3B-M1: Mission Programming Fundamentals"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 6 hrs.\nSuggested split: theory 3.5 hrs, practical 2.5 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L2-M6 (60%), L2 certification complete\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• ANT with mission programming, a mapped training area, the unit."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• ANT mission programming version to be confirmed.\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Explain how the Programmer role differs from the Operator role\n• Explain the building blocks of a programmed mission\n• Describe what a waypoint must satisfy: reachability and clearance\n• Explain how waypoints are combined into a sequenced mission\n• State that a newly programmed mission is tested and refined iteratively before routine use\n• Explain what documentation a programmed mission requires\n• Identify the scope of this track relative to L2's mission coverage\n• Identify how waypoints and conditions combine into a complete mission"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: ANT, waypoint, Reachability, Conditional branching.\n• Sections: From Operating Missions to Building Them; Mission Programming Concepts; Setting Waypoints; Sequencing a Mission; Testing a Programmed Mission; Documenting a Programmed Mission."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L3B-LAB1: Programming a mission\nSet-up: ANT with mission programming, a mapped training area, the unit.\n1. Choose three waypoints. For each, check reachability (can MoRo navigate there and stop precisely?) and clearance (is there enough space for the operation intended at that point?).\n2. Create the waypoints. Exact ANT steps to be confirmed against the live system.\n3. Connect them in a fixed order to make a linear mission.\n4. Test the mission. Identify problems, adjust waypoints or sequencing, and retest until it is reliable.\n5. Only then add one conditional branch. Test again.\n6. Write the intent of the mission so a later editor does not break it.\nExpected result: Programmers define waypoints that MoRo can reach, build a reliable linear mission, and add complexity only afterward.\nSafety: Test in a supervised, marked area. Test conditions to be confirmed by DiFacto.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• L3B practical rubric (Assessment Framework 6.3): criterion 2 mission programming, criterion 6 safe conduct (MUST-PASS)."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 8 items for this module, 4 per attempt. Level pass mark 75% (Assessment Framework)."
+      }
+    ],
+    "L3B-M2": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L3B-M2: Map Building & SLAM Configuration"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 7 hrs.\nSuggested split: theory 4 hrs, practical 3 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L3B-M1 (60%)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• ANT Server, a training area with equipment and racks that can be moved."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• ANT Server, mapping version to be confirmed.\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• State SLAM fundamentals from L1-M2\n• Explain what preparation improves map quality\n• State that mapping guides MoRo through the space methodically, covering every area, at a deliberate pace\n• Explain what reviewing a completed map involves\n• State when an existing map needs updating\n• Explain the general concept of managing multiple distinct map areas\n• Explain the Programmer's active role in the mapping process\n• Identify environmental factors that affect mapping"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: SLAM (Simultaneous Localization and Mapping), ANT Server, LiDAR, Map artifact.\n• Sections: From Understanding SLAM to Configuring It; Preparing for a Mapping Pass; Performing the Mapping Pass; Reviewing and Validating a Map; Updating an Existing Map; Multi-Floor and Multi-Zone Considerations."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L3B-LAB2: Mapping pass and map review\nSet-up: ANT Server, a training area with equipment and racks that can be moved.\n1. Prepare the space in a representative state: typical equipment positions, no unusual temporary obstructions.\n2. Guide MoRo through the space methodically, covering every area it will need to navigate, at a deliberate pace so LiDAR builds an accurate picture. Guided-mapping procedure in ANT Server to be confirmed. Who or what controls MoRo during mapping, and whether normal safety behavior is active: to be confirmed.\n3. Review the map for gaps, artifacts, and areas inconsistent with the real space.\n4. Move a rack. Decide whether a targeted update will do or a full remap is needed. Criteria to be confirmed.\n5. Record the map version.\nExpected result: Programmers build a map in a representative state, review it, and update it when the layout changes.\nSafety: Do not map with people in the space unless DiFacto confirms it is allowed. Decision pending.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Criterion 1 site assessment and mapping, criterion 5 records and handoff, criterion 6 safe conduct (MUST-PASS)."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 8 items for this module, 4 per attempt. Level pass mark 75% (Assessment Framework)."
+      }
+    ],
+    "L3B-M3": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L3B-M3: Zone & Traffic Management"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 7 hrs.\nSuggested split: theory 4 hrs, practical 3 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L3B-M2 (60%)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• Two or more units (or a simulation), ANT, the mapped area."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• ANT zone configuration version to be confirmed.\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• State the zone concepts introduced in L2-M4\n• Explain how to assess a facility for zone configuration needs\n• Explain the general configuration approach for a shared path\n• Explain the general configuration approach for a reserved route\n• Explain how to validate zone configuration before full operational reliance\n• Explain that zone configuration often needs adjustment as fleet size or layout changes\n• Explain the Programmer's role in defining zone behavior\n• Identify factors that suggest a dedicated zone is needed"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: ANT, Shared path, Reserved route, Deadlock.\n• Sections: From Understanding Zones to Configuring Them; Identifying Zone Requirements; Configuring Shared Paths; Configuring Reserved Routes; Testing Zone Configuration; Adjusting Zones Over Time."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L3B-LAB3: Zone configuration and multi-unit testing\nSet-up: Two or more units (or a simulation), ANT, the mapped area.\n1. List the facility's actual traffic patterns: where is fleet density high, where are passages narrow for simultaneous traffic, which routes are time-sensitive?\n2. Decide for each path: shared path (multiple units, automatic coordination) or reserved route (time-sensitive, or a bottleneck needing one unit at a time).\n3. Configure the choice. ANT configuration steps to be confirmed.\n4. Test with realistic traffic volume, not one or two units. Watch for congestion or deadlock.\n5. Revisit the configuration when the fleet or layout changes.\nExpected result: Programmers decide where to use shared paths and reserved routes, and test with realistic traffic.\nSafety: Whether zones have any safety role, and what \"restricted\" means, to be confirmed. Do not rely on a zone to keep MoRo out of an area until DiFacto confirms.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• No dedicated criterion. Falls under criterion 4 commissioning sequence and criterion 6 safe conduct (MUST-PASS). A zone-configuration criterion to be added."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 8 items for this module, 4 per attempt. Level pass mark 75% (Assessment Framework)."
+      }
+    ],
+    "L3B-M4": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L3B-M4: FANUC I/O Handshake Integration"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 7 hrs.\nSuggested split: theory 4 hrs, practical 3 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L3B-M3 (60%)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• A unit and a FANUC controller or simulator. Joint DiFacto and FANUC documentation required."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• ANT; FANUC controller or simulator (or approved simulator).\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• State the handshake concept introduced in L2-M2\n• Explain the general structure of the FANUC I/O handshake\n• Explain the general concept of digital I/O configuration for this integration\n• Explain the testing approach for a newly configured handshake\n• Apply troubleshooting methodology (familiar from the Technician track) to handshake issues\n• Explain how FANUC integration fits into the broader commissioning workflow\n• Explain the Programmer's role in configuring FANUC integration\n• Identify the purpose of each signal in the sequence"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: FANUC, Handshake, request/ready/complete sequence, Digital I/O point, I/O mapping.\n• Sections: From Understanding Handshakes to Configuring Them; The Request/Ready/Complete Sequence; Configuring Digital I/O Points; Testing the Handshake Sequence; Troubleshooting a Stalled Handshake; This Module's Place in the Commissioning Process."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L3B-LAB4: FANUC I/O handshake configuration and test\nSet-up: A unit and a FANUC controller or simulator. Joint DiFacto and FANUC documentation required.\n1. Recap the three signals: request (MoRo has arrived and is ready), ready (the FANUC controller can proceed), complete (the exchange closes once the interaction finishes).\n2. Map each signal to the correct digital input or output point. I/O mapping procedures are being finalized with DiFacto engineering.\n3. Run one full cycle. A single success proves nothing.\n4. Run many complete cycles. An intermittent failure on repetition points to a timing or configuration issue.\n5. Create a stall. Identify which side failed to signal: request not sent, ready not returned, or complete not registering.\n6. Record the configuration and results.\nExpected result: Programmers configure the request/ready/complete handshake, test it through many cycles, and find which stage failed when it stalls.\nSafety: Whether the handshake is a safety function or process coordination only, the state of MoRo and the FANUC robot during a stall, and who may work on wiring: to be confirmed. No wiring work unless authorized.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Criterion 3 integration validation, criterion 6 safe conduct (MUST-PASS)."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 9 items for this module, 4 per attempt. Level pass mark 75% (Assessment Framework)."
+      }
+    ],
+    "L3B-M5": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L3B-M5: API & Custom Integration"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 7 hrs.\nSuggested split: theory 4 hrs, practical 3 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L3B-M4 (60%)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• A test API setup. Endpoint documentation, authentication and rate limits are being finalized with DiFacto engineering."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• API test set-up endpoint documentation pending.\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Explain why REST API access exists beyond the standard ANT interface\n• Explain the general categories of functionality available via the API\n• Explain the general principle of API authentication\n• Explain typical use cases for custom API integration\n• Explain the principle of testing API-triggered actions before production use\n• Explain that an integration isn't a one-time build\n• Identify which kinds of facilities and systems typically need custom integration\n• Identify the distinction between read access and control access"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: REST API, WMS (Warehouse Management System), Read access, Control access, Endpoint, Authentication.\n• Sections: Why Custom Integration Matters; What the API Exposes; Authentication and Access Control; Common Integration Patterns; Testing an Integration Safely; Maintaining an Integration Over Time."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L3B-LAB5: API read and control exercise\nSet-up: A test API setup. Endpoint documentation, authentication and rate limits are being finalized with DiFacto engineering.\n1. Decide the access each integration needs. A dashboard that only pulls fleet status, mission history and unit health needs read access only, scoped as narrowly as required.\n2. Build or use a read-only exercise that pulls data out.\n3. Discuss control access: a request can move physical equipment, so authentication and access control are central.\n4. Run any control-access exercise only in a supervised, low-stakes setting, with added caution.\n5. Monitor the integration: failed requests, unexpected behavior, and changes on either side.\nExpected result: Programmers separate read access from control access and scope access narrowly.\nSafety: No control request is sent to a unit in live use. How an API-triggered action is stopped, and whether API commands obey the same limits as ANT missions: to be confirmed.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Criterion 6 safe conduct (MUST-PASS). A criterion for scoping read and control access to be added."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 9 items for this module, 5 per attempt. Level pass mark 75% (Assessment Framework)."
+      }
+    ],
+    "L3B-M6": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L3B-M6: Commissioning a New Site"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 6 hrs.\nSuggested split: theory 3.5 hrs, practical 2.5 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L3B-M5 (60%)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• The mapped training area, a unit, a fixed machine or simulator, the commissioning checklist. The checklist is pending."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• ANT Server; FANUC controller or simulator; the commissioning checklist pending.\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Explain how this module synthesizes the full L3B skill set\n• Explain what needs evaluating before beginning a commissioning process\n• Apply the map-building process (from L3B-M2) to a full new-site context\n• Explain how to translate facility workflow into an initial set of missions\n• Apply machine integration principles (from L3B-M4) in a commissioning context\n• Explain the transition from commissioning to live operation\n• Identify commissioning as the real-world task L3B-certified programmers perform most often\n• Identify site-specific factors that affect commissioning approach"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: FANUC, ANT, SLAM (Simultaneous Localization and Mapping), Baseline map, Go-live.\n• Sections: The Capstone of the Programmer Track; Pre-Commissioning Assessment; Building the Initial Map; Programming the Initial Mission Set; Integrating With Existing Machines; Go-Live and Handoff."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L3B-LAB6: Commissioning rehearsal\nSet-up: The mapped training area, a unit, a fixed machine or simulator, the commissioning checklist. The checklist is pending.\n1. Assess the site: layout, clearances, network, existing machine positions, and any site-specific safety considerations. What these considerations are and who owns them: to be confirmed.\n2. Build the map, mapping in a lower-activity period where possible. Resolve with the \"representative state\" guidance.\n3. Program the core, highest-value missions first. Start narrow.\n4. Validate each integration point individually and repeatedly under realistic variation.\n5. Go live with the narrow validated mission set. Watch the first weeks closely.\n6. Hand off: operators understand the live mission set and configuration.\n7. Document the map version, mission logic and integration points.\nExpected result: Programmers run the commissioning sequence end to end and finish with documentation and a handoff.\nSafety: What must be verified, and who signs off, before MoRo runs among people: to be confirmed.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Criteria 4 commissioning sequence, 5 records and handoff, 6 safe conduct (MUST-PASS)."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 8 items for this module, 4 per attempt. Level pass mark 75% (Assessment Framework)."
+      }
+    ],
+    "L4A-M1": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L4A-M1: System Architecture Fundamentals"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 7 hrs.\nSuggested split: theory 4 hrs, practical 3 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L3A certification complete (Systems Engineer track requires Technician foundation)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• Large paper or whiteboard, a cell brief."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• A diagramming tool.\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Explain how the Systems Engineer track differs from the Technician track\n• Explain the concept of system architecture in this context\n• Explain the general layering of industrial automation systems\n• Explain general principles that support reliable system integration\n• Explain what architecture documentation typically includes\n• Explain the progression through the remaining L4A modules\n• Identify the scope shift from maintaining units to designing integrated cells\n• Identify the components a MoRo-integrated architecture typically includes"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: PLC (Programmable Logic Controller), SCADA (Supervisory Control and Data Acquisition), MES (Manufacturing Execution System), system architecture, ERP (Enterprise Resource Planning).\n• Sections: From Technician to Systems Engineer; What Is a System Architecture?; Layers of Integration; Design Principles for Reliable Integration; Documenting an Architecture; What This Track Builds Toward."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L4A-LAB1: Architecture mapping workshop\nSet-up: Large paper or whiteboard, a cell brief.\n1. Draw the three layers: floor, supervisory, enterprise. Place the PLC, SCADA and MES.\n2. Place MoRo at the floor level and show how its data and status surface upward.\n3. For each connection, ask: if this component fails, what happens? Aim for predictable degradation, not catastrophic failure.\n4. Find tight coupling and redesign it so components depend on each other as little as possible.\n5. Write the rationale so the engineer who maintains this later can follow it.\nExpected result: Systems engineers draw how MoRo fits a cell and design for loose coupling and clear failure modes.\nSafety: Safety-related connections are an exception to loose coupling. Safety functions follow L4A-M4. DiFacto to confirm how this is taught.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• L4A practical rubric (Assessment Framework 6.4): criterion 1 architecture, criterion 2 coupling and failure modes."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 10 items for this module, 5 per attempt. Level pass mark 80% (Assessment Framework)."
+      }
+    ],
+    "L4A-M2": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L4A-M2: MES/WMS API Integration"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 7 hrs.\nSuggested split: theory 4 hrs, practical 3 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L4A-M1 (60%)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• A MES or WMS test interface and a unit or simulator. Test interface to be supplied by DiFacto. Never use live production data."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• MES/WMS test interface to be supplied.\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Explain why MES/WMS integration matters at the Systems Engineer level\n• Explain the general pattern of event-triggered mission assignment\n• Explain the reverse direction of integration - MoRo reporting into MES/WMS\n• Explain the concept of data mapping between MoRo and MES/WMS\n• Explain why integration failure handling needs explicit design\n• State that MES/WMS integration testing covers both directions: triggering and reporting\n• Identify this as a specific, common integration case (general custom API work is taught to Programmers in L3B-M5)\n• Identify common production events that might trigger a MoRo mission"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: MES (Manufacturing Execution System), WMS (Warehouse Management System), system of record, data mapping.\n• Sections: Connecting MoRo to Production Systems; Triggering Missions from Production Events; Reporting Status Back; Data Mapping Between Systems; Handling Integration Failures Gracefully; Testing MES/WMS Integration."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L4A-LAB2: MES/WMS closed-loop test\nSet-up: A MES or WMS test interface and a unit or simulator. Test interface to be supplied by DiFacto. Never use live production data.\n1. Define the event: a completed production run, or a new order.\n2. Define the mission it triggers and the status that returns: mission ID, status, location.\n3. Map the data: how MoRo's fields correspond to the MES or WMS fields.\n4. Test the trigger direction. Then separately test the reporting direction.\n5. Test a failed report: plan for queuing and retry, alerting, or a safe default, so a failed report does not silently lose data or block MoRo's physical work.\nExpected result: Systems engineers connect an event to a mission, report status back, map the data, and plan for failure.\nSafety: What prevents an MES-triggered mission from starting when the cell is stopped, under maintenance or occupied, and what happens on a duplicate event: to be confirmed.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Criterion 3 MES/WMS integration, criterion 4 failure handling."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 10 items for this module, 5 per attempt. Level pass mark 80% (Assessment Framework)."
+      }
+    ],
+    "L4A-M3": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L4A-M3: OPC-UA & SCADA Connectivity"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 7 hrs.\nSuggested split: theory 4 hrs, practical 3 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L4A-M2 (60%)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• An OPC-UA client (SCADA or a test client) and the MoRo OPC-UA setup. Configuration steps are being confirmed against DiFacto documentation."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• OPC-UA client and server set-up to be supplied.\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Explain what OPC-UA is and why it's widely used in industrial settings\n• Explain the general concept of data exposure via OPC-UA\n• Explain the general setup process for OPC-UA connectivity\n• Explain what SCADA-level visibility into MoRo operations provides\n• Explain common categories of OPC-UA connection issues\n• Explain the decision criteria between OPC-UA and REST API integration approaches\n• Identify how this connects to the SCADA layer introduced in L4A-M1\n• Identify the kind of MoRo data typically made available this way"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: OPC-UA (Open Platform Communications Unified Architecture), SCADA (Supervisory Control and Data Acquisition), REST API, security certificate, firewall.\n• Sections: Why OPC-UA Matters for Industrial Integration; How OPC-UA Exposes Data; Configuring an OPC-UA Server Connection; SCADA Visibility and Monitoring; Troubleshooting OPC-UA Connectivity; When OPC-UA Versus Custom API Makes Sense."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L4A-LAB3: OPC-UA connection and troubleshooting\nSet-up: An OPC-UA client (SCADA or a test client) and the MoRo OPC-UA setup. Configuration steps are being confirmed against DiFacto documentation.\n1. Decide whether OPC-UA or a custom REST API fits: by what the receiving system expects.\n2. Configure the connection with security certificates and access permissions. Security configuration is never optional.\n3. Read MoRo's status in the SCADA view alongside other equipment.\n4. Troubleshoot three categories: certificate, network or firewall, permission. Ask: is it a connection-level or a permission-level failure?\n5. Document the configuration.\nExpected result: Systems engineers set up an OPC-UA connection with security configured, and classify connection failures.\nSafety: Whether the client can read only or also command MoRo, and what SCADA shows when data is stale: to be confirmed.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Criterion 3 integration, criterion 2 coupling and failure modes."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 10 items for this module, 5 per attempt. Level pass mark 80% (Assessment Framework)."
+      }
+    ],
+    "L4A-M4": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L4A-M4: Safety PLC Design (EN ISO 13849)"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 8 hrs.\nSuggested split: theory 5 hrs, practical 3 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L4A-M3 (60%)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• A cell brief with a safety PLC and a fixed machine. Desk exercise."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• None (desk exercise).\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Explain how safety design at L4A differs from operational safety covered at L1\n• Explain the concept of a safety-related control function\n• Explain the general concept of performance level under EN ISO 13849\n• Explain the general approach to connecting MoRo's safety behavior with a cell's safety PLC\n• Explain what safety design documentation typically requires\n• Explain the boundary of Systems Engineer competency in safety design\n• Identify EN ISO 13849 as the governing standard for this work\n• Identify examples relevant to a MoRo-integrated cell"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: EN ISO 13849, safety-related control function, interlock, performance level, risk assessment, safety PLC.\n• Sections: Safety at the Systems Design Level; Safety-Related Control Functions; Performance Levels and Risk Assessment; Integrating MoRo's Safety Systems with Cell-Level Safety PLCs; Documentation and Compliance; When to Involve Safety Specialists."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L4A-LAB4: Safety design documentation exercise\nSet-up: A cell brief with a safety PLC and a fixed machine. Desk exercise.\n1. Identify the hazards in the cell brief and the safety-related control functions.\n2. Record the risk assessment performed and the performance level required. Use only levels and requirements DiFacto provides for MoRo cells.\n3. Show how the design meets the level. Confirm the combined system, not just each component: for example, a cell-wide E-stop also halts MoRo. How MoRo interfaces with a cell safety PLC: to be confirmed.\n4. Write the documentation: the risk assessment, the performance level targeted, how the design meets it.\n5. Decide whether the cell is novel or high-risk and a functional safety specialist should be involved.\nExpected result: Systems engineers document a safety design and know when a specialist is needed.\nSafety: This is a desk exercise. L4A literacy does not make a learner the person who signs off a safety function. Who may design and sign off safety functions: to be confirmed.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Criterion 6 safety design documentation (MUST-PASS)."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 10 items for this module, 5 per attempt. Level pass mark 80% (Assessment Framework)."
+      }
+    ],
+    "L4A-M5": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L4A-M5: Multi-Robot Cell Design"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 7 hrs.\nSuggested split: theory 4 hrs, practical 3 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L4A-M4 (60%)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• A cell brief, a floor plan, a simulation or a multi-unit lab."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• Cell design or simulation tool (or approved simulator).\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• State multi-robot fleet concepts from L2-M4\n• Explain general factors influencing how many units a cell requires\n• Explain spatial design considerations specific to multiple coordinated units\n• Explain the added complexity when multiple units interact with the same fixed equipment\n• Explain the principle of graceful degradation in multi-robot cell design\n• State to validate a cell design in steps, starting with fewer units, before full deployment\n• Explain the Systems Engineer's role in designing, rather than just operating, multi-robot cells\n• Identify the trade-offs involved in fleet sizing decisions"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: throughput, redundancy, CNC (Computer Numerical Control), handshake, single point of failure, graceful degradation.\n• Sections: From Operating a Fleet to Designing a Cell; Determining Fleet Size; Spatial Design for Multi-Unit Operation; Coordinating Multiple Units with Fixed Equipment; Designing for Graceful Degradation; Validating a Multi-Robot Cell Design."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L4A-LAB5: Multi-unit cell design and phased validation\nSet-up: A cell brief, a floor plan, a simulation or a multi-unit lab.\n1. Size the fleet from three factors: throughput, physical space, and redundancy. Model actual demand, do not guess. Avoid oversizing (wasted capital) and undersizing (bottleneck).\n2. Design the layout: where shared paths and reserved routes make sense, and clearance for multiple units.\n3. Design queuing at a shared CNC station, using the request-ready-complete handshake.\n4. Design for graceful degradation: avoid a single point of failure so one unit going offline does not collapse throughput.\n5. Plan validation: start with fewer units, confirm coordination works, then scale up in steps.\nExpected result: Systems engineers size a fleet, design the cell layout, and validate in steps.\nSafety: Clearance for people and pedestrian routes, and safety re-validation when units are added: to be confirmed.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Criterion 5 cell and fleet design."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 10 items for this module, 5 per attempt. Level pass mark 80% (Assessment Framework)."
+      }
+    ],
+    "L4A-M6": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L4A-M6: System Architecture & Scalability"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 8 hrs.\nSuggested split: theory 5 hrs, practical 3 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L4A-M5 (60%)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• A multi-plant case brief, a worked ROI template."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• ROI template.\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Explain the shift in thinking from single-cell to multi-plant deployment\n• Explain general architectural considerations that change at multi-plant scale\n• Explain how network and infrastructure considerations change across multiple sites\n• Explain the trade-off between standardized rollout and site-specific customization\n• Explain the basic components of an ROI case for multi-plant deployment\n• Explain how this module completes the L4A curriculum\n• State that this module covers the enterprise-scale thinking that completes the track\n• Identify the difference between a pattern that works for one cell and one that scales"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: centralized infrastructure, distributed infrastructure, standardization, ROI modeling, payback timeline.\n• Sections: From Single Cell to Enterprise Scale; Architecture Patterns for Scale; Network and Infrastructure at Scale; Standardization Versus Customization; ROI Modeling for Scale Decisions; Completing the Systems Engineer Track."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L4A-LAB6: Multi-site rollout case and ROI\nSet-up: A multi-plant case brief, a worked ROI template.\n1. Compare two ways to roll out: identical configuration (easier to maintain and train for, may not fit every site) and full customization (fits each site, sites diverge, long-term maintenance burden).\n2. Find where standardization serves the business and where a site adaptation is worth the added complexity.\n3. Compare centralized (one system monitoring all sites) and distributed (each site largely independent, central reporting only) infrastructure. Specific recommendations depend on DiFacto's infrastructure and client context.\n4. Build the components of an ROI case: deployment cost against expected returns (throughput, reduced labor dependency).\n5. Check the projections against sample deployment data.\nExpected result: Systems engineers weigh standardization against customization and check an ROI case against data.\nSafety: Whether each site needs its own risk assessment under a standardized rollout, and what a site does if the link to the central system is lost: to be confirmed.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Criterion 1 architecture, criterion 5 cell and fleet design."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 10 items for this module, 5 per attempt. Level pass mark 80% (Assessment Framework)."
+      }
+    ],
+    "L4B-M1": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L4B-M1: CNC Machine Tending Integration"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 10 hrs.\nSuggested split: theory 6 hrs, practical 4 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L3B certification complete (Advanced Programming requires the Programmer foundation)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• A unit, a CNC (or simulator) with a handshake interface, parts and a payload approach. Whether MoRo loads the CNC or delivers to a handoff point: to be confirmed."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• CNC or simulator; ANT.\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Explain why CNC machine tending is emphasized in the Advanced Programming track\n• Explain the general cycle of a CNC machine tending operation\n• Explain payload configuration choices specific to machine tending\n• Explain how cycle timing affects overall production throughput\n• Explain common exception scenarios in machine tending\n• State that a continuous-cycle setup needs an extended continuous test period\n• Identify the real-world prevalence of this use case\n• Identify where the handshake sits within this cycle"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: CNC (Computer Numerical Control), machine tending, handshake, cycle time, exception handling.\n• Sections: Why CNC Integration Is Central to This Track; The Machine Tending Cycle; Payload Considerations for Machine Tending; Timing and Cycle Optimization; Handling Exceptions in a Continuous Cycle; Validating a Machine Tending Integration."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L4B-LAB1: CNC machine tending cycle\nSet-up: A unit, a CNC (or simulator) with a handshake interface, parts and a payload approach. Whether MoRo loads the CNC or delivers to a handoff point: to be confirmed.\n1. Choose the payload approach for the parts: depends heavily on their geometry, weight and loading orientation (for example gripper-style handling or tray-based transfer).\n2. Build the cycle: deliver raw material, handshake, CNC processes, retrieve the finished part, deliver the next raw material.\n3. Compare MoRo's cycle with the CNC's processing time. If MoRo is slower it becomes the bottleneck. If it is much faster it sits idle waiting.\n4. Design exception handling for a rejected part, a CNC fault mid-cycle and a material shortage: the cell pauses cleanly and alerts appropriately. The safe paused state, who is alerted and the restart path: to be confirmed.\n5. Run an extended continuous test, long enough to surface issues visible only after many repetitions.\nExpected result: Advanced programmers build, test and harden a CNC machine tending cycle.\nSafety: The handshake is never skipped to save time. A formal no-bypass rule: to be confirmed.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Capstone rubric (Assessment Framework 6.5): Design 2, Build 4, Build 5, Test 7. Safety gate (MUST-PASS)."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• No written level test at L4B: the capstone (peer reviewed) is the level assessment."
+      }
+    ],
+    "L4B-M2": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L4B-M2: PLC Integration for Advanced Workflows"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 10 hrs.\nSuggested split: theory 6 hrs, practical 4 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L4B-M1 (60%)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• A PLC (or simulator), MoRo mission logic, a change log."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• PLC or simulator; ANT.\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• State what a PLC is\n• Explain general PLC programming concepts relevant to this integration work\n• Explain workflow patterns beyond simple point-to-point handoffs\n• Explain the added complexity of debugging across two systems with independent logic\n• Explain why version control matters for PLC logic changes\n• Explain the collaborative aspect of advanced PLC integration work\n• Explain the deeper integration competency this module builds\n• Identify the distinction between reading PLC status and understanding or writing PLC-side logic"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: PLC (Programmable Logic Controller), mission logic, state machine, version control.\n• Sections: Beyond Basic PLC Awareness; PLC Programming Concepts Relevant to MoRo Integration; Complex Workflow Patterns; Debugging Combined MoRo-PLC Logic; Version Control and Change Management; Working With Facility PLC Teams."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L4B-LAB2: PLC integration and debugging\nSet-up: A PLC (or simulator), MoRo mission logic, a change log.\n1. Take a workflow that coordinates multiple machines through shared PLC logic, or routes by part type or production schedule.\n2. Write the PLC-side logic that accommodates MoRo: conditional blocks, timers and state machines coordinating with the mission logic.\n3. Introduce a fault that spans both systems. First step: work out which system's logic is actually responsible.\n4. Keep clear records of what changed, when and why, on both sides.\n5. Review the change with the facility PLC team: combine their facility knowledge with MoRo-specific expertise.\nExpected result: Advanced programmers coordinate MoRo mission logic with PLC logic and debug across both.\nSafety: Who may change facility PLC logic, where safety logic sits, and re-validation after a change: to be confirmed.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Design 2, Build 4, Test 8, Documentation 9. Safety gate (MUST-PASS)."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• No written level test at L4B: the capstone (peer reviewed) is the level assessment."
+      }
+    ],
+    "L4B-M3": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L4B-M3: CERT Top Module Integration (MMT & Lifter)"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 10 hrs.\nSuggested split: theory 6 hrs, practical 4 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L4B-M2 (60%)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• MoRo unit fitted with CERT top module (MMT or Lifter) and a fixed docking/transfer station. Safe operating ranges to be confirmed by DiFacto."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• ANT lift-and-rotate configuration on hold until safe ranges are published.\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Explain why lift-and-rotate is treated as the most complex payload configuration\n• Explain the general mechanical principles of combined lift-and-rotate operation\n• Explain the general parameters involved in configuring this payload type\n• Explain safety considerations unique to lift-and-rotate operation\n• Explain how lift-and-rotate configurations typically interact with fixed equipment\n• Apply testing principles specifically to the complexity of this payload type\n• Identify how this builds on payload fundamentals from L2-M2\n• Identify why combining these movements adds complexity beyond either alone"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: lift-and-rotate, degrees of freedom, center of gravity, swept area, operational envelope.\n• Sections: The Most Complex Payload Configuration; Mechanics of Combined Lift and Rotation; Configuring Lift and Rotation Parameters; Safety Considerations Specific to This Configuration; Integration With Fixed Equipment; Testing and Validating This Configuration."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L4B-LAB3: Lift-and-rotate configuration\nSet-up: A lift-and-rotate configuration and a fixed machine. Do not run until DiFacto publishes safe operating ranges.\n1. Explain the two simultaneous degrees of freedom: vertical position and rotational orientation. Stability changes continuously as height and angle change.\n2. Work out the swept area during rotation at various lift heights, beyond the simple loaded footprint, and check cell clearance.\n3. Set the configuration parameters. Parameters and safe operating ranges are pending.\n4. Adjust the handshake timing from L3B-M4 for the extra time the combined movements take. Otherwise you risk a premature signal exchange before positioning is complete.\n5. Validate across the full range of lift heights and rotation angles the application needs, not a single position.\nExpected result: Advanced programmers configure a lift-and-rotate payload and validate it across its full range.\nSafety: Whether MoRo may travel with the load raised or rotated, how positioning completion is confirmed, people in the swept area, and precautions when testing the extremes: to be confirmed.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Design 3, Test 7, Test 8. Safety gate (MUST-PASS)."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• No written level test at L4B: the capstone (peer reviewed) is the level assessment."
+      }
+    ],
+    "L4B-M4": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L4B-M4: Advanced Fleet Optimization"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 10 hrs.\nSuggested split: theory 6 hrs, practical 4 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L4B-M3 (60%)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• Logged fleet data (mission timing, route patterns, congestion points), ANT."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• ANT logs and data.\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• State performance metrics introduced in L2-M6\n• State that logged mission data reveals where genuine inefficiency exists\n• Explain general approaches to improving route efficiency\n• Explain optimization considerations for how tasks are distributed across a fleet\n• Explain how to validate that an optimization change actually improved performance\n• Explain how this module's skills integrate with the L4B capstone project\n• Explain this module's shift from awareness to active optimization work\n• Identify the role of data logging (from L2-M6) in this process"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: cycle time, throughput, congestion point, utilization.\n• Sections: From Awareness to Active Optimization; Identifying Optimization Opportunities; Route Optimization; Task Distribution Optimization; Measuring Optimization Impact; Preparing for the Capstone."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L4B-LAB4: Fleet optimization, before and after\nSet-up: Logged fleet data (mission timing, route patterns, congestion points), ANT.\n1. Analyze the logs to find where genuine inefficiency exists. Do not optimize on intuition.\n2. Choose one change: a route, a waypoint placement or the task distribution toward balanced utilization.\n3. Validate the change against realistic operating variation, not only the ideal case.\n4. Measure the result against the same metrics, with consistent data before and after.\n5. Record the change and the evidence.\nExpected result: Advanced programmers optimize from data and prove the result.\nSafety: Which route, zone and speed settings are safety-related and off limits, and re-validation after a change: to be confirmed.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Build 6. Safety gate (MUST-PASS)."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• No written level test at L4B: the capstone (peer reviewed) is the level assessment."
+      }
+    ],
+    "L4B-M5": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L4B-M5: Capstone Project (Peer Reviewed)"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 10 hrs.\nSuggested split: theory 6 hrs, practical 4 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L4B-M4 (60%)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• The capstone brief. Being developed with DiFacto SME input."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• As the capstone brief requires brief pending.\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Explain why L4B's final assessment takes a capstone project format rather than a standard written/practical test\n• Explain the general scope of a capstone project\n• Explain what documentation a capstone submission requires\n• Explain the general structure of peer review for this capstone\n• Explain the general categories a capstone is evaluated against\n• Explain what DiFacto Certified Advanced IMR Programmer status represents\n• Identify how this differs from assessment structures earlier in the curriculum\n• Identify how it draws on the full L4B module sequence"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: capstone project, SME (Subject Matter Expert), peer review, rubric.\n• Sections: The Capstone Model; What the Capstone Involves; Project Documentation; Peer Review Process; Evaluation Criteria; Completing Advanced Programming Certification."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L4B-LAB5: Capstone workshops\nSet-up: The capstone brief. Being developed with DiFacto SME input.\n1. Kickoff: review the brief and the rubric in the Assessment Framework (ten criteria).\n2. Design review: requirements, integration design, payload choice.\n3. Build and test: end to end, extended testing, repeated handshake validation, exception handling.\n4. Document: change records and a handover another engineer can maintain.\n5. Peer review practice: review another candidate against the rubric and give specific feedback.\nExpected result: Advanced programmers prepare for and run the capstone with peer review.\nSafety: Safety gate: no unsafe act and no bypassed handshake or safety function.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• All ten criteria and the safety gate (MUST-PASS). Peer reviewed."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• No written level test at L4B: the capstone (peer reviewed) is the level assessment."
+      }
+    ],
+    "L5-M1": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L5-M1: Instructor Pedagogy Fundamentals"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 16 hrs.\nSuggested split: theory 9.5 hrs, practical 6.5 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L4A or L4B certification complete (senior practitioner status required)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• A topic card, a flip chart or screen, a peer group as learners."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• None beyond the Academy web app.\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Explain the distinct skill set required to teach, separate from technical competency\n• Explain general principles of adult learning relevant to technical training\n• Explain general principles for structuring an effective training session\n• Explain common signs that a learner is struggling with material\n• Explain principles of effective feedback during skills training\n• Explain the progression through the remaining L5 modules\n• Identify why L5 requires senior practitioner status as a prerequisite\n• State that adults engage best with material connected to their actual job"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: adult learning, procedural knowledge, checking for understanding, corrective feedback.\n• Sections: From Practitioner to Instructor; How Adults Learn Technical Skills; Structuring a Teaching Session; Recognizing and Addressing Learner Struggle; Giving Effective Feedback; What This Track Builds Toward."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L5-LAB1: Teach-back session\nSet-up: A topic card, a flip chart or screen, a peer group as learners.\n1. Plan a short session: start by connecting the topic to the learners' actual jobs. Explain briefly, then give guided hands-on practice. Do not rely on demonstration alone.\n2. Deliver it to peers. After explaining, do not ask \"any questions?\" Ask a learner to explain or show the step back.\n3. When a learner errs, give specific feedback close to the action, aimed at the next attempt.\n4. Peers give feedback against the observed delivery rubric.\n5. Note one habit to change.\nExpected result: Master instructor candidates plan and teach a short session that applies adult-learning principles.\nSafety: Instructor responsibility for learner safety during hands-on work: to be defined by DiFacto. Include it in the planning step.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Observed delivery rubric (Assessment Framework 6.6): competencies 1 session structure, 2 relevance, 5 checking understanding, 6 feedback."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 7 items for this module, 5 per attempt. Level pass mark 80% (Assessment Framework)."
+      }
+    ],
+    "L5-M2": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L5-M2: Assessment & Evaluation Design"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 16 hrs.\nSuggested split: theory 9.5 hrs, practical 6.5 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L5-M1 (60%)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• A sample module check, a sample practical, rubric templates."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• Assessment and rubric templates.\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Explain why this skill matters beyond simply administering existing assessments\n• Explain the concept of assessment validity\n• Explain the considerations behind setting a passing threshold\n• Explain the purpose of a rubric in practical/performance assessment\n• Explain principles for writing clear, fair assessment questions\n• Explain why assessments need periodic review\n• Identify that a Master Instructor judges whether assessments measure what they are meant to measure\n• Identify common ways an assessment can fail to measure what it intends to"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: assessment validity, passing threshold, rubric.\n• Sections: Why Master Instructors Need Assessment Design Skill; What Makes an Assessment Valid; Setting an Appropriate Passing Threshold; Designing Rubrics for Practical Assessment; Writing Effective Assessment Questions; Reviewing and Revising Assessments Over Time."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L5-LAB2: Assessment design workshop\nSet-up: A sample module check, a sample practical, rubric templates.\n1. Read the sample assessment. Does it measure the competency it claims, or only recall?\n2. Rewrite two items as scenarios with plausible wrong answers and feedback for every option.\n3. Break a vague practical criterion into specific, observable criteria, so two evaluators would agree.\n4. Examine a passing threshold: is it set on real minimum competency, not arbitrarily high or low?\n5. Investigate a question that most candidates fail: unclear wording, or content out of line with a revised module?\nExpected result: Candidates judge whether an assessment measures what it claims and design better items and rubrics.\nSafety: Whether safety-critical items are must-pass, and who approves a local change to an assessment: to be confirmed.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• No dedicated competency. Assessed through the curriculum exam and competency 8, judgment and accuracy."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 7 items for this module, 5 per attempt. Level pass mark 80% (Assessment Framework)."
+      }
+    ],
+    "L5-M3": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L5-M3: FANUC Co-Training Module"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 12 hrs.\nSuggested split: theory 7 hrs, practical 5 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L5-M2 (60%)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• Detailed curriculum content is being co-developed with FANUC-side training materials."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• Co-training content pending.\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Explain DiFacto's position as an integrator of both MoRo and FANUC systems\n• Explain the general scope of FANUC-side knowledge relevant to MoRo instructors\n• Explain the pedagogical challenge of teaching a system with two distinct origins\n• Identify typical areas where learners struggle with integrated systems\n• Explain what co-delivery with a FANUC-side trainer might involve\n• State what completing this module signals about a Master Instructor\n• Identify why this makes a dual-system Master Instructor more valuable\n• Identify this is integration-focused training, not full FANUC certification"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: FANUC, I/O handshake, mental model, co-delivery.\n• Sections: Why FANUC Co-Training Exists; What This Module Covers; Teaching an Integrated System; Common Points of Learner Confusion; Co-Delivery Considerations; Certification Implications."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L5-LAB3: FANUC co-training planning\nSet-up: Detailed curriculum content is being co-developed with FANUC-side training materials.\n1. Explain the combined system to a learner who is new to one side: the handshake from both sides.\n2. Anticipate the common confusion: learners think each system acts independently. In fact each waits on signals from the other. Address it early and build on L3B-M4.\n3. Plan a co-delivery session: roles, who leads, who covers each side. Co-delivery protocol is being finalized.\n4. Decide when co-delivery is more effective, for example advanced troubleshooting.\nExpected result: Candidates plan how to teach MoRo-FANUC integration points, alone or with a FANUC-side co-instructor.\nSafety: Who holds safety responsibility in co-delivered training, and what a MoRo instructor must not do on the FANUC side: to be confirmed.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Competency 3 explanation, competency 8 judgment and accuracy. Co-training content pending."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 7 items for this module, 5 per attempt. Level pass mark 80% (Assessment Framework)."
+      }
+    ],
+    "L5-M4": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L5-M4: Lab Infrastructure & Setup"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 12 hrs.\nSuggested split: theory 7 hrs, practical 5 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L5-M3 (60%)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• An existing or proposed lab, the minimum lab checklist (Section 4 of this pack)."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• ANT Server; the lab validation checklist.\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Explain why lab infrastructure knowledge is part of Master Instructor competency\n• Explain the proposed minimum lab specification for L2 and above\n• Explain the general process of establishing a new training lab\n• Explain why training lab equipment needs its own maintenance attention\n• Explain considerations when DiFacto's instructor network operates multiple labs\n• Explain common categories of lab-specific technical issues\n• Identify the distinction between delivering training and enabling the facility it happens in\n• Identify how lab requirements scale with the level being taught"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: ANT Server, FANUC, VLAN (Virtual Local Area Network), preventive maintenance.\n• Sections: Infrastructure as an Instructor Responsibility; Minimum Lab Requirements by Level; Setting Up a Training Lab; Maintaining Lab Equipment Over Time; Scaling to Multiple Lab Locations; Troubleshooting Lab Environment Issues."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L5-LAB4: Lab setup and validation audit\nSet-up: An existing or proposed lab, the minimum lab checklist (Section 4 of this pack).\n1. Audit the lab against the minimum specification: a MoRo unit (A-250-MMT), ANT Server, Wi-Fi for fleet communication, clear floor space, a payload fixture, safety barriers or pedestrian markings. For L3A and above add maintenance tools, spare sensor units, network switching for VLAN training, and FANUC controller access (even simulated).\n2. Validate end to end: network connectivity, the mapped floor space, and representative training scenarios. A lab with every component can still fail on the day.\n3. Plan for preventive maintenance of the training unit: lab equipment often sees heavier and more varied use.\n4. Prepare a backup plan: an alternate demonstration approach or a secondary unit.\n5. Write the audit findings.\nExpected result: Candidates audit a lab against the minimum specification and validate it end to end.\nSafety: Safety checks before learners enter a new or changed lab, when markings alone are acceptable instead of barriers, and what the instructor does first when a unit misbehaves with learners present: to be confirmed. Make the unit and the learners safe before troubleshooting.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Competency 7 training environment and safety (MUST-PASS)."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 7 items for this module, 5 per attempt. Level pass mark 80% (Assessment Framework)."
+      }
+    ],
+    "L5-M5": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L5-M5: Mentorship & Coaching for New Instructors"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 12 hrs.\nSuggested split: theory 7 hrs, practical 5 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L5-M4 (60%)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• Roles: mentee, mentor, learners. A short mock session."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• The mentorship session log.\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Explain the distinction between delivering training and mentoring a new instructor\n• Explain common early struggles for newly certified instructors\n• Explain the general shape of a mentorship relationship over time\n• Explain the discipline of observing a mentee's session without interrupting\n• Explain how to structure a post-session debrief with a mentee\n• Explain general signals that a new instructor is ready for independent delivery\n• Identify why this is treated as its own competency area\n• Identify how this differs from struggles a learner has with technical content"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: mentorship, debrief, self-assessment.\n• Sections: Why Mentorship Is Separate from Teaching Skill; What New Instructors Actually Struggle With; Structuring an Ongoing Mentorship Relationship; Observing Without Taking Over; Debriefing After a Session; Knowing When Mentorship Is Complete."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L5-LAB5: Mentorship and debrief practice\nSet-up: Roles: mentee, mentor, learners. A short mock session.\n1. The mentee teaches a short mock session and stumbles on purpose.\n2. The mentor observes. Hold back unless something incorrect is being taught or a safety issue arises. Do not jump in to fix a stumble.\n3. Debrief: start with the mentee's own view of what went well and what to adjust.\n4. Then give mentor feedback that fills gaps or confirms what the mentee noticed.\n5. Discuss how mentorship fades as the new instructor shows consistent independent competence.\nExpected result: Candidates practice mentoring: holding back, then debriefing with the mentee's view first.\nSafety: What counts as a safety issue that requires a mentor to interrupt, how to interrupt, and the minimum oversight for a new instructor: to be confirmed.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Competency 6 feedback, competency 8 judgment and accuracy."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 6 items for this module, 5 per attempt. Level pass mark 80% (Assessment Framework)."
+      }
+    ],
+    "L5-M6": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L5-M6: Observed Delivery & Certification"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 12 hrs.\nSuggested split: theory 7 hrs, practical 5 hrs to be confirmed by DiFacto."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L5-M5 (60%)\n• Learner knowledge: none beyond the level entry requirement."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• A lab, colleagues as learners, the observed delivery rubric (Assessment Framework 6.6)."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• The observed delivery evaluator sheet.\n• The Academy web app for the knowledge check."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Explain how this module synthesizes the full L5 skill set\n• Explain the general format of an observed delivery assessment\n• Explain how to prepare for this assessment format\n• Explain the general structure of the observed delivery evaluation\n• Explain the general process if an observed delivery doesn't meet the certification bar\n• Explain what DiFacto Master IMR Instructor certification enables\n• Identify why observed delivery is the practical part of the final assessment, alongside a curriculum exam\n• Identify what's being evaluated during the observation"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: observed delivery, re-sit.\n• Sections: The Capstone of the Master Instructor Track; What Observed Delivery Involves; Preparing for Observed Delivery; The Evaluation Rubric; Handling an Unsuccessful Observation; Becoming Part of DiFacto's Instructor Network."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L5-LAB6: Observed delivery rehearsal\nSet-up: A lab, colleagues as learners, the observed delivery rubric (Assessment Framework 6.6).\n1. Teach the planned session to colleagues or in another low-stakes setting.\n2. A colleague scores the rehearsal against the eight competencies: structure, relevance, explanation, hands-on practice, checking understanding, feedback, training environment and safety, judgment and accuracy.\n3. Apply the feedback principles from L5-M1 to your own technique.\n4. Repeat the weakest part.\n5. Confirm the logistics for the formal observed assessment.\nExpected result: Candidates rehearse the observed delivery in a low-stakes setting and apply feedback.\nSafety: Learner safety during hands-on work is a must-pass criterion.\n• Digital-twin alternative: a recorded interface session or the matching Academy demo video."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• All eight competencies. Competency 7 training environment and safety is MUST-PASS."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 6 items for this module, 5 per attempt. Level pass mark 80% (Assessment Framework)."
+      }
+    ]
+  }
+}
