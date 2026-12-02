@@ -53,6 +53,13 @@
             --hover: rgba(212,101,26,0.05);
             --orange-ink: #B4540E;   /* AA-safe orange for text and buttons */
             --transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+            --z-sticky: 90;
+            --z-header: 100;
+            --z-popover: 160;
+            --z-drawer: 1000;
+            --z-cert: 2000;
+            --z-toast: 3200;
+            --z-modal: 4000;
         }
 
         #homeView, .header, .drawer, .pw-panel { --muted: #5F5F5F; }
@@ -67,7 +74,7 @@
         [hidden] { display: none !important; }
         .section-footer a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
         .section-footer a:hover { color: var(--navy); }
-        .skip-link { position: absolute; left: 12px; top: -48px; z-index: 4000; background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 4px; font-size: 13px; font-weight: 600; text-decoration: none; transition: top 0.15s ease; }
+        .skip-link { position: absolute; left: 12px; top: -48px; z-index: calc(var(--z-modal) + 10); background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 4px; font-size: 13px; font-weight: 600; text-decoration: none; transition: top 0.15s ease; }
         .skip-link:focus { top: 12px; }
 
         /* ── HEADER ── */
@@ -80,7 +87,7 @@
             align-items: center;
             position: sticky;
             top: 0;
-            z-index: 100;
+            z-index: var(--z-header);
         }
 
         .header-left { display: flex; align-items: center; gap: 20px; }
@@ -90,7 +97,7 @@
         .name-chip:hover, .name-chip[aria-expanded="true"] { border-color: var(--orange); }
         .name-chip svg { width: 16px; height: 16px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; color: var(--muted); }
         .name-chip.has-name svg { color: var(--orange-ink); }
-        .name-pop { position: absolute; right: 0; top: calc(100% + 10px); width: 290px; padding: 16px; background: var(--white); border: 1px solid var(--divider); border-radius: 10px; box-shadow: 0 16px 40px rgba(10,29,68,0.16); z-index: 130; }
+        .name-pop { position: absolute; right: 0; top: calc(100% + 10px); width: 290px; padding: 16px; background: var(--white); border: 1px solid var(--divider); border-radius: 10px; box-shadow: 0 16px 40px rgba(10,29,68,0.16); z-index: var(--z-popover); }
         .name-pop[hidden] { display: none; }
         .name-pop label { display: block; margin-bottom: 8px; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; font-weight: 700; color: var(--muted); }
         .name-pop input { width: 100%; padding: 10px 12px; border: 1px solid var(--divider); border-radius: 6px; font-family: 'Inter', sans-serif; font-size: 14px; color: var(--text); }
@@ -559,7 +566,7 @@
         .btn-secondary:hover { border-color: var(--navy); }
 
         /* ── IN-APP FEEDBACK MODAL (Unified DiFacto Navy + MoRo Blue) ── */
-        .fb-modal-overlay { position: fixed; inset: 0; z-index: 4000; background: rgba(10, 29, 68, 0.58); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 16px; }
+        .fb-modal-overlay { position: fixed; inset: 0; z-index: var(--z-modal); background: rgba(10, 29, 68, 0.58); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 16px; }
         .fb-modal-overlay[hidden] { display: none; }
         .fb-modal {
             width: min(540px, 100%);
@@ -871,7 +878,7 @@
             background: rgba(10,29,68,0.45);
             opacity: 0; visibility: hidden;
             transition: opacity 0.25s ease, visibility 0.25s ease;
-            z-index: 1000;
+            z-index: var(--z-drawer);
         }
         .drawer-overlay.open { opacity: 1; visibility: visible; }
 
@@ -880,14 +887,14 @@
             height: 100%; width: min(400px, 92vw);
             background: var(--white);
             border-left: 1px solid var(--divider);
-            z-index: 1001;
+            z-index: calc(var(--z-drawer) + 1);
             display: flex; flex-direction: column;
             transform: translateX(100%);
             visibility: hidden;
-            transition: transform 0.28s cubic-bezier(0.4,0,0.2,1), visibility 0.28s;
+            transition: transform 0.28s cubic-bezier(0.4,0,0.2,1), visibility 0s linear 0.28s;
             box-shadow: -8px 0 32px rgba(10,29,68,0.18);
         }
-        .drawer.open { transform: translateX(0); visibility: visible; }
+        .drawer.open { transform: translateX(0); visibility: visible; transition: transform 0.28s cubic-bezier(0.4,0,0.2,1), visibility 0s linear 0s; }
 
         .drawer-header {
             display: flex; align-items: center; justify-content: space-between;
@@ -959,7 +966,7 @@
         .sidebar-toggle { display: none; }
 
         /* ── IN-PAGE CERTIFICATE ── */
-        #certOverlay { position: fixed; inset: 0; z-index: 2000; background: #E9E6DF; overflow-y: auto; padding: 20px 12px 40px; }
+        #certOverlay { position: fixed; inset: 0; z-index: var(--z-cert); background: #E9E6DF; overflow-y: auto; padding: 20px 12px 40px; }
         .cert-toolbar { max-width: 820px; margin: 0 auto 12px; display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
         .cert-sheet { background: #fff; max-width: 820px; margin: 0 auto; border: 10px solid #0A1D44; padding: 48px 32px; text-align: center; font-family: Georgia, serif; }
         .cert-logos { display: flex; align-items: center; justify-content: center; gap: 32px; margin-bottom: 20px; flex-wrap: wrap; }
@@ -1095,10 +1102,51 @@
         .back-link { min-height: 44px; padding: 10px 4px; font-family: inherit; font-size: 14px; font-weight: 600; color: var(--orange-ink); background: none; border: none; cursor: pointer; }
         .back-link:focus-visible { outline: 3px solid var(--orange-ink); outline-offset: 2px; border-radius: 6px; }
         .back-ctx { font-size: 12px; color: var(--muted); text-align: right; }
-        @media (max-width: 900px) { .back-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px; background: var(--white); border-bottom: 1px solid var(--divider); position: sticky; top: var(--header-h, 62px); z-index: 90; } }
+        @media (max-width: 900px) { .back-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px; background: var(--white); border-bottom: 1px solid var(--divider); position: sticky; top: var(--header-h, 62px); z-index: var(--z-sticky); } }
 
-        /* ── TEXT SIZE, SLIDES ── */
-        @supports (zoom: 1) { body.text-sized:not(.home-mode):not(.ob-mode) #mainContent { zoom: var(--ts, 1); } }
+        /* ── TEXT SIZE (standards-compliant proportional font scaling — no CSS zoom distortion), SLIDES ── */
+        body.text-sized:not(.inner-y):not(.home-mode):not(.ob-mode) #mainContent .section-title { font-size: calc(32px * var(--ts, 1)); }
+        body.text-sized:not(.inner-y):not(.home-mode):not(.ob-mode) #mainContent .h2 { font-size: calc(22px * var(--ts, 1)); }
+        body.text-sized:not(.inner-y):not(.home-mode):not(.ob-mode) #mainContent .h3,
+        body.text-sized:not(.inner-y):not(.home-mode):not(.ob-mode) #mainContent .body-text,
+        body.text-sized:not(.inner-y):not(.home-mode):not(.ob-mode) #mainContent .content-list li { font-size: calc(15px * var(--ts, 1)); }
+        body.text-sized:not(.inner-y):not(.home-mode):not(.ob-mode) #mainContent .insight p,
+        body.text-sized:not(.inner-y):not(.home-mode):not(.ob-mode) #mainContent .key-term-item,
+        body.text-sized:not(.inner-y):not(.home-mode):not(.ob-mode) #mainContent td,
+        body.text-sized:not(.inner-y):not(.home-mode):not(.ob-mode) #mainContent .option-text,
+        body.text-sized:not(.inner-y):not(.home-mode):not(.ob-mode) #mainContent .score-sub,
+        body.text-sized:not(.inner-y):not(.home-mode):not(.ob-mode) #mainContent .exam-review li { font-size: calc(14px * var(--ts, 1)); }
+        body.text-sized:not(.inner-y):not(.home-mode):not(.ob-mode) #mainContent .question-text,
+        body.text-sized:not(.inner-y):not(.home-mode):not(.ob-mode) #mainContent .pull-quote { font-size: calc(17px * var(--ts, 1)); }
+        @media (max-width: 900px) {
+            body.text-sized:not(.inner-y):not(.home-mode):not(.ob-mode) #mainContent .section-title { font-size: calc(26px * var(--ts, 1)); }
+        }
+        body.text-sized.inner-y:not(.home-mode):not(.ob-mode) #mainContent .section-eyebrow,
+        body.text-sized.inner-y:not(.home-mode):not(.ob-mode) #mainContent .section-meta,
+        body.text-sized.inner-y:not(.home-mode):not(.ob-mode) #mainContent .feedback { font-size: calc(14px * var(--ts, 1)); }
+        body.text-sized.inner-y:not(.home-mode):not(.ob-mode) #mainContent .section-title { font-size: calc(clamp(28px, 3vw, 36px) * var(--ts, 1)); }
+        body.text-sized.inner-y:not(.home-mode):not(.ob-mode) #mainContent .h2 { font-size: calc(26px * var(--ts, 1)); }
+        body.text-sized.inner-y:not(.home-mode):not(.ob-mode) #mainContent .h3,
+        body.text-sized.inner-y:not(.home-mode):not(.ob-mode) #mainContent .gl-item dt { font-size: calc(17px * var(--ts, 1)); }
+        body.text-sized.inner-y:not(.home-mode):not(.ob-mode) #mainContent .body-text,
+        body.text-sized.inner-y:not(.home-mode):not(.ob-mode) #mainContent .content-list li { font-size: calc(18px * var(--ts, 1)); }
+        body.text-sized.inner-y:not(.home-mode):not(.ob-mode) #mainContent .insight p,
+        body.text-sized.inner-y:not(.home-mode):not(.ob-mode) #mainContent .option-text,
+        body.text-sized.inner-y:not(.home-mode):not(.ob-mode) #mainContent td,
+        body.text-sized.inner-y:not(.home-mode):not(.ob-mode) #mainContent .gl-item dd { font-size: calc(15px * var(--ts, 1)); }
+        body.text-sized.inner-y:not(.home-mode):not(.ob-mode) #mainContent .key-term-item { font-size: calc(16px * var(--ts, 1)); }
+        body.text-sized.inner-y:not(.home-mode):not(.ob-mode) #mainContent .question-text { font-size: calc(20px * var(--ts, 1)); }
+        @media (max-width: 900px) {
+            body.text-sized.inner-y:not(.home-mode):not(.ob-mode) #mainContent .section-title { font-size: calc(clamp(26px, 7vw, 30px) * var(--ts, 1)); }
+            body.text-sized.inner-y:not(.home-mode):not(.ob-mode) #mainContent .body-text,
+            body.text-sized.inner-y:not(.home-mode):not(.ob-mode) #mainContent .content-list li { font-size: calc(17px * var(--ts, 1)); }
+        }
+        body.text-sized:not(.home-mode):not(.ob-mode) #mainContent .mod-spec-grid,
+        body.text-sized:not(.home-mode):not(.ob-mode) #mainContent .moro-triage-panel,
+        body.text-sized:not(.home-mode):not(.ob-mode) #mainContent .moro-chk-item,
+        body.text-sized:not(.home-mode):not(.ob-mode) #mainContent .moro-spec-val { font-size: calc(13.5px * var(--ts, 1)); }
+        body.text-sized:not(.home-mode):not(.ob-mode) #mainContent .moro-dual-meta,
+        body.text-sized:not(.home-mode):not(.ob-mode) #mainContent th { font-size: calc(12.5px * var(--ts, 1)); }
         body.text-sized:not(.home-mode):not(.ob-mode) #mainContent .btn-row { flex-wrap: wrap; }
         body.text-sized:not(.home-mode):not(.ob-mode) #mainContent .btn-row .btn { min-width: 0; flex: 1 1 140px; }
         .rp-label { margin-bottom: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.4px; color: var(--muted); }
@@ -1188,7 +1236,7 @@
         body.inner-y .course-name { display: flex; align-items: center; gap: 9px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
         body.inner-y .hdr-moro { display: block; width: auto; height: 28px; }
         body.inner-y .hdr-academy { display: inline; }
-        body.inner-y .course-level { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        body.inner-y .course-level { margin-top: 3px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .header-left { min-width: 0; flex: 1 1 0; }
         .header-left > div:last-child { min-width: 0; }
         .header-left .hdr-difacto, .header-left .hdr-moro, .header-left .separator { flex-shrink: 0; }
@@ -1233,7 +1281,7 @@
         .avatar[hidden] { display: none; }
         .name-chip.has-name { padding-left: 6px; }
         /* ── USE OFFLINE AND INSTALL ── */
-        .install-panel { position: fixed; left: 50%; top: 50%; z-index: 160; width: min(440px, calc(100vw - 24px)); max-height: calc(100vh - 32px); overflow-y: auto; padding: 22px; transform: translate(-50%, -50%); background: var(--white); color: var(--text); border: 1px solid var(--divider); border-radius: 14px; box-shadow: 0 24px 80px rgba(0, 0, 0, 0.3); }
+        .install-panel { position: fixed; left: 50%; top: 50%; z-index: var(--z-popover); width: min(440px, calc(100vw - 24px)); max-height: calc(100vh - 32px); overflow-y: auto; padding: 22px; transform: translate(-50%, -50%); background: var(--white); color: var(--text); border: 1px solid var(--divider); border-radius: 14px; box-shadow: 0 24px 80px rgba(0, 0, 0, 0.3); }
         .install-panel[hidden] { display: none; }
         .ip-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
         .ip-head h2 { margin: 0; font-size: 20px; font-weight: 700; color: var(--navy); }
@@ -1457,7 +1505,7 @@
         @media (min-width: 901px) and (max-width: 1000px) { body:not(.home-mode):not(.ob-mode) .header { padding-left: 18px; padding-right: 18px; } body:not(.home-mode):not(.ob-mode) .header-right { gap: 10px !important; } body:not(.home-mode):not(.ob-mode) .header-left { gap: 12px; } body:not(.home-mode):not(.ob-mode) .progress-bar { width: 96px; } body:not(.home-mode):not(.ob-mode) #nameChipText { max-width: 12ch; } }
         #readBtnBar { display: inline-flex; margin-left: 10px; min-height: 36px; padding: 6px 12px; }
         .back-right { display: inline-flex; align-items: center; margin-left: auto; }
-        .read-panel { position: fixed; top: calc(var(--header-h, 62px) + 8px); right: 16px; z-index: 130; width: min(320px, calc(100vw - 24px)); padding: 18px; background: var(--white); border: 1px solid var(--divider); border-radius: 8px; box-shadow: 0 14px 44px rgba(10, 29, 68, 0.2); }
+        .read-panel { position: fixed; top: calc(var(--header-h, 62px) + 8px); right: 16px; z-index: var(--z-popover); width: min(320px, calc(100vw - 24px)); padding: 18px; background: var(--white); border: 1px solid var(--divider); border-radius: 8px; box-shadow: 0 14px 44px rgba(10, 29, 68, 0.2); }
         .read-panel { max-height: calc(100vh - var(--header-h, 62px) - 24px); max-height: calc(100dvh - var(--header-h, 62px) - 24px); overflow-y: auto; overscroll-behavior: contain; }
         .read-panel[hidden] { display: none; }
         .rp-theme { border: 0; margin: 0 0 8px; padding: 0; }
@@ -1832,7 +1880,7 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
         .quiz-msg { margin: 0 0 14px; padding: 12px 16px; border-radius: 12px; background: rgba(179, 38, 30, 0.08); border: 1px solid rgba(179, 38, 30, 0.24); color: #B3261E; font-size: 14px; font-weight: 600; }
         .quiz-msg[hidden] { display: none; }
         .question-block.unanswered-ring { border-color: #DC2626 !important; box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14); }
-        .undo-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 3200; display: inline-flex; align-items: center; gap: 12px; padding: 10px 16px; background: #0A1D44; color: #FFFFFF; border-radius: 999px; box-shadow: 0 10px 28px rgba(10, 29, 68, 0.32); font-size: 13.5px; font-weight: 500; }
+        .undo-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: var(--z-toast); display: inline-flex; align-items: center; gap: 12px; padding: 10px 16px; background: #0A1D44; color: #FFFFFF; border-radius: 999px; box-shadow: 0 10px 28px rgba(10, 29, 68, 0.32); font-size: 13.5px; font-weight: 500; }
         .undo-toast[hidden] { display: none !important; }
         .undo-toast button { background: #2E6DB4; color: #FFFFFF; border: 0; border-radius: 999px; padding: 5px 12px; font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; min-height: 32px; }
         .undo-toast button:hover { background: #3B82F6; }
@@ -1931,6 +1979,38 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
         @media (max-width: 380px) {
             #fbBarBtn span.fb-bar-lbl { display: none; }
         }
+        /* ── PHASE 3 UX OVERHAUL: ACCESSIBLE EXAM EXIT DIALOG & SHIMMER SKELETON LOADERS ── */
+        .leave-modal-overlay { position: fixed; inset: 0; z-index: var(--z-modal); background: rgba(10, 29, 68, 0.58); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 16px; }
+        .leave-modal-overlay[hidden] { display: none !important; }
+        .leave-modal { width: min(440px, 100%); background: #0A1D44; border: 1px solid rgba(148, 163, 184, 0.24); border-radius: 18px; box-shadow: 0 24px 64px rgba(5, 14, 34, 0.55); padding: 24px 26px; color: #F8FAFC; }
+        .leave-modal-eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.9px; color: #F59E56; margin-bottom: 4px; }
+        .leave-modal-title { font-family: inherit; font-size: 20px; font-weight: 700; color: #FFFFFF; line-height: 1.28; margin-bottom: 8px; }
+        .leave-modal-desc { font-size: 14.5px; line-height: 1.55; color: #CBD5E1; margin-bottom: 20px; }
+        .leave-modal-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+        .leave-btn-leave { min-height: 44px; padding: 10px 18px; font-family: inherit; font-size: 13.5px; font-weight: 600; color: #FCA5A5; background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(248, 113, 113, 0.34); border-radius: 999px; cursor: pointer; transition: var(--transition); }
+        .leave-btn-leave:hover { color: #FFFFFF; background: #DC2626; border-color: #DC2626; }
+        .leave-btn-stay { min-height: 44px; padding: 10px 22px; font-family: inherit; font-size: 13.5px; font-weight: 600; color: #FFFFFF; background: #2E6DB4; border: 1px solid #3B82F6; border-radius: 999px; cursor: pointer; box-shadow: 0 6px 18px rgba(46, 109, 180, 0.38); transition: var(--transition); }
+        .leave-btn-stay:hover { background: #245A96; border-color: #245A96; }
+        .leave-btn-leave:focus-visible, .leave-btn-stay:focus-visible, .fb-modal-close:focus-visible, .fb-btn-cancel:focus-visible, .fb-btn-send:focus-visible, .fb-rating-btn:focus-visible, .fb-ux-chip:focus-visible { outline: 3px solid #8DBAF2; outline-offset: 2px; }
+
+        .skel-wrap { padding: 8px 0 32px; display: flex; flex-direction: column; gap: 14px; max-width: 680px; }
+        .skel-block { border-radius: 10px; background: linear-gradient(90deg, #ECEEF2 25%, #F6F7FA 50%, #ECEEF2 75%); background-size: 200% 100%; animation: moroSkel 1.5s ease-in-out infinite; }
+        .skel-eyebrow { width: 128px; height: 14px; border-radius: 6px; }
+        .skel-title { width: 72%; height: 34px; border-radius: 10px; margin-bottom: 6px; }
+        .skel-rule { height: 1px; background: var(--y-line, var(--divider)); margin: 4px 0 10px; }
+        .skel-card { width: 100%; height: 68px; border-radius: 14px; margin-bottom: 6px; }
+        .skel-line { width: 100%; height: 15px; border-radius: 6px; }
+        .skel-line.w90 { width: 90%; }
+        .skel-line.w78 { width: 78%; }
+        .skel-line.w60 { width: 60%; }
+        .skel-spec { display: flex; flex-direction: column; gap: 8px; padding: 4px 0; }
+        @keyframes moroSkel { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+        @media screen {
+            body.read-dark:not(.home-mode):not(.ob-mode) .skel-block { background: linear-gradient(90deg, #1F232B 25%, #2A303C 50%, #1F232B 75%); background-size: 200% 100%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .skel-block { animation: none; }
+        }
     </style>
 </head>
 <body>
@@ -1975,7 +2055,7 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
         </button>
         <button type="button" class="btn btn-secondary hdr-nav-btn" id="hdrGlossary" onclick="loadGlossary()">Glossary</button>
         <button type="button" class="btn btn-secondary hdr-nav-btn" id="hdrVideos" onclick="loadVideos()">Videos</button>
-        <button class="btn btn-secondary menu-btn" id="menuBtn" onclick="openCourseMenu()" aria-haspopup="dialog" aria-controls="courseDrawer" aria-expanded="false">&#9776; Modules</button>
+        <button class="btn btn-secondary menu-btn" id="menuBtn" onclick="openCourseMenu()" aria-haspopup="dialog" aria-controls="courseDrawer" aria-expanded="false" title="Modules &amp; quick search (Ctrl+K)">&#9776; Modules</button>
     </div>
 </header>
 
@@ -2093,11 +2173,15 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
         <!-- MAIN -->
         <nav class="slide-ribbon" id="slideRibbon" aria-label="Section progress" hidden></nav>
             <main class="main" id="mainContent">
-            <div class="loading-wrap">
-                <div class="loading-dot"></div>
-                <div class="loading-dot"></div>
-                <div class="loading-dot"></div>
-                <span>Loading module...</span>
+            <div class="skel-wrap" role="status" aria-label="Loading module">
+                <span class="sr-only">Loading module…</span>
+                <div class="skel-block skel-eyebrow"></div>
+                <div class="skel-block skel-title"></div>
+                <div class="skel-rule"></div>
+                <div class="skel-block skel-card"></div>
+                <div class="skel-block skel-line"></div>
+                <div class="skel-block skel-line w90"></div>
+                <div class="skel-block skel-line w78"></div>
             </div>
         </main>
     </div>
@@ -2119,7 +2203,7 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
         <button class="drawer-home drawer-videos" id="drawerVideos" onclick="menuGoVideos()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg>Videos</button>
         <button class="drawer-home drawer-vault" id="drawerVault" onclick="menuGoVault()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1"/></svg>Vault</button></div>
         <input type="text" id="drawerNameInput" class="drawer-name" placeholder="Enter your name" maxlength="40" oninput="saveLearnerName(this.value)" autocomplete="off">
-        <input type="search" id="drawerSearch" class="drawer-search" placeholder="Search modules and terms..." oninput="renderCourseMenu(this.value)" autocomplete="off">
+        <input type="search" id="drawerSearch" class="drawer-search" placeholder="Search modules and terms… (Ctrl+K)" oninput="renderCourseMenu(this.value)" autocomplete="off">
     </div>
     <div class="drawer-body" id="drawerBody"></div>
     <div class="drawer-footer" id="drawerFooter">
@@ -2222,6 +2306,18 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
             <h4>Thank You!</h4>
             <p id="fbSuccessMsg">Your feedback has been saved and will be reviewed by the team.</p>
             <button type="button" class="fb-btn-send" onclick="closeFeedbackModal()">Back to lesson</button>
+        </div>
+    </div>
+</div>
+<!-- ACCESSIBLE IN-APP EXAM EXIT CONFIRMATION DIALOG -->
+<div class="leave-modal-overlay" id="leaveExamOverlay" hidden onclick="if(event.target===this)closeLeaveExamModal(true)">
+    <div class="leave-modal" role="dialog" aria-modal="true" aria-labelledby="leaveExamTitle" aria-describedby="leaveExamDesc">
+        <div class="leave-modal-eyebrow">Exam in progress</div>
+        <h3 class="leave-modal-title" id="leaveExamTitle">Leave the exam?</h3>
+        <p class="leave-modal-desc" id="leaveExamDesc">Your answers will not be saved if you leave now.</p>
+        <div class="leave-modal-actions">
+            <button type="button" class="leave-btn-leave" id="leaveExamConfirmBtn" onclick="confirmLeaveExam()">Leave without saving</button>
+            <button type="button" class="leave-btn-stay" id="leaveExamStayBtn" onclick="closeLeaveExamModal(true)">Stay in exam</button>
         </div>
     </div>
 </div>
@@ -2347,19 +2443,85 @@ function syncHeaderHeight() {
     const h = document.querySelector('.header'); if (!h) return;
     const px = h.offsetHeight; if (px > 0) document.documentElement.style.setProperty('--header-h', px + 'px');
 }
-// Leaving an exam half way would throw the answers away: ask first.
+// Leaving an exam half way would throw the answers away: ask first with an accessible in-app dialog.
 function examHasAnswers() {
     if (document.getElementById('moduleView').style.display !== 'block' || !document.getElementById('examSubmit')) return 0;
     return document.querySelectorAll('#mainContent input[type="radio"]:checked').length;
 }
-function okToLeaveExam() {
-    if (navFromHistory) return true;
+let examLeaveConfirmed = false, pendingExamLeaveFn = null, leaveExamOpener = null;
+function openLeaveExamModal(n, retryFn) {
+    const ov = document.getElementById('leaveExamOverlay'), desc = document.getElementById('leaveExamDesc');
+    if (!ov) return;
+    pendingExamLeaveFn = typeof retryFn === 'function' ? retryFn : null;
+    const ae = document.activeElement;
+    leaveExamOpener = ae && ae !== document.body ? ae : null;
+    if (desc) desc.textContent = `Your ${n} answer${n === 1 ? '' : 's'} will not be saved if you leave now.`;
+    ov.hidden = false;
+    document.body.style.overflow = 'hidden';
+    const stay = document.getElementById('leaveExamStayBtn');
+    if (stay) setTimeout(() => { try { stay.focus(); } catch (e) {} }, 20);
+}
+function closeLeaveExamModal(returnFocus) {
+    const ov = document.getElementById('leaveExamOverlay');
+    if (!ov || ov.hidden) return false;
+    ov.hidden = true;
+    document.body.style.overflow = '';
+    const opener = leaveExamOpener;
+    leaveExamOpener = null;
+    if (returnFocus) {
+        pendingExamLeaveFn = null;
+        if (opener && document.contains(opener)) { try { opener.focus(); } catch (e) {} }
+    }
+    return true;
+}
+function confirmLeaveExam() {
+    const fn = pendingExamLeaveFn;
+    pendingExamLeaveFn = null;
+    closeLeaveExamModal(false);
+    if (!fn) return;
+    examLeaveConfirmed = true;
+    try { fn(); } finally { examLeaveConfirmed = false; }
+}
+function okToLeaveExam(retryFn) {
+    if (navFromHistory || examLeaveConfirmed) return true;
     const n = examHasAnswers(); if (!n) return true;
-    try { return window.confirm(`Leave the exam? Your ${n} answer${n === 1 ? '' : 's'} will not be saved.`); } catch (e) { return true; }
+    openLeaveExamModal(n, retryFn);
+    return false;
+}
+function trapDialogTab(e, root) {
+    if (e.key !== 'Tab' || !root) return false;
+    const f = [...root.querySelectorAll('button, a[href], input, select, textarea, summary, [tabindex]:not([tabindex="-1"])')]
+        .filter(x => !x.disabled && !x.hidden && x.offsetParent !== null);
+    if (!f.length) return false;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !root.contains(document.activeElement))) {
+        e.preventDefault(); last.focus(); return true;
+    }
+    if (!e.shiftKey && (document.activeElement === last || !root.contains(document.activeElement))) {
+        e.preventDefault(); first.focus(); return true;
+    }
+    return true;
+}
+function skeletonHTML(kind, label) {
+    const sr = escapeHtml(label || 'Loading content…');
+    if (kind === 'spec') {
+        return `<div class="skel-spec" role="status" aria-label="${sr}"><span class="sr-only">${sr}</span><div class="skel-block skel-line w90"></div><div class="skel-block skel-line w78"></div><div class="skel-block skel-line w60"></div></div>`;
+    }
+    if (kind === 'list') {
+        return `<div class="skel-wrap" role="status" aria-label="${sr}"><span class="sr-only">${sr}</span><div class="skel-block skel-eyebrow"></div><div class="skel-block skel-title"></div><div class="skel-block skel-card"></div><div class="skel-block skel-card"></div><div class="skel-block skel-line w90"></div><div class="skel-block skel-line w78"></div></div>`;
+    }
+    return `<div class="skel-wrap" role="status" aria-label="${sr}"><span class="sr-only">${sr}</span><div class="skel-block skel-eyebrow"></div><div class="skel-block skel-title"></div><div class="skel-rule"></div><div class="skel-block skel-card"></div><div class="skel-block skel-line"></div><div class="skel-block skel-line w90"></div><div class="skel-block skel-line w78"></div></div>`;
 }
 const DIFACTO_SITE_URL = 'https://www.difacto.com/';   // the one place to change where the DiFacto logo leads
 let leavingForSite = false;
-function leaveForDifacto(e) { if (!okToLeaveExam()) { if (e && e.preventDefault) e.preventDefault(); return false; } leavingForSite = true; return true; }
+function leaveForDifacto(e) {
+    if (!okToLeaveExam(() => { leavingForSite = true; window.top.location.href = DIFACTO_SITE_URL; })) {
+        if (e && e.preventDefault) e.preventDefault();
+        return false;
+    }
+    leavingForSite = true;
+    return true;
+}
 window.addEventListener('beforeunload', e => { if (!leavingForSite && examHasAnswers()) { e.preventDefault(); e.returnValue = ''; } });
 // ── Reading options: theme, hide the module list, focus mode (remembered on this device) ──
 let readTheme = 'light', sideCollapsed = false, focusMode = false, readReturn = null;
@@ -2406,7 +2568,13 @@ function toggleReadPanel(ev) {
     document.querySelectorAll('[aria-controls="readPanel"]').forEach(b => b.setAttribute('aria-expanded', 'true'));
     const first = p.querySelector('input[name="rpTheme"]:checked'); if (first) first.focus();
 }
-function overlayOpen() { return document.body.classList.contains('cert-open') || document.getElementById('courseDrawer').classList.contains('open'); }
+function overlayOpen() {
+    const fb = document.getElementById('fbModalOverlay'), lv = document.getElementById('leaveExamOverlay');
+    return document.body.classList.contains('cert-open')
+        || document.getElementById('courseDrawer').classList.contains('open')
+        || !!(fb && !fb.hidden)
+        || !!(lv && !lv.hidden);
+}
 function setProgressWidth(pct) {
     const a = document.getElementById('progressFill'), f = document.getElementById('focusProgressFill');
     if (a) a.style.width = pct + '%'; if (f) f.style.width = pct + '%';
@@ -2579,7 +2747,7 @@ function syncMobileSecBar(label) {
     toggleSidebarNav(false);
 }
 async function loadGlossary(focusKey) {
-    if (!okToLeaveExam()) return;
+    if (!okToLeaveExam(() => loadGlossary(focusKey))) return;
     closePathway(true);
     pushRoute(focusKey ? `?glossary=${encodeURIComponent(focusKey)}` : '?glossary=1');
     setPageTitle('Glossary');
@@ -2598,7 +2766,7 @@ async function loadGlossary(focusKey) {
         document.getElementById('statusDot').className = 'status-dot active';
         document.getElementById('statusLabel').textContent = 'Reference';
         const ctx = document.getElementById('backCtx'); if (ctx) ctx.textContent = 'Glossary';
-        document.getElementById('mainContent').innerHTML = '<div class="loading-wrap"><div class="loading-dot"></div><div class="loading-dot"></div><div class="loading-dot"></div><span>Loading glossary...</span></div>';
+        document.getElementById('mainContent').innerHTML = skeletonHTML('list', 'Loading glossary…');
         applyReadPrefs();
     });
     try { renderGlossary(await ensureGlossary(), focusKey); syncMobileSecBar('A\u2013Z'); }
@@ -2667,7 +2835,7 @@ function lockVault() {
 function menuGoVault() { closeCourseMenu(); loadVault(); }
 
 async function loadVault() {
-    if (!okToLeaveExam()) return;
+    if (!okToLeaveExam(() => loadVault())) return;
     closePathway(true);
     pushRoute('?vault=1');
     setPageTitle('Vault');
@@ -3099,7 +3267,7 @@ function renderVaultUnlocked() {
 
 
 async function loadVideos() {
-    if (!okToLeaveExam()) return;
+    if (!okToLeaveExam(() => loadVideos())) return;
     closePathway(true);
     pushRoute('?videos=1');
     setPageTitle('Videos');
@@ -3119,7 +3287,7 @@ async function loadVideos() {
         document.getElementById('statusDot').className = 'status-dot active';
         document.getElementById('statusLabel').textContent = 'Reference';
         const ctx = document.getElementById('backCtx'); if (ctx) ctx.textContent = 'Videos';
-        document.getElementById('mainContent').innerHTML = '<div class="loading-wrap"><div class="loading-dot"></div><div class="loading-dot"></div><div class="loading-dot"></div><span>Loading videos...</span></div>';
+        document.getElementById('mainContent').innerHTML = skeletonHTML('list', 'Loading videos…');
         applyReadPrefs();
     });
     try { renderVideos(await ensureVideos()); syncMobileSecBar('Levels'); }
@@ -3155,8 +3323,11 @@ function menuGoVideos() { closeCourseMenu(); loadVideos(); }
 function sendFeedback(ev) { if (ev) ev.preventDefault(); if (!FEEDBACK_EMAIL) return false; window.location.href = 'mailto:' + FEEDBACK_EMAIL + '?subject=' + encodeURIComponent('MoRo Academy: what I am stuck on') + '&body=' + encodeURIComponent('What I am stuck on:\n\n'); return false; }
 let activeFbSection = '';
 let activeFbRating = 'Clear & Accurate';
+let fbModalOpener = null;
 function openFeedbackModal(secTitle) {
     if (!currentModule) return;
+    const ae = document.activeElement;
+    fbModalOpener = ae && ae !== document.body ? ae : null;
     const m = currentModule;
     activeFbSection = secTitle || (currentSectionIndex === 'quiz' ? 'Knowledge Check' : (m.sections && m.sections[currentSectionIndex] ? ('Section ' + (currentSectionIndex + 1) + ': ' + m.sections[currentSectionIndex].title) : ''));
     activeFbRating = 'Clear & Accurate';
@@ -3225,7 +3396,11 @@ function clearFbDraft() {
 function closeFeedbackModal() {
     saveFbDraft();
     const ov = document.getElementById('fbModalOverlay');
+    const wasOpen = !!(ov && !ov.hidden);
     if (ov) { ov.hidden = true; document.body.style.overflow = ''; }
+    const opener = fbModalOpener;
+    fbModalOpener = null;
+    if (wasOpen && opener && document.contains(opener)) { try { opener.focus(); } catch (e) {} }
 }
 function selectFbRating(btn) {
     document.querySelectorAll('#fbRatingRow .fb-rating-btn').forEach(b => b.classList.remove('selected'));
@@ -3424,7 +3599,7 @@ function setHeaderHidden(h) { if (h === headerHidden) return; headerHidden = h; 
 function headerMayHide() {
     const b = document.body; if (b.classList.contains('focus-mode') || b.classList.contains('ob-mode')) return false;
     const dr = document.getElementById('courseDrawer'); if (dr && dr.classList.contains('open')) return false;
-    for (const id of ['readPanel', 'namePop', 'installPanel']) { const e = document.getElementById(id); if (e && !e.hidden) return false; }
+    for (const id of ['readPanel', 'namePop', 'installPanel', 'fbModalOverlay', 'leaveExamOverlay']) { const e = document.getElementById(id); if (e && !e.hidden) return false; }
     const h = document.querySelector('.header'), a = document.activeElement; if (!(h && a && h.contains(a))) return true;
     try { return !a.matches(':focus-visible'); } catch (e) { return false; }   // keyboard focus in the header keeps it in view; pointer focus does not
 }
@@ -3513,7 +3688,7 @@ function showHome() {
 }
 
 function goHome() {
-    if (!okToLeaveExam()) return;
+    if (!okToLeaveExam(() => goHome())) return;
     try { if (sessionStorage.getItem('moroWelcomeRevisit')) { sessionStorage.removeItem('moroObForce'); sessionStorage.removeItem('moroWelcomeRevisit'); } } catch (e) {}
     showHome();
 }
@@ -3522,7 +3697,7 @@ function goHome() {
 // MODULE LOADER
 // ═══════════════════════════════════════════════════
 async function loadModule(moduleId, secParam) {
-    if (!okToLeaveExam()) return;
+    if (!okToLeaveExam(() => loadModule(moduleId, secParam))) return;
     closePathway(true);
     const secQuery = secParam ? `&sec=${encodeURIComponent(secParam)}` : '';
     pushRoute(`?module=${moduleId}${secQuery}`);
@@ -3535,13 +3710,7 @@ async function loadModule(moduleId, secParam) {
         document.getElementById('homeBtn').style.display = 'block';
         syncHeaderNav('module');
         syncMobileSecBar(null);
-        document.getElementById('mainContent').innerHTML = `
-            <div class="loading-wrap">
-                <div class="loading-dot"></div>
-                <div class="loading-dot"></div>
-                <div class="loading-dot"></div>
-                <span>Loading module...</span>
-            </div>`;
+        document.getElementById('mainContent').innerHTML = skeletonHTML('lesson', 'Loading module…');
         document.getElementById('sidebarNav').innerHTML = '';
         document.getElementById('sidebarModuleLabel').textContent = 'Loading...';
         applyReadPrefs();
@@ -3860,7 +4029,7 @@ function renderModuleSpecRows(fields) {
 }
 function moduleSpecCardHTML(moduleId) {
     const fields = moduleCardsData && moduleCardsData.cards && moduleCardsData.cards[moduleId];
-    const body = fields ? renderModuleSpecRows(fields) : '<div style="font-size:13px;color:#64748b;">Loading 10-field module specification...</div>';
+    const body = fields ? renderModuleSpecRows(fields) : skeletonHTML('spec', 'Loading 10-field module specification…');
     return `<details class="mod-spec-card" id="modSpecCard">
         <summary>
             <span class="mod-spec-left"><span>&#128203; Module Specification Card (10-Field Standard)</span><span class="mod-spec-badge">${escapeHtml(moduleId)}</span></span>
@@ -4449,7 +4618,7 @@ function bestAttempt(st) { return st.attempts.reduce((b, a) => (!b || pctOf(a) >
 function shuffled(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
 async function loadExam(levelId) {
-    if (!okToLeaveExam()) return;
+    if (!okToLeaveExam(() => loadExam(levelId))) return;
     closePathway(true);
     pushRoute(`?exam=${levelId}`);
     setPageTitle(`Level ${levelId.slice(1)} exam`);
@@ -4753,7 +4922,7 @@ function toggleDrawerLevel(e, summary) {
     if (det.open) collapseLevel(det, body); else expandLevel(det, body);
 }
 
-function openCourseMenu(focusLevel) {
+function openCourseMenu(focusLevel, forceSearchFocus) {
     closeReadPanel(); closeInstallPanel();   // one panel at a time
     { const b = document.body, here = b.classList.contains('home-mode') && !b.classList.contains('ob-mode') ? 'home' : (document.getElementById('glList') ? 'glossary' : (document.getElementById('vlList') ? 'videos' : (document.getElementById('vaultRoot') ? 'vault' : '')));
       [['drawerHome', 'home'], ['drawerGlossary', 'glossary'], ['drawerVideos', 'videos'], ['drawerVault', 'vault']].forEach(([id, k]) => { const el = document.getElementById(id); if (!el) return; el.classList.toggle('is-here', here === k); if (here === k) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); }); }
@@ -4769,9 +4938,17 @@ function openCourseMenu(focusLevel) {
     document.getElementById('drawerOverlay').classList.add('open');
     document.body.classList.add('drawer-open');
     document.getElementById('menuBtn').setAttribute('aria-expanded', 'true');
+    void drawer.offsetHeight;
     const cur = drawer.querySelector('.drawer-item.current');
     if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'center' });
-    if (window.matchMedia && window.matchMedia('(min-width: 901px)').matches) search.focus();
+    if (forceSearchFocus || (window.matchMedia && window.matchMedia('(min-width: 901px)').matches)) {
+        try { search.focus({ preventScroll: true }); } catch (e) { search.focus(); }
+        requestAnimationFrame(() => {
+            if (drawer.classList.contains('open') && search) {
+                try { search.focus({ preventScroll: true }); } catch (e) { search.focus(); }
+            }
+        });
+    }
     if (typeof focusLevel === 'string') {
         setTimeout(() => {
             const det = drawer.querySelector(`.drawer-level[data-level="${focusLevel}"]`);
@@ -4806,7 +4983,7 @@ function menuGoHome() {
 }
 // Re-open the welcome screen at any time. Nothing is reset: progress and role stay as they are.
 function showWelcome() {
-    if (!okToLeaveExam()) return;
+    if (!okToLeaveExam(() => showWelcome())) return;
     try { sessionStorage.setItem('moroObForce', '1'); sessionStorage.setItem('moroWelcomeRevisit', '1'); } catch (e) {}
     showHome();
 }
@@ -5224,8 +5401,26 @@ window.addEventListener('popstate', () => {
 // START
 // ═══════════════════════════════════════════════════
 document.addEventListener('keydown', function (e) {
+    const lvOv = document.getElementById('leaveExamOverlay');
+    const fbOv = document.getElementById('fbModalOverlay');
+    const drawer = document.getElementById('courseDrawer');
+    if (e.key === 'Tab') {
+        if (lvOv && !lvOv.hidden) { trapDialogTab(e, lvOv.querySelector('.leave-modal')); return; }
+        if (fbOv && !fbOv.hidden) { trapDialogTab(e, fbOv.querySelector('.fb-modal')); return; }
+        if (drawer && drawer.classList.contains('open')) { trapDialogTab(e, drawer); return; }
+    }
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && String(e.key).toLowerCase() === 'k') {
+        if (document.body.classList.contains('gate-locked') || document.body.classList.contains('cert-open') || (lvOv && !lvOv.hidden) || (fbOv && !fbOv.hidden)) return;
+        e.preventDefault();
+        if (drawer && drawer.classList.contains('open')) {
+            closeCourseMenu();
+        } else {
+            openCourseMenu(null, true);
+        }
+        return;
+    }
     if (e.key === 'Escape') {
-        const fbOv = document.getElementById('fbModalOverlay');
+        if (lvOv && !lvOv.hidden) { closeLeaveExamModal(true); return; }
         if (fbOv && !fbOv.hidden) { closeFeedbackModal(); return; }
         if (closeReadPanel(true)) return;
         if (closeInstallPanel(true)) return;
@@ -5235,6 +5430,21 @@ document.addEventListener('keydown', function (e) {
         closeNamePopover();
         closePathway();
         if (!busy && focusMode && inReading()) setFocusMode(false);
+        return;
+    }
+    if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.defaultPrevented) {
+        if (slidesActive() || !inReading() || !currentModule || overlayOpen()) return;
+        for (const id of ['readPanel', 'namePop', 'installPanel']) { const p = document.getElementById(id); if (p && !p.hidden) return; }
+        const ae = document.activeElement;
+        if (ae && ae.closest && ae.closest('input, textarea, select, video, audio, [contenteditable="true"], [role="radiogroup"], .moro-tabs, .moro-led-row, .gl-search')) return;
+        const n = currentModule.sections.length, cur = currentSectionIndex;
+        if (e.key === 'ArrowRight' && cur !== 'quiz') {
+            e.preventDefault();
+            goSection(cur < n - 1 ? cur + 1 : 'quiz');
+        } else if (e.key === 'ArrowLeft' && (cur === 'quiz' || cur > 0)) {
+            e.preventDefault();
+            goSection(cur === 'quiz' ? n - 1 : cur - 1);
+        }
     }
 });
 document.addEventListener('click', function (e) {
