@@ -106,6 +106,10 @@
         "duration": "0:30",
         "transcript": "Handling a battery safely. LFP is generally safer than many lithium chemistries. It still needs care. Lockout and tagout before any physical battery work. Watch for damage, unusual heat or swelling. Those go beyond routine replacement. Escalate immediately; do not keep handling.",
         "placeholder": true
+      },
+      "widget": {
+        "type": "interlock-gate-sim",
+        "mode": "loto-battery"
       }
     }
   ],
@@ -168,5 +172,34 @@
         "feedback": "Correct. Physical damage, unusual heat, or swelling is beyond routine replacement: stop handling the battery and escalate immediately."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "OSHA 1910.147",
+      "summary": "Control of hazardous energy (Lockout / Tagout — LOTO)"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L3A-LAB4",
+    "title": "Battery health review",
+    "preLabSafetyLockout": [
+      "Apply OSHA 1910.147 Lockout/Tagout (LOTO) and confirm zero-energy state before opening service panels or disconnecting BMS/battery leads.",
+      "Verify wheel chocks/brakes and clear 2.0 m work perimeter before functional diagnostic restart."
+    ],
+    "steps": [
+      "Open the diagnostic interface and find the battery data: charge cycle history, temperature behavior during charging, and cell-level data where available. Screens and data points to be confirmed.",
+      "Decide whether the decline is gradual and expected, or a sudden change in charging or runtime behavior.",
+      "Compare remaining capacity with the unit's actual runtime need, not only the original specification.",
+      "Decide: replace now, or monitor. Replacement thresholds to be confirmed.",
+      "Scenario cards (no real battery handling): physical damage, unusual heat, or swelling. Learners say: stop handling the battery and escalate immediately."
+    ],
+    "passFailRubric": [
+      "Criterion 1 safe working (MUST-PASS, battery handling), criterion 4 judgment."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

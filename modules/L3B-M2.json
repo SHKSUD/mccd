@@ -160,5 +160,34 @@
         "feedback": "Correct. Larger or more complex facilities may require multi-zone or multi-floor map management."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "ANSI B56.5",
+      "summary": "Safety standard for driverless, automatic guided industrial vehicles"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L3B-LAB2",
+    "title": "Mapping pass and map review",
+    "preLabSafetyLockout": [
+      "Confirm test zone boundaries, speed-limit profile (≤ 0.6 m/s reduced mode), and live E-Stop reach during mapping or commissioning.",
+      "Verify handshake/interlock fail-safe behavior (loss of Ready signal halts transfer) prior to live cell run."
+    ],
+    "steps": [
+      "Prepare the space in a representative state: typical equipment positions, no unusual temporary obstructions.",
+      "Guide MoRo through the space methodically, covering every area it will need to navigate, at a deliberate pace so LiDAR builds an accurate picture. Guided-mapping procedure in ANT Server to be confirmed. Who or what controls MoRo during mapping, and whether normal safety behavior is active: to be confirmed.",
+      "Review the map for gaps, artifacts, and areas inconsistent with the real space.",
+      "Move a rack. Decide whether a targeted update will do or a full remap is needed. Criteria to be confirmed.",
+      "Record the map version."
+    ],
+    "passFailRubric": [
+      "Criterion 1 site assessment and mapping, criterion 5 records and handoff, criterion 6 safe conduct (MUST-PASS)."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

@@ -1,0 +1,348 @@
+{
+  "levelId": "L3A",
+  "title": "Level 3A Exam",
+  "levelName": "IMR Maintenance Technician",
+  "certification": "DiFacto Certified IMR Maintenance Technician",
+  "passMark": 80,
+  "practical": "The Level 3A practical assessment (LOTO verification, PM inspection, battery health check, and 2 live fault-tree recoveries) is completed in person with a certified instructor.",
+  "maxAttempts": 2,
+  "questionCount": 28,
+  "questions": [
+    {
+      "id": 1,
+      "sourceModule": "L3A-M1",
+      "question": "Before opening a MoRo service panel or disconnecting electrical harnesses, what is the mandatory first step under OSHA 1910.147?",
+      "options": [
+        "Apply Lockout/Tagout (LOTO) and verify a zero-energy state",
+        "Pause the current mission in Fleet Manager and keep the main breaker on",
+        "Place a traffic cone beside the unit while leaving the battery connected"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. OSHA 1910.147 requires physical isolation, LOTO application, and zero-energy verification before servicing."
+    },
+    {
+      "id": 2,
+      "sourceModule": "L3A-M1",
+      "question": "What distinguishes a Level 3A Maintenance Technician's scope from a Level 2 Operator?",
+      "options": [
+        "Technicians perform root-cause hardware diagnostics, preventive maintenance, and component replacement",
+        "Technicians only dispatch missions and escalate all faults without inspection",
+        "Technicians rewrite safety PLC firmware without engineering sign-off"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. L3A owns structured diagnostics, preventive/predictive maintenance, and authorized mechanical/electrical servicing."
+    },
+    {
+      "id": 3,
+      "sourceModule": "L3A-M1",
+      "question": "Why must every maintenance intervention be logged with timestamp, fault code, and parts used?",
+      "options": [
+        "To build asset reliability history, spot recurring failure modes, and maintain ISO 3691-4 audit traceability",
+        "Only to satisfy payroll tracking for shift supervisors",
+        "Because MoRo automatically deletes fault logs after 60 seconds"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Accurate maintenance logs enable trend analysis, warranty support, and safety compliance audits."
+    },
+    {
+      "id": 4,
+      "sourceModule": "L3A-M1",
+      "question": "After completing a mechanical repair on MoRo, what must happen before returning the unit to autonomous fleet service?",
+      "options": [
+        "Verify safety scanner fields, E-Stop function, and a controlled low-speed test run",
+        "Immediately dispatch the unit on a full-speed production mission",
+        "Disable warning fields temporarily so the unit runs faster"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Post-maintenance functional verification confirms safety systems and drive behavior before production release."
+    },
+    {
+      "id": 5,
+      "sourceModule": "L3A-M2",
+      "question": "What is the primary goal of a scheduled Preventive Maintenance (PM) routine on MoRo?",
+      "options": [
+        "Prevent unplanned downtime and safety degradation by servicing wear items before failure",
+        "Wait until a drive wheel or sensor fails completely before replacing it",
+        "Reduce the frequency of daily operator visual checks"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Scheduled PM keeps sensors, wheels, brakes, and connectors within operating tolerances before faults occur."
+    },
+    {
+      "id": 6,
+      "sourceModule": "L3A-M2",
+      "question": "Which method is appropriate when cleaning MoRo's safety LiDAR optical window during PM?",
+      "options": [
+        "Use a clean lint-free microfiber cloth and approved optical cleaner without abrasive pressure",
+        "Use a dry shop rag and solvent degreaser",
+        "Scrape stubborn dust with a plastic putty knife"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Scratching or hazing the LiDAR optics degrades obstacle detection and causes false protective stops."
+    },
+    {
+      "id": 7,
+      "sourceModule": "L3A-M2",
+      "question": "During PM wheel inspection, you find flat-spotting and uneven tread wear on one drive wheel. What is the correct action?",
+      "options": [
+        "Replace drive wheels per maintenance spec and check alignment/encoder feedback",
+        "Ignore it until the motor draws an overcurrent alarm",
+        "Lower the unit's payload rating manually on a sticky note"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Uneven drive wheel wear degrades odometry, SLAM localization accuracy, and braking distance."
+    },
+    {
+      "id": 8,
+      "sourceModule": "L3A-M2",
+      "question": "What determines PM intervals in a high-duty-cycle 24/7 facility compared to a single-shift site?",
+      "options": [
+        "Operating hours, distance traveled, and floor environment shorten calendar intervals",
+        "Calendar months alone, regardless of runtime or dust exposure",
+        "Only the number of operators trained on the floor"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. PM cadence scales with runtime hours, mileage, payload cycles, and floor contamination."
+    },
+    {
+      "id": 9,
+      "sourceModule": "L3A-M3",
+      "question": "How does Predictive Maintenance (PdM) complement time-based Preventive Maintenance?",
+      "options": [
+        "PdM monitors condition trends—such as motor current, temperature, and battery impedance—to intervene before breakdown",
+        "PdM eliminates the need for any physical safety inspections",
+        "PdM replaces components randomly on a weekly cycle"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Condition monitoring catches incipient wear (bearings, cells, drift) before it causes an unplanned stop."
+    },
+    {
+      "id": 10,
+      "sourceModule": "L3A-M3",
+      "question": "A MoRo unit shows a gradual 18% rise in drive motor current on the same route over three weeks. What does this indicate?",
+      "options": [
+        "Developing mechanical drag, wheel/bearing wear, or floor debris entanglement that requires inspection",
+        "Normal SLAM map optimization",
+        "An improved battery state of health"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Rising baseline current on a constant route is a classic PdM indicator of mechanical resistance."
+    },
+    {
+      "id": 11,
+      "sourceModule": "L3A-M3",
+      "question": "Why should standardized inspection checklists record measured values rather than only 'OK / Not OK'?",
+      "options": [
+        "Numeric readings allow trend tracking against degradation thresholds over time",
+        "Checklists require more handwriting to look thorough",
+        "Binary pass/fail checks are forbidden by OSHA"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Quantified readings (voltage, wear, temperatures) reveal drift long before a hard limit is breached."
+    },
+    {
+      "id": 12,
+      "sourceModule": "L3A-M3",
+      "question": "Which inspection finding requires removing MoRo from service immediately rather than scheduling for the next PM window?",
+      "options": [
+        "A cracked safety scanner lens or intermittently sticking E-Stop mushroom button",
+        "Minor cosmetic scuffing on a side bumper panel",
+        "A slightly faded asset sticker on the chassis"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Any safety-system defect (LiDAR optics, E-Stop, brakes) is an immediate lock-out condition under ISO 3691-4."
+    },
+    {
+      "id": 13,
+      "sourceModule": "L3A-M4",
+      "question": "What does a declining State of Health (SoH) combined with rapidly widening cell-voltage imbalance indicate in the BMS diagnostics?",
+      "options": [
+        "Battery pack degradation requiring planned replacement and root-cause charging review",
+        "The docking station floor reflectors are misaligned",
+        "The Wi-Fi access point needs a firmware update"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Falling SoH and cell imbalance signal aging or stressed cells that reduce runtime and raise thermal risk."
+    },
+    {
+      "id": 14,
+      "sourceModule": "L3A-M4",
+      "question": "Before disconnecting or lifting a MoRo battery pack during replacement, what safety measures are required?",
+      "options": [
+        "Apply LOTO, confirm zero-voltage isolation, wear insulated PPE, and check pack temperature/swelling",
+        "Unplug the pack while the unit is docked on the charger to keep memory alive",
+        "Short the terminals briefly to discharge static electricity"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. High-energy industrial packs require LOTO isolation, visual thermal/swelling checks, and appropriate PPE."
+    },
+    {
+      "id": 15,
+      "sourceModule": "L3A-M4",
+      "question": "If a battery pack exhibits abnormal heat, odor, or physical swelling, what is the correct technician response?",
+      "options": [
+        "Do not charge or reconnect; isolate the area, follow site hazardous-battery protocol, and escalate immediately",
+        "Place it on a slow charge overnight to rebalance the cells",
+        "Store it inside a closed metal tool cabinet until the next shift"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Thermal runaway risks demand immediate isolation and site emergency/hazmat battery handling procedures."
+    },
+    {
+      "id": 16,
+      "sourceModule": "L3A-M4",
+      "question": "Why should opportunity charging contacts on both MoRo and the charging dock be inspected for pitting or oxidation?",
+      "options": [
+        "High contact resistance causes localized heating, voltage drop, and incomplete charge cycles",
+        "Oxidized contacts improve electrical grip during docking",
+        "Charging contacts only carry low-voltage Wi-Fi signals"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. High-current charging requires clean, flush contacts to prevent overheating and premature charger faults."
+    },
+    {
+      "id": 17,
+      "sourceModule": "L3A-M5",
+      "question": "When beginning a diagnostic session on a faulted MoRo, what is the most disciplined first action?",
+      "options": [
+        "Capture the exact fault codes, LED state, and Fleet Manager logs before clearing or rebooting",
+        "Power-cycle the robot three times to see if the error disappears",
+        "Swap two major hardware modules simultaneously"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Preserving volatile fault context before resetting prevents losing root-cause evidence."
+    },
+    {
+      "id": 18,
+      "sourceModule": "L3A-M5",
+      "question": "Why should a technician change only one variable at a time during fault isolation?",
+      "options": [
+        "To confirm the true root cause and avoid introducing secondary faults",
+        "Because diagnostic tools only allow one log entry per hour",
+        "To extend the repair window intentionally"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Single-variable testing isolates the actual failed component cleanly and reliably."
+    },
+    {
+      "id": 19,
+      "sourceModule": "L3A-M5",
+      "question": "A unit reports repeated localization drops in one specific aisle while other aisles run cleanly. Where should diagnostics focus first?",
+      "options": [
+        "Environment changes in that aisle (moved racks, reflective shrink-wrap, blocked features) plus LiDAR scan quality",
+        "Replacing the main traction battery",
+        "Re-flashing the E-Stop relay"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Location-specific SLAM drops usually stem from altered floor landmarks, specular reflections, or dirty optics."
+    },
+    {
+      "id": 20,
+      "sourceModule": "L3A-M5",
+      "question": "What does a recurring intermittent fault that only appears when the unit turns sharply most likely point to?",
+      "options": [
+        "A strained harness connector, loose sensor mount, or wheel encoder/cable flex issue",
+        "An expired user login password",
+        "A normal Fleet Manager software update"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Motion-correlated faults frequently trace to cable strain, loose connectors, or mechanical backlash."
+    },
+    {
+      "id": 21,
+      "sourceModule": "L3A-M6",
+      "question": "What is the primary operational benefit of following a structured Troubleshooting Decision Tree?",
+      "options": [
+        "It guides technicians from highest-probability, lowest-risk checks to root cause consistently across shifts",
+        "It replaces the need for safety lockouts",
+        "It guarantees every fault can be fixed without spare parts"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Decision trees standardize triage, reduce mean time to repair (MTTR), and prevent unnecessary part swaps."
+    },
+    {
+      "id": 22,
+      "sourceModule": "L3A-M6",
+      "question": "MoRo stops with a solid red status light and safety-field fault, yet the aisle appears visually clear. Following the decision tree, what should you check first?",
+      "options": [
+        "LiDAR lens contamination, low-lying debris/shrink-wrap in the scan plane, and safety-zone diagnostics",
+        "Replace the onboard computer immediately",
+        "Bypass the safety scanner in software to finish the shift"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Contaminated optics, debris, or stray reflective wrap in the laser plane are the top causes of false protective stops."
+    },
+    {
+      "id": 23,
+      "sourceModule": "L3A-M6",
+      "question": "When a decision tree branch reaches an unresolved safety-controller or internal firmware fault, what is the correct action?",
+      "options": [
+        "Tag the unit out of service, attach full diagnostic logs, and escalate to L4/DiFacto engineering support",
+        "Override the safety relay to keep production moving",
+        "Delete the fault log and return the unit to the queue"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Knowing the escalation boundary protects plant safety and ensures engineering receives complete diagnostic data."
+    },
+    {
+      "id": 24,
+      "sourceModule": "L3A-M6",
+      "question": "How should technicians contribute to continuous improvement of site troubleshooting decision trees?",
+      "options": [
+        "Submit newly discovered root causes, symptoms, and verified fixes through the maintenance review process",
+        "Keep personal workarounds unwritten so only one shift knows them",
+        "Edit safety limits in the tree without supervisor review"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Feeding verified field resolutions back into controlled decision trees strengthens the entire team."
+    },
+    {
+      "id": 25,
+      "sourceModule": "L3A-M7",
+      "question": "During a live maintenance field drill, what confirms a technician has truly closed out a fault?",
+      "options": [
+        "Root cause verified, repair completed, safety interlocks tested, test mission passed, and CMMS/log documented",
+        "The red warning light turns off after pressing reset once",
+        "The operator agrees to watch the robot closely"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Complete close-out requires verified root cause, safety re-test, functional run, and documentation."
+    },
+    {
+      "id": 26,
+      "sourceModule": "L3A-M7",
+      "question": "In a simulated multi-fault drill (low battery + Wi-Fi drop + obstructed LiDAR), which issue should be addressed first?",
+      "options": [
+        "Ensure safe state/E-Stop and clear physical/safety hazards before restoring power and communications",
+        "Reconfigure the plant Wi-Fi router first while the robot sits in an active aisle",
+        "Clear all alarms in Fleet Manager simultaneously"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Safety stabilization always precedes power recovery and network troubleshooting."
+    },
+    {
+      "id": 27,
+      "sourceModule": "L3A-M7",
+      "question": "Why are handover briefings with the floor supervisor mandatory after returning a repaired MoRo to service?",
+      "options": [
+        "So operations knows what failed, what was replaced, and any watch-items during the first production cycles",
+        "Only to sign out spare keys",
+        "Because Fleet Manager cannot accept missions without a verbal password"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Clear maintenance-to-operations handover prevents repeat misuse and flags early recurrence."
+    },
+    {
+      "id": 28,
+      "sourceModule": "L3A-M7",
+      "question": "Which behavior is an automatic fail criterion during the Level 3A practical assessment?",
+      "options": [
+        "Bypassing a safety interlock or working on energized hardware without OSHA 1910.147 LOTO",
+        "Consulting the approved troubleshooting decision tree during diagnosis",
+        "Taking two extra minutes to verify torque and connector latching"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Any safety or LOTO violation is an immediate fail; referencing approved documentation is encouraged."
+    }
+  ]
+}

@@ -159,5 +159,34 @@
         "feedback": "Correct. A high failure rate on one question may mean unclear wording, not hard content. It is a signal worth investigating for assessment quality issues."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "ANSI B56.5",
+      "summary": "Safety standard for driverless, automatic guided industrial vehicles"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L5-LAB2",
+    "title": "Assessment design workshop",
+    "preLabSafetyLockout": [
+      "Brief all learners on floor markings, 2.0 m interactive zone, and E-Stop location before energizing lab equipment.",
+      "Verify facilitator override/E-Stop access and digital-twin fallback readiness before observed delivery."
+    ],
+    "steps": [
+      "Read the sample assessment. Does it measure the competency it claims, or only recall?",
+      "Rewrite two items as scenarios with plausible wrong answers and feedback for every option.",
+      "Break a vague practical criterion into specific, observable criteria, so two evaluators would agree.",
+      "Examine a passing threshold: is it set on real minimum competency, not arbitrarily high or low?",
+      "Investigate a question that most candidates fail: unclear wording, or content out of line with a revised module?"
+    ],
+    "passFailRubric": [
+      "No dedicated competency. Assessed through the curriculum exam and competency 8, judgment and accuracy."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

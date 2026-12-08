@@ -1,6 +1,6 @@
 {
   "version": "v2",
-  "total": 41,
+  "total": 52,
   "cards": {
     "L1-M1": [
       {
@@ -1722,6 +1722,468 @@
       {
         "field": "10. Knowledge assessment",
         "entry": "• Module check: 5 questions, current pass mark 60%. DiFacto asks for an 80% requirement subject to programme approval.\n• Level exam bank: 6 items for this module, 5 per attempt. Level pass mark 80% (Assessment Framework)."
+      }
+    ],
+    "L3A-M8": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L3A-M8: LiDAR & IMU Sensor Calibration (Section B · Extended Scope)"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 6 hrs (theory/practical split to be confirmed by DiFacto)."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L3A-M7 (60%)\n• Standards baseline: ISO 3691-4, OSHA 1910.147."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• MoRo training unit / lab kit per practical procedure (exact part numbers [TBD: DiFacto Input])."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• ANT Fleet Manager, Academy web app, and module-specific platform tools (ROBOGUIDE / ROS 2 / CMMS as applicable)."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Identify mechanical impacts, wheel swaps, or optical drifts that trigger LiDAR and IMU recalibration\n• Explain why uncalibrated sensor extrinsics degrade both SLAM accuracy and ISO 3691-4 safety zones\n• Verify LiDAR scan plane parallelism to the floor using reference calibration targets\n• Confirm 2.0 m warning and 0.8 m protective stop fields trigger accurately after adjustment\n• Execute stationary IMU zero-bias calibration on a verified level floor\n• Validate straight-line tracking and ±1 cm docking repeatability after calibration"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: Extrinsic calibration, IMU bias drift, ISO 3691-4 test piece.\n• Sections: When Sensor Calibration Is Required; Safety LiDAR Plane Alignment & Target Verification; IMU Zeroing & Post-Calibration Validation Run."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• KIT1-LAB1: Training Kit 1 (Maintenance & Diagnostics) — LiDAR & IMU Calibration Drill\n1. BOM (Kit 1 — Maintenance & Diagnostics): MoRo A-250/A-500 service unit, ISO 3691-4 70 mm cylindrical test target, calibrated torque wrench, digital spirit level, lint-free optical kit, LOTO kit [TBD: DiFacto Input part numbers].\n2. Inspect LiDAR window and mount rigidity; record baseline scan residual.\n3. Run stationary IMU bias calibration on level floor and save configuration backup.\n4. Place 70 mm test target at 2.0 m (warning) and 0.8 m (protective stop) across left, center, and right arcs.\n5. Execute 3 consecutive docking approaches and verify ≤ ±1 cm repeatability.\n• Digital-twin alternative: Review recorded LiDAR scan-plane diagnostic logs and complete target-boundary verification worksheet."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Pass: Zero LOTO violations; all 3 arc positions trigger warning/protective stops within spec; docking repeatability ≤ ±1 cm.\n• Fail / Remediate: Skips LOTO, leaves scanner unverified, or fails to log calibration residuals."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, pass mark 60% (canonical policy)."
+      }
+    ],
+    "L3A-M9": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L3A-M9: Industrial Wi-Fi & OT Networking Diagnostics (Section B · Extended Scope)"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 5 hrs (theory/practical split to be confirmed by DiFacto)."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L3A-M8 (60%)\n• Standards baseline: ISO 3691-4, EN ISO 13849-1."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• MoRo training unit / lab kit per practical procedure (exact part numbers [TBD: DiFacto Input])."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• ANT Fleet Manager, Academy web app, and module-specific platform tools (ROBOGUIDE / ROS 2 / CMMS as applicable)."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Diagnose Fleet Manager heartbeat drops caused by Wi-Fi dead zones or slow AP handoffs\n• Explain why MoRo fleets run on dedicated OT VLANs isolated from corporate/guest traffic\n• Distinguish onboard Wi-Fi antenna/NIC faults from plant AP or Fleet Manager server outages\n• Capture diagnostic ping/RSSI logs cleanly for IT/OT escalation"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: OT VLAN, AP roaming handoff.\n• Sections: OT Network Segmentation & Roaming Fundamentals; Structured Network Fault Isolation."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L3A-M9-LAB: OT Wi-Fi Roaming & Heartbeat Triage Lab\n1. Check Fleet Manager connection status across 2+ units to separate unit vs. plant-wide faults.\n2. Walk a defined aisle boundary and record RSSI and roaming handoff latency.\n3. Verify onboard safety stop remains functional during simulated Wi-Fi disconnect.\n4. Compile a structured OT escalation ticket with coordinates, timestamps, and AP BSSIDs.\n• Digital-twin alternative: Analyze a sample Fleet Manager disconnect log + RSSI heatmap to pinpoint the failing AP transition."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Pass: Correctly isolates unit vs. infrastructure fault and verifies onboard safety independence during comms loss.\n• Fail / Remediate: Modifies unauthorized IT router settings or tests comms disconnect in an unmarked pedestrian lane."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, pass mark 60% (canonical policy)."
+      }
+    ],
+    "L3A-M10": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L3A-M10: CERT Top-Module Mechanical & Electrical Servicing (Section B · Extended Scope)"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 6 hrs (theory/practical split to be confirmed by DiFacto)."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L3A-M9 (60%)\n• Standards baseline: ISO 3691-4, OSHA 1910.147."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• MoRo training unit / lab kit per practical procedure (exact part numbers [TBD: DiFacto Input])."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• ANT Fleet Manager, Academy web app, and module-specific platform tools (ROBOGUIDE / ROS 2 / CMMS as applicable)."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Inspect mechanical fasteners, limit switches, and quick-disconnect harnesses on CERT MMT and Lifter modules\n• Isolate both electrical and gravitational stored energy before servicing the Lifter bellows/actuator\n• Verify part-present and deck-locked interlocks before releasing a serviced top module\n• Confirm total top-module + payload weight remains within the MoRo variant limit"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: Zero-potential mechanical rest.\n• Sections: Servicing CERT MMT & CERT Lifter Assemblies; Post-Service Load & Sensor Interlock Check."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L3A-M10-LAB: CERT MMT / Lifter PM & Harness Inspection Lab\n1. Inspect CERT mounting bolts, bellows/guides, and umbilical harness pins.\n2. Verify upper/lower limit switches and load-seated sensors in diagnostic view.\n3. Test E-Stop actuation mid-lift and confirm immediate safe halt.\n4. Complete post-service sign-off log.\n• Digital-twin alternative: Walk through CERT MMT/Lifter wiring & interlock checklist using technical schematics."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Pass: Isolates electrical + gravitational energy, verifies limit switches and E-Stop cut-off cleanly.\n• Fail / Remediate: Reaches beneath an unblocked raised Lifter deck or skips E-Stop verification."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, pass mark 60% (canonical policy)."
+      }
+    ],
+    "L3A-M11": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L3A-M11: CMMS Work Orders & Reliability Tracking (Section B · Extended Scope)"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 4 hrs (theory/practical split to be confirmed by DiFacto)."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L3A-M10 (60%)\n• Standards baseline: ISO 3691-4, OSHA 1910.147."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• MoRo training unit / lab kit per practical procedure (exact part numbers [TBD: DiFacto Input])."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• ANT Fleet Manager, Academy web app, and module-specific platform tools (ROBOGUIDE / ROS 2 / CMMS as applicable)."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Map MoRo base units, batteries, chargers, and CERT top modules as serialized CMMS child assets\n• Track MTBF, MTTR, and PM compliance using standardized failure-mode codes\n• Record symptom, root cause, corrective action, parts consumed, and post-repair safety sign-off on every work order\n• Identify critical long-lead spares required to protect 24/7 fleet uptime"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: CMMS, MTBF / MTTR.\n• Sections: Structuring MoRo Assets & Failure Codes in CMMS; Closing Work Orders & Feeding Back Spare-Part Min/Max."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L3A-M11-LAB: CMMS Work-Order Close-Out & Reliability Audit Lab\n1. Create a structured PM work order for a MoRo A-250-MMT + battery pack sub-asset.\n2. Log a simulated corrective work order with standardized failure code, root cause, and parts used.\n3. Calculate MTTR and PM compliance from a 30-day sample fleet log.\n• Digital-twin alternative: Complete the standardized CMMS work-order template using sample Fleet Manager fault exports."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Pass: Complete root-cause coding, accurate KPI math, and mandatory safety sign-off recorded.\n• Fail / Remediate: Incomplete fault coding or missing post-repair safety verification."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, pass mark 60% (canonical policy)."
+      }
+    ],
+    "L3B-M7": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L3B-M7: ROBOGUIDE Digital-Twin Cell Simulation (Section B · Extended Scope)"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 8 hrs (theory/practical split to be confirmed by DiFacto)."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L3B-M6 (60%)\n• Standards baseline: ISO 3691-4, ISO 10218-2."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• MoRo training unit / lab kit per practical procedure (exact part numbers [TBD: DiFacto Input])."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• ANT Fleet Manager, Academy web app, and module-specific platform tools (ROBOGUIDE / ROS 2 / CMMS as applicable)."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Import MoRo chassis, top-module, and station CAD into a FANUC ROBOGUIDE workcell\n• Verify reach envelopes, collision clearances, and tray datum alignment virtually before floor install\n• Map virtual DI/DO handshake signals between the simulated MoRo dock and FANUC controller\n• Validate ISO 10218-2 guard openings and ISO 3691-4 swept-path clearances"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: ROBOGUIDE, Digital twin.\n• Sections: Building a MoRo + FANUC Workcell in ROBOGUIDE; Simulating I/O Handshakes & Guarding Clearances."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L3B-M7-LAB: ROBOGUIDE MoRo + FANUC Cell Reach & Cycle-Time Lab\n1. Load the MoRo + FANUC tending template workcell in ROBOGUIDE [TBD: DiFacto Input].\n2. Verify FANUC reachability across all tray pick/place slots at ±1 cm MoRo docking tolerance.\n3. Run collision detection across a full load/unload cycle and record virtual cycle time.\n4. Export the validated I/O table and clearance report.\n• Digital-twin alternative: This module is natively digital-twin first; runs fully inside ROBOGUIDE or recorded simulator session."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Pass: Zero simulated collisions across full tolerance band; virtual DI/DO handshake completes cleanly; cycle time documented.\n• Fail / Remediate: Unresolved reach singularity, guard collision, or untested fault-hold branch."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, pass mark 60% (canonical policy)."
+      }
+    ],
+    "L3B-M8": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L3B-M8: IMR Path Generator & Virtual Commissioning (Section B · Extended Scope)"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 6 hrs (theory/practical split to be confirmed by DiFacto)."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L3B-M7 (60%)\n• Standards baseline: ISO 3691-4, ANSI B56.5."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• MoRo training unit / lab kit per practical procedure (exact part numbers [TBD: DiFacto Input])."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• ANT Fleet Manager, Academy web app, and module-specific platform tools (ROBOGUIDE / ROS 2 / CMMS as applicable)."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Use the IMR Path Generator to lay out one-way corridors, docking splines, and staging loops from plant CAD\n• Detect intersection deadlocks and charger contention virtually before floor deployment\n• Transfer virtually commissioned maps/paths into ANT Fleet Manager with controlled versioning\n• Verify physical floor anomalies (expansion joints, slopes, reflective guards) during low-speed walk-through"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: IMR Path Generator.\n• Sections: Generating & Stress-Testing Fleet Routes Offline; Sim-to-Real Transfer & Physical Verification."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L3B-M8-LAB: IMR Path Generator Multi-Unit Traffic Stress Test\n1. Import sample plant CAD and generate primary one-way loop + 3 station docking splines.\n2. Place reduced-speed and keep-out zones around pedestrian crossings and guarded cells.\n3. Simulate 4 concurrent MoRo units at peak demand and resolve any intersection deadlock.\n4. Export versioned route package for ANT Fleet Manager validation.\n• Digital-twin alternative: Runs natively in the IMR Path Generator / virtual fleet simulator."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Pass: Zero deadlocks over 60-minute simulated peak run; all safety/speed zones comply with ISO 3691-4 margins.\n• Fail / Remediate: Unresolved corridor deadlock or missing speed reduction at blind corners."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, pass mark 60% (canonical policy)."
+      }
+    ],
+    "L4A-M7": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L4A-M7: FANUC Industrial Arm Cell Integration (Section B · Extended Scope)"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 10 hrs (theory/practical split to be confirmed by DiFacto)."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L4A-M6 (60%)\n• Standards baseline: ISO 10218-1, ISO 10218-2, EN ISO 13849-1, ISO 3691-4."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• MoRo training unit / lab kit per practical procedure (exact part numbers [TBD: DiFacto Input])."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• ANT Fleet Manager, Academy web app, and module-specific platform tools (ROBOGUIDE / ROS 2 / CMMS as applicable)."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Design hardwired EN ISO 13849-1 PL d / Cat 3 safety interfaces between MoRo docks and fixed FANUC cells\n• Specify dual-sensor muting and perimeter guarding per ISO 10218-2\n• Commission end-to-end Lifter Cart (Kit 2) and Multi-Station Line (Kit 3) cell handoffs\n• Verify fault recovery when a cell E-Stop or light-curtain trip occurs mid-transfer"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: Safety muting, ISO 10218-2.\n• Sections: Architecture of Guarded MoRo + FANUC Industrial Cells; Training Kits 2 & 3 — Lifter Cart & Multi-Station Line Integration."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• KIT2-KIT3-LAB: Training Kits 2 & 3 (Lifter Cart & Multi-Station Line) — FANUC Cell Integration Lab\n1. BOM (Kit 2 Lifter Cart + Kit 3 Multi-Station Line): MoRo A-250/A-500 with CERT Lifter, wheeled transfer cart with datum pins, 2+ station I/O interface boxes, safety PLC + light-curtain muting pair [TBD: DiFacto Input part numbers].\n2. Verify Lifter under-ride alignment and cart lock-pin engagement (±1 cm).\n3. Execute 5 consecutive multi-station transfers coordinating MoRo Docked → Cell Ready → Transfer Complete.\n4. Inject a mid-transfer light-curtain trip and verify immediate safe halt + manual external reset recovery.\n• Digital-twin alternative: Execute the interactive FANUC ↔ MoRo Handshake Timing Simulator and ROBOGUIDE fault-injection checklist."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Pass: Zero safety bypasses; muting blocks unauthorized entry; all 5 transfers and fault-recovery cycles pass cleanly.\n• Fail / Remediate: Any automatic restart on E-Stop release or unguarded pinch point."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, pass mark 60% (canonical policy)."
+      }
+    ],
+    "L4A-M8": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L4A-M8: CRX Collaborative Robot Cell Integration (Section B · Extended Scope)"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 8 hrs (theory/practical split to be confirmed by DiFacto)."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L4A-M7 (60%)\n• Standards baseline: ISO/TS 15066, ISO 10218-2, EN ISO 13849-1, ISO 3691-4."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• MoRo training unit / lab kit per practical procedure (exact part numbers [TBD: DiFacto Input])."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• ANT Fleet Manager, Academy web app, and module-specific platform tools (ROBOGUIDE / ROS 2 / CMMS as applicable)."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Differentiate fenced industrial arm safety (ISO 10218-2) from collaborative Power & Force Limiting (ISO/TS 15066)\n• Explain why end-of-arm tooling (EOAT) and payload geometry still require a full cell risk assessment\n• Configure dual-zone speed scaling between MoRo docking and CRX collaborative speed mode\n• Validate contact-stop sensitivity and safe restart procedures"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: ISO/TS 15066, Speed and Separation Monitoring (SSM).\n• Sections: ISO/TS 15066 Power & Force Limiting in MoRo + CRX Cells; Coordinated Speed Scaling & Handshake Validation."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L4A-M8-LAB: MoRo + FANUC CRX Collaborative Risk & Handshake Validation Lab\n1. Map human, CRX, and MoRo shared-zone overlap and identify all potential pinch points.\n2. Configure CRX collaborative speed/force profile and MoRo 0.25 m/s docking approach.\n3. Simulate a CRX contact-stop mid-transfer and verify MoRo holds docked safely.\n4. Document risk-assessment sign-off and force-validation checklist [TBD: DiFacto Input].\n• Digital-twin alternative: Run the interactive CRX Collaborative Handshake Simulator and complete the ISO/TS 15066 cell risk matrix."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Pass: Identifies EOAT/pinch hazards accurately; CRX contact-stop holds MoRo handshake safely; ISO/TS 15066 limits documented.\n• Fail / Remediate: Treats CRX as inherently safe without EOAT/part hazard evaluation."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, pass mark 60% (canonical policy)."
+      }
+    ],
+    "L4B-M6": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L4B-M6: ROS 2 Navigation2 & Topic/TF2 Bridge (Section B · Extended Scope)"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 10 hrs (theory/practical split to be confirmed by DiFacto)."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L4B-M5 (60%)\n• Standards baseline: ISO 3691-4, EN ISO 13849-1."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• MoRo training unit / lab kit per practical procedure (exact part numbers [TBD: DiFacto Input])."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• ANT Fleet Manager, Academy web app, and module-specific platform tools (ROBOGUIDE / ROS 2 / CMMS as applicable)."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Inspect the canonical ROS 2 TF2 transform tree (`map → odom → base_link → laser_frame`)\n• Bridge ROS 2 Humble/Jazzy `/cmd_vel`, `/scan`, and `/odom` topics safely without bypassing onboard hardware safety\n• Monitor ROS 2 action servers and QoS reliability profiles for deterministic station handoffs\n• Validate watchdog timeout behavior when a custom ROS 2 node crashes"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: ROS 2 TF2, Nav2.\n• Sections: ROS 2 Architecture, TF2 Frames & Nav2 Bridge; Training Kit 4 — Machine-Tending Cell ROS 2 / PLC Coordination."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• KIT4-LAB1: Training Kit 4 (Machine-Tending) — ROS 2 Bridge & Watchdog Safety Lab\n1. BOM (Kit 4 — Machine-Tending): MoRo A-250/A-500 + CERT MMT, CNC/tending interface simulator box, ROS 2 Ubuntu workstation (Humble/Jazzy), Ethernet/OT Wi-Fi bridge [TBD: DiFacto Input part numbers].\n2. Verify `map → odom → base_link → laser_frame` TF2 tree continuity with zero stale transforms.\n3. Send a Nav2 goal to the simulated CNC dock and monitor `/scan` and `/cmd_vel`.\n4. Kill the ROS 2 navigation node mid-motion and confirm hardware watchdog halts MoRo immediately.\n• Digital-twin alternative: Run the Gazebo + Nav2 container simulation alongside the interactive ROS 2 TF2 Inspector widget."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Pass: Clean TF2 tree, QoS profiles verified, node-kill watchdog triggers immediate zero-velocity halt.\n• Fail / Remediate: Stale TF2 frame errors ignored or untested watchdog behavior."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, pass mark 60% (canonical policy)."
+      }
+    ],
+    "L4B-M7": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L4B-M7: Physical AI & University Research Lab (Section B · Extended Scope)"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 10 hrs (theory/practical split to be confirmed by DiFacto)."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L4B-M6 (60%)\n• Standards baseline: ISO 3691-4, ISO/TS 15066."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• MoRo training unit / lab kit per practical procedure (exact part numbers [TBD: DiFacto Input])."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• ANT Fleet Manager, Academy web app, and module-specific platform tools (ROBOGUIDE / ROS 2 / CMMS as applicable)."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Structure safe sim-to-real deployment pipelines from synthetic training environments to MoRo hardware\n• Enforce deterministic safety-shield wrappers around learned vision or planning policies\n• Record reproducible ROS 2 bag datasets (`ros2 bag`) with synchronized LiDAR, odometry, and camera timestamps\n• Follow university lab safety governance for student cohorts running custom code"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: Safety shield, Sim-to-real transfer.\n• Sections: Sim-to-Real Physical AI Pipelines on MoRo; Training Kit 5 — ROS 2 / Physical AI Research Protocol."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• KIT5-LAB1: Training Kit 5 (ROS 2 / Physical AI Research) — Safety-Shielded Policy Evaluation Lab\n1. BOM (Kit 5 — ROS 2 / Physical AI Research): MoRo A-250 research chassis, onboard edge-AI compute kit, RGB-D camera mount, ROS 2 Humble/Jazzy SDK, fiducial target set, lab perimeter cones & E-Stop lanyard [TBD: DiFacto Input part numbers].\n2. Record a synchronized `ros2 bag` baseline run (`/scan`, `/odom`, `/tf`, `/camera/image_raw`).\n3. Run a learned obstacle-avoidance or semantic-goal policy wrapped in the deterministic safety shield.\n4. Verify that an intentionally unsafe policy velocity command is clamped/stopped by the safety shield and hardware LiDAR.\n• Digital-twin alternative: Replay provided `ros2 bag` dataset through the safety-shield node and evaluate clamped output metrics."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Pass: Reproducible `ros2 bag` captured; safety shield clamps unsafe commands cleanly; zero perimeter breaches.\n• Fail / Remediate: Runs unshielded policy on live hardware or lacks dedicated E-Stop spotter."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, pass mark 60% (canonical policy)."
+      }
+    ],
+    "L5-M7": [
+      {
+        "field": "1. Module code and title",
+        "entry": "L5-M7: Industry-Consulting & Site Risk Audit Capstone (Section B · Extended Scope)"
+      },
+      {
+        "field": "2. Duration",
+        "entry": "Total: 12 hrs (theory/practical split to be confirmed by DiFacto)."
+      },
+      {
+        "field": "3. Prerequisites",
+        "entry": "• L5-M6 (60%)\n• Standards baseline: ISO 3691-4, ISO 10218-2, EN ISO 13849-1, OSHA 1910.147."
+      },
+      {
+        "field": "4. Equipment required",
+        "entry": "• MoRo training unit / lab kit per practical procedure (exact part numbers [TBD: DiFacto Input])."
+      },
+      {
+        "field": "5. Software required",
+        "entry": "• ANT Fleet Manager, Academy web app, and module-specific platform tools (ROBOGUIDE / ROS 2 / CMMS as applicable)."
+      },
+      {
+        "field": "6. Learning outcomes",
+        "entry": "• Conduct a structured plant readiness audit covering floor geometry, Wi-Fi/OT, safety standards, and workforce training needs\n• Map client roles accurately onto the 7-level MoRo Academy pathway (L1 through L5)\n• Audit partner training labs for equipment readiness, offline portal packs, and rubric calibration\n• Deliver executive-ready commissioning and workforce readiness briefings"
+      },
+      {
+        "field": "7. Concepts",
+        "entry": "• Key terms: See module sections.\n• Sections: Leading Client Site Readiness & Safety Audits; Governance, Partner Center Sign-Off & Continuous Improvement."
+      },
+      {
+        "field": "8. Practical / lab",
+        "entry": "• L5-M7-LAB: Mock Client Plant Audit & Training Rollout Defense\n1. Audit a sample multi-cell plant layout (CNC tending + Lifter cart + pedestrian aisles).\n2. Identify at least 3 safety/compliance blockers and map each to ISO 3691-4 / ISO 10218-2 / OSHA 1910.147.\n3. Build a role-based L1–L5 training schedule and recommend applicable Training Kits (Kits 1–5).\n4. Defend the readiness report in a 15-minute executive Q&A with a Master Assessor.\n• Digital-twin alternative: Conduct the audit against the provided plant floorplan dossier and virtual cell walkthrough."
+      },
+      {
+        "field": "9. Practical rubric",
+        "entry": "• Pass: Catches all critical safety blockers, maps roles accurately to L1–L5, flags unconfirmed specs cleanly.\n• Fail / Remediate: Misses a critical safety blocker or guesses unverified hardware specs."
+      },
+      {
+        "field": "10. Knowledge assessment",
+        "entry": "• Module check: 5 questions, pass mark 60% (canonical policy)."
       }
     ]
   }

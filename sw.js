@@ -2,10 +2,10 @@
    - The page (index.html) is fetched fresh when online, and served from the saved copy when offline or slow.
    - Modules, exams, the glossary and the module index are served instantly from the device and refreshed in the background.
    - Anything from another website (fonts) is left entirely to the browser. */
-const BUILD = 'moro-2026-12-03-v14-ux-p3';
+const BUILD = 'moro-2026-12-07-v14-p3-section-b';
 const SHELL_CACHE = 'moro-shell-' + BUILD;
 const CONTENT_CACHE = 'moro-content-1';          // same name the page uses for "Save everything for offline use"
-const SHELL = ['./', 'index.html', 'modules-index.json', 'glossary.json', 'module-cards.json', 'videos-index.json', 'images/moro-a250-lifter.png', 'images/moro-a250-mmt.png', 'manifest.webmanifest', 'difacto-logo.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
+const SHELL = ['./', 'index.html', 'canonical-specs.json', 'modules-index.json', 'glossary.json', 'module-cards.json', 'videos-index.json', 'images/moro-a250-lifter.png', 'images/moro-a250-mmt.png', 'manifest.webmanifest', 'difacto-logo.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(SHELL_CACHE).then(cache => Promise.allSettled(SHELL.map(u => cache.add(new Request(u, { cache: 'reload' }))))));
@@ -40,8 +40,8 @@ async function cacheFirst(req) {
 self.addEventListener('fetch', event => {
   const req = event.request; if (req.method !== 'GET') return;
   const url = new URL(req.url); if (url.origin !== self.location.origin) return;
-  if (/\/videos\//.test(url.pathname)) return;   // videos stream straight from the network (range requests are not cacheable)
+  if (req.headers.has('range') || /\/videos\/[^/]+\.(mp4|webm)$/i.test(url.pathname)) return; // stream video binaries directly; allow .jpg posters to cache
   if (req.mode === 'navigate') return void event.respondWith(networkFirst(req));
-  if (/\/(modules|exams)\/[^/]+\.json$|\/glossary\.json$|\/modules-index\.json$/.test(url.pathname)) return void event.respondWith(staleWhileRevalidate(req));
+  if (/\/(modules|exams)\/[^/]+\.json$|\/(glossary|modules-index|module-cards|videos-index|canonical-specs)\.json$/.test(url.pathname)) return void event.respondWith(staleWhileRevalidate(req));
   event.respondWith(cacheFirst(req));
 });

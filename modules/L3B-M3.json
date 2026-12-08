@@ -162,5 +162,34 @@
         "feedback": "Correct. Growing congestion or deadlock frequency signals a need to revisit zone configuration."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "OSHA 1910.176",
+      "summary": "Handling materials — safe clearances and aisle markings"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L3B-LAB3",
+    "title": "Zone configuration and multi-unit testing",
+    "preLabSafetyLockout": [
+      "Confirm test zone boundaries, speed-limit profile (≤ 0.6 m/s reduced mode), and live E-Stop reach during mapping or commissioning.",
+      "Verify handshake/interlock fail-safe behavior (loss of Ready signal halts transfer) prior to live cell run."
+    ],
+    "steps": [
+      "List the facility's actual traffic patterns: where is fleet density high, where are passages narrow for simultaneous traffic, which routes are time-sensitive?",
+      "Decide for each path: shared path (multiple units, automatic coordination) or reserved route (time-sensitive, or a bottleneck needing one unit at a time).",
+      "Configure the choice. ANT configuration steps to be confirmed.",
+      "Test with realistic traffic volume, not one or two units. Watch for congestion or deadlock.",
+      "Revisit the configuration when the fleet or layout changes."
+    ],
+    "passFailRubric": [
+      "No dedicated criterion. Falls under criterion 4 commissioning sequence and criterion 6 safe conduct (MUST-PASS). A zone-configuration criterion to be added."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

@@ -52,7 +52,10 @@
           "term": "interactive zone",
           "note": "The sensor-monitored distance (currently 2m) around MoRo within which its behavior automatically adjusts based on proximity."
         }
-      ]
+      ],
+      "widget": {
+        "type": "safety-zone-sim"
+      }
     },
     {
       "sectionId": 3,
@@ -205,5 +208,19 @@
         "feedback": "Correct. Diagnosis isn't expected at this level — stop if needed, and report early."
       }
     ]
-  }
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "ANSI B56.5",
+      "summary": "Safety standard for driverless, automatic guided industrial vehicles"
+    },
+    {
+      "code": "OSHA 1910.176",
+      "summary": "Handling materials — safe clearances and aisle markings"
+    }
+  ]
 }

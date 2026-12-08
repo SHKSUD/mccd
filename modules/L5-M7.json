@@ -1,0 +1,130 @@
+{
+  "moduleId": "L5-M7",
+  "title": "Industry-Consulting & Site Risk Audit Capstone",
+  "level": "L5",
+  "moduleNumber": 7,
+  "scope": "B",
+  "duration": "12 hrs",
+  "previousModule": "L5-M6",
+  "nextModule": null,
+  "prerequisite": "L5-M6 (60%)",
+  "contentStatus": "Section B Extended Scope — Draft for DiFacto review.",
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "ISO 10218-2",
+      "summary": "Safety requirements for industrial robot systems and integration"
+    },
+    {
+      "code": "EN ISO 13849-1",
+      "summary": "Safety-related parts of control systems (Performance Level d / Cat 3)"
+    },
+    {
+      "code": "OSHA 1910.147",
+      "summary": "Control of hazardous energy (Lockout / Tagout — LOTO)"
+    }
+  ],
+  "sections": [
+    {
+      "sectionId": 1,
+      "eyebrow": "Level 5 · Module 7 · Section 01",
+      "title": "Leading Client Site Readiness & Safety Audits",
+      "learningObjectives": [
+        "Conduct a structured plant readiness audit covering floor geometry, Wi-Fi/OT, safety standards, and workforce training needs",
+        "Map client roles accurately onto the 7-level MoRo Academy pathway (L1 through L5)"
+      ],
+      "content": "Master Instructors frequently serve as technical consultants during customer plant assessments and partner center launches. A structured readiness audit evaluates aisle widths, floor slopes/expansion joints, FANUC/CRX cell interfaces, OSHA/ISO safety compliance gaps, and shift-level training cohorts—producing a clear rollout roadmap without overpromising unverified hardware capabilities."
+    },
+    {
+      "sectionId": 2,
+      "eyebrow": "Level 5 · Module 7 · Section 02",
+      "title": "Governance, Partner Center Sign-Off & Continuous Improvement",
+      "learningObjectives": [
+        "Audit partner training labs for equipment readiness, offline portal packs, and rubric calibration",
+        "Deliver executive-ready commissioning and workforce readiness briefings"
+      ],
+      "content": "Close every consulting engagement with a signed Site & Training Readiness Report documenting physical prerequisites, safety blockers, required training kits (Kits 1–5), and scheduled instructor calibration reviews."
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L5-M7-LAB",
+    "title": "Mock Client Plant Audit & Training Rollout Defense",
+    "preLabSafetyLockout": [
+      "Flag any unguarded cell opening, missing LOTO station, or aisle obstruction as a non-negotiable pre-deployment blocker."
+    ],
+    "steps": [
+      "Audit a sample multi-cell plant layout (CNC tending + Lifter cart + pedestrian aisles).",
+      "Identify at least 3 safety/compliance blockers and map each to ISO 3691-4 / ISO 10218-2 / OSHA 1910.147.",
+      "Build a role-based L1–L5 training schedule and recommend applicable Training Kits (Kits 1–5).",
+      "Defend the readiness report in a 15-minute executive Q&A with a Master Assessor."
+    ],
+    "passFailRubric": [
+      "Pass: Catches all critical safety blockers, maps roles accurately to L1–L5, flags unconfirmed specs cleanly.",
+      "Fail / Remediate: Misses a critical safety blocker or guesses unverified hardware specs."
+    ],
+    "digitalTwinFallback": "Conduct the audit against the provided plant floorplan dossier and virtual cell walkthrough."
+  },
+  "quiz": {
+    "passingScore": 60,
+    "questions": [
+      {
+        "id": 1,
+        "question": "What must a Master Instructor do upon discovering an unguarded FANUC cell entry during a client readiness audit?",
+        "options": [
+          "Document it as a mandatory safety blocker requiring ISO 10218-2 / EN ISO 13849-1 remediation before deployment",
+          "Ignore it to keep the project timeline short",
+          "Tell operators to walk quickly past it"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Safety blockers are non-negotiable prerequisites to commissioning."
+      },
+      {
+        "id": 2,
+        "question": "How many competency levels exist in the MoRo Academy framework across Sections A and B?",
+        "options": [
+          "Seven levels (L1, L2, L3A, L3B, L4A, L4B, L5) — unchanged",
+          "Ten levels",
+          "Three levels"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Section B expands horizontally within the existing 7-level structure."
+      },
+      {
+        "id": 3,
+        "question": "When a client asks for a hardware specification not yet verified by DiFacto engineering, what is the consulting standard?",
+        "options": [
+          "Mark it explicitly for DiFacto engineering confirmation rather than guessing",
+          "Estimate a rough number verbally",
+          "Skip the specification in the report"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Transparent escalation of unconfirmed inputs protects both safety and project credibility."
+      },
+      {
+        "id": 4,
+        "question": "Which deliverable ensures a partner training center maintains consistent certification quality across cohorts?",
+        "options": [
+          "Lab readiness checklist, offline portal pack, and periodic instructor rubric calibration",
+          "A single slide deck with no rubrics",
+          "Verbal sign-offs only"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Standardized labs and calibrated rubrics protect certification integrity."
+      },
+      {
+        "id": 5,
+        "question": "What should an executive commissioning & training readiness briefing include?",
+        "options": [
+          "Physical/safety prerequisites, role-mapped L1–L5 training plan, required kit documentation, and sign-off milestones",
+          "Only raw ROS 2 terminal logs",
+          "Unverified hardware promises"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Decision-makers need clear readiness gates, workforce mapping, and realistic milestones."
+      }
+    ]
+  }
+}

@@ -162,5 +162,36 @@
         "feedback": "Correct. If you cannot confidently isolate a root cause after structured diagnosis, escalate. Appropriate escalation reflects good diagnostic judgment."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "OSHA 1910.147",
+      "summary": "Control of hazardous energy (Lockout / Tagout — LOTO)"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L3A-LAB5",
+    "title": "Structured diagnosis",
+    "preLabSafetyLockout": [
+      "Apply OSHA 1910.147 Lockout/Tagout (LOTO) and confirm zero-energy state before opening service panels or disconnecting BMS/battery leads.",
+      "Verify wheel chocks/brakes and clear 2.0 m work perimeter before functional diagnostic restart."
+    ],
+    "steps": [
+      "Give a symptom card: \"MoRo stops repeatedly in one area.\"",
+      "Confirm the symptom can be reproduced. Conditions for reproducing on a live unit: to be confirmed.",
+      "Identify which subsystem is involved.",
+      "Narrow down within it using the fault code tree and the diagnostic interface together.",
+      "State the root cause and the symptom separately. Explain why fixing only the symptom means the issue returns.",
+      "Write the diagnostic record.",
+      "Apply the three escalation criteria: a hardware issue beyond field-serviceable scope; no confident root cause after structured diagnosis; a pattern suggesting a design or manufacturing issue."
+    ],
+    "passFailRubric": [
+      "Criterion 2 structured diagnosis, criterion 4 judgment, criterion 5 records."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

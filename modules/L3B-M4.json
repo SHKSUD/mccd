@@ -82,6 +82,10 @@
         "duration": "0:30",
         "transcript": "Testing a handshake, in 30 seconds. Signals must reach the right I/O points. A wrong I/O point can make it unreliable or fail. Even when both systems work fine. Test through many complete cycles, not just one. An intermittent failure points to timing or setup. One good test would have missed it.",
         "placeholder": true
+      },
+      "widget": {
+        "type": "interlock-gate-sim",
+        "mode": "fanuc-handshake"
       }
     },
     {
@@ -164,5 +168,39 @@
         "feedback": "Correct. Isolating which stage of the sequence failed narrows the investigation significantly."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "EN ISO 13849-1",
+      "summary": "Safety-related parts of control systems (Performance Level d / Cat 3)"
+    },
+    {
+      "code": "ISO 10218-2",
+      "summary": "Safety requirements for industrial robot systems and integration"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L3B-LAB4",
+    "title": "FANUC I/O handshake configuration and test",
+    "preLabSafetyLockout": [
+      "Confirm test zone boundaries, speed-limit profile (≤ 0.6 m/s reduced mode), and live E-Stop reach during mapping or commissioning.",
+      "Verify handshake/interlock fail-safe behavior (loss of Ready signal halts transfer) prior to live cell run."
+    ],
+    "steps": [
+      "Recap the three signals: request (MoRo has arrived and is ready), ready (the FANUC controller can proceed), complete (the exchange closes once the interaction finishes).",
+      "Map each signal to the correct digital input or output point. I/O mapping procedures are being finalized with DiFacto engineering.",
+      "Run one full cycle. A single success proves nothing.",
+      "Run many complete cycles. An intermittent failure on repetition points to a timing or configuration issue.",
+      "Create a stall. Identify which side failed to signal: request not sent, ready not returned, or complete not registering.",
+      "Record the configuration and results."
+    ],
+    "passFailRubric": [
+      "Criterion 3 integration validation, criterion 6 safe conduct (MUST-PASS)."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

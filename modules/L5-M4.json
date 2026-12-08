@@ -162,5 +162,38 @@
         "feedback": "Correct. The presence of learners creates added pressure for quick, reliable resolution."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "OSHA 1910.147",
+      "summary": "Control of hazardous energy (Lockout / Tagout — LOTO)"
+    },
+    {
+      "code": "OSHA 1910.176",
+      "summary": "Handling materials — safe clearances and aisle markings"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L5-LAB4",
+    "title": "Lab setup and validation audit",
+    "preLabSafetyLockout": [
+      "Brief all learners on floor markings, 2.0 m interactive zone, and E-Stop location before energizing lab equipment.",
+      "Verify facilitator override/E-Stop access and digital-twin fallback readiness before observed delivery."
+    ],
+    "steps": [
+      "Audit the lab against the minimum specification: a MoRo unit (A-250-MMT), ANT Server, Wi-Fi for fleet communication, clear floor space, a payload fixture, safety barriers or pedestrian markings. For L3A and above add maintenance tools, spare sensor units, network switching for VLAN training, and FANUC controller access (even simulated).",
+      "Validate end to end: network connectivity, the mapped floor space, and representative training scenarios. A lab with every component can still fail on the day.",
+      "Plan for preventive maintenance of the training unit: lab equipment often sees heavier and more varied use.",
+      "Prepare a backup plan: an alternate demonstration approach or a secondary unit.",
+      "Write the audit findings."
+    ],
+    "passFailRubric": [
+      "Competency 7 training environment and safety (MUST-PASS)."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

@@ -167,5 +167,34 @@
         "feedback": "Correct. Systems Engineers may validate real-world performance against the economic case made when a deployment was proposed."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "EN ISO 13849-1",
+      "summary": "Safety-related parts of control systems (Performance Level d / Cat 3)"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L4A-LAB6",
+    "title": "Multi-site rollout case and ROI",
+    "preLabSafetyLockout": [
+      "Validate EN ISO 13849-1 PL d / Cat 3 dual-channel E-Stop continuity and safety PLC mute/interlock logic before enabling autonomous motion.",
+      "Confirm risk-assessment sign-off and cell perimeter guarding (ISO 10218-2 / ISO 3691-4) with site safety lead."
+    ],
+    "steps": [
+      "Compare two ways to roll out: identical configuration (easier to maintain and train for, may not fit every site) and full customization (fits each site, sites diverge, long-term maintenance burden).",
+      "Find where standardization serves the business and where a site adaptation is worth the added complexity.",
+      "Compare centralized (one system monitoring all sites) and distributed (each site largely independent, central reporting only) infrastructure. Specific recommendations depend on DiFacto's infrastructure and client context.",
+      "Build the components of an ROI case: deployment cost against expected returns (throughput, reduced labor dependency).",
+      "Check the projections against sample deployment data."
+    ],
+    "passFailRubric": [
+      "Criterion 1 architecture, criterion 5 cell and fleet design."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

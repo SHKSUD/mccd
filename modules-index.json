@@ -127,6 +127,38 @@
       "file": "modules/L3A-M7.json"
     },
     {
+      "id": "L3A-M8",
+      "title": "LiDAR & IMU Sensor Calibration",
+      "level": "L3A",
+      "duration": "6 hrs",
+      "file": "modules/L3A-M8.json",
+      "scope": "B"
+    },
+    {
+      "id": "L3A-M9",
+      "title": "Industrial Wi-Fi & OT Networking Diagnostics",
+      "level": "L3A",
+      "duration": "5 hrs",
+      "file": "modules/L3A-M9.json",
+      "scope": "B"
+    },
+    {
+      "id": "L3A-M10",
+      "title": "CERT Top-Module Mechanical & Electrical Servicing",
+      "level": "L3A",
+      "duration": "6 hrs",
+      "file": "modules/L3A-M10.json",
+      "scope": "B"
+    },
+    {
+      "id": "L3A-M11",
+      "title": "CMMS Work Orders & Reliability Tracking",
+      "level": "L3A",
+      "duration": "4 hrs",
+      "file": "modules/L3A-M11.json",
+      "scope": "B"
+    },
+    {
       "id": "L3B-M1",
       "title": "Mission Programming Fundamentals",
       "level": "L3B",
@@ -167,6 +199,22 @@
       "level": "L3B",
       "duration": "6 hrs",
       "file": "modules/L3B-M6.json"
+    },
+    {
+      "id": "L3B-M7",
+      "title": "ROBOGUIDE Digital-Twin Cell Simulation",
+      "level": "L3B",
+      "duration": "8 hrs",
+      "file": "modules/L3B-M7.json",
+      "scope": "B"
+    },
+    {
+      "id": "L3B-M8",
+      "title": "IMR Path Generator & Virtual Commissioning",
+      "level": "L3B",
+      "duration": "6 hrs",
+      "file": "modules/L3B-M8.json",
+      "scope": "B"
     },
     {
       "id": "L4A-M1",
@@ -211,6 +259,22 @@
       "file": "modules/L4A-M6.json"
     },
     {
+      "id": "L4A-M7",
+      "title": "FANUC Industrial Arm Cell Integration",
+      "level": "L4A",
+      "duration": "10 hrs",
+      "file": "modules/L4A-M7.json",
+      "scope": "B"
+    },
+    {
+      "id": "L4A-M8",
+      "title": "CRX Collaborative Robot Cell Integration",
+      "level": "L4A",
+      "duration": "8 hrs",
+      "file": "modules/L4A-M8.json",
+      "scope": "B"
+    },
+    {
       "id": "L4B-M1",
       "title": "CNC Machine Tending Integration",
       "level": "L4B",
@@ -244,6 +308,22 @@
       "level": "L4B",
       "duration": "10 hrs",
       "file": "modules/L4B-M5.json"
+    },
+    {
+      "id": "L4B-M6",
+      "title": "ROS 2 Navigation2 & Topic/TF2 Bridge",
+      "level": "L4B",
+      "duration": "10 hrs",
+      "file": "modules/L4B-M6.json",
+      "scope": "B"
+    },
+    {
+      "id": "L4B-M7",
+      "title": "Physical AI & University Research Lab",
+      "level": "L4B",
+      "duration": "10 hrs",
+      "file": "modules/L4B-M7.json",
+      "scope": "B"
     },
     {
       "id": "L5-M1",
@@ -286,6 +366,14 @@
       "level": "L5",
       "duration": "12 hrs",
       "file": "modules/L5-M6.json"
+    },
+    {
+      "id": "L5-M7",
+      "title": "Industry-Consulting & Site Risk Audit Capstone",
+      "level": "L5",
+      "duration": "12 hrs",
+      "file": "modules/L5-M7.json",
+      "scope": "B"
     }
   ]
 }

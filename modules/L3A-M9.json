@@ -1,0 +1,133 @@
+{
+  "moduleId": "L3A-M9",
+  "title": "Industrial Wi-Fi & OT Networking Diagnostics",
+  "level": "L3A",
+  "moduleNumber": 9,
+  "scope": "B",
+  "duration": "5 hrs",
+  "previousModule": "L3A-M8",
+  "nextModule": "L3A-M10",
+  "prerequisite": "L3A-M8 (60%)",
+  "contentStatus": "Section B Extended Scope — Draft for DiFacto review.",
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "EN ISO 13849-1",
+      "summary": "Safety-related parts of control systems (Performance Level d / Cat 3)"
+    }
+  ],
+  "sections": [
+    {
+      "sectionId": 1,
+      "eyebrow": "Level 3A · Module 9 · Section 01",
+      "title": "OT Network Segmentation & Roaming Fundamentals",
+      "learningObjectives": [
+        "Diagnose Fleet Manager heartbeat drops caused by Wi-Fi dead zones or slow AP handoffs",
+        "Explain why MoRo fleets run on dedicated OT VLANs isolated from corporate/guest traffic"
+      ],
+      "content": "Fleet Manager coordinates traffic locks, mission dispatch, and charging state over plant Wi-Fi. When a robot transitions between access points without tuned roaming thresholds (802.11r/k/v), packet loss can stall traffic arbitration—while onboard safety (ISO 3691-4) remains fully active locally. Technicians verify RSSI floor heatmaps, DHCP/static IP reservations, and VLAN gateway reachability [TBD: DiFacto Input].",
+      "keyTerms": [
+        {
+          "term": "OT VLAN",
+          "note": "A segmented Operational Technology network isolating industrial robots and PLCs from corporate IT traffic."
+        },
+        {
+          "term": "AP roaming handoff",
+          "note": "The transition of a mobile robot's Wi-Fi client from one access point to the next without dropping Fleet Manager sessions."
+        }
+      ]
+    },
+    {
+      "sectionId": 2,
+      "eyebrow": "Level 3A · Module 9 · Section 02",
+      "title": "Structured Network Fault Isolation",
+      "learningObjectives": [
+        "Distinguish onboard Wi-Fi antenna/NIC faults from plant AP or Fleet Manager server outages",
+        "Capture diagnostic ping/RSSI logs cleanly for IT/OT escalation"
+      ],
+      "content": "Follow a single-variable isolation sequence: compare whether one MoRo or the entire fleet lost connectivity, inspect onboard antenna connectors under LOTO if physical damage is suspected, verify Fleet Manager heartbeat logs, and document RSSI dBm vs. map coordinates before escalating plant AP tuning to IT/OT networking."
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L3A-M9-LAB",
+    "title": "OT Wi-Fi Roaming & Heartbeat Triage Lab",
+    "preLabSafetyLockout": [
+      "Keep MoRo in reduced-speed mode (≤ 0.6 m/s) during floor RSSI walk-tests.",
+      "Apply LOTO before inspecting internal antenna coax leads."
+    ],
+    "steps": [
+      "Check Fleet Manager connection status across 2+ units to separate unit vs. plant-wide faults.",
+      "Walk a defined aisle boundary and record RSSI and roaming handoff latency.",
+      "Verify onboard safety stop remains functional during simulated Wi-Fi disconnect.",
+      "Compile a structured OT escalation ticket with coordinates, timestamps, and AP BSSIDs."
+    ],
+    "passFailRubric": [
+      "Pass: Correctly isolates unit vs. infrastructure fault and verifies onboard safety independence during comms loss.",
+      "Fail / Remediate: Modifies unauthorized IT router settings or tests comms disconnect in an unmarked pedestrian lane."
+    ],
+    "digitalTwinFallback": "Analyze a sample Fleet Manager disconnect log + RSSI heatmap to pinpoint the failing AP transition."
+  },
+  "quiz": {
+    "passingScore": 60,
+    "questions": [
+      {
+        "id": 1,
+        "question": "If only one MoRo loses Fleet Manager connectivity while four others in the same aisle remain online, where should diagnosis focus first?",
+        "options": [
+          "Onboard Wi-Fi client, antenna lead, or IP lease of that specific unit",
+          "Replacing every plant Wi-Fi access point",
+          "Disabling safety LiDAR"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Isolating single-unit vs. fleet-wide impact narrows root cause immediately."
+      },
+      {
+        "id": 2,
+        "question": "What happens to MoRo's onboard ISO 3691-4 obstacle stopping if plant Wi-Fi drops?",
+        "options": [
+          "Onboard safety continues operating independently and brings the unit to a safe stop if needed",
+          "Safety LiDAR turns off immediately",
+          "E-Stop buttons stop working"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Safety functions are deterministic and local—never dependent on Wi-Fi."
+      },
+      {
+        "id": 3,
+        "question": "Why are MoRo fleets placed on a dedicated OT VLAN?",
+        "options": [
+          "To isolate industrial control traffic from corporate broadcast storms and unauthorized access",
+          "To allow robots to stream public videos",
+          "To increase battery voltage"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. OT segmentation protects both determinism and cybersecurity."
+      },
+      {
+        "id": 4,
+        "question": "Which diagnostic evidence is most helpful when escalating a roaming dead-zone to plant IT/OT?",
+        "options": [
+          "Map coordinates, timestamps, RSSI readings, and AP BSSID handoff logs",
+          "A verbal guess that Wi-Fi feels slow",
+          "Deleting the Fleet Manager log"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Location-tagged RSSI and BSSID logs let network engineers tune AP power/roaming accurately."
+      },
+      {
+        "id": 5,
+        "question": "What must be applied before opening a service panel to inspect a damaged Wi-Fi antenna coax connector?",
+        "options": [
+          "OSHA 1910.147 Lockout/Tagout",
+          "Full-speed transit mode",
+          "Guest Wi-Fi login"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Always isolate power under LOTO before internal hardware inspection."
+      }
+    ]
+  }
+}

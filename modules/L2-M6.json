@@ -160,5 +160,24 @@
         "feedback": "Correct. Cycle time is how long a mission takes from start to finish."
       }
     ]
+  },
+  "practicalLab": {
+    "labCode": "L2-LAB7",
+    "title": "Advanced missions and cycle time",
+    "preLabSafetyLockout": [
+      "Confirm aisle markings and 2.0 m interactive zone clearance (ISO 3691-4 / OSHA 1910.176).",
+      "Verify MoRo E-Stop accessibility, LiDAR window cleanliness, and ready status before mission dispatch."
+    ],
+    "steps": [
+      "Run a simple point-to-point mission and time it from start to finish. This is its cycle time.",
+      "Run the prepared mission with a loop or a condition. The instructor explains what it repeats or which path it takes.",
+      "Discuss: routes and speeds are chosen on purpose. A route that looks inefficient may reflect limits you cannot see.",
+      "Repeat the first mission after a small change that slows it. Learners notice it is noticeably longer and mention it.",
+      "Explain that operational data is logged automatically and needs no operator action."
+    ],
+    "passFailRubric": [
+      "Criterion 2 monitoring, criterion 6 reporting."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

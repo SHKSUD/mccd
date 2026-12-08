@@ -1,0 +1,128 @@
+{
+  "moduleId": "L3B-M8",
+  "title": "IMR Path Generator & Virtual Commissioning",
+  "level": "L3B",
+  "moduleNumber": 8,
+  "scope": "B",
+  "duration": "6 hrs",
+  "previousModule": "L3B-M7",
+  "nextModule": null,
+  "prerequisite": "L3B-M7 (60%)",
+  "contentStatus": "Section B Extended Scope — Draft for DiFacto review.",
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "ANSI B56.5",
+      "summary": "Safety standard for driverless, automatic guided industrial vehicles"
+    }
+  ],
+  "sections": [
+    {
+      "sectionId": 1,
+      "eyebrow": "Level 3B · Module 8 · Section 01",
+      "title": "Generating & Stress-Testing Fleet Routes Offline",
+      "learningObjectives": [
+        "Use the IMR Path Generator to lay out one-way corridors, docking splines, and staging loops from plant CAD",
+        "Detect intersection deadlocks and charger contention virtually before floor deployment"
+      ],
+      "content": "The IMR Path Generator accelerates multi-robot route design by importing 2D facility CAD layouts, generating smooth curvature-constrained paths matched to MoRo's turning radius, and simulating multi-unit traffic under peak shift demand. Programmers tune speed zones (1.2 / 0.6 / 0.25 m/s) and single-occupancy locks offline before transferring the validated route package to ANT Fleet Manager [TBD: DiFacto Input tool interface].",
+      "keyTerms": [
+        {
+          "term": "IMR Path Generator",
+          "note": "Offline route-authoring and traffic-simulation tool for designing MoRo corridors, docking paths, and zone rules."
+        }
+      ]
+    },
+    {
+      "sectionId": 2,
+      "eyebrow": "Level 3B · Module 8 · Section 02",
+      "title": "Sim-to-Real Transfer & Physical Verification",
+      "learningObjectives": [
+        "Transfer virtually commissioned maps/paths into ANT Fleet Manager with controlled versioning",
+        "Verify physical floor anomalies (expansion joints, slopes, reflective guards) during low-speed walk-through"
+      ],
+      "content": "Virtual CAD never captures every floor bolt, glare patch, or temporary staging pallet. After importing generated paths into ANT Fleet Manager, run an empty reduced-speed validation pass across every corridor and docking spline with live E-Stop oversight before authorizing loaded production traffic."
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L3B-M8-LAB",
+    "title": "IMR Path Generator Multi-Unit Traffic Stress Test",
+    "preLabSafetyLockout": [
+      "Verify every speed-zone transition (1.2 → 0.6 → 0.25 m/s) on physical floor before enabling full production speed."
+    ],
+    "steps": [
+      "Import sample plant CAD and generate primary one-way loop + 3 station docking splines.",
+      "Place reduced-speed and keep-out zones around pedestrian crossings and guarded cells.",
+      "Simulate 4 concurrent MoRo units at peak demand and resolve any intersection deadlock.",
+      "Export versioned route package for ANT Fleet Manager validation."
+    ],
+    "passFailRubric": [
+      "Pass: Zero deadlocks over 60-minute simulated peak run; all safety/speed zones comply with ISO 3691-4 margins.",
+      "Fail / Remediate: Unresolved corridor deadlock or missing speed reduction at blind corners."
+    ],
+    "digitalTwinFallback": "Runs natively in the IMR Path Generator / virtual fleet simulator."
+  },
+  "quiz": {
+    "passingScore": 60,
+    "questions": [
+      {
+        "id": 1,
+        "question": "What does the IMR Path Generator validate before robots arrive on the plant floor?",
+        "options": [
+          "Curvature-feasible routes, speed zones, intersection locks, and multi-robot traffic flow",
+          "Battery cell chemistry",
+          "CNC spindle RPM"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Offline route simulation catches layout and deadlock issues early."
+      },
+      {
+        "id": 2,
+        "question": "Why is a low-speed physical verification pass still required after importing virtually generated paths?",
+        "options": [
+          "Real floors contain glare, slopes, and physical obstructions not shown on clean CAD drawings",
+          "Because generated paths cannot be saved",
+          "To bypass Fleet Manager"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Physical floor verification bridges the gap between clean CAD and live factory conditions."
+      },
+      {
+        "id": 3,
+        "question": "Which speed limit applies in Docking Approach zones per canonical MoRo specs?",
+        "options": [
+          "0.25 m/s",
+          "1.2 m/s",
+          "3.0 m/s"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Docking Approach uses ≤ 0.25 m/s with 0.8 m warning / 0.3 m protective stop fields."
+      },
+      {
+        "id": 4,
+        "question": "How should virtually commissioned route files be managed when deployed to Fleet Manager?",
+        "options": [
+          "Version-controlled with clear site/date tags and rollback backup of the prior production map",
+          "Overwritten without backup mid-shift",
+          "Stored only on an unbacked USB stick"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Version control and rollback backups protect live plant uptime."
+      },
+      {
+        "id": 5,
+        "question": "What indicates an unresolved traffic design flaw during a 4-robot peak simulation?",
+        "options": [
+          "Two units deadlocking nose-to-nose in a bidirectional corridor",
+          "Robots returning to charge at low SoC",
+          "Smooth queuing at off-aisle staging pockets"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Head-to-head deadlocks require one-way rules or single-occupancy zone locks."
+      }
+    ]
+  }
+}

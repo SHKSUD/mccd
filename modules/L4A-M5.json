@@ -171,5 +171,38 @@
         "feedback": "Correct. Phased, incremental validation reduces risk compared to full deployment at once."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "ISO 10218-2",
+      "summary": "Safety requirements for industrial robot systems and integration"
+    },
+    {
+      "code": "OSHA 1910.176",
+      "summary": "Handling materials — safe clearances and aisle markings"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L4A-LAB5",
+    "title": "Multi-unit cell design and phased validation",
+    "preLabSafetyLockout": [
+      "Validate EN ISO 13849-1 PL d / Cat 3 dual-channel E-Stop continuity and safety PLC mute/interlock logic before enabling autonomous motion.",
+      "Confirm risk-assessment sign-off and cell perimeter guarding (ISO 10218-2 / ISO 3691-4) with site safety lead."
+    ],
+    "steps": [
+      "Size the fleet from three factors: throughput, physical space, and redundancy. Model actual demand, do not guess. Avoid oversizing (wasted capital) and undersizing (bottleneck).",
+      "Design the layout: where shared paths and reserved routes make sense, and clearance for multiple units.",
+      "Design queuing at a shared CNC station, using the request-ready-complete handshake.",
+      "Design for graceful degradation: avoid a single point of failure so one unit going offline does not collapse throughput.",
+      "Plan validation: start with fewer units, confirm coordination works, then scale up in steps."
+    ],
+    "passFailRubric": [
+      "Criterion 5 cell and fleet design."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

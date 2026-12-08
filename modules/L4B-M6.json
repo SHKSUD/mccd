@@ -1,0 +1,136 @@
+{
+  "moduleId": "L4B-M6",
+  "title": "ROS 2 Navigation2 & Topic/TF2 Bridge",
+  "level": "L4B",
+  "moduleNumber": 6,
+  "scope": "B",
+  "duration": "10 hrs",
+  "previousModule": "L4B-M5",
+  "nextModule": "L4B-M7",
+  "prerequisite": "L4B-M5 (60%)",
+  "contentStatus": "Section B Extended Scope — Draft for DiFacto review.",
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "EN ISO 13849-1",
+      "summary": "Safety-related parts of control systems (Performance Level d / Cat 3)"
+    }
+  ],
+  "sections": [
+    {
+      "sectionId": 1,
+      "eyebrow": "Level 4B · Module 6 · Section 01",
+      "title": "ROS 2 Architecture, TF2 Frames & Nav2 Bridge",
+      "learningObjectives": [
+        "Inspect the canonical ROS 2 TF2 transform tree (`map → odom → base_link → laser_frame`)",
+        "Bridge ROS 2 Humble/Jazzy `/cmd_vel`, `/scan`, and `/odom` topics safely without bypassing onboard hardware safety"
+      ],
+      "content": "For custom R&D, custom fleet orchestration, and advanced automation cells, MoRo exposes a controlled ROS 2 Humble/Jazzy bridge [TBD: DiFacto Input SDK spec]. All ROS 2 velocity commands (`/cmd_vel`) pass through MoRo's hardware safety controller—meaning ISO 3691-4 LiDAR protective stops and EN ISO 13849-1 E-Stops always override software nodes deterministically.",
+      "keyTerms": [
+        {
+          "term": "ROS 2 TF2",
+          "note": "The distributed coordinate-transform library maintaining spatial relationships (`map`, `odom`, `base_link`, `laser_frame`) over time."
+        },
+        {
+          "term": "Nav2",
+          "note": "The ROS 2 Navigation stack providing costmaps, planners, controllers, and behavior trees for autonomous navigation."
+        }
+      ],
+      "widget": {
+        "type": "ros2-tf-inspector"
+      }
+    },
+    {
+      "sectionId": 2,
+      "eyebrow": "Level 4B · Module 6 · Section 02",
+      "title": "Training Kit 4 — Machine-Tending Cell ROS 2 / PLC Coordination",
+      "learningObjectives": [
+        "Monitor ROS 2 action servers and QoS reliability profiles for deterministic station handoffs",
+        "Validate watchdog timeout behavior when a custom ROS 2 node crashes"
+      ],
+      "content": "Configure Reliable QoS for station state topics and Best-Effort QoS for high-rate `/scan` telemetry. Always enforce a `/cmd_vel` hardware watchdog (e.g., 250 ms timeout) so a crashed ROS 2 node immediately commands zero velocity."
+    }
+  ],
+  "practicalLab": {
+    "labCode": "KIT4-LAB1",
+    "title": "Training Kit 4 (Machine-Tending) — ROS 2 Bridge & Watchdog Safety Lab",
+    "preLabSafetyLockout": [
+      "Confirm hardware `/cmd_vel` watchdog (≤ 250 ms) and physical E-Stop override before launching any custom ROS 2 node.",
+      "Run initial Nav2 waypoints in Gazebo/digital twin before live floor test at ≤ 0.6 m/s."
+    ],
+    "steps": [
+      "BOM (Kit 4 — Machine-Tending): MoRo A-250/A-500 + CERT MMT, CNC/tending interface simulator box, ROS 2 Ubuntu workstation (Humble/Jazzy), Ethernet/OT Wi-Fi bridge [TBD: DiFacto Input part numbers].",
+      "Verify `map → odom → base_link → laser_frame` TF2 tree continuity with zero stale transforms.",
+      "Send a Nav2 goal to the simulated CNC dock and monitor `/scan` and `/cmd_vel`.",
+      "Kill the ROS 2 navigation node mid-motion and confirm hardware watchdog halts MoRo immediately."
+    ],
+    "passFailRubric": [
+      "Pass: Clean TF2 tree, QoS profiles verified, node-kill watchdog triggers immediate zero-velocity halt.",
+      "Fail / Remediate: Stale TF2 frame errors ignored or untested watchdog behavior."
+    ],
+    "digitalTwinFallback": "Run the Gazebo + Nav2 container simulation alongside the interactive ROS 2 TF2 Inspector widget."
+  },
+  "quiz": {
+    "passingScore": 60,
+    "questions": [
+      {
+        "id": 1,
+        "question": "What is the canonical ROS 2 TF2 frame hierarchy from global map to LiDAR sensor?",
+        "options": [
+          "map → odom → base_link → laser_frame",
+          "laser_frame → map → wifi → odom",
+          "base_link → cloud → map"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. REP-105 defines `map → odom → base_link` with sensor frames mounted under `base_link`."
+      },
+      {
+        "id": 2,
+        "question": "Can a buggy ROS 2 node publishing high `/cmd_vel` override MoRo's onboard ISO 3691-4 safety LiDAR stop?",
+        "options": [
+          "No — hardware safety controllers and E-Stops always override software velocity commands",
+          "Yes, if QoS is set to Reliable",
+          "Yes, in ROS 2 Jazzy"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Certified hardware safety always sits below and overrides high-level ROS 2 software."
+      },
+      {
+        "id": 3,
+        "question": "What happens when a custom ROS 2 navigation node crashes mid-motion with a properly configured `/cmd_vel` watchdog?",
+        "options": [
+          "MoRo commands zero velocity and halts safely within the watchdog timeout",
+          "MoRo continues driving forever at the last commanded speed",
+          "LiDAR stops scanning"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. A bounded velocity watchdog prevents runaway motion on software crashes."
+      },
+      {
+        "id": 4,
+        "question": "Which ROS 2 QoS reliability profile suits high-frequency `/scan` sensor streams vs. critical mission-state events?",
+        "options": [
+          "Best-Effort for high-rate `/scan`, Reliable for critical mission-state events",
+          "Disable QoS entirely",
+          "Best-Effort for E-Stop logs only"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Matching QoS to data semantics prevents network congestion while guaranteeing state delivery."
+      },
+      {
+        "id": 5,
+        "question": "Which training kit pairs with CNC/cell tending automation workflows?",
+        "options": [
+          "Kit 4 (Machine-Tending)",
+          "Kit 1 (Maintenance & Diagnostics)",
+          "Kit 2 (Lifter Cart)"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Kit 4 focuses on machine-tending cell coordination and verification."
+      }
+    ]
+  }
+}

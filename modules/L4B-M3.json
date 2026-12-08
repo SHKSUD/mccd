@@ -164,5 +164,34 @@
         "feedback": "Correct. Full operational envelope testing ensures stability, sensing, and handshake timing hold up across real conditions."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "OSHA 1910.147",
+      "summary": "Control of hazardous energy (Lockout / Tagout — LOTO)"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L4B-LAB3",
+    "title": "Lift-and-rotate configuration",
+    "preLabSafetyLockout": [
+      "Confirm CNC/cell door interlock, chuck/fixture state feedback, and E-Stop loop continuity prior to automated tending cycle.",
+      "Verify payload mass and center of gravity are within MoRo variant rating and CERT top module lock is engaged."
+    ],
+    "steps": [
+      "Explain the two simultaneous degrees of freedom: vertical position and rotational orientation. Stability changes continuously as height and angle change.",
+      "Work out the swept area during rotation at various lift heights, beyond the simple loaded footprint, and check cell clearance.",
+      "Set the configuration parameters. Parameters and safe operating ranges are pending.",
+      "Adjust the handshake timing from L3B-M4 for the extra time the combined movements take. Otherwise you risk a premature signal exchange before positioning is complete.",
+      "Validate across the full range of lift heights and rotation angles the application needs, not a single position."
+    ],
+    "passFailRubric": [
+      "Design 3, Test 7, Test 8. Safety gate (MUST-PASS)."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

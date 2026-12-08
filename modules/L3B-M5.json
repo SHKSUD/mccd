@@ -168,5 +168,34 @@
         "feedback": "Correct. Test any control-access integration in a supervised, low-stakes setting first. It can trigger real physical actions if something behaves unexpectedly."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "EN ISO 13849-1",
+      "summary": "Safety-related parts of control systems (Performance Level d / Cat 3)"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L3B-LAB5",
+    "title": "API read and control exercise",
+    "preLabSafetyLockout": [
+      "Confirm test zone boundaries, speed-limit profile (≤ 0.6 m/s reduced mode), and live E-Stop reach during mapping or commissioning.",
+      "Verify handshake/interlock fail-safe behavior (loss of Ready signal halts transfer) prior to live cell run."
+    ],
+    "steps": [
+      "Decide the access each integration needs. A dashboard that only pulls fleet status, mission history and unit health needs read access only, scoped as narrowly as required.",
+      "Build or use a read-only exercise that pulls data out.",
+      "Discuss control access: a request can move physical equipment, so authentication and access control are central.",
+      "Run any control-access exercise only in a supervised, low-stakes setting, with added caution.",
+      "Monitor the integration: failed requests, unexpected behavior, and changes on either side."
+    ],
+    "passFailRubric": [
+      "Criterion 6 safe conduct (MUST-PASS). A criterion for scoping read and control access to be added."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

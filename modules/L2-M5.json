@@ -42,6 +42,10 @@
         "duration": "0:30",
         "transcript": "When something goes wrong, in 30 seconds. At L2 you recognize, categorize and know when to escalate. You do not attempt the fix. Ask: what was MoRo doing just before? What does its status show now? Has anything changed around it? Share those details when you escalate.",
         "placeholder": true
+      },
+      "widget": {
+        "type": "fault-tree-sim",
+        "mode": "operator"
       }
     },
     {
@@ -144,5 +148,37 @@
         "feedback": "Correct. Where in the mission it failed significantly narrows down likely causes."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "ANSI B56.5",
+      "summary": "Safety standard for driverless, automatic guided industrial vehicles"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L2-LAB6",
+    "title": "Fault recovery drills and escalation",
+    "preLabSafetyLockout": [
+      "Confirm aisle markings and 2.0 m interactive zone clearance (ISO 3691-4 / OSHA 1910.176).",
+      "Verify MoRo E-Stop accessibility, LiDAR window cleanliness, and ready status before mission dispatch."
+    ],
+    "steps": [
+      "The facilitator sets one fault from the approved list. Faults and how to induce them safely: decision D8 in the Assessment Framework.",
+      "The learner recognizes the problem and says what they see.",
+      "The learner notes three things: what MoRo was doing just before, what its status shows now, and whether anything has changed around it.",
+      "The learner checks for an obvious cause, such as something physically blocking a sensor, but does not clean or adjust a sensor.",
+      "The learner assesses whether it is safe to reassign or retry, and escalates when the cause is unclear, using the escalation card.",
+      "Repeat for a mission failure: note whether it failed at the start, mid-route, or at the destination.",
+      "Repeat for a dashboard that stops responding: note when it started, and escalate. It may be a connectivity issue.",
+      "Rotate learners."
+    ],
+    "passFailRubric": [
+      "Criterion 3 fault recovery (both faults), criterion 5 safe conduct (MUST-PASS), criterion 6 reporting."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

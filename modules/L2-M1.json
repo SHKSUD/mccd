@@ -150,5 +150,26 @@
         "feedback": "Correct. The operator-level response does not require diagnosis: note, assess, and escalate if the cause is unclear."
       }
     ]
+  },
+  "practicalLab": {
+    "labCode": "L2-LAB1",
+    "title": "Startup, pre-checks and a monitored mission",
+    "preLabSafetyLockout": [
+      "Confirm aisle markings and 2.0 m interactive zone clearance (ISO 3691-4 / OSHA 1910.176).",
+      "Verify MoRo E-Stop accessibility, LiDAR window cleanliness, and ready status before mission dispatch."
+    ],
+    "steps": [
+      "Visual check: the path is clear and the sensors are unobstructed. Say it aloud.",
+      "Power on. Wait while MoRo runs its internal diagnostic. Do not assign anything until it reports the ready state.",
+      "Confirm the two pre-checks aloud: ready state, and an intended path that is genuinely clear.",
+      "Assign a mission with a clear origin, destination and completion condition. ANT assignment steps to be confirmed.",
+      "Before it moves, state what normal progress looks like for this mission.",
+      "Monitor: watch for any deviation, such as an unexpected pause, a stall, or a mission taking noticeably longer.",
+      "At completion, record the result and timing in the lab log. Swap roles."
+    ],
+    "passFailRubric": [
+      "L2 practical rubric (Assessment Framework 6.1): criterion 1 pre-checks (MUST-PASS), criterion 2 monitoring, criterion 5 safe conduct (MUST-PASS)."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

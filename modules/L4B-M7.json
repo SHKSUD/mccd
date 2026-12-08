@@ -1,0 +1,133 @@
+{
+  "moduleId": "L4B-M7",
+  "title": "Physical AI & University Research Lab",
+  "level": "L4B",
+  "moduleNumber": 7,
+  "scope": "B",
+  "duration": "10 hrs",
+  "previousModule": "L4B-M6",
+  "nextModule": null,
+  "prerequisite": "L4B-M6 (60%)",
+  "contentStatus": "Section B Extended Scope — Draft for DiFacto review.",
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "ISO/TS 15066",
+      "summary": "Safety requirements for collaborative industrial robots (power and force limiting)"
+    }
+  ],
+  "sections": [
+    {
+      "sectionId": 1,
+      "eyebrow": "Level 4B · Module 7 · Section 01",
+      "title": "Sim-to-Real Physical AI Pipelines on MoRo",
+      "learningObjectives": [
+        "Structure safe sim-to-real deployment pipelines from synthetic training environments to MoRo hardware",
+        "Enforce deterministic safety-shield wrappers around learned vision or planning policies"
+      ],
+      "content": "Universities and R&D labs use MoRo as an industrial-grade Physical AI testbed—combining RGB-D perception, semantic scene understanding, and learned navigation policies with ROS 2. Because learned neural policies are non-deterministic, every Physical AI experiment on MoRo must run inside a deterministic safety shield (velocity clamping + ISO 3691-4 hardware LiDAR stop + physical wireless/wired E-Stop) [TBD: DiFacto Input compute module spec].",
+      "keyTerms": [
+        {
+          "term": "Safety shield",
+          "note": "A deterministic kinematic and hardware safety layer that filters or overrides non-deterministic AI policy outputs."
+        },
+        {
+          "term": "Sim-to-real transfer",
+          "note": "Deploying perception or control policies trained in simulation onto physical robot hardware with domain validation."
+        }
+      ]
+    },
+    {
+      "sectionId": 2,
+      "eyebrow": "Level 4B · Module 7 · Section 02",
+      "title": "Training Kit 5 — ROS 2 / Physical AI Research Protocol",
+      "learningObjectives": [
+        "Record reproducible ROS 2 bag datasets (`ros2 bag`) with synchronized LiDAR, odometry, and camera timestamps",
+        "Follow university lab safety governance for student cohorts running custom code"
+      ],
+      "content": "Standardize experiment logging with `ros2 bag` captures, versioned policy checkpoints, and mandatory pre-run safety checklists so student and researcher experiments remain both scientifically reproducible and compliant with industrial safety rules."
+    }
+  ],
+  "practicalLab": {
+    "labCode": "KIT5-LAB1",
+    "title": "Training Kit 5 (ROS 2 / Physical AI Research) — Safety-Shielded Policy Evaluation Lab",
+    "preLabSafetyLockout": [
+      "Verify velocity clamp (≤ 0.6 m/s) and physical E-Stop operator assignment before running any experimental AI policy.",
+      "Keep all observers behind the 2.0 m lab perimeter."
+    ],
+    "steps": [
+      "BOM (Kit 5 — ROS 2 / Physical AI Research): MoRo A-250 research chassis, onboard edge-AI compute kit, RGB-D camera mount, ROS 2 Humble/Jazzy SDK, fiducial target set, lab perimeter cones & E-Stop lanyard [TBD: DiFacto Input part numbers].",
+      "Record a synchronized `ros2 bag` baseline run (`/scan`, `/odom`, `/tf`, `/camera/image_raw`).",
+      "Run a learned obstacle-avoidance or semantic-goal policy wrapped in the deterministic safety shield.",
+      "Verify that an intentionally unsafe policy velocity command is clamped/stopped by the safety shield and hardware LiDAR."
+    ],
+    "passFailRubric": [
+      "Pass: Reproducible `ros2 bag` captured; safety shield clamps unsafe commands cleanly; zero perimeter breaches.",
+      "Fail / Remediate: Runs unshielded policy on live hardware or lacks dedicated E-Stop spotter."
+    ],
+    "digitalTwinFallback": "Replay provided `ros2 bag` dataset through the safety-shield node and evaluate clamped output metrics."
+  },
+  "quiz": {
+    "passingScore": 60,
+    "questions": [
+      {
+        "id": 1,
+        "question": "Why must every learned Physical AI navigation policy on MoRo run behind a deterministic safety shield?",
+        "options": [
+          "Neural policies are non-deterministic and can emit out-of-distribution commands; deterministic hardware/kinematic guards guarantee ISO 3691-4 safety",
+          "To slow down GPU training",
+          "Because ROS 2 cannot run neural networks"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Deterministic safety shields bound AI outputs and preserve industrial safety guarantees."
+      },
+      {
+        "id": 2,
+        "question": "What tool records synchronized `/scan`, `/odom`, and `/tf` telemetry for reproducible ROS 2 research?",
+        "options": [
+          "`ros2 bag`",
+          "Notepad",
+          "Browser bookmarks"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. `ros2 bag` captures timestamped topic streams for deterministic offline replay and benchmarking."
+      },
+      {
+        "id": 3,
+        "question": "What speed cap is enforced during initial live-floor testing of experimental university policies?",
+        "options": [
+          "Reduced-speed clamp (≤ 0.6 m/s) with a dedicated E-Stop spotter",
+          "Unclamped maximum speed",
+          "No speed cap needed if simulation passed"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Speed clamping plus a live E-Stop spotter keeps experimental runs safe."
+      },
+      {
+        "id": 4,
+        "question": "Which Training Kit is designed specifically for university ROS 2 and Physical AI labs?",
+        "options": [
+          "Kit 5 (ROS 2 / Physical AI Research)",
+          "Kit 2 (Lifter Cart)",
+          "Kit 3 (Multi-Station Line)"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Kit 5 packages procedures, skills matrix, and BOM for ROS 2 / Physical AI research."
+      },
+      {
+        "id": 5,
+        "question": "What is sim-to-real transfer?",
+        "options": [
+          "Moving perception or control policies validated in simulation onto physical robot hardware with domain verification",
+          "Copying a PDF to a USB drive",
+          "Turning off onboard sensors"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Sim-to-real bridges virtual training with physical-world dynamics and safety validation."
+      }
+    ]
+  }
+}

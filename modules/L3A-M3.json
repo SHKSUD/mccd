@@ -164,5 +164,34 @@
         "feedback": "Correct. Both skills share the same foundation of recognizing normal versus abnormal."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "OSHA 1910.147",
+      "summary": "Control of hazardous energy (Lockout / Tagout — LOTO)"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L3A-LAB3",
+    "title": "Predictive inspection and reading a trend",
+    "preLabSafetyLockout": [
+      "Apply OSHA 1910.147 Lockout/Tagout (LOTO) and confirm zero-energy state before opening service panels or disconnecting BMS/battery leads.",
+      "Verify wheel chocks/brakes and clear 2.0 m work perimeter before functional diagnostic restart."
+    ],
+    "steps": [
+      "Give each learner four inspection records. Some show pass/fail only, some show actual values.",
+      "Ask which records show a trend. Learners see that a pass/fail record cannot.",
+      "Identify gradual signs: a component slightly noisier, a charging cycle slightly longer, a sensor reading within range but moving one way.",
+      "Decide: act now, keep watching, or ignore. Discuss the two errors: acting on every minor fluctuation, and acting too late.",
+      "Complete the inspection checklist the same way every time, recording actual values."
+    ],
+    "passFailRubric": [
+      "Criterion 3 inspection quality, criterion 4 judgment, criterion 5 records."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

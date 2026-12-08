@@ -164,5 +164,38 @@
         "feedback": "Correct. Successful capstone completion confers DiFacto Certified Advanced IMR Programmer status."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "EN ISO 13849-1",
+      "summary": "Safety-related parts of control systems (Performance Level d / Cat 3)"
+    },
+    {
+      "code": "ISO 10218-2",
+      "summary": "Safety requirements for industrial robot systems and integration"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L4B-LAB5",
+    "title": "Capstone workshops",
+    "preLabSafetyLockout": [
+      "Confirm CNC/cell door interlock, chuck/fixture state feedback, and E-Stop loop continuity prior to automated tending cycle.",
+      "Verify payload mass and center of gravity are within MoRo variant rating and CERT top module lock is engaged."
+    ],
+    "steps": [
+      "Kickoff: review the brief and the rubric in the Assessment Framework (ten criteria).",
+      "Design review: requirements, integration design, payload choice.",
+      "Build and test: end to end, extended testing, repeated handshake validation, exception handling.",
+      "Document: change records and a handover another engineer can maintain.",
+      "Peer review practice: review another candidate against the rubric and give specific feedback."
+    ],
+    "passFailRubric": [
+      "All ten criteria and the safety gate (MUST-PASS). Peer reviewed."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

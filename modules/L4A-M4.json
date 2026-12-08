@@ -88,7 +88,11 @@
           "term": "safety PLC",
           "note": "A PLC designed specifically to run safety functions, such as monitoring E-stops and interlocks."
         }
-      ]
+      ],
+      "widget": {
+        "type": "interlock-gate-sim",
+        "mode": "safety-plc"
+      }
     },
     {
       "sectionId": 5,
@@ -172,5 +176,38 @@
         "feedback": "Correct. This module builds working literacy, but novel or high-risk cell configurations warrant specialist involvement."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "EN ISO 13849-1",
+      "summary": "Safety-related parts of control systems (Performance Level d / Cat 3)"
+    },
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "ISO 10218-2",
+      "summary": "Safety requirements for industrial robot systems and integration"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L4A-LAB4",
+    "title": "Safety design documentation exercise",
+    "preLabSafetyLockout": [
+      "Validate EN ISO 13849-1 PL d / Cat 3 dual-channel E-Stop continuity and safety PLC mute/interlock logic before enabling autonomous motion.",
+      "Confirm risk-assessment sign-off and cell perimeter guarding (ISO 10218-2 / ISO 3691-4) with site safety lead."
+    ],
+    "steps": [
+      "Identify the hazards in the cell brief and the safety-related control functions.",
+      "Record the risk assessment performed and the performance level required. Use only levels and requirements DiFacto provides for MoRo cells.",
+      "Show how the design meets the level. Confirm the combined system, not just each component: for example, a cell-wide E-stop also halts MoRo. How MoRo interfaces with a cell safety PLC: to be confirmed.",
+      "Write the documentation: the risk assessment, the performance level targeted, how the design meets it.",
+      "Decide whether the cell is novel or high-risk and a functional safety specialist should be involved."
+    ],
+    "passFailRubric": [
+      "Criterion 6 safety design documentation (MUST-PASS)."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

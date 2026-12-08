@@ -158,5 +158,30 @@
         "feedback": "Correct. Mentorship support fades as competence and confidence build, rather than continuing indefinitely."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L5-LAB5",
+    "title": "Mentorship and debrief practice",
+    "preLabSafetyLockout": [
+      "Brief all learners on floor markings, 2.0 m interactive zone, and E-Stop location before energizing lab equipment.",
+      "Verify facilitator override/E-Stop access and digital-twin fallback readiness before observed delivery."
+    ],
+    "steps": [
+      "The mentee teaches a short mock session and stumbles on purpose.",
+      "The mentor observes. Hold back unless something incorrect is being taught or a safety issue arises. Do not jump in to fix a stumble.",
+      "Debrief: start with the mentee's own view of what went well and what to adjust.",
+      "Then give mentor feedback that fills gaps or confirms what the mentee noticed.",
+      "Discuss how mentorship fades as the new instructor shows consistent independent competence."
+    ],
+    "passFailRubric": [
+      "Competency 6 feedback, competency 8 judgment and accuracy."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

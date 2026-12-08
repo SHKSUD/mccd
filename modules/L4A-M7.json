@@ -1,0 +1,145 @@
+{
+  "moduleId": "L4A-M7",
+  "title": "FANUC Industrial Arm Cell Integration",
+  "level": "L4A",
+  "moduleNumber": 7,
+  "scope": "B",
+  "duration": "10 hrs",
+  "previousModule": "L4A-M6",
+  "nextModule": "L4A-M8",
+  "prerequisite": "L4A-M6 (60%)",
+  "contentStatus": "Section B Extended Scope — Draft for DiFacto review.",
+  "complianceRefs": [
+    {
+      "code": "ISO 10218-1",
+      "summary": "Safety requirements for industrial robots"
+    },
+    {
+      "code": "ISO 10218-2",
+      "summary": "Safety requirements for industrial robot systems and integration"
+    },
+    {
+      "code": "EN ISO 13849-1",
+      "summary": "Safety-related parts of control systems (Performance Level d / Cat 3)"
+    },
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    }
+  ],
+  "sections": [
+    {
+      "sectionId": 1,
+      "eyebrow": "Level 4A · Module 7 · Section 01",
+      "title": "Architecture of Guarded MoRo + FANUC Industrial Cells",
+      "learningObjectives": [
+        "Design hardwired EN ISO 13849-1 PL d / Cat 3 safety interfaces between MoRo docks and fixed FANUC cells",
+        "Specify dual-sensor muting and perimeter guarding per ISO 10218-2"
+      ],
+      "content": "Pairing high-speed fixed FANUC industrial arms (e.g., M-20 / R-2000 class) with MoRo mobile transport demands strict separation between process handshake I/O and certified safety-rated control circuits. Under ISO 10218-2 and EN ISO 13849-1, cell entry openings must prevent human bypass while allowing MoRo to dock, exchange trays or carts, and undock deterministically [TBD: DiFacto Input safety PLC part list].",
+      "keyTerms": [
+        {
+          "term": "Safety muting",
+          "note": "Temporary, sensor-validated suppression of a light curtain allowing only a verified robot/load to pass while blocking personnel."
+        },
+        {
+          "term": "ISO 10218-2",
+          "note": "International safety standard governing industrial robot systems, workcell integration, and guarding."
+        }
+      ],
+      "widget": {
+        "type": "handshake-timing-sim",
+        "mode": "fanuc-arm"
+      }
+    },
+    {
+      "sectionId": 2,
+      "eyebrow": "Level 4A · Module 7 · Section 02",
+      "title": "Training Kits 2 & 3 — Lifter Cart & Multi-Station Line Integration",
+      "learningObjectives": [
+        "Commission end-to-end Lifter Cart (Kit 2) and Multi-Station Line (Kit 3) cell handoffs",
+        "Verify fault recovery when a cell E-Stop or light-curtain trip occurs mid-transfer"
+      ],
+      "content": "Multi-station automated lines combine MoRo Lifter Cart pickups with coordinated FANUC station handshakes. Engineers validate timing budgets, light-curtain muting windows, and clean re-synchronization after mid-cycle E-Stops so operators never reach inside guarded envelopes to clear jams."
+    }
+  ],
+  "practicalLab": {
+    "labCode": "KIT2-KIT3-LAB",
+    "title": "Training Kits 2 & 3 (Lifter Cart & Multi-Station Line) — FANUC Cell Integration Lab",
+    "preLabSafetyLockout": [
+      "Verify EN ISO 13849-1 PL d dual-channel E-Stop continuity across both FANUC controller and MoRo dock before energizing.",
+      "Confirm perimeter guarding and light-curtain muting reject human-sized test entry (ISO 10218-2)."
+    ],
+    "steps": [
+      "BOM (Kit 2 Lifter Cart + Kit 3 Multi-Station Line): MoRo A-250/A-500 with CERT Lifter, wheeled transfer cart with datum pins, 2+ station I/O interface boxes, safety PLC + light-curtain muting pair [TBD: DiFacto Input part numbers].",
+      "Verify Lifter under-ride alignment and cart lock-pin engagement (±1 cm).",
+      "Execute 5 consecutive multi-station transfers coordinating MoRo Docked → Cell Ready → Transfer Complete.",
+      "Inject a mid-transfer light-curtain trip and verify immediate safe halt + manual external reset recovery."
+    ],
+    "passFailRubric": [
+      "Pass: Zero safety bypasses; muting blocks unauthorized entry; all 5 transfers and fault-recovery cycles pass cleanly.",
+      "Fail / Remediate: Any automatic restart on E-Stop release or unguarded pinch point."
+    ],
+    "digitalTwinFallback": "Execute the interactive FANUC ↔ MoRo Handshake Timing Simulator and ROBOGUIDE fault-injection checklist."
+  },
+  "quiz": {
+    "passingScore": 60,
+    "questions": [
+      {
+        "id": 1,
+        "question": "Which standard governs safety integration of fixed FANUC industrial arms with perimeter guarding and AMR entry openings?",
+        "options": [
+          "ISO 10218-2",
+          "OSHA 1910.176 only",
+          "HTML5"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. ISO 10218-2 defines robot system and workcell integration safety requirements."
+      },
+      {
+        "id": 2,
+        "question": "What is the purpose of safety-rated light-curtain muting at a MoRo cell entry?",
+        "options": [
+          "Allow only a validated MoRo/load passage while stopping hazardous robot motion if a person enters",
+          "Permanently disable the light curtain during production",
+          "Increase Wi-Fi throughput"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Controlled muting maintains personnel protection while enabling automated material entry."
+      },
+      {
+        "id": 3,
+        "question": "What must happen when a cell E-Stop is released after a mid-transfer fault?",
+        "options": [
+          "Equipment remains stopped until the hazard zone is verified clear and an external manual reset is pressed",
+          "The FANUC arm and MoRo immediately resume at full speed",
+          "The safety PLC deletes its fault log"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Manual external reset prevents unexpected startup hazards (EN ISO 13849-1)."
+      },
+      {
+        "id": 4,
+        "question": "Which training kits support Lifter Cart and Multi-Station Line cell workflows?",
+        "options": [
+          "Kit 2 (Lifter Cart) and Kit 3 (Multi-Station Line)",
+          "Kit 1 only",
+          "Kit 5 only"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Kits 2 and 3 build hands-on competence for under-ride cart and multi-station line logistics."
+      },
+      {
+        "id": 5,
+        "question": "Can standard 24 V process handshake I/O replace hardwired dual-channel E-Stop circuits?",
+        "options": [
+          "No — safety functions must use certified EN ISO 13849-1 PL d / Cat 3 safety circuits",
+          "Yes, if polling is faster than 100 ms",
+          "Yes, inside L4A cells"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Process coordination and certified functional safety must remain architecturally separate."
+      }
+    ]
+  }
+}

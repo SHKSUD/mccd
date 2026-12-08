@@ -1,0 +1,132 @@
+{
+  "moduleId": "L3B-M7",
+  "title": "ROBOGUIDE Digital-Twin Cell Simulation",
+  "level": "L3B",
+  "moduleNumber": 7,
+  "scope": "B",
+  "duration": "8 hrs",
+  "previousModule": "L3B-M6",
+  "nextModule": "L3B-M8",
+  "prerequisite": "L3B-M6 (60%)",
+  "contentStatus": "Section B Extended Scope — Draft for DiFacto review.",
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "ISO 10218-2",
+      "summary": "Safety requirements for industrial robot systems and integration"
+    }
+  ],
+  "sections": [
+    {
+      "sectionId": 1,
+      "eyebrow": "Level 3B · Module 7 · Section 01",
+      "title": "Building a MoRo + FANUC Workcell in ROBOGUIDE",
+      "learningObjectives": [
+        "Import MoRo chassis, top-module, and station CAD into a FANUC ROBOGUIDE workcell",
+        "Verify reach envelopes, collision clearances, and tray datum alignment virtually before floor install"
+      ],
+      "content": "FANUC ROBOGUIDE enables programmers to simulate an entire MoRo + FANUC machine-tending or palletizing cell offline. By importing accurate MoRo A-250/A-500 + CERT top-module CAD geometry alongside the FANUC robot, fixture, and safety guarding, teams validate reachability, cycle time, and docking clearances before cutting steel or halting production [TBD: DiFacto Input CAD & ROBOGUIDE version].",
+      "keyTerms": [
+        {
+          "term": "ROBOGUIDE",
+          "note": "FANUC's offline 3D robot simulation and digital-twin environment for reach, cycle-time, and I/O validation."
+        },
+        {
+          "term": "Digital twin",
+          "note": "A dimensionally accurate virtual model of the physical workcell used to test logic and clearances safely offline."
+        }
+      ]
+    },
+    {
+      "sectionId": 2,
+      "eyebrow": "Level 3B · Module 7 · Section 02",
+      "title": "Simulating I/O Handshakes & Guarding Clearances",
+      "learningObjectives": [
+        "Map virtual DI/DO handshake signals between the simulated MoRo dock and FANUC controller",
+        "Validate ISO 10218-2 guard openings and ISO 3691-4 swept-path clearances"
+      ],
+      "content": "Wire virtual DI/DO signals inside ROBOGUIDE to exercise Request → Ready → Complete timing, inject simulated signal drops to confirm fail-safe holds, and verify that MoRo's loaded swept path clears all light curtains and perimeter fences with full margin."
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L3B-M7-LAB",
+    "title": "ROBOGUIDE MoRo + FANUC Cell Reach & Cycle-Time Lab",
+    "preLabSafetyLockout": [
+      "Treat virtual simulation as pre-validation only: physical SAT and EN ISO 13849-1 safety verification remain mandatory before live run."
+    ],
+    "steps": [
+      "Load the MoRo + FANUC tending template workcell in ROBOGUIDE [TBD: DiFacto Input].",
+      "Verify FANUC reachability across all tray pick/place slots at ±1 cm MoRo docking tolerance.",
+      "Run collision detection across a full load/unload cycle and record virtual cycle time.",
+      "Export the validated I/O table and clearance report."
+    ],
+    "passFailRubric": [
+      "Pass: Zero simulated collisions across full tolerance band; virtual DI/DO handshake completes cleanly; cycle time documented.",
+      "Fail / Remediate: Unresolved reach singularity, guard collision, or untested fault-hold branch."
+    ],
+    "digitalTwinFallback": "This module is natively digital-twin first; runs fully inside ROBOGUIDE or recorded simulator session."
+  },
+  "quiz": {
+    "passingScore": 60,
+    "questions": [
+      {
+        "id": 1,
+        "question": "What is the main advantage of validating a MoRo + FANUC cell in ROBOGUIDE before physical installation?",
+        "options": [
+          "Exposes reach limits, collisions, and cycle-time bottlenecks offline without stopping production",
+          "Eliminates the need for physical safety PLC testing",
+          "Replaces SLAM mapping on the factory floor"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Digital twins de-risk geometry, reach, and cycle time before hardware arrives."
+      },
+      {
+        "id": 2,
+        "question": "Why should ROBOGUIDE pick/place paths be tested across ±1 cm MoRo docking offsets?",
+        "options": [
+          "To confirm the FANUC gripper clears fixtures cleanly across real-world AMR docking repeatability",
+          "Because ROBOGUIDE cannot model zero offset",
+          "To disable collision detection"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Testing the full docking tolerance band prevents real-floor fixture jams."
+      },
+      {
+        "id": 3,
+        "question": "Does a clean ROBOGUIDE simulation replace physical Site Acceptance Testing (SAT)?",
+        "options": [
+          "No — physical safety interlocks, E-Stops, and live floor tolerances must still be verified on site",
+          "Yes, physical commissioning is no longer needed",
+          "Only if the cycle time is under 30 seconds"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Simulation accelerates commissioning but never replaces physical safety sign-off."
+      },
+      {
+        "id": 4,
+        "question": "Which two standards govern the combined swept-path and robot guarding clearances checked in the virtual cell?",
+        "options": [
+          "ISO 3691-4 and ISO 10218-2",
+          "OSHA 1910.147 only",
+          "HTTP/2"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. ISO 3691-4 covers the AMR and ISO 10218-2 covers the industrial robot cell integration."
+      },
+      {
+        "id": 5,
+        "question": "What should be tested using virtual DI/DO signals inside ROBOGUIDE?",
+        "options": [
+          "Both normal Request/Ready/Complete sequencing and fail-safe hold on signal loss",
+          "Only normal happy-path motion",
+          "Wi-Fi password encryption"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Verifying abnormal signal loss offline catches unsafe state transitions early."
+      }
+    ]
+  }
+}

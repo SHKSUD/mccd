@@ -164,5 +164,40 @@
         "feedback": "Correct. A technically working commissioning that leaves the operating team unprepared hasn't fully succeeded."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "ANSI B56.5",
+      "summary": "Safety standard for driverless, automatic guided industrial vehicles"
+    },
+    {
+      "code": "OSHA 1910.176",
+      "summary": "Handling materials — safe clearances and aisle markings"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L3B-LAB6",
+    "title": "Commissioning rehearsal",
+    "preLabSafetyLockout": [
+      "Confirm test zone boundaries, speed-limit profile (≤ 0.6 m/s reduced mode), and live E-Stop reach during mapping or commissioning.",
+      "Verify handshake/interlock fail-safe behavior (loss of Ready signal halts transfer) prior to live cell run."
+    ],
+    "steps": [
+      "Assess the site: layout, clearances, network, existing machine positions, and any site-specific safety considerations. What these considerations are and who owns them: to be confirmed.",
+      "Build the map, mapping in a lower-activity period where possible. Resolve with the \"representative state\" guidance.",
+      "Program the core, highest-value missions first. Start narrow.",
+      "Validate each integration point individually and repeatedly under realistic variation.",
+      "Go live with the narrow validated mission set. Watch the first weeks closely.",
+      "Hand off: operators understand the live mission set and configuration.",
+      "Document the map version, mission logic and integration points."
+    ],
+    "passFailRubric": [
+      "Criteria 4 commissioning sequence, 5 records and handoff, 6 safe conduct (MUST-PASS)."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

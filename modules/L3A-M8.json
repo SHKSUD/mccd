@@ -1,0 +1,150 @@
+{
+  "moduleId": "L3A-M8",
+  "title": "LiDAR & IMU Sensor Calibration",
+  "level": "L3A",
+  "moduleNumber": 8,
+  "scope": "B",
+  "duration": "6 hrs",
+  "previousModule": "L3A-M7",
+  "nextModule": "L3A-M9",
+  "prerequisite": "L3A-M7 (60%)",
+  "contentStatus": "Section B Extended Scope — Draft for DiFacto review.",
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "OSHA 1910.147",
+      "summary": "Control of hazardous energy (Lockout / Tagout — LOTO)"
+    }
+  ],
+  "sections": [
+    {
+      "sectionId": 1,
+      "eyebrow": "Level 3A · Module 8 · Section 01",
+      "title": "When Sensor Calibration Is Required",
+      "learningObjectives": [
+        "Identify mechanical impacts, wheel swaps, or optical drifts that trigger LiDAR and IMU recalibration",
+        "Explain why uncalibrated sensor extrinsics degrade both SLAM accuracy and ISO 3691-4 safety zones"
+      ],
+      "content": "MoRo relies on tightly aligned 2D safety LiDAR extrinsics and inertial measurement unit (IMU) bias parameters to localize within ±1 cm at docking stations. After chassis impacts, drive-wheel replacements, LiDAR bracket removal, or persistent yaw drift during straight-line runs, technicians must execute a controlled calibration routine. Calibration tolerances and fixture dimensions are site-verified against DiFacto service specifications [TBD: DiFacto Input].",
+      "keyTerms": [
+        {
+          "term": "Extrinsic calibration",
+          "note": "Aligning the physical mounting offset and angle of a LiDAR or camera relative to MoRo's chassis center."
+        },
+        {
+          "term": "IMU bias drift",
+          "note": "Gradual zero-rate offset in gyroscope or accelerometer readings that causes heading error during turns."
+        }
+      ]
+    },
+    {
+      "sectionId": 2,
+      "eyebrow": "Level 3A · Module 8 · Section 02",
+      "title": "Safety LiDAR Plane Alignment & Target Verification",
+      "learningObjectives": [
+        "Verify LiDAR scan plane parallelism to the floor using reference calibration targets",
+        "Confirm 2.0 m warning and 0.8 m protective stop fields trigger accurately after adjustment"
+      ],
+      "content": "Before touching mounting bolts, apply OSHA 1910.147 LOTO for mechanical inspection, verify lens cleanliness, and confirm the bracket is free of deformation. Energize in service mode inside a taped calibration bay, place certified cylindrical test targets (70 mm diameter per ISO 3691-4) at the 0.8 m protective and 2.0 m warning boundaries, and confirm repeatable trigger points across the full scanner arc.",
+      "keyTerms": [
+        {
+          "term": "ISO 3691-4 test piece",
+          "note": "Standardized low-reflectivity cylindrical target used to verify protective-field detection across the scanner arc."
+        }
+      ]
+    },
+    {
+      "sectionId": 3,
+      "eyebrow": "Level 3A · Module 8 · Section 03",
+      "title": "IMU Zeroing & Post-Calibration Validation Run",
+      "learningObjectives": [
+        "Execute stationary IMU zero-bias calibration on a verified level floor",
+        "Validate straight-line tracking and ±1 cm docking repeatability after calibration"
+      ],
+      "content": "Place MoRo on a verified level floor surface away from heavy machine vibration, run the stationary IMU zero-bias routine in the diagnostic tool [TBD: DiFacto Input], and perform a closed-loop figure-8 and docking repeatability test. Record pre- and post-calibration residuals in the maintenance log before returning the unit to fleet service."
+    }
+  ],
+  "practicalLab": {
+    "labCode": "KIT1-LAB1",
+    "title": "Training Kit 1 (Maintenance & Diagnostics) — LiDAR & IMU Calibration Drill",
+    "preLabSafetyLockout": [
+      "Apply OSHA 1910.147 LOTO before any bracket loosening or harness inspection.",
+      "Establish a 2.0 m taped calibration perimeter with live E-Stop access during energized target checks."
+    ],
+    "steps": [
+      "BOM (Kit 1 — Maintenance & Diagnostics): MoRo A-250/A-500 service unit, ISO 3691-4 70 mm cylindrical test target, calibrated torque wrench, digital spirit level, lint-free optical kit, LOTO kit [TBD: DiFacto Input part numbers].",
+      "Inspect LiDAR window and mount rigidity; record baseline scan residual.",
+      "Run stationary IMU bias calibration on level floor and save configuration backup.",
+      "Place 70 mm test target at 2.0 m (warning) and 0.8 m (protective stop) across left, center, and right arcs.",
+      "Execute 3 consecutive docking approaches and verify ≤ ±1 cm repeatability."
+    ],
+    "passFailRubric": [
+      "Pass: Zero LOTO violations; all 3 arc positions trigger warning/protective stops within spec; docking repeatability ≤ ±1 cm.",
+      "Fail / Remediate: Skips LOTO, leaves scanner unverified, or fails to log calibration residuals."
+    ],
+    "digitalTwinFallback": "Review recorded LiDAR scan-plane diagnostic logs and complete target-boundary verification worksheet."
+  },
+  "quiz": {
+    "passingScore": 60,
+    "questions": [
+      {
+        "id": 1,
+        "question": "Which event requires checking or recalibrating MoRo's LiDAR extrinsics?",
+        "options": [
+          "Replacing a bent LiDAR bracket or drive wheel assembly",
+          "Updating a learner's name in the portal",
+          "Changing the floor aisle paint color"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Mechanical disturbance to sensor mounts or wheel geometry affects scan alignment and odometry."
+      },
+      {
+        "id": 2,
+        "question": "Why is an ISO 3691-4 cylindrical test piece placed at 0.8 m and 2.0 m after calibration?",
+        "options": [
+          "To verify protective-stop and warning fields detect low-reflectivity obstacles across the full arc",
+          "To polish the scanner window",
+          "To test Wi-Fi signal strength"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Physical target verification confirms safety-field integrity after any calibration change."
+      },
+      {
+        "id": 3,
+        "question": "What floor condition is required before running stationary IMU zero-bias calibration?",
+        "options": [
+          "Level floor free from heavy vibration",
+          "An inclined loading ramp",
+          "A moving conveyor belt"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Tilt or floor vibration corrupts gyroscope and accelerometer zero-bias baselines."
+      },
+      {
+        "id": 4,
+        "question": "Which standard governs energy isolation before inspecting LiDAR mounting hardware?",
+        "options": [
+          "OSHA 1910.147 (LOTO)",
+          "ANSI B56.5",
+          "ISO/TS 15066"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. OSHA 1910.147 requires LOTO and zero-energy verification before mechanical servicing."
+      },
+      {
+        "id": 5,
+        "question": "What confirms a successful post-calibration validation run?",
+        "options": [
+          "Verified safety-field triggers, clean closed-loop tracking, and ≤ ±1 cm docking repeatability logged",
+          "Powering off the unit immediately",
+          "Skipping the docking test to save time"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Both safety verification and dimensional repeatability must be confirmed and documented."
+      }
+    ]
+  }
+}

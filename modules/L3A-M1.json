@@ -164,5 +164,33 @@
         "feedback": "Correct. LOTO confirms the unit is de-energized and secured before physical work begins."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "OSHA 1910.147",
+      "summary": "Control of hazardous energy (Lockout / Tagout — LOTO)"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L3A-LAB1",
+    "title": "Maintenance categories and safe isolation walkthrough",
+    "preLabSafetyLockout": [
+      "Apply OSHA 1910.147 Lockout/Tagout (LOTO) and confirm zero-energy state before opening service panels or disconnecting BMS/battery leads.",
+      "Verify wheel chocks/brakes and clear 2.0 m work perimeter before functional diagnostic restart."
+    ],
+    "steps": [
+      "Sort twelve maintenance events into preventive, predictive and corrective. Discuss why a mature program relies primarily on preventive and predictive work.",
+      "Review a sample maintenance record: what was done, when, and why. Discuss how patterns across a unit's history reveal what one event cannot.",
+      "Walk through the principle of lockout/tagout: confirming the unit is de-energized and physically secured before physical maintenance work. The MoRo procedure is not yet confirmed.",
+      "Discuss operational safety (stay clear of an active unit) versus maintenance safety (confirm de-energized and locked out first)."
+    ],
+    "passFailRubric": [
+      "L3A practical rubric (Assessment Framework 6.2): criterion 1 safe working (MUST-PASS), criterion 5 records."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

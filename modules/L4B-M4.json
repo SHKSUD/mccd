@@ -163,5 +163,34 @@
         "feedback": "Correct. Consistent measurement distinguishes genuine optimization from well-intentioned guessing."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "OSHA 1910.176",
+      "summary": "Handling materials — safe clearances and aisle markings"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L4B-LAB4",
+    "title": "Fleet optimization, before and after",
+    "preLabSafetyLockout": [
+      "Confirm CNC/cell door interlock, chuck/fixture state feedback, and E-Stop loop continuity prior to automated tending cycle.",
+      "Verify payload mass and center of gravity are within MoRo variant rating and CERT top module lock is engaged."
+    ],
+    "steps": [
+      "Analyze the logs to find where genuine inefficiency exists. Do not optimize on intuition.",
+      "Choose one change: a route, a waypoint placement or the task distribution toward balanced utilization.",
+      "Validate the change against realistic operating variation, not only the ideal case.",
+      "Measure the result against the same metrics, with consistent data before and after.",
+      "Record the change and the evidence."
+    ],
+    "passFailRubric": [
+      "Build 6. Safety gate (MUST-PASS)."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

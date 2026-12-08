@@ -1,0 +1,131 @@
+{
+  "moduleId": "L3A-M11",
+  "title": "CMMS Work Orders & Reliability Tracking",
+  "level": "L3A",
+  "moduleNumber": 11,
+  "scope": "B",
+  "duration": "4 hrs",
+  "previousModule": "L3A-M10",
+  "nextModule": null,
+  "prerequisite": "L3A-M10 (60%)",
+  "contentStatus": "Section B Extended Scope — Draft for DiFacto review.",
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "OSHA 1910.147",
+      "summary": "Control of hazardous energy (Lockout / Tagout — LOTO)"
+    }
+  ],
+  "sections": [
+    {
+      "sectionId": 1,
+      "eyebrow": "Level 3A · Module 11 · Section 01",
+      "title": "Structuring MoRo Assets & Failure Codes in CMMS",
+      "learningObjectives": [
+        "Map MoRo base units, batteries, chargers, and CERT top modules as serialized CMMS child assets",
+        "Track MTBF, MTTR, and PM compliance using standardized failure-mode codes"
+      ],
+      "content": "A Computerized Maintenance Management System (CMMS) turns individual repairs into fleet-wide reliability intelligence. By tracking batteries, drive wheels, LiDAR modules, and top modules as serialized sub-assets, maintenance teams identify chronic aisle hazards, optimize spare-part min/max stock, and produce audit-ready ISO 3691-4 safety inspection histories.",
+      "keyTerms": [
+        {
+          "term": "CMMS",
+          "note": "Computerized Maintenance Management System used to schedule PMs, track work orders, spares, and reliability KPIs."
+        },
+        {
+          "term": "MTBF / MTTR",
+          "note": "Mean Time Between Failures and Mean Time To Repair — core metrics for fleet availability."
+        }
+      ]
+    },
+    {
+      "sectionId": 2,
+      "eyebrow": "Level 3A · Module 11 · Section 02",
+      "title": "Closing Work Orders & Feeding Back Spare-Part Min/Max",
+      "learningObjectives": [
+        "Record symptom, root cause, corrective action, parts consumed, and post-repair safety sign-off on every work order",
+        "Identify critical long-lead spares required to protect 24/7 fleet uptime"
+      ],
+      "content": "Never close a CMMS work order with 'fixed' alone. Document exact fault code, measured values, root cause, parts consumed, and post-repair safety test confirmation so reliability reviews can eliminate recurring downtime."
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L3A-M11-LAB",
+    "title": "CMMS Work-Order Close-Out & Reliability Audit Lab",
+    "preLabSafetyLockout": [
+      "Confirm no unit is released from maintenance hold in CMMS until safety verification fields are signed."
+    ],
+    "steps": [
+      "Create a structured PM work order for a MoRo A-250-MMT + battery pack sub-asset.",
+      "Log a simulated corrective work order with standardized failure code, root cause, and parts used.",
+      "Calculate MTTR and PM compliance from a 30-day sample fleet log."
+    ],
+    "passFailRubric": [
+      "Pass: Complete root-cause coding, accurate KPI math, and mandatory safety sign-off recorded.",
+      "Fail / Remediate: Incomplete fault coding or missing post-repair safety verification."
+    ],
+    "digitalTwinFallback": "Complete the standardized CMMS work-order template using sample Fleet Manager fault exports."
+  },
+  "quiz": {
+    "passingScore": 60,
+    "questions": [
+      {
+        "id": 1,
+        "question": "Why should batteries and CERT top modules be tracked as serialized child assets in CMMS?",
+        "options": [
+          "Because they swap across chassis and have independent wear and cycle-life histories",
+          "Because CMMS cannot store chassis serial numbers",
+          "To avoid running PM inspections"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Tracking swappable sub-assets preserves accurate battery SoH and wear history."
+      },
+      {
+        "id": 2,
+        "question": "What does MTTR measure in fleet maintenance?",
+        "options": [
+          "Mean Time To Repair — average time from fault detection to verified return to service",
+          "Maximum Travel Torque Rating",
+          "Monthly Training Time Ratio"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Lower MTTR reflects sharper diagnostics, decision trees, and spare-part readiness."
+      },
+      {
+        "id": 3,
+        "question": "Which field is mandatory before closing a corrective MoRo work order?",
+        "options": [
+          "Root cause, parts consumed, and post-repair safety verification sign-off",
+          "Only the technician's initials",
+          "No fields are required"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Safety verification sign-off provides auditable proof of safe return to service."
+      },
+      {
+        "id": 4,
+        "question": "How do standardized failure-mode codes improve fleet uptime?",
+        "options": [
+          "They reveal recurring systemic issues (e.g., one aisle causing wheel wear) across shifts",
+          "They replace physical LiDAR calibration",
+          "They automatically order new robots"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Pareto analysis of standardized failure codes focuses preventive engineering where it pays off most."
+      },
+      {
+        "id": 5,
+        "question": "What does rising MTBF over six months indicate?",
+        "options": [
+          "Improved fleet reliability and longer average runtime between unplanned faults",
+          "More frequent breakdowns",
+          "Longer repair times"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Higher Mean Time Between Failures indicates stronger preventive and predictive maintenance."
+      }
+    ]
+  }
+}

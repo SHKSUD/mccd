@@ -1,0 +1,129 @@
+{
+  "moduleId": "L3A-M10",
+  "title": "CERT Top-Module Mechanical & Electrical Servicing",
+  "level": "L3A",
+  "moduleNumber": 10,
+  "scope": "B",
+  "duration": "6 hrs",
+  "previousModule": "L3A-M9",
+  "nextModule": "L3A-M11",
+  "prerequisite": "L3A-M9 (60%)",
+  "contentStatus": "Section B Extended Scope — Draft for DiFacto review.",
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "OSHA 1910.147",
+      "summary": "Control of hazardous energy (Lockout / Tagout — LOTO)"
+    }
+  ],
+  "sections": [
+    {
+      "sectionId": 1,
+      "eyebrow": "Level 3A · Module 10 · Section 01",
+      "title": "Servicing CERT MMT & CERT Lifter Assemblies",
+      "learningObjectives": [
+        "Inspect mechanical fasteners, limit switches, and quick-disconnect harnesses on CERT MMT and Lifter modules",
+        "Isolate both electrical and gravitational stored energy before servicing the Lifter bellows/actuator"
+      ],
+      "content": "DiFacto CERT top modules—MMT (Material Movement Top) and Lifter (Lift Only)—interface mechanically and electrically with the MoRo chassis. Routine servicing covers fastener torque checks, home/upper limit-switch verification, tray/cart lock sensors, and umbilical connector strain relief. Before servicing any raised Lifter deck, lower to mechanical zero-potential rest and apply OSHA 1910.147 LOTO [TBD: DiFacto Input torque specs].",
+      "keyTerms": [
+        {
+          "term": "Zero-potential mechanical rest",
+          "note": "Lowering or mechanically blocking a lift mechanism so gravitational energy cannot cause unexpected drop during servicing."
+        }
+      ]
+    },
+    {
+      "sectionId": 2,
+      "eyebrow": "Level 3A · Module 10 · Section 02",
+      "title": "Post-Service Load & Sensor Interlock Check",
+      "learningObjectives": [
+        "Verify part-present and deck-locked interlocks before releasing a serviced top module",
+        "Confirm total top-module + payload weight remains within the MoRo variant limit"
+      ],
+      "content": "After reassembly, test deck up/down limit switches, confirm tray-seated sensors read accurately without chatter, verify E-Stop immediately halts top-module actuation, and log torque/test values."
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L3A-M10-LAB",
+    "title": "CERT MMT / Lifter PM & Harness Inspection Lab",
+    "preLabSafetyLockout": [
+      "Lower CERT Lifter to zero-potential rest and apply OSHA 1910.147 LOTO before unbolting or unplugging harnesses.",
+      "Verify rated payload limits (A-250: 250 kg, A-500: 500 kg, A-1000: 1000 kg) including top-module weight."
+    ],
+    "steps": [
+      "Inspect CERT mounting bolts, bellows/guides, and umbilical harness pins.",
+      "Verify upper/lower limit switches and load-seated sensors in diagnostic view.",
+      "Test E-Stop actuation mid-lift and confirm immediate safe halt.",
+      "Complete post-service sign-off log."
+    ],
+    "passFailRubric": [
+      "Pass: Isolates electrical + gravitational energy, verifies limit switches and E-Stop cut-off cleanly.",
+      "Fail / Remediate: Reaches beneath an unblocked raised Lifter deck or skips E-Stop verification."
+    ],
+    "digitalTwinFallback": "Walk through CERT MMT/Lifter wiring & interlock checklist using technical schematics."
+  },
+  "quiz": {
+    "passingScore": 60,
+    "questions": [
+      {
+        "id": 1,
+        "question": "What two energy hazards must be isolated before servicing a CERT Lifter top module?",
+        "options": [
+          "Electrical power and gravitational potential energy of the raised deck",
+          "Only Wi-Fi radio energy",
+          "Only ambient lighting"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Both electrical LOTO and mechanical zero-potential rest are required."
+      },
+      {
+        "id": 2,
+        "question": "What are the two approved DiFacto CERT top modules?",
+        "options": [
+          "MMT (Material Movement Top) and Lifter (Lift Only)",
+          "Material Movement Trolley and Lift & Rotate",
+          "Overhead crane and fork mast"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Always use canonical DiFacto product naming: MMT and Lifter."
+      },
+      {
+        "id": 3,
+        "question": "What must pressing E-Stop do during a CERT Lifter actuation cycle?",
+        "options": [
+          "Immediately halt lift actuation and drive motion in a safe state",
+          "Complete the lift first before stopping",
+          "Only mute the buzzer"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. E-Stop must cut hazardous actuation immediately."
+      },
+      {
+        "id": 4,
+        "question": "Why are tray-seated / load-present sensors checked during top-module PM?",
+        "options": [
+          "To prevent MoRo from departing with an unseated or shifting load",
+          "To measure floor Wi-Fi strength",
+          "To calibrate LiDAR angles"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Accurate load-seated interlocks prevent dropped payloads in transit."
+      },
+      {
+        "id": 5,
+        "question": "How is top-module dead weight accounted for against MoRo's payload rating?",
+        "options": [
+          "Included together with live payload within the variant's total rated capacity",
+          "Ignored completely",
+          "Subtracted from battery voltage"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Total carried mass governs braking distance and ISO 3691-4 stability."
+      }
+    ]
+  }
+}

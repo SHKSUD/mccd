@@ -138,5 +138,15 @@
         "feedback": "Correct. Do not rest items on MoRo or test its sensors out of curiosity. Leave it alone and stay aware of it."
       }
     ]
-  }
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "OSHA 1910.176",
+      "summary": "Handling materials — safe clearances and aisle markings"
+    }
+  ]
 }

@@ -1,0 +1,145 @@
+{
+  "moduleId": "L4A-M8",
+  "title": "CRX Collaborative Robot Cell Integration",
+  "level": "L4A",
+  "moduleNumber": 8,
+  "scope": "B",
+  "duration": "8 hrs",
+  "previousModule": "L4A-M7",
+  "nextModule": null,
+  "prerequisite": "L4A-M7 (60%)",
+  "contentStatus": "Section B Extended Scope — Draft for DiFacto review.",
+  "complianceRefs": [
+    {
+      "code": "ISO/TS 15066",
+      "summary": "Safety requirements for collaborative industrial robots (power and force limiting)"
+    },
+    {
+      "code": "ISO 10218-2",
+      "summary": "Safety requirements for industrial robot systems and integration"
+    },
+    {
+      "code": "EN ISO 13849-1",
+      "summary": "Safety-related parts of control systems (Performance Level d / Cat 3)"
+    },
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    }
+  ],
+  "sections": [
+    {
+      "sectionId": 1,
+      "eyebrow": "Level 4A · Module 8 · Section 01",
+      "title": "ISO/TS 15066 Power & Force Limiting in MoRo + CRX Cells",
+      "learningObjectives": [
+        "Differentiate fenced industrial arm safety (ISO 10218-2) from collaborative Power & Force Limiting (ISO/TS 15066)",
+        "Explain why end-of-arm tooling (EOAT) and payload geometry still require a full cell risk assessment"
+      ],
+      "content": "FANUC CRX collaborative robots enable fenceless or compact shared workstations alongside MoRo AMRs, reducing floor footprint. However, a 'collaborative robot' does not automatically equal a safe collaborative application: sharp workpieces, pneumatic grippers, or pinch points between a CRX arm and a docked MoRo chassis must be evaluated against ISO/TS 15066 biomechanical force/pressure limits and paired with speed-and-separation monitoring (SSM) where needed [TBD: DiFacto Input force-gauge specs].",
+      "keyTerms": [
+        {
+          "term": "ISO/TS 15066",
+          "note": "Technical specification defining biomechanical force, pressure, and speed-and-separation limits for collaborative robots."
+        },
+        {
+          "term": "Speed and Separation Monitoring (SSM)",
+          "note": "Dynamically slowing or stopping a cobot as a human approaches using safety-rated area scanners."
+        }
+      ],
+      "widget": {
+        "type": "handshake-timing-sim",
+        "mode": "crx-cobot"
+      }
+    },
+    {
+      "sectionId": 2,
+      "eyebrow": "Level 4A · Module 8 · Section 02",
+      "title": "Coordinated Speed Scaling & Handshake Validation",
+      "learningObjectives": [
+        "Configure dual-zone speed scaling between MoRo docking and CRX collaborative speed mode",
+        "Validate contact-stop sensitivity and safe restart procedures"
+      ],
+      "content": "When MoRo approaches a CRX workstation, safety area scanners coordinate MoRo's 0.25 m/s docking mode with CRX's collaborative speed profile. Verify that any contact-force trip on the CRX immediately holds MoRo's departure handshake until an operator inspects the tray and confirms safe restart."
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L4A-M8-LAB",
+    "title": "MoRo + FANUC CRX Collaborative Risk & Handshake Validation Lab",
+    "preLabSafetyLockout": [
+      "Complete ISO/TS 15066 pinch-point and EOAT hazard check before running CRX in collaborative mode.",
+      "Verify shared E-Stop and area-scanner speed-scaling zones."
+    ],
+    "steps": [
+      "Map human, CRX, and MoRo shared-zone overlap and identify all potential pinch points.",
+      "Configure CRX collaborative speed/force profile and MoRo 0.25 m/s docking approach.",
+      "Simulate a CRX contact-stop mid-transfer and verify MoRo holds docked safely.",
+      "Document risk-assessment sign-off and force-validation checklist [TBD: DiFacto Input]."
+    ],
+    "passFailRubric": [
+      "Pass: Identifies EOAT/pinch hazards accurately; CRX contact-stop holds MoRo handshake safely; ISO/TS 15066 limits documented.",
+      "Fail / Remediate: Treats CRX as inherently safe without EOAT/part hazard evaluation."
+    ],
+    "digitalTwinFallback": "Run the interactive CRX Collaborative Handshake Simulator and complete the ISO/TS 15066 cell risk matrix."
+  },
+  "quiz": {
+    "passingScore": 60,
+    "questions": [
+      {
+        "id": 1,
+        "question": "Which standard defines biomechanical force/pressure limits and speed-and-separation monitoring for FANUC CRX collaborative cells?",
+        "options": [
+          "ISO/TS 15066",
+          "OSHA 1910.147 only",
+          "ANSI B56.5 only"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. ISO/TS 15066 governs collaborative robot safety alongside ISO 10218-2."
+      },
+      {
+        "id": 2,
+        "question": "Why does a FANUC CRX carrying a sharp machined metal blank still require a full application risk assessment?",
+        "options": [
+          "Hazards depend on the entire application—EOAT, workpiece edges, and pinch points—not just the robot arm",
+          "Because CRX arms cannot sense force",
+          "Only to satisfy marketing guidelines"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Sharp parts or clamping grippers can exceed ISO/TS 15066 pressure limits even on a cobot."
+      },
+      {
+        "id": 3,
+        "question": "What must MoRo do if the CRX cobot triggers a protective contact-stop mid-transfer?",
+        "options": [
+          "Hold docked in a safe state and wait for verified fault clearance before undocking",
+          "Immediately undock and drive away",
+          "Increase speed to clear the station"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Holding docked prevents snagging the cobot arm or dropping the workpiece."
+      },
+      {
+        "id": 4,
+        "question": "What does Speed and Separation Monitoring (SSM) do when an operator steps close to a CRX + MoRo workstation?",
+        "options": [
+          "Dynamically reduces robot speed or triggers a protective stop based on safety-scanner distance",
+          "Turns off the area scanner",
+          "Switches the cobot to maximum industrial speed"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. SSM maintains safe stopping distance continuously as separation shrinks."
+      },
+      {
+        "id": 5,
+        "question": "Which MoRo transit mode applies during final approach to a CRX workstation?",
+        "options": [
+          "Docking Approach (≤ 0.25 m/s)",
+          "Nominal Transit (1.2 m/s)",
+          "Unrestricted manual override"
+        ],
+        "correctAnswer": 0,
+        "feedback": "Correct. Controlled 0.25 m/s docking preserves tight stopping margins near collaborative workspaces."
+      }
+    ]
+  }
+}

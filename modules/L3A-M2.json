@@ -164,5 +164,36 @@
         "feedback": "Correct. Catching developing issues during preventive work is exactly the value it provides."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "OSHA 1910.147",
+      "summary": "Control of hazardous energy (Lockout / Tagout — LOTO)"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L3A-LAB2",
+    "title": "Preventive maintenance visit",
+    "preLabSafetyLockout": [
+      "Apply OSHA 1910.147 Lockout/Tagout (LOTO) and confirm zero-energy state before opening service panels or disconnecting BMS/battery leads.",
+      "Verify wheel chocks/brakes and clear 2.0 m work perimeter before functional diagnostic restart."
+    ],
+    "steps": [
+      "Isolate the unit using the confirmed procedure. Procedure pending.",
+      "Select the checklist for this point in the schedule. An early-life check differs from a check at much higher operating hours.",
+      "Inspect mechanical components for wear: wheels, fasteners, drive components. Inspect each item properly; do not mark from memory. Wear tolerances to be confirmed.",
+      "Clean the LiDAR and other sensors and verify calibration. Cleaning method and verification steps to be confirmed.",
+      "Check the software version. Supported version and who authorizes updates to be confirmed.",
+      "Record what was done, when, and any deviation.",
+      "If a developing issue appears, shift to the predictive and diagnostic approach. Whether the unit stays in service: to be confirmed."
+    ],
+    "passFailRubric": [
+      "Criterion 3 inspection quality, criterion 5 records, criterion 1 safe working (MUST-PASS)."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }
