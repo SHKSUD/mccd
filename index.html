@@ -824,6 +824,18 @@
         .bm-stat.prog { color: #FFFFFF; background: #2E6DB4; padding: 2px 9px; border-radius: 999px; }
         .bm-title { font-size: 15.5px; font-weight: 600; line-height: 1.32; color: #1D1D1F; }
         .bm-meta { font-size: 12.5px; color: #6E6E73; }
+        .bm-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+        .bm-tag { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 999px; background: #EFF6FF; color: #1E3A8A; border: 1px solid #DBEAFE; }
+        .bm-tag.sim { background: #FFF7ED; color: #9A3412; border-color: #FED7AA; }
+        .b-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .b-pills span { font-size: 12px; font-weight: 600; color: #0A1D44; background: #fff; border: 1px solid #D2D2D7; padding: 5px 11px; border-radius: 999px; }
+        .bm-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+        .bm-search { flex: 1 1 220px; min-height: 40px; padding: 8px 14px; font-family: inherit; font-size: 13.5px; color: #1D1D1F; background: #fff; border: 1px solid #D2D2D7; border-radius: 999px; outline: none; }
+        .bm-search:focus { border-color: #2E6DB4; box-shadow: 0 0 0 3px rgba(46,109,180,0.14); }
+        .bm-topics { display: flex; flex-wrap: wrap; gap: 6px; }
+        .bm-topic { min-height: 34px; padding: 5px 12px; font-family: inherit; font-size: 12px; font-weight: 600; color: #1E3A8A; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 999px; cursor: pointer; transition: var(--transition); }
+        .bm-topic:hover { border-color: #2E6DB4; background: #DBEAFE; }
+        .bm-topic[aria-pressed="true"] { background: #1E3A8A; color: #fff; border-color: #1E3A8A; }
         .bm-foot { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
         .b-link { min-height: 40px; padding: 8px 4px; background: none; border: none; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 600; color: var(--orange-ink); text-decoration: underline; text-underline-offset: 4px; }
         @media (max-width: 680px) { .bm-grid { grid-template-columns: 1fr; } .bd-levels { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; } .bd-levels::-webkit-scrollbar { display: none; } }
@@ -2123,7 +2135,8 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
             <div class="b-id">
                 <div>
                     <h1 class="b-hello" id="bHello">Welcome</h1>
-                    <p class="b-lead">Your learning, in one place.</p>
+                    <p class="b-lead">One unified MoRo Academy curriculum &mdash; from floor safety to FANUC, CRX, ROBOGUIDE, ROS 2 &amp; Master Instruction.</p>
+                    <div class="b-pills" id="bSummaryPills" aria-label="Curriculum highlights"><span>7 Levels</span><span>52 Modules &amp; Labs</span><span>ISO 3691-4 &middot; OSHA &middot; EN ISO 13849</span><span>7 Certification Exams</span></div>
                     <button class="b-namelink" id="bNameLink" onclick="toggleNamePopover(true)" hidden>Add your name</button>
                 </div>
             </div>
@@ -2157,8 +2170,12 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
 
         <section class="b-section" id="bBrowse" aria-labelledby="bBrowseH">
             <h2 class="b-h2" id="bBrowseH">Browse modules</h2>
-            <p class="b-sub" id="bBrowseSub">Filter by level or open any of the 41 modules directly.</p>
+            <p class="b-sub" id="bBrowseSub">Filter by level, search by topic, or open any module directly.</p>
             <div class="bd-levels" id="bDeckLevels" role="toolbar" aria-label="Filter modules by level"></div>
+            <div class="bm-controls">
+                <input type="search" id="bModSearch" class="bm-search" placeholder="Search modules (e.g. FANUC, CRX, ROS 2, CNC, LOTO, Kit)..." aria-label="Search curriculum modules">
+                <div class="bm-topics" id="bTopicChips" role="toolbar" aria-label="Quick topic filters"></div>
+            </div>
             <div class="bm-grid" id="bModGrid"></div>
             <div class="bm-foot"><button type="button" class="b-link" id="bModMore" aria-expanded="false" hidden></button></div>
             <div class="sr-only" id="bDeckLive" role="status" aria-live="polite"></div>
@@ -2176,7 +2193,7 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
             <h2 class="b-h2" id="bExamsH">Level exams</h2>
             <p class="b-sub">Finish every module in a level to unlock its exam.</p>
             <ul class="ex-list" id="bExamList"></ul>
-            <p class="b-sub ex-more" id="bExamMore">Exams for Levels 3A to 5 are coming soon.</p>
+            <p class="b-sub ex-more" id="bExamMore">All 7 level exams (L1 through L5) are live. Written pass plus in-person practical from Level 2 upward.</p>
         </section>
         </div>
 
@@ -2379,11 +2396,11 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
 const LEVELS = [
     { id: 'L1', requires: [], short: 'Awareness',        name: 'IMR Awareness',                        role: 'Any floor personnel',            hours: 8,  track: 'Foundation',        entry: 'Open to everyone',            assessment: 'Knowledge check',                                      next: 'Level 2',                        outcome: 'Work safely alongside MoRo',                                desc: 'Foundation knowledge for any factory floor personnel.',              color: '#0A1D44' },
     { id: 'L2', requires: ['L1'], short: 'Operator',         name: 'IMR Operator Certification',            role: 'Operator / Floor Supervisor',    hours: 24, track: 'Foundation',        entry: 'Level 1 certified',           assessment: 'Written test and practical',                           next: 'Level 3A or 3B, by role',        outcome: 'Run daily fleet operations independently',                  desc: 'Hands-on operation and daily management of MoRo units.',             color: '#1A5276' },
-    { id: 'L3A', requires: ['L2'], short: 'Technician',       name: 'Technician',                            role: 'Maintenance Technician',         hours: 40, track: 'Technician track',  entry: 'Level 2 certified',           assessment: 'Written test and timed maintenance tasks',             next: 'Level 4A',                       outcome: 'Maintain and repair MoRo to uptime targets',                desc: 'Maintenance, diagnostics and field repair for MoRo units.',           color: '#1A7A4A' },
-    { id: 'L3B', requires: ['L2'], short: 'Programmer',       name: 'Programmer',                            role: 'Automation Programmer',          hours: 40, track: 'Programmer track',  entry: 'Level 2 certified',           assessment: 'Written test and a site commissioning exercise',       next: 'Level 4B',                       outcome: 'Commission sites, build maps and program missions',         desc: 'Mission programming, mapping and site commissioning.',                color: '#7D6608' },
-    { id: 'L4A', requires: ['L3A'], short: 'Systems Engineer',  name: 'Systems Engineer',                      role: 'Systems / Automation Engineer',  hours: 44, track: 'Technician track',  entry: 'Level 3A certified',          assessment: 'Written test and a multi-robot cell integration task', next: 'Level 5, Master Instructor',     outcome: 'Design and integrate multi-robot cells',                    desc: 'PLC, OPC-UA, MES integration and multi-robot cell design.',           color: '#922B21' },
-    { id: 'L4B', requires: ['L3B'], short: 'Adv. Programming', name: 'Advanced Programming',                  role: 'Advanced Programmer',            hours: 50, track: 'Programmer track',  entry: 'Level 3B certified',          assessment: 'Peer-reviewed capstone project',                       next: 'Level 5, Master Instructor',     outcome: 'Connect MoRo with existing factory machines and systems',   desc: 'Full CNC/PLC/IMR integrated workflows; capstone project.',            color: '#76448A' },
-    { id: 'L5', requires: ['L4A', 'L4B'], short: 'Master Instructor', name: 'Master Instructor / Train-the-Trainer', role: 'Master Instructor',              hours: 80, track: 'Instructor',        entry: 'Level 4A or 4B certified',    assessment: 'Curriculum exam and observed live delivery',           next: null,                             outcome: 'Train and certify other MoRo users',                        desc: 'Certifying DiFacto and partner staff to train other MoRo users.',     color: '#17202A' }
+    { id: 'L3A', requires: ['L2'], short: 'Technician',       name: 'Technician',                            role: 'Maintenance Technician',         hours: 61, track: 'Technician track',  entry: 'Level 2 certified',           assessment: 'Written test and timed maintenance tasks',             next: 'Level 4A',                       outcome: 'Maintain, calibrate and repair MoRo to uptime targets',     desc: 'Maintenance, LOTO, diagnostics, sensor calibration, OT networking, CERT top modules & CMMS.', color: '#1A7A4A' },
+    { id: 'L3B', requires: ['L2'], short: 'Programmer',       name: 'Programmer',                            role: 'Automation Programmer',          hours: 54, track: 'Programmer track',  entry: 'Level 2 certified',           assessment: 'Written test and a site commissioning exercise',       next: 'Level 4B',                       outcome: 'Commission sites, simulate cells and program missions',     desc: 'Mission programming, SLAM maps, FANUC handshakes, ROBOGUIDE digital twin & IMR Path Generator.', color: '#7D6608' },
+    { id: 'L4A', requires: ['L3A'], short: 'Systems Engineer',  name: 'Systems Engineer',                      role: 'Systems / Automation Engineer',  hours: 62, track: 'Technician track',  entry: 'Level 3A certified',          assessment: 'Written test and a multi-robot cell integration task', next: 'Level 5, Master Instructor',     outcome: 'Design and integrate multi-robot FANUC & CRX cells',        desc: 'MES/OPC-UA, EN ISO 13849 safety PLC, FANUC industrial arms & CRX collaborative cells.', color: '#922B21' },
+    { id: 'L4B', requires: ['L3B'], short: 'Adv. Programming', name: 'Advanced Programming',                  role: 'Advanced Programmer',            hours: 70, track: 'Programmer track',  entry: 'Level 3B certified',          assessment: 'Peer-reviewed capstone project',                       next: 'Level 5, Master Instructor',     outcome: 'Connect MoRo with CNC, PLC, ROS 2 & Physical AI labs',      desc: 'CNC tending, PLC workflows, CERT MMT/Lifter, ROS 2 Nav2 bridge & Physical AI research.', color: '#76448A' },
+    { id: 'L5', requires: ['L4A', 'L4B'], short: 'Master Instructor', name: 'Master Instructor / Train-the-Trainer', role: 'Master Instructor',              hours: 92, track: 'Instructor',        entry: 'Level 4A or 4B certified',    assessment: 'Curriculum exam and observed live delivery',           next: null,                             outcome: 'Train, audit sites and certify other MoRo users',           desc: 'Pedagogy, rubrics, FANUC co-training, lab setup & client site readiness audits.', color: '#17202A' }
 ];
 
 // title: null  ->  the module slot exists but its title is not set.
@@ -2470,8 +2487,8 @@ const SECTION_B_TITLES = {
         'Industry-Consulting & Site Risk Audit Capstone'
     ]
 };
-(function () { try { const q = new URLSearchParams(location.search).get('scope'); if (q === 'all') sessionStorage.setItem('moroAllScope', '1'); else if (q === 'a') sessionStorage.removeItem('moroAllScope'); } catch (e) {} })();
-function scopeAll() { try { return sessionStorage.getItem('moroAllScope') === '1' || localStorage.getItem('moroAllScope') === '1'; } catch (e) { return false; } }
+(function () { try { const q = new URLSearchParams(location.search).get('scope'); if (q === 'a') sessionStorage.setItem('moroScopeOnlyA', '1'); else if (q === 'all') sessionStorage.removeItem('moroScopeOnlyA'); } catch (e) {} })();
+function scopeAll() { try { return sessionStorage.getItem('moroScopeOnlyA') !== '1'; } catch (e) { return true; } }
 if (scopeAll()) {
     Object.keys(SECTION_B_TITLES).forEach(lv => { if (MODULE_TITLES[lv]) MODULE_TITLES[lv].push(...SECTION_B_TITLES[lv]); });
 }
@@ -3951,11 +3968,8 @@ function renderSection(index) {
         : '');
 
     const specCardHTML = isFirst ? moduleSpecCardHTML(data.moduleId) : '';
-    const scopeBadgeHTML = data.scope === 'B'
-        ? `<span class="moro-badge-pill" style="background:#FEF3C7;color:#92400E;">Section B &middot; Extended Scope</span>`
-        : '';
-    const complianceBarHTML = (isFirst && ((data.complianceRefs && data.complianceRefs.length) || scopeBadgeHTML))
-        ? `<div class="moro-comp-bar" aria-label="Applicable safety standards">${scopeBadgeHTML}${data.complianceRefs && data.complianceRefs.length ? '<span class="moro-comp-lbl">Standards:</span>' + data.complianceRefs.map(c => `<span class="moro-comp-pill" title="${escapeHtml(c.summary || '')}">${escapeHtml(c.code)}</span>`).join('') : ''}</div>`
+    const complianceBarHTML = (isFirst && data.complianceRefs && data.complianceRefs.length)
+        ? `<div class="moro-comp-bar" aria-label="Applicable safety standards"><span class="moro-comp-lbl">Standards:</span>${data.complianceRefs.map(c => `<span class="moro-comp-pill" title="${escapeHtml(c.summary || '')}">${escapeHtml(c.code)}</span>`).join('')}</div>`
         : '';
     const practicalLabHTML = (index === data.sections.length - 1 && data.practicalLab)
         ? renderPracticalLabCard(data.practicalLab)
@@ -5026,12 +5040,39 @@ function selectRole(id) {
     const head = document.getElementById('bRoute');
     if (head && head.getBoundingClientRect().top > window.innerHeight * 0.55 && head.scrollIntoView) head.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
-// ---- Level-filtered scannable module grid (replaces 1-card swipe deck) ----
-let browseLevel = 'All', browseShowAll = false;
+// ---- Level-filtered scannable module grid with instant search & topic chips ----
+let browseLevel = 'All', browseShowAll = false, browseQuery = '', browseTopic = '';
+const BROWSE_TOPICS = [
+    { id: 'fanuc', label: 'FANUC & CRX', match: /fanuc|crx|roboguide|cnc/i },
+    { id: 'ros2',  label: 'ROS 2 & Digital Twin', match: /ros 2|physical ai|roboguide|path generator/i },
+    { id: 'safety', label: 'Safety & LOTO', match: /safety|e-stop|13849|battery|calibration|audit/i },
+    { id: 'kits',  label: 'Training Kits (1–5)', ids: ['L3A-M8', 'L4A-M7', 'L4B-M6', 'L4B-M7'] }
+];
+const MODULE_HIGHLIGHTS = {
+    'L1-M1': ['Spec Switcher', 'CNC Video'],
+    'L1-M4': ['Safety-Zone Sim'],
+    'L2-M2': ['CNC Video'],
+    'L2-M3': ['Docking Checklist'],
+    'L2-M5': ['Fault-Tree Sim'],
+    'L3A-M4': ['LOTO Safety Gate'],
+    'L3A-M6': ['Decision-Tree Sim'],
+    'L3A-M8': ['Kit 1 Lab'],
+    'L3B-M1': ['Mission Sim'],
+    'L3B-M4': ['Handshake Gate'],
+    'L4A-M4': ['Safety PLC Gate'],
+    'L4A-M7': ['Handshake Sim', 'Kits 2 & 3'],
+    'L4A-M8': ['CRX Cobot Sim'],
+    'L4B-M6': ['ROS 2 TF2 Sim', 'Kit 4 Lab'],
+    'L4B-M7': ['Kit 5 Lab']
+};
 function renderModuleBrowser() {
     const lvBox = document.getElementById('bDeckLevels'), grid = document.getElementById('bModGrid'), more = document.getElementById('bModMore');
     if (!lvBox || !grid) return;
     const allIds = allModuleIds(), completed = getCompletedModules(), rs = getResume();
+    const sub = document.getElementById('bBrowseSub');
+    if (sub) sub.textContent = `Filter by level, search by topic, or open any of the ${allIds.length} modules directly.`;
+    const pills = document.getElementById('bSummaryPills');
+    if (pills) pills.innerHTML = `<span>7 Levels</span><span>${allIds.length} Modules &amp; Labs</span><span>ISO 3691-4 &middot; OSHA &middot; EN ISO 13849</span><span>${Object.keys(EXAM_META).length} Certification Exams</span>`;
     const filters = [{ id: 'All', count: allIds.length }, ...LEVELS.map(l => ({ id: l.id, count: builtTitles(l.id).length }))];
     lvBox.innerHTML = filters.map(f => `<button type="button" class="bd-lv" data-level="${f.id}" aria-pressed="${browseLevel === f.id}">${f.id} <span>${f.count}</span></button>`).join('');
     lvBox.querySelectorAll('.bd-lv').forEach(b => b.addEventListener('click', () => {
@@ -5041,22 +5082,46 @@ function renderModuleBrowser() {
         const live = document.getElementById('bDeckLive');
         if (live) live.textContent = browseLevel === 'All' ? `Showing all ${allIds.length} modules.` : `Filtered to ${browseLevel} modules.`;
     }));
-    const filtered = browseLevel === 'All' ? allIds : allIds.filter(id => id.startsWith(browseLevel + '-'));
-    const cap = (browseLevel === 'All' && !browseShowAll) ? 10 : filtered.length;
+    const searchEl = document.getElementById('bModSearch');
+    if (searchEl && !searchEl.dataset.bound) {
+        searchEl.dataset.bound = '1';
+        searchEl.addEventListener('input', e => { browseQuery = (e.target.value || '').trim().toLowerCase(); browseShowAll = true; renderModuleBrowser(); });
+    }
+    const topicBox = document.getElementById('bTopicChips');
+    if (topicBox) {
+        topicBox.innerHTML = BROWSE_TOPICS.map(t => `<button type="button" class="bm-topic" data-topic="${t.id}" aria-pressed="${browseTopic === t.id}">${escapeHtml(t.label)}</button>`).join('');
+        topicBox.querySelectorAll('.bm-topic').forEach(b => b.addEventListener('click', () => {
+            browseTopic = (browseTopic === b.dataset.topic) ? '' : b.dataset.topic;
+            browseShowAll = !!browseTopic;
+            renderModuleBrowser();
+        }));
+    }
+    let filtered = browseLevel === 'All' ? allIds : allIds.filter(id => id.startsWith(browseLevel + '-'));
+    if (browseTopic) {
+        const t = BROWSE_TOPICS.find(x => x.id === browseTopic);
+        if (t) filtered = filtered.filter(id => t.ids ? t.ids.includes(id) : t.match.test(id + ' ' + resolveModuleTitle(id)));
+    }
+    if (browseQuery) {
+        filtered = filtered.filter(id => (id + ' ' + resolveModuleTitle(id) + ' ' + (MODULE_HIGHLIGHTS[id] || []).join(' ')).toLowerCase().includes(browseQuery));
+    }
+    const cap = (browseLevel === 'All' && !browseShowAll && !browseQuery && !browseTopic) ? 10 : filtered.length;
     const shown = filtered.slice(0, cap);
-    grid.innerHTML = shown.map(id => {
+    grid.innerHTML = shown.length ? shown.map(id => {
         const lv = id.split('-')[0], level = levelById(lv) || { color: '#2E6DB4', short: lv, role: '' };
         const done = completed.includes(id);
         const started = !done && ((rs && rs.id === id) || getModuleProgress(id).lastSection > 0);
         const stat = done ? '<span class="bm-stat done">Complete \u2713</span>' : (started ? '<span class="bm-stat prog">Resume</span>' : '<span class="bm-stat">Start \u2192</span>');
+        const tags = MODULE_HIGHLIGHTS[id] || [];
+        const tagsHtml = tags.length ? `<span class="bm-tags">${tags.map(t => `<span class="bm-tag${/Sim|Gate|Checklist|Switcher/.test(t) ? ' sim' : ''}">${escapeHtml(t)}</span>`).join('')}</span>` : '';
         return `<button type="button" class="bm-card" style="--lvl:${level.color}" onclick="loadModule('${id}')">
             <span class="bm-top"><span class="bm-code">${escapeHtml(id)}</span>${stat}</span>
             <span class="bm-title">${escapeHtml(resolveModuleTitle(id))}</span>
             <span class="bm-meta">${escapeHtml(level.short)} &middot; ${escapeHtml(level.role)}</span>
+            ${tagsHtml}
         </button>`;
-    }).join('');
+    }).join('') : '<p class="b-sub" style="grid-column:1/-1;margin:8px 0;">No modules match that filter. Try clearing the search or topic chip.</p>';
     if (more) {
-        const canExpand = browseLevel === 'All' && filtered.length > 10;
+        const canExpand = browseLevel === 'All' && !browseQuery && !browseTopic && filtered.length > 10;
         more.hidden = !canExpand;
         if (canExpand) {
             more.textContent = browseShowAll ? 'Show fewer modules' : `Show all ${filtered.length} modules`;
