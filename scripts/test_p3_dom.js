@@ -121,7 +121,41 @@ assert(hsFault.includes('SAFETY FAULT') && hsFault.includes('ISO/TS 15066'), 'CR
 
 const rosHtml = widgetSandbox.moroProductWidgetHTML('L4B-M6', 0, { widget: { type: 'ros2-tf-inspector' } });
 assert(rosHtml.includes('id="moroRos2Tf"') && rosHtml.includes('map → odom'), 'ros2-tf-inspector must render #moroRos2Tf');
-console.log('[OK] Canonical 2.0 m ISO 3691-4 safety-zone math, Phase 2 & Phase 3 declarative simulators & practicalLab passed');
+
+// ── 2b. Robotics Theme Toggle (Precision / Aurora / Carbon / Cobalt) ──
+const tStart = mainJs.indexOf('const THEMES = [');
+const tEnd = mainJs.indexOf('function renderModuleBrowser()');
+assert(tStart > 0 && tEnd > tStart, 'Could not slice THEMES / applyTheme functions');
+const themeSlice = mainJs.slice(tStart, tEnd);
+const attrs = {}, stored = {};
+const themeLbl = { textContent: '' }, themeBtn = { setAttribute() {} }, metaTc = { setAttribute() {} };
+const themeSandbox = {
+    localStorage: { setItem: (k, v) => { stored[k] = v; }, getItem: k => stored[k] || null },
+    document: {
+        documentElement: {
+            setAttribute: (k, v) => { attrs[k] = v; },
+            getAttribute: k => attrs[k] || null,
+            removeAttribute: k => { delete attrs[k]; }
+        },
+        getElementById: id => id === 'themeToggleLabel' ? themeLbl : (id === 'themeToggleBtn' ? themeBtn : null),
+        querySelector: sel => sel.includes('theme-color') ? metaTc : null,
+        addEventListener() {}
+    }
+};
+vm.createContext(themeSandbox);
+vm.runInContext(themeSlice, themeSandbox);
+assert.strictEqual(vm.runInContext('THEMES.length', themeSandbox), 4, 'Must define 4 robotics themes');
+themeSandbox.cycleTheme();
+assert.strictEqual(attrs['data-theme'], 'aurora', 'First cycle from Precision must switch to Aurora');
+assert.strictEqual(themeLbl.textContent, 'Aurora');
+assert.strictEqual(stored.moroTheme, 'aurora');
+themeSandbox.cycleTheme();
+assert.strictEqual(attrs['data-theme'], 'carbon', 'Second cycle must switch to Carbon');
+themeSandbox.cycleTheme();
+assert.strictEqual(attrs['data-theme'], 'cobalt', 'Third cycle must switch to Cobalt');
+themeSandbox.cycleTheme();
+assert.strictEqual(attrs['data-theme'], undefined, 'Fourth cycle must wrap back to Precision default');
+console.log('[OK] Canonical 2.0 m ISO 3691-4 safety-zone math, Phase 2 & Phase 3 simulators, practicalLab & 4-theme toggle passed');
 
 // ── 3. Offline playVideoCard() transcript-first fallback ──
 const vStart = mainJs.indexOf('function playVideoCard(');
