@@ -133,13 +133,13 @@ assert(hsFault.includes('SAFETY FAULT') && hsFault.includes('ISO/TS 15066'), 'CR
 const rosHtml = widgetSandbox.moroProductWidgetHTML('L4B-M6', 0, { widget: { type: 'ros2-tf-inspector' } });
 assert(rosHtml.includes('id="moroRos2Tf"') && rosHtml.includes('map → odom'), 'ros2-tf-inspector must render #moroRos2Tf');
 
-// ── 2b. Robotics Theme Picker (6 themes, Color Orb Popover) ──
+// ── 2b. Apple / Jony Ive 3-Finish Segmented Control (Silver / Titanium / Obsidian) ──
 const tStart = mainJs.indexOf('const THEMES = [');
 const tEnd = mainJs.indexOf('function renderModuleBrowser()');
 assert(tStart > 0 && tEnd > tStart, 'Could not slice THEMES / applyTheme functions');
 const themeSlice = mainJs.slice(tStart, tEnd);
 const attrs = {}, stored = {};
-const themeLbl = { textContent: '' }, themeBtn = { setAttribute() {} }, metaTc = { setAttribute() {} }, themeMenu = { hidden: true, innerHTML: '' };
+const finishSeg = { innerHTML: '' }, metaTc = { setAttribute() {} };
 const themeSandbox = {
     escapeHtml: s => String(s),
     localStorage: { setItem: (k, v) => { stored[k] = v; }, getItem: k => stored[k] || null },
@@ -149,24 +149,23 @@ const themeSandbox = {
             getAttribute: k => attrs[k] || null,
             removeAttribute: k => { delete attrs[k]; }
         },
-        getElementById: id => id === 'themeToggleLabel' ? themeLbl : (id === 'themeToggleBtn' ? themeBtn : (id === 'themeMenu' ? themeMenu : null)),
+        getElementById: id => id === 'finishSeg' ? finishSeg : null,
         querySelector: sel => sel.includes('theme-color') ? metaTc : null,
         addEventListener() {}
     }
 };
 vm.createContext(themeSandbox);
 vm.runInContext(themeSlice, themeSandbox);
-assert.strictEqual(vm.runInContext('THEMES.length', themeSandbox), 6, 'Must define 6 robotics themes');
-themeSandbox.selectTheme('aurora');
-assert.strictEqual(attrs['data-theme'], 'aurora');
-assert.strictEqual(themeLbl.textContent, 'Aurora');
-assert.strictEqual(stored.moroTheme, 'aurora');
-themeSandbox.selectTheme('titanium');
+assert.strictEqual(vm.runInContext('THEMES.length', themeSandbox), 3, 'Must define 3 Apple finishes');
+themeSandbox.applyTheme('titanium');
 assert.strictEqual(attrs['data-theme'], 'titanium');
-assert.strictEqual(themeLbl.textContent, 'Titanium Violet');
-themeSandbox.selectTheme('precision');
-assert.strictEqual(attrs['data-theme'], undefined, 'Precision default must remove data-theme');
-console.log('[OK] Canonical 2.0 m ISO 3691-4 safety-zone math, Phase 2 & Phase 3 simulators, practicalLab & 6-theme picker passed');
+assert(finishSeg.innerHTML.includes('aria-checked="true"') && finishSeg.innerHTML.includes('Titanium'));
+assert.strictEqual(stored.moroTheme, 'titanium');
+themeSandbox.applyTheme('obsidian');
+assert.strictEqual(attrs['data-theme'], 'obsidian');
+themeSandbox.applyTheme('silver');
+assert.strictEqual(attrs['data-theme'], undefined, 'Silver default must remove data-theme');
+console.log('[OK] Canonical 2.0 m ISO 3691-4 safety-zone math, Phase 2 & Phase 3 simulators, practicalLab & 3 Apple finishes passed');
 
 // ── 3. Offline playVideoCard() transcript-first fallback ──
 const vStart = mainJs.indexOf('function playVideoCard(');

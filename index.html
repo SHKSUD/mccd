@@ -11,7 +11,7 @@
         var fresh = !ls.getItem('moroOnboarded') && !ls.getItem('moroRole') && !ls.getItem('moroLearnerName') && q.get('onboarding') !== '0' && ss.getItem('moroObForce') !== '0';
         if (!deep && (forced || fresh) && ls.getItem('moroLanding') !== 'light') d.classList.add('pre-ob');
         var th = ls.getItem('moroTheme');
-        if (th === 'cleanroom' || th === 'aurora' || th === 'carbon' || th === 'cobalt' || th === 'titanium' || th === 'precision') d.setAttribute('data-theme', th);
+        if (th === 'silver' || th === 'titanium' || th === 'obsidian') d.setAttribute('data-theme', th);
     } catch (e) { /* storage unavailable: no early paint */ }
     setTimeout(function () { d.classList.remove('pre-ob'); var h = document.getElementById('homeView'); if (h) h.removeAttribute('data-pending'); }, 4000);   // safety: never stay hidden
 })();
@@ -2067,70 +2067,63 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
             body.read-dark:not(.home-mode):not(.ob-mode) .moro-lab-lockout strong { color: #FCA5A5; }
         }
 
-        /* ── 10X LANDING PAGE POLISH & 6 ROBOTICS-INDUSTRY THEMES ── */
-        .theme-wrap { position: relative; display: inline-flex; align-items: center; }
-        .theme-pill { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 5px 12px 5px 10px; border-radius: 999px; border: 1px solid #D2D2D7; background: #F8FAFC; color: #0A1D44; font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: var(--transition); white-space: nowrap; }
-        .theme-pill:hover { border-color: #2E6DB4; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(10,29,68,0.09); }
-        .theme-pill:focus-visible { outline: 3px solid #2E6DB4; outline-offset: 2px; }
-        .theme-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--th-dot, linear-gradient(135deg, #2E6DB4, #D4651A)); box-shadow: 0 0 9px var(--th-glow, rgba(46,109,180,0.45)); flex-shrink: 0; }
-        .theme-chev { font-size: 10px; opacity: 0.7; margin-left: 1px; }
-        .theme-menu { position: absolute; top: calc(100% + 8px); right: 0; min-width: 224px; padding: 8px; border-radius: 14px; background: var(--white); border: 1px solid var(--divider); box-shadow: 0 18px 42px rgba(0,0,0,0.22); z-index: var(--z-popover); display: flex; flex-direction: column; gap: 4px; }
-        .theme-menu[hidden] { display: none; }
-        .theme-opt { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--navy); font-family: inherit; font-size: 12.5px; font-weight: 600; text-align: left; cursor: pointer; transition: background 0.15s ease; }
-        .theme-opt:hover { background: rgba(128,128,128,0.12); }
-        .theme-opt[aria-checked="true"] { border-color: var(--orange); background: rgba(128,128,128,0.10); }
-        .theme-opt-sw { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
-        .theme-opt-meta { margin-left: auto; font-size: 10.5px; font-weight: 500; color: var(--muted); }
+        /* ── APPLE / JONY IVE INSPIRED FINISHES: SILVER · TITANIUM · OBSIDIAN ── */
+        .finish-seg { display: inline-flex; align-items: center; gap: 3px; padding: 4px; border-radius: 999px; background: rgba(120,120,128,0.12); border: 1px solid rgba(120,120,128,0.18); flex-shrink: 0; }
+        .finish-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 5px 13px; border: none; border-radius: 999px; background: transparent; color: var(--muted); font-family: inherit; font-size: 12.5px; font-weight: 600; letter-spacing: -0.01em; cursor: pointer; transition: all 0.22s cubic-bezier(0.25,1,0.5,1); white-space: nowrap; }
+        .finish-btn:hover { color: var(--navy); }
+        .finish-btn:focus-visible { outline: 2.5px solid #0071E3; outline-offset: 2px; }
+        .finish-btn[aria-checked="true"] { background: #FFFFFF; color: #1D1D1F; box-shadow: 0 1px 4px rgba(0,0,0,0.12), 0 0 0 0.5px rgba(0,0,0,0.06); }
+        .finish-sw { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; box-shadow: inset 0 1px 2px rgba(255,255,255,0.4), 0 0 0 1px rgba(0,0,0,0.14); }
 
         .bm-clear { min-height: 34px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--divider); background: transparent; color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
         .bm-clear:hover { color: var(--navy); border-color: var(--navy); }
-        body.home-mode { background-image: radial-gradient(720px 320px at 85% -40px, rgba(46,109,180,0.07), transparent 65%), linear-gradient(to right, rgba(10,29,68,0.025) 1px, transparent 1px), linear-gradient(to bottom, rgba(10,29,68,0.025) 1px, transparent 1px); background-size: auto, 36px 36px, 36px 36px; }
-        .b-card, .pg, .b-altbox { box-shadow: 0 4px 18px rgba(10,29,68,0.04); transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
-        .b-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(10,29,68,0.09); }
-        @media (max-width: 680px) { .theme-pill { padding: 4px 10px 4px 8px; font-size: 12px; } }
+        .b-id { justify-content: space-between; align-items: flex-start; flex-wrap: wrap; }
+        .b-card, .pg, .b-altbox, .bm-card { box-shadow: 0 2px 14px rgba(0,0,0,0.035); transition: transform 0.22s cubic-bezier(0.25,1,0.5,1), box-shadow 0.22s ease, border-color 0.22s ease; }
+        .b-card:hover, .bm-card:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,0,0,0.075); }
 
-        /* Cleanroom Light Theme */
-        html[data-theme="cleanroom"] { --cream: #FFFFFF; --white: #F8FAFC; --navy: #0F172A; --text: #334155; --muted: #64748B; --divider: #E2E8F0; --orange: #0284C7; --orange-ink: #0369A1; --th-dot: linear-gradient(135deg, #0284C7, #38BDF8); --th-glow: rgba(2,132,199,0.45); }
-        html[data-theme="cleanroom"] body.home-mode { background-color: #FFFFFF; background-image: radial-gradient(760px 320px at 84% -30px, rgba(2,132,199,0.09), transparent 65%), linear-gradient(to right, rgba(15,23,42,0.025) 1px, transparent 1px), linear-gradient(to bottom, rgba(15,23,42,0.025) 1px, transparent 1px); }
-        html[data-theme="cleanroom"] .b-cont { background: radial-gradient(420px 220px at 90% 0%, rgba(56,189,248,0.28), transparent 62%), linear-gradient(135deg, #0F172A 0%, #1E293B 100%); }
+        /* 1. Silver (Apple Porcelain Light — Default) */
+        body.home-mode { background-color: #F5F5F7; background-image: radial-gradient(840px 360px at 88% -60px, rgba(0,113,227,0.06), transparent 65%); }
+        .b-cont { background: radial-gradient(460px 240px at 92% 0%, rgba(0,113,227,0.22), transparent 65%), linear-gradient(135deg, #16181D 0%, #242832 100%); box-shadow: 0 18px 44px rgba(0,0,0,0.16); }
 
-        /* 4 Dark Robotics Themes (Aurora Telemetry, Carbon Industrial, Cobalt Lab, Titanium Violet) */
-        html[data-theme="aurora"]   { --cream: #061216; --white: #0C1E25; --navy: #ECFDF5; --text: #CBD5E1; --muted: #94A3B8; --divider: #16343F; --orange: #10B981; --orange-ink: #34D399; --th-dot: linear-gradient(135deg, #10B981, #06B6D4); --th-glow: rgba(16,185,129,0.75); --th-hero: linear-gradient(135deg, #052628 0%, #0A3C3F 55%, #0E5057 100%); --th-rad: rgba(16,185,129,0.16); --th-grid: rgba(20,184,166,0.05); --th-btn-ink: #061216; }
-        html[data-theme="carbon"]   { --cream: #101216; --white: #181C23; --navy: #F1F5F9; --text: #CBD5E1; --muted: #94A3B8; --divider: #282E3A; --orange: #F59E0B; --orange-ink: #FBBF24; --th-dot: linear-gradient(135deg, #F59E0B, #FB923C); --th-glow: rgba(245,158,11,0.75); --th-hero: linear-gradient(135deg, #171A21 0%, #242934 100%); --th-rad: rgba(245,158,11,0.13); --th-grid: rgba(255,255,255,0.03); --th-btn-ink: #101216; }
-        html[data-theme="cobalt"]   { --cream: #091326; --white: #111F3A; --navy: #F8FAFC; --text: #CBD5E1; --muted: #93C5FD; --divider: #1D3158; --orange: #38BDF8; --orange-ink: #38BDF8; --th-dot: linear-gradient(135deg, #38BDF8, #3B82F6); --th-glow: rgba(56,189,248,0.75); --th-hero: linear-gradient(135deg, #0B1936 0%, #152B58 100%); --th-rad: rgba(56,189,248,0.16); --th-grid: rgba(56,189,248,0.045); --th-btn-ink: #091326; }
-        html[data-theme="titanium"] { --cream: #11111B; --white: #191928; --navy: #F5F3FF; --text: #CBD5E1; --muted: #A5B4FC; --divider: #2A2A42; --orange: #A78BFA; --orange-ink: #C4B5FD; --th-dot: linear-gradient(135deg, #A78BFA, #38BDF8); --th-glow: rgba(167,139,250,0.75); --th-hero: linear-gradient(135deg, #191632 0%, #26204A 100%); --th-rad: rgba(167,139,250,0.16); --th-grid: rgba(167,139,250,0.045); --th-btn-ink: #11111B; }
+        /* 2. Warm Titanium (Natural Anodized Titanium / Architectural Stone) */
+        html[data-theme="titanium"] { --cream: #EAE6DF; --white: #F6F4EF; --navy: #1C1C1E; --text: #3A3834; --muted: #635F58; --divider: #D6D0C6; --orange: #1D4E89; --orange-ink: #173F6F; }
+        html[data-theme="titanium"] body.home-mode { background-color: #EAE6DF; background-image: radial-gradient(820px 340px at 86% -40px, rgba(29,78,137,0.07), transparent 65%); }
+        html[data-theme="titanium"] .header { background: rgba(246,244,239,0.88); border-bottom-color: #D6D0C6; }
+        html[data-theme="titanium"] .b-cont { background: radial-gradient(460px 240px at 92% 0%, rgba(180,145,105,0.22), transparent 65%), linear-gradient(135deg, #272522 0%, #3A3631 100%); box-shadow: 0 18px 44px rgba(28,28,30,0.18); }
+        html[data-theme="titanium"] .finish-btn[aria-checked="true"] { background: #FAF8F5; color: #1C1C1E; }
+        html[data-theme="titanium"] :is(.b-pills span,.bd-lv,.bm-card,.bm-search,.pg,.b-mini,.b-track,.b-altbox,.vid-card,.b-rolechange details,.moro-widget,.moro-lab-card,.moro-lab-rubric,.moro-viz-stage,.mod-spec-card,.gl-card,.vault-card,.ex-row,.cert-row) { background: #F6F4EF; border-color: #D6D0C6; }
+        html[data-theme="titanium"] body.inner-y:not(.home-mode):not(.ob-mode) { --y-ink: #1C1C1E; --y-mute: #5C5850; --y-line: #D6D0C6; --y-blue: #1D4E89; --y-blue-d: #173F6F; --y-tint: rgba(29,78,137,0.08); background: #EAE6DF; }
+        html[data-theme="titanium"] body.inner-y:not(.home-mode):not(.ob-mode) :is(.question-block,.option,.assessment-intro,.btn-secondary,.menu-btn,#homeBtn) { background: #F6F4EF; border-color: #D6D0C6; }
+        html[data-theme="titanium"] body.inner-y:not(.home-mode):not(.ob-mode) :is(.back-bar,.sticky-actions) { background: rgba(234,230,223,0.92); border-color: #D6D0C6; }
 
-        html[data-theme="aurora"], html[data-theme="carbon"], html[data-theme="cobalt"], html[data-theme="titanium"] { color-scheme: dark; }
-        html:is([data-theme="aurora"],[data-theme="carbon"],[data-theme="cobalt"],[data-theme="titanium"]) body.home-mode { background-color: var(--cream); background-image: radial-gradient(760px 340px at 82% -20px, var(--th-rad), transparent 65%), linear-gradient(to right, var(--th-grid) 1px, transparent 1px), linear-gradient(to bottom, var(--th-grid) 1px, transparent 1px); }
-        html:is([data-theme="aurora"],[data-theme="carbon"],[data-theme="cobalt"],[data-theme="titanium"]) .b-cont { background: radial-gradient(420px 220px at 90% 0%, var(--th-rad), transparent 62%), var(--th-hero); box-shadow: 0 18px 44px rgba(0,0,0,0.48); border: 1px solid var(--divider); }
-        html:is([data-theme="aurora"],[data-theme="carbon"],[data-theme="cobalt"],[data-theme="titanium"]) .b-cont-label { color: var(--orange-ink); }
-        html:is([data-theme="aurora"],[data-theme="carbon"],[data-theme="cobalt"],[data-theme="titanium"]) .b-cont-bar span { background: var(--orange); }
-        html:is([data-theme="aurora"],[data-theme="carbon"],[data-theme="cobalt"],[data-theme="titanium"]) #homeView { --muted: var(--muted); }
-        html:is([data-theme="aurora"],[data-theme="carbon"],[data-theme="cobalt"],[data-theme="titanium"]) .header { background: rgba(11,17,26,0.88); border-bottom-color: var(--divider); }
-        html:is([data-theme="aurora"],[data-theme="carbon"],[data-theme="cobalt"],[data-theme="titanium"]) .hdr-difacto { filter: brightness(0) invert(1); }
-        html:is([data-theme="aurora"],[data-theme="carbon"],[data-theme="cobalt"],[data-theme="titanium"]) .theme-pill { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.16); color: #F8FAFC; }
-        html:is([data-theme="aurora"],[data-theme="carbon"],[data-theme="cobalt"],[data-theme="titanium"]) :is(.b-pills span,.bd-lv,.bm-card,.bm-search,.pg,.b-mini,.b-track,.b-altbox,.vid-card,.b-rolechange details,.moro-widget,.moro-lab-card,.moro-lab-rubric,.moro-viz-stage,.mod-spec-card,.drawer,.leave-modal,.fb-modal,.gl-card,.vault-card,.gl-search input,.ex-row,.cert-row) { background: var(--white); border-color: var(--divider); color: var(--navy); }
-        html:is([data-theme="aurora"],[data-theme="carbon"],[data-theme="cobalt"],[data-theme="titanium"]) :is(.bm-title,.pg-num b,.b-card-title,.gl-term,.vault-title) { color: #F8FAFC; }
-        html:is([data-theme="aurora"],[data-theme="carbon"],[data-theme="cobalt"],[data-theme="titanium"]) :is(.bm-code,.pg-levels li) { background: rgba(255,255,255,0.08); color: #E2E8F0; }
-        html:is([data-theme="aurora"],[data-theme="carbon"],[data-theme="cobalt"],[data-theme="titanium"]) :is(.bd-lv[aria-pressed="true"],.bm-topic[aria-pressed="true"]) { background: var(--orange); border-color: var(--orange); color: var(--th-btn-ink); }
-        html:is([data-theme="aurora"],[data-theme="carbon"],[data-theme="cobalt"],[data-theme="titanium"]) .bd-lv[aria-pressed="true"] span { color: var(--th-btn-ink); opacity: 0.85; }
-        html:is([data-theme="aurora"],[data-theme="carbon"],[data-theme="cobalt"],[data-theme="titanium"]) :is(.bm-topic,.moro-ft-btn,.moro-step-btn,.moro-tab) { background: rgba(255,255,255,0.06); border-color: var(--divider); color: #E2E8F0; }
-        html:is([data-theme="aurora"],[data-theme="carbon"],[data-theme="cobalt"],[data-theme="titanium"]) .bm-tag { background: rgba(56,189,248,0.14); border-color: rgba(56,189,248,0.3); color: #7DD3FC; }
-        html:is([data-theme="aurora"],[data-theme="carbon"],[data-theme="cobalt"],[data-theme="titanium"]) .bm-tag.sim { background: rgba(245,158,11,0.16); border-color: rgba(245,158,11,0.35); color: #FCD34D; }
-        html:is([data-theme="aurora"],[data-theme="carbon"],[data-theme="cobalt"],[data-theme="titanium"]) .b-num.b-split { background: var(--white); border-color: var(--orange); color: var(--orange); }
-        html:is([data-theme="aurora"],[data-theme="carbon"],[data-theme="cobalt"],[data-theme="titanium"]) .moro-lab-lockout { background: rgba(220,38,38,0.14); }
-        html:is([data-theme="aurora"],[data-theme="carbon"],[data-theme="cobalt"],[data-theme="titanium"]) .moro-lab-lockout strong { color: #FCA5A5; }
-        html:is([data-theme="aurora"],[data-theme="carbon"],[data-theme="cobalt"],[data-theme="titanium"]) .moro-comp-pill { background: rgba(56,189,248,0.14); color: #93C5FD; border-color: rgba(56,189,248,0.35); }
-
-        /* Extend 4 Dark Themes to Inner Lesson/Exam/Glossary/Video Views */
-        html[data-theme="aurora"]   body.inner-y:not(.home-mode):not(.ob-mode) { --y-ink: #ECFDF5; --y-mute: #94A3B8; --y-line: #16343F; --y-blue: #10B981; --y-blue-d: #34D399; --y-tint: rgba(16,185,129,0.12); background: #061216; }
-        html[data-theme="carbon"]   body.inner-y:not(.home-mode):not(.ob-mode) { --y-ink: #F1F5F9; --y-mute: #94A3B8; --y-line: #282E3A; --y-blue: #F59E0B; --y-blue-d: #FBBF24; --y-tint: rgba(245,158,11,0.12); background: #101216; }
-        html[data-theme="cobalt"]   body.inner-y:not(.home-mode):not(.ob-mode) { --y-ink: #F8FAFC; --y-mute: #93C5FD; --y-line: #1D3158; --y-blue: #38BDF8; --y-blue-d: #7DD3FC; --y-tint: rgba(56,189,248,0.12); background: #091326; }
-        html[data-theme="titanium"] body.inner-y:not(.home-mode):not(.ob-mode) { --y-ink: #F5F3FF; --y-mute: #A5B4FC; --y-line: #2A2A42; --y-blue: #A78BFA; --y-blue-d: #C4B5FD; --y-tint: rgba(167,139,250,0.12); background: #11111B; }
-        html:is([data-theme="aurora"],[data-theme="carbon"],[data-theme="cobalt"],[data-theme="titanium"]) body.inner-y:not(.home-mode):not(.ob-mode) :is(.back-bar,.sticky-actions) { background: rgba(11,17,26,0.92); border-color: var(--y-line); }
-        html:is([data-theme="aurora"],[data-theme="carbon"],[data-theme="cobalt"],[data-theme="titanium"]) body.inner-y:not(.home-mode):not(.ob-mode) :is(.question-block,.option,.assessment-intro,.btn-secondary,.menu-btn,#homeBtn) { background: var(--white); border-color: var(--divider); color: var(--y-ink); }
-        html:is([data-theme="aurora"],[data-theme="carbon"],[data-theme="cobalt"],[data-theme="titanium"]) body.inner-y:not(.home-mode):not(.ob-mode) :is(.nav-item:hover,.option:hover) { background: rgba(255,255,255,0.06); }
-        html:is([data-theme="aurora"],[data-theme="carbon"],[data-theme="cobalt"],[data-theme="titanium"]) body.inner-y:not(.home-mode):not(.ob-mode) .btn-primary { color: var(--th-btn-ink); }
+        /* 3. Obsidian Pro (Apple Space Black / Surgical High-Contrast Dark) */
+        html[data-theme="obsidian"] { color-scheme: dark; --cream: #000000; --white: #161618; --navy: #F5F5F7; --text: #D1D1D6; --muted: #98989D; --divider: rgba(255,255,255,0.11); --orange: #2997FF; --orange-ink: #5AC8FA; }
+        html[data-theme="obsidian"] body.home-mode { background-color: #000000; background-image: radial-gradient(880px 360px at 84% -40px, rgba(41,151,255,0.12), transparent 65%); }
+        html[data-theme="obsidian"] #homeView { --muted: #98989D; }
+        html[data-theme="obsidian"] .header { background: rgba(18,18,20,0.82); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom-color: rgba(255,255,255,0.10); }
+        html[data-theme="obsidian"] .hdr-difacto { filter: brightness(0) invert(1); }
+        html[data-theme="obsidian"] .finish-seg { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.12); }
+        html[data-theme="obsidian"] .finish-btn[aria-checked="true"] { background: #2C2C2E; color: #F5F5F7; box-shadow: 0 2px 8px rgba(0,0,0,0.5), 0 0 0 0.5px rgba(255,255,255,0.14); }
+        html[data-theme="obsidian"] .b-cont { background: radial-gradient(460px 240px at 92% 0%, rgba(41,151,255,0.22), transparent 65%), linear-gradient(135deg, #141416 0%, #1E1E22 100%); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 20px 50px rgba(0,0,0,0.7); }
+        html[data-theme="obsidian"] .b-cont-label { color: #5AC8FA; }
+        html[data-theme="obsidian"] .b-cont-bar span { background: #2997FF; }
+        html[data-theme="obsidian"] :is(.b-pills span,.bd-lv,.bm-card,.bm-search,.pg,.b-mini,.b-track,.b-altbox,.vid-card,.b-rolechange details,.moro-widget,.moro-lab-card,.moro-lab-rubric,.moro-viz-stage,.mod-spec-card,.drawer,.leave-modal,.fb-modal,.gl-card,.vault-card,.gl-search input,.ex-row,.cert-row) { background: #161618; border-color: rgba(255,255,255,0.11); color: #F5F5F7; }
+        html[data-theme="obsidian"] :is(.bm-title,.pg-num b,.b-card-title,.gl-term,.vault-title) { color: #F5F5F7; }
+        html[data-theme="obsidian"] :is(.bm-code,.pg-levels li) { background: rgba(255,255,255,0.08); color: #E5E5EA; }
+        html[data-theme="obsidian"] :is(.bd-lv[aria-pressed="true"],.bm-topic[aria-pressed="true"]) { background: #F5F5F7; border-color: #F5F5F7; color: #000000; }
+        html[data-theme="obsidian"] .bd-lv[aria-pressed="true"] span { color: #3A3A3C; }
+        html[data-theme="obsidian"] :is(.bm-topic,.moro-ft-btn,.moro-step-btn,.moro-tab) { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.12); color: #E5E5EA; }
+        html[data-theme="obsidian"] .bm-tag { background: rgba(41,151,255,0.14); border-color: rgba(41,151,255,0.28); color: #64D2FF; }
+        html[data-theme="obsidian"] .bm-tag.sim { background: rgba(255,159,10,0.14); border-color: rgba(255,159,10,0.28); color: #FFD60A; }
+        html[data-theme="obsidian"] .b-num.b-split { background: #161618; border-color: #2997FF; color: #2997FF; }
+        html[data-theme="obsidian"] .moro-lab-lockout { background: rgba(255,69,58,0.14); }
+        html[data-theme="obsidian"] .moro-lab-lockout strong { color: #FF6961; }
+        html[data-theme="obsidian"] .moro-comp-pill { background: rgba(41,151,255,0.14); color: #64D2FF; border-color: rgba(41,151,255,0.28); }
+        html[data-theme="obsidian"] body.inner-y:not(.home-mode):not(.ob-mode) { --y-ink: #F5F5F7; --y-mute: #98989D; --y-line: rgba(255,255,255,0.11); --y-blue: #2997FF; --y-blue-d: #5AC8FA; --y-tint: rgba(41,151,255,0.13); background: #000000; }
+        html[data-theme="obsidian"] body.inner-y:not(.home-mode):not(.ob-mode) :is(.back-bar,.sticky-actions) { background: rgba(18,18,20,0.9); border-color: rgba(255,255,255,0.11); }
+        html[data-theme="obsidian"] body.inner-y:not(.home-mode):not(.ob-mode) :is(.question-block,.option,.assessment-intro,.btn-secondary,.menu-btn,#homeBtn) { background: #161618; border-color: rgba(255,255,255,0.12); color: #F5F5F7; }
+        html[data-theme="obsidian"] body.inner-y:not(.home-mode):not(.ob-mode) :is(.nav-item:hover,.option:hover) { background: rgba(255,255,255,0.06); }
+        html[data-theme="obsidian"] body.inner-y:not(.home-mode):not(.ob-mode) .btn-primary { color: #000000; }
 
         /* Printable Lab Sign-Off Sheet */
         .moro-lab-print-btn { padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.12); color: #fff; font-size: 11.5px; font-weight: 600; cursor: pointer; }
@@ -2186,14 +2179,6 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
         <button class="btn btn-secondary home-btn" id="homeBtn" onclick="goHome()" style="display:none; padding:8px 15px; font-size:13px;">
             <svg class="home-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>My learning
         </button>
-        <div class="theme-wrap" id="themeWrap">
-            <button type="button" class="theme-pill" id="themeToggleBtn" onclick="toggleThemeMenu(event)" aria-haspopup="menu" aria-expanded="false" aria-label="Color theme: Precision. Click to choose.">
-                <span class="theme-dot" aria-hidden="true"></span>
-                <span id="themeToggleLabel">Precision</span>
-                <span class="theme-chev" aria-hidden="true">&#9662;</span>
-            </button>
-            <div class="theme-menu" id="themeMenu" role="menu" aria-label="Choose color theme" hidden></div>
-        </div>
         <button type="button" class="btn btn-secondary hdr-nav-btn" id="hdrGlossary" onclick="loadGlossary()">Glossary</button>
         <button type="button" class="btn btn-secondary hdr-nav-btn" id="hdrVideos" onclick="loadVideos()">Videos</button>
         <button class="btn btn-secondary menu-btn" id="menuBtn" onclick="openCourseMenu()" aria-haspopup="dialog" aria-controls="courseDrawer" aria-expanded="false" title="Modules &amp; quick search (Ctrl+K)">&#9776; Modules</button>
@@ -2227,6 +2212,7 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
                     <div class="b-pills" id="bSummaryPills" aria-label="Curriculum highlights"><span>7 Levels</span><span>52 Modules &amp; Labs</span><span>ISO 3691-4 &middot; OSHA &middot; EN ISO 13849</span><span>7 Certification Exams</span></div>
                     <button class="b-namelink" id="bNameLink" onclick="toggleNamePopover(true)" hidden>Add your name</button>
                 </div>
+                <div class="finish-seg" id="finishSeg" role="radiogroup" aria-label="Appearance finish"></div>
             </div>
             <div class="b-row"><div id="bContinue" class="b-contwrap"></div><div id="bProgress" class="b-pgcard"></div></div>
         </section>
@@ -5329,52 +5315,29 @@ function clearModuleFilters() {
     renderModuleBrowser();
 }
 const THEMES = [
-    { id: 'precision', label: 'Precision',       tag: 'Light', meta: '#0A1D44', dot: 'linear-gradient(135deg,#2E6DB4,#D4651A)' },
-    { id: 'cleanroom', label: 'Cleanroom',       tag: 'Light', meta: '#FFFFFF', dot: 'linear-gradient(135deg,#0284C7,#38BDF8)' },
-    { id: 'aurora',    label: 'Aurora',          tag: 'Dark',  meta: '#061216', dot: 'linear-gradient(135deg,#10B981,#06B6D4)' },
-    { id: 'carbon',    label: 'Carbon',          tag: 'Dark',  meta: '#101216', dot: 'linear-gradient(135deg,#F59E0B,#FB923C)' },
-    { id: 'cobalt',    label: 'Cobalt Lab',      tag: 'Dark',  meta: '#091326', dot: 'linear-gradient(135deg,#38BDF8,#3B82F6)' },
-    { id: 'titanium',  label: 'Titanium Violet', tag: 'Dark',  meta: '#11111B', dot: 'linear-gradient(135deg,#A78BFA,#38BDF8)' }
+    { id: 'silver',   label: 'Silver',   meta: '#F5F5F7', sw: 'linear-gradient(135deg,#FFFFFF,#D2D2D7)' },
+    { id: 'titanium', label: 'Titanium', meta: '#EAE6DF', sw: 'linear-gradient(135deg,#D5CFC4,#8E887E)' },
+    { id: 'obsidian', label: 'Obsidian', meta: '#000000', sw: 'linear-gradient(135deg,#3A3A3C,#000000)' }
 ];
 function applyTheme(id) {
     const t = THEMES.find(x => x.id === id) || THEMES[0];
-    if (t.id === 'precision') document.documentElement.removeAttribute('data-theme');
+    if (t.id === 'silver') document.documentElement.removeAttribute('data-theme');
     else document.documentElement.setAttribute('data-theme', t.id);
     try { localStorage.setItem('moroTheme', t.id); } catch (e) {}
-    const lbl = document.getElementById('themeToggleLabel'); if (lbl) lbl.textContent = t.label;
-    const btn = document.getElementById('themeToggleBtn'); if (btn) btn.setAttribute('aria-label', `Color theme: ${t.label}. Click to choose.`);
     const mc = document.querySelector('meta[name="theme-color"]'); if (mc) mc.setAttribute('content', t.meta);
-    renderThemeMenu(t.id);
+    renderFinishSeg(t.id);
     return t;
 }
-function renderThemeMenu(activeId) {
-    const menu = document.getElementById('themeMenu'); if (!menu) return;
-    menu.innerHTML = THEMES.map(t => `<button type="button" class="theme-opt" role="menuitemradio" aria-checked="${t.id === activeId}" onclick="selectTheme('${t.id}')"><span class="theme-opt-sw" style="background:${t.dot}"></span><span>${escapeHtml(t.label)}</span><span class="theme-opt-meta">${escapeHtml(t.tag)}</span></button>`).join('');
-}
-function selectTheme(id) {
-    applyTheme(id);
-    const menu = document.getElementById('themeMenu'), btn = document.getElementById('themeToggleBtn');
-    if (menu) menu.hidden = true;
-    if (btn) btn.setAttribute('aria-expanded', 'false');
-}
-function toggleThemeMenu(e) {
-    if (e) e.stopPropagation();
-    const menu = document.getElementById('themeMenu'), btn = document.getElementById('themeToggleBtn');
-    if (!menu || !btn) return;
-    const open = menu.hidden;
-    menu.hidden = !open;
-    btn.setAttribute('aria-expanded', String(open));
+function renderFinishSeg(activeId) {
+    const seg = document.getElementById('finishSeg'); if (!seg) return;
+    seg.innerHTML = THEMES.map(t => `<button type="button" class="finish-btn" role="radio" aria-checked="${t.id === activeId}" data-theme="${t.id}" onclick="applyTheme('${t.id}')"><span class="finish-sw" style="background:${t.sw}" aria-hidden="true"></span><span>${escapeHtml(t.label)}</span></button>`).join('');
 }
 function initTheme() {
-    let saved = 'precision';
-    try { saved = localStorage.getItem('moroTheme') || 'precision'; } catch (e) {}
+    let saved = 'silver';
+    try { saved = localStorage.getItem('moroTheme') || 'silver'; } catch (e) {}
+    if (!THEMES.some(x => x.id === saved)) saved = 'silver';
     applyTheme(saved);
-    document.addEventListener('click', e => {
-        const wrap = document.getElementById('themeWrap'), menu = document.getElementById('themeMenu'), btn = document.getElementById('themeToggleBtn');
-        if (menu && !menu.hidden && wrap && !wrap.contains(e.target)) { menu.hidden = true; if (btn) btn.setAttribute('aria-expanded', 'false'); }
-    });
     document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') { const menu = document.getElementById('themeMenu'), btn = document.getElementById('themeToggleBtn'); if (menu && !menu.hidden) { menu.hidden = true; if (btn) btn.setAttribute('aria-expanded', 'false'); } }
         if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && document.body.classList.contains('home-mode') && !document.body.classList.contains('ob-mode')) {
             const tag = document.activeElement && document.activeElement.tagName;
             if (tag === 'INPUT' || tag === 'TEXTAREA') return;
