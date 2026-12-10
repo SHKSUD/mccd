@@ -11,7 +11,8 @@
         var fresh = !ls.getItem('moroOnboarded') && !ls.getItem('moroRole') && !ls.getItem('moroLearnerName') && q.get('onboarding') !== '0' && ss.getItem('moroObForce') !== '0';
         if (!deep && (forced || fresh) && ls.getItem('moroLanding') !== 'light') d.classList.add('pre-ob');
         var th = ls.getItem('moroTheme');
-        if (th === 'silver' || th === 'titanium' || th === 'obsidian') d.setAttribute('data-theme', th);
+        if (th === 'dark') th = 'obsidian';
+        if (th === 'titanium' || th === 'obsidian') d.setAttribute('data-theme', th);
     } catch (e) { /* storage unavailable: no early paint */ }
     setTimeout(function () { d.classList.remove('pre-ob'); var h = document.getElementById('homeView'); if (h) h.removeAttribute('data-pending'); }, 4000);   // safety: never stay hidden
 })();
@@ -2067,63 +2068,169 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
             body.read-dark:not(.home-mode):not(.ob-mode) .moro-lab-lockout strong { color: #FCA5A5; }
         }
 
-        /* ── APPLE / JONY IVE INSPIRED FINISHES: SILVER · TITANIUM · OBSIDIAN ── */
-        .finish-seg { display: inline-flex; align-items: center; gap: 3px; padding: 4px; border-radius: 999px; background: rgba(120,120,128,0.12); border: 1px solid rgba(120,120,128,0.18); flex-shrink: 0; }
-        .finish-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 5px 13px; border: none; border-radius: 999px; background: transparent; color: var(--muted); font-family: inherit; font-size: 12.5px; font-weight: 600; letter-spacing: -0.01em; cursor: pointer; transition: all 0.22s cubic-bezier(0.25,1,0.5,1); white-space: nowrap; }
-        .finish-btn:hover { color: var(--navy); }
-        .finish-btn:focus-visible { outline: 2.5px solid #0071E3; outline-offset: 2px; }
-        .finish-btn[aria-checked="true"] { background: #FFFFFF; color: #1D1D1F; box-shadow: 0 1px 4px rgba(0,0,0,0.12), 0 0 0 0.5px rgba(0,0,0,0.06); }
-        .finish-sw { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; box-shadow: inset 0 1px 2px rgba(255,255,255,0.4), 0 0 0 1px rgba(0,0,0,0.14); }
+        /* ── APPLE / JONY IVE WHOLE-APP DESIGN SYSTEM: SILVER · TITANIUM · OBSIDIAN ── */
+        :root {
+            --surface-page: #F5F5F7;
+            --surface-card: #FFFFFF;
+            --surface-elevated: #FFFFFF;
+            --surface-control: rgba(118, 118, 128, 0.12);
+            --surface-control-hover: rgba(118, 118, 128, 0.18);
+            --ink-primary: #1D1D1F;
+            --ink-secondary: #6E6E73;
+            --accent-primary: #0071E3;
+            --accent-hover: #0077ED;
+            --accent-ink: #FFFFFF;
+            --border-hairline: rgba(0, 0, 0, 0.08);
+            --danger-fill: #FF3B30;
+            --danger-ink: #FFFFFF;
+        }
+        html[data-theme="titanium"] {
+            --surface-page: #E8E6E1;
+            --surface-card: #F4F3EF;
+            --surface-elevated: #FAF9F6;
+            --surface-control: rgba(28, 28, 30, 0.08);
+            --surface-control-hover: rgba(28, 28, 30, 0.14);
+            --ink-primary: #1C1C1E;
+            --ink-secondary: #5C5B57;
+            --accent-primary: #2C2C2E;
+            --accent-hover: #1C1C1E;
+            --accent-ink: #FAF9F6;
+            --border-hairline: rgba(0, 0, 0, 0.10);
+            --danger-fill: #D70015;
+            --danger-ink: #FFFFFF;
+            --cream: #E8E6E1; --white: #F4F3EF; --navy: #1C1C1E; --text: #3A3834; --muted: #5C5B57; --divider: rgba(0,0,0,0.10); --orange: #2C2C2E; --orange-ink: #1C1C1E;
+        }
+        html[data-theme="obsidian"] {
+            color-scheme: dark;
+            --surface-page: #0B0C0E;
+            --surface-card: #16171A;
+            --surface-elevated: #1E2024;
+            --surface-control: rgba(255, 255, 255, 0.10);
+            --surface-control-hover: rgba(255, 255, 255, 0.16);
+            --ink-primary: #F5F5F7;
+            --ink-secondary: #8E8E93;
+            --accent-primary: #2997FF;
+            --accent-hover: #47A7FF;
+            --accent-ink: #000000;
+            --border-hairline: rgba(255, 255, 255, 0.10);
+            --danger-fill: #FF453A;
+            --danger-ink: #FFFFFF;
+            --cream: #0B0C0E; --white: #16171A; --navy: #F5F5F7; --text: #D1D1D6; --muted: #8E8E93; --divider: rgba(255,255,255,0.10); --orange: #2997FF; --orange-ink: #5AC8FA;
+        }
 
-        .bm-clear { min-height: 34px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--divider); background: transparent; color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
-        .bm-clear:hover { color: var(--navy); border-color: var(--navy); }
+        /* Tactile 3-Finish Segmented Control */
+        .finish-seg { display: inline-flex; align-items: center; gap: 3px; padding: 4px; border-radius: 999px; background: var(--surface-control); border: 1px solid var(--border-hairline); flex-shrink: 0; }
+        .finish-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 5px 13px; border: none; border-radius: 999px; background: transparent; color: var(--ink-secondary); font-family: inherit; font-size: 12.5px; font-weight: 600; letter-spacing: -0.01em; cursor: pointer; transition: all 0.2s cubic-bezier(0.25,1,0.5,1); white-space: nowrap; }
+        .finish-btn:hover { color: var(--ink-primary); }
+        .finish-btn:focus-visible { outline: 2.5px solid var(--accent-primary); outline-offset: 2px; }
+        .finish-btn[aria-checked="true"] { background: var(--surface-elevated); color: var(--ink-primary); box-shadow: 0 1px 4px rgba(0,0,0,0.14), 0 0 0 0.5px var(--border-hairline); }
+        .finish-sw { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; box-shadow: inset 0 1px 2px rgba(255,255,255,0.4), 0 0 0 1px rgba(0,0,0,0.14); }
+        .ob-finish-wrap { display: flex; justify-content: center; margin-bottom: 18px; }
+
+        /* Whole-App Surface Propagation (Welcome, Home, Inner Reader, Glossary, Videos, Vault, Drawer & Modals) */
+        html body.home-mode,
+        html body.home-b.home-mode:not(.ob-mode),
+        html body.ob-mode,
+        html body.ob-mode.ob-navy,
+        html body.inner-y:not(.home-mode):not(.ob-mode) { background-color: var(--surface-page) !important; color: var(--ink-primary) !important; --cream: var(--surface-page); --white: var(--surface-card); --navy: var(--ink-primary); --text: var(--ink-primary); --muted: var(--ink-secondary); --divider: var(--border-hairline); --orange: var(--accent-primary); --orange-ink: var(--accent-primary); }
+        html body.home-b.home-mode:not(.ob-mode) #homeView,
+        html body.home-b.home-mode:not(.ob-mode) .header,
+        html body.home-b.home-mode:not(.ob-mode) .drawer { --muted: var(--ink-secondary); }
+        html body.home-mode { background-image: radial-gradient(840px 360px at 88% -60px, rgba(0,113,227,0.06), transparent 65%); }
+        html[data-theme="titanium"] body.home-mode { background-image: radial-gradient(820px 340px at 86% -40px, rgba(28,28,30,0.05), transparent 65%); }
+        html[data-theme="obsidian"] body.home-mode { background-image: radial-gradient(880px 360px at 84% -40px, rgba(41,151,255,0.12), transparent 65%); }
+        html body .header,
+        html body.ob-mode .header,
+        html body.home-b.home-mode:not(.ob-mode) .header,
+        html body.inner-y:not(.home-mode):not(.ob-mode) .header { background: color-mix(in srgb, var(--surface-elevated) 86%, transparent) !important; -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--border-hairline) !important; }
+        html body.inner-y:not(.home-mode):not(.ob-mode) :is(.back-bar,.sticky-actions) { background: color-mix(in srgb, var(--surface-page) 90%, transparent) !important; border-color: var(--border-hairline) !important; }
+        html[data-theme="obsidian"] .hdr-difacto { filter: brightness(0) invert(1); }
         .b-id { justify-content: space-between; align-items: flex-start; flex-wrap: wrap; }
+
+        /* Welcome Role Picker (#obView) Propagation — Overrides legacy ob-navy completely */
+        html body.ob-mode.ob-navy, html body.ob-mode .ob { background: var(--surface-page) !important; color: var(--ink-primary) !important; }
+        html body.ob-mode .ob-h1 { color: var(--ink-primary) !important; }
+        html body.ob-mode .ob-sub, html body.ob-mode .ob-pathline { color: var(--ink-secondary) !important; }
+        html body.ob-mode .ob-card { background: var(--surface-card) !important; border: 1px solid var(--border-hairline) !important; color: var(--ink-primary) !important; transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+        html body.ob-mode .ob-card:hover { transform: translateY(-2px); border-color: var(--accent-primary) !important; box-shadow: 0 10px 26px rgba(0,0,0,0.08); }
+        html body.ob-mode .ob-card[aria-checked="true"] { border-color: var(--accent-primary) !important; box-shadow: 0 0 0 2px var(--accent-primary) !important; }
+        html body.ob-mode .ob-card-title { color: var(--ink-primary) !important; }
+        html body.ob-mode .ob-card-desc { color: var(--ink-secondary) !important; }
+        html body.ob-mode .ob-card-badge { background: var(--surface-control) !important; color: var(--ink-primary) !important; }
+        html:not([data-theme="obsidian"]) body.ob-mode .ob-mark img, html:not([data-theme="obsidian"]) body.ob-mode .header .hdr-difacto { filter: none !important; }
+        html[data-theme="obsidian"] body.ob-mode .ob-mark img { filter: brightness(0) invert(1) !important; }
+        html body .fb-modal .fb-rate-btn { background: var(--surface-control) !important; color: var(--ink-primary) !important; border: 1px solid var(--border-hairline) !important; }
+        html body .fb-modal .fb-rate-btn.active { background: var(--accent-primary) !important; color: var(--accent-ink) !important; border-color: transparent !important; }
+
+        /* Cards, Surfaces & Hairlines Across Every View (beats body.home-b specificity) */
+        html body :is(.b-card,.pg,.b-altbox,.b-mini,.b-track,.b-role,.bm-card,.vid-card,.b-rolechange details,.b-pills span,.bm-search,.moro-widget,.moro-lab-card,.moro-lab-rubric,.moro-viz-stage,.mod-spec-card,.gl-card,.vault-card,.gl-search input,.ex-row,.cert-row,.question-block,.option,.assessment-intro) { background: var(--surface-card) !important; border: 1px solid var(--border-hairline) !important; color: var(--ink-primary) !important; }
+        html body :is(.drawer,.read-panel,.leave-modal,.fb-modal,.install-panel,.gate-card,.name-pop) { background: var(--surface-elevated) !important; border: 1px solid var(--border-hairline) !important; color: var(--ink-primary) !important; }
+        html body :is(.fb-input,.fb-textarea,.drawer-name,.drawer-search,.vault-pin-input) { background: var(--surface-page) !important; border: 1px solid var(--border-hairline) !important; color: var(--ink-primary) !important; }
+        html body :is(.b-hello,.b-h2,.b-card-title,.bm-title,.pg-num b,.pg-levels b,.gl-term,.vault-title,.section-title,.h2,.h3,.question-text,.leave-modal-title,.fb-modal-title,.drawer-title,.fb-group label,.course-name) { color: var(--ink-primary) !important; }
+        html body :is(.b-lead,.b-sub,.bm-meta,.b-card-meta,.b-role-meta,.pg-label,.pg-num span,.leave-modal-desc,.fb-meta-bar,.section-meta,.question-num,.back-ctx,.course-level,.module-label,.nav-num,.rp-hint) { color: var(--ink-secondary) !important; }
+        html body :is(.bm-code,.pg-levels li,.fb-ux-chip,.fb-rate-btn,.b-badge,.b-role-badge,.name-chip) { background: var(--surface-control) !important; color: var(--ink-primary) !important; border: 1px solid var(--border-hairline) !important; }
+        html body.home-b.home-mode:not(.ob-mode) .b-num { background: var(--surface-card) !important; color: var(--ink-primary) !important; border-color: var(--border-hairline) !important; box-shadow: 0 0 0 5px var(--surface-page) !important; }
+        html body.home-b.home-mode:not(.ob-mode) .b-line { background: var(--border-hairline) !important; }
+        html body .moro-w-head, html body .moro-lab-head { background: var(--surface-control) !important; color: var(--ink-primary) !important; border-bottom: 1px solid var(--border-hairline); }
+        html body .moro-w-tag { background: var(--surface-elevated) !important; color: var(--ink-secondary) !important; border: 1px solid var(--border-hairline); }
+        html body .moro-lab-print-btn { background: var(--surface-elevated) !important; color: var(--ink-primary) !important; border: 1px solid var(--border-hairline) !important; }
         .b-card, .pg, .b-altbox, .bm-card { box-shadow: 0 2px 14px rgba(0,0,0,0.035); transition: transform 0.22s cubic-bezier(0.25,1,0.5,1), box-shadow 0.22s ease, border-color 0.22s ease; }
         .b-card:hover, .bm-card:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,0,0,0.075); }
+        html body.home-b.home-mode:not(.ob-mode) .b-cont { color: var(--ink-primary) !important; background: var(--surface-card) !important; border: 1px solid var(--border-hairline) !important; border-radius: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.04) !important; }
+        html body.home-b.home-mode:not(.ob-mode) .b-cont-label { color: var(--accent-primary) !important; }
+        html body.home-b.home-mode:not(.ob-mode) .b-cont-title { color: var(--ink-primary) !important; }
+        html body.home-b.home-mode:not(.ob-mode) .b-cont-sub, html body.home-b.home-mode:not(.ob-mode) .b-cont-prog { color: var(--ink-secondary) !important; }
+        html body.home-b.home-mode:not(.ob-mode) .b-cont-bar { background: var(--surface-control) !important; }
+        html body.home-b.home-mode:not(.ob-mode) .b-cont-bar span, html body .pg-bar span { background: var(--accent-primary) !important; }
+        html body .pg-bar { background: var(--surface-control) !important; }
 
-        /* 1. Silver (Apple Porcelain Light — Default) */
-        body.home-mode { background-color: #F5F5F7; background-image: radial-gradient(840px 360px at 88% -60px, rgba(0,113,227,0.06), transparent 65%); }
-        .b-cont { background: radial-gradient(460px 240px at 92% 0%, rgba(0,113,227,0.22), transparent 65%), linear-gradient(135deg, #16181D 0%, #242832 100%); box-shadow: 0 18px 44px rgba(0,0,0,0.16); }
-
-        /* 2. Warm Titanium (Natural Anodized Titanium / Architectural Stone) */
-        html[data-theme="titanium"] { --cream: #EAE6DF; --white: #F6F4EF; --navy: #1C1C1E; --text: #3A3834; --muted: #635F58; --divider: #D6D0C6; --orange: #1D4E89; --orange-ink: #173F6F; }
-        html[data-theme="titanium"] body.home-mode { background-color: #EAE6DF; background-image: radial-gradient(820px 340px at 86% -40px, rgba(29,78,137,0.07), transparent 65%); }
-        html[data-theme="titanium"] .header { background: rgba(246,244,239,0.88); border-bottom-color: #D6D0C6; }
-        html[data-theme="titanium"] .b-cont { background: radial-gradient(460px 240px at 92% 0%, rgba(180,145,105,0.22), transparent 65%), linear-gradient(135deg, #272522 0%, #3A3631 100%); box-shadow: 0 18px 44px rgba(28,28,30,0.18); }
-        html[data-theme="titanium"] .finish-btn[aria-checked="true"] { background: #FAF8F5; color: #1C1C1E; }
-        html[data-theme="titanium"] :is(.b-pills span,.bd-lv,.bm-card,.bm-search,.pg,.b-mini,.b-track,.b-altbox,.vid-card,.b-rolechange details,.moro-widget,.moro-lab-card,.moro-lab-rubric,.moro-viz-stage,.mod-spec-card,.gl-card,.vault-card,.ex-row,.cert-row) { background: #F6F4EF; border-color: #D6D0C6; }
-        html[data-theme="titanium"] body.inner-y:not(.home-mode):not(.ob-mode) { --y-ink: #1C1C1E; --y-mute: #5C5850; --y-line: #D6D0C6; --y-blue: #1D4E89; --y-blue-d: #173F6F; --y-tint: rgba(29,78,137,0.08); background: #EAE6DF; }
-        html[data-theme="titanium"] body.inner-y:not(.home-mode):not(.ob-mode) :is(.question-block,.option,.assessment-intro,.btn-secondary,.menu-btn,#homeBtn) { background: #F6F4EF; border-color: #D6D0C6; }
-        html[data-theme="titanium"] body.inner-y:not(.home-mode):not(.ob-mode) :is(.back-bar,.sticky-actions) { background: rgba(234,230,223,0.92); border-color: #D6D0C6; }
-
-        /* 3. Obsidian Pro (Apple Space Black / Surgical High-Contrast Dark) */
-        html[data-theme="obsidian"] { color-scheme: dark; --cream: #000000; --white: #161618; --navy: #F5F5F7; --text: #D1D1D6; --muted: #98989D; --divider: rgba(255,255,255,0.11); --orange: #2997FF; --orange-ink: #5AC8FA; }
-        html[data-theme="obsidian"] body.home-mode { background-color: #000000; background-image: radial-gradient(880px 360px at 84% -40px, rgba(41,151,255,0.12), transparent 65%); }
-        html[data-theme="obsidian"] #homeView { --muted: #98989D; }
-        html[data-theme="obsidian"] .header { background: rgba(18,18,20,0.82); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom-color: rgba(255,255,255,0.10); }
-        html[data-theme="obsidian"] .hdr-difacto { filter: brightness(0) invert(1); }
-        html[data-theme="obsidian"] .finish-seg { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.12); }
-        html[data-theme="obsidian"] .finish-btn[aria-checked="true"] { background: #2C2C2E; color: #F5F5F7; box-shadow: 0 2px 8px rgba(0,0,0,0.5), 0 0 0 0.5px rgba(255,255,255,0.14); }
-        html[data-theme="obsidian"] .b-cont { background: radial-gradient(460px 240px at 92% 0%, rgba(41,151,255,0.22), transparent 65%), linear-gradient(135deg, #141416 0%, #1E1E22 100%); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 20px 50px rgba(0,0,0,0.7); }
-        html[data-theme="obsidian"] .b-cont-label { color: #5AC8FA; }
-        html[data-theme="obsidian"] .b-cont-bar span { background: #2997FF; }
-        html[data-theme="obsidian"] :is(.b-pills span,.bd-lv,.bm-card,.bm-search,.pg,.b-mini,.b-track,.b-altbox,.vid-card,.b-rolechange details,.moro-widget,.moro-lab-card,.moro-lab-rubric,.moro-viz-stage,.mod-spec-card,.drawer,.leave-modal,.fb-modal,.gl-card,.vault-card,.gl-search input,.ex-row,.cert-row) { background: #161618; border-color: rgba(255,255,255,0.11); color: #F5F5F7; }
-        html[data-theme="obsidian"] :is(.bm-title,.pg-num b,.b-card-title,.gl-term,.vault-title) { color: #F5F5F7; }
-        html[data-theme="obsidian"] :is(.bm-code,.pg-levels li) { background: rgba(255,255,255,0.08); color: #E5E5EA; }
-        html[data-theme="obsidian"] :is(.bd-lv[aria-pressed="true"],.bm-topic[aria-pressed="true"]) { background: #F5F5F7; border-color: #F5F5F7; color: #000000; }
-        html[data-theme="obsidian"] .bd-lv[aria-pressed="true"] span { color: #3A3A3C; }
-        html[data-theme="obsidian"] :is(.bm-topic,.moro-ft-btn,.moro-step-btn,.moro-tab) { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.12); color: #E5E5EA; }
+        /* Inner Lesson Reader Typography & Restraint (68ch Measure + Hairline Dividers) */
+        body.inner-y:not(.home-mode):not(.ob-mode) { --y-ink: var(--ink-primary); --y-mute: var(--ink-secondary); --y-line: var(--border-hairline); --y-blue: var(--accent-primary); --y-blue-d: var(--accent-primary); --y-tint: var(--surface-control); }
+        body.inner-y:not(.home-mode):not(.ob-mode) .body-text,
+        body.inner-y:not(.home-mode):not(.ob-mode) .content-list { max-width: 68ch; }
+        body.inner-y:not(.home-mode):not(.ob-mode) .section-rule { height: 1px; background: var(--border-hairline); border: none; }
+        body.inner-y:not(.home-mode):not(.ob-mode) .insight { background: var(--surface-card); border: 1px solid var(--border-hairline); }
+        body.inner-y:not(.home-mode):not(.ob-mode) :is(.nav-item:hover,.option:hover) { background: var(--surface-control); }
         html[data-theme="obsidian"] .bm-tag { background: rgba(41,151,255,0.14); border-color: rgba(41,151,255,0.28); color: #64D2FF; }
         html[data-theme="obsidian"] .bm-tag.sim { background: rgba(255,159,10,0.14); border-color: rgba(255,159,10,0.28); color: #FFD60A; }
-        html[data-theme="obsidian"] .b-num.b-split { background: #161618; border-color: #2997FF; color: #2997FF; }
         html[data-theme="obsidian"] .moro-lab-lockout { background: rgba(255,69,58,0.14); }
         html[data-theme="obsidian"] .moro-lab-lockout strong { color: #FF6961; }
         html[data-theme="obsidian"] .moro-comp-pill { background: rgba(41,151,255,0.14); color: #64D2FF; border-color: rgba(41,151,255,0.28); }
-        html[data-theme="obsidian"] body.inner-y:not(.home-mode):not(.ob-mode) { --y-ink: #F5F5F7; --y-mute: #98989D; --y-line: rgba(255,255,255,0.11); --y-blue: #2997FF; --y-blue-d: #5AC8FA; --y-tint: rgba(41,151,255,0.13); background: #000000; }
-        html[data-theme="obsidian"] body.inner-y:not(.home-mode):not(.ob-mode) :is(.back-bar,.sticky-actions) { background: rgba(18,18,20,0.9); border-color: rgba(255,255,255,0.11); }
-        html[data-theme="obsidian"] body.inner-y:not(.home-mode):not(.ob-mode) :is(.question-block,.option,.assessment-intro,.btn-secondary,.menu-btn,#homeBtn) { background: #161618; border-color: rgba(255,255,255,0.12); color: #F5F5F7; }
-        html[data-theme="obsidian"] body.inner-y:not(.home-mode):not(.ob-mode) :is(.nav-item:hover,.option:hover) { background: rgba(255,255,255,0.06); }
-        html[data-theme="obsidian"] body.inner-y:not(.home-mode):not(.ob-mode) .btn-primary { color: #000000; }
+        html[data-theme="obsidian"] .b-num.b-split { background: var(--surface-card); border-color: var(--accent-primary); color: var(--accent-primary); }
+
+        /* ── STRICT 3-TIER APPLE / IVE BUTTON GRAMMAR ── */
+        /* Tier 1 — Primary CTA */
+        :is(.btn-primary,.ob-go,.fb-btn-send,.leave-btn-stay,.ex-btn,.gate-btn,.ut-go) {
+            min-height: 44px; background: var(--accent-primary) !important; color: var(--accent-ink) !important;
+            border: 1px solid transparent !important; border-radius: 999px; font-weight: 600; letter-spacing: -0.01em;
+            transition: transform 0.14s ease, background 0.18s ease, box-shadow 0.18s ease;
+        }
+        :is(.btn-primary,.ob-go,.fb-btn-send,.leave-btn-stay,.ex-btn,.gate-btn,.ut-go):hover { background: var(--accent-hover) !important; box-shadow: 0 6px 18px rgba(0,0,0,0.14); }
+        :is(.btn-primary,.ob-go,.fb-btn-send,.leave-btn-stay,.ex-btn,.gate-btn,.ut-go):active { transform: scale(0.98); }
+        :is(.fb-btn-send,.leave-btn-stay) { border-radius: 12px; }
+
+        /* Tier 2 — Secondary Tonal Action (zero harsh borders) */
+        :is(.btn-secondary,.hdr-nav-btn,.menu-btn,#homeBtn,.bm-topic,.bd-lv,.moro-step-btn,.moro-ft-btn,.moro-tab,.fb-btn-cancel,.focus-btn,.drawer-home,.read-btn) {
+            background: var(--surface-control) !important; color: var(--ink-primary) !important;
+            border: 1px solid transparent !important; border-radius: 999px; font-weight: 600;
+            transition: transform 0.14s ease, background 0.18s ease;
+        }
+        :is(.btn-secondary,.hdr-nav-btn,.menu-btn,#homeBtn,.bm-topic,.bd-lv,.moro-step-btn,.moro-ft-btn,.moro-tab,.fb-btn-cancel,.focus-btn,.drawer-home,.read-btn):hover { background: var(--surface-control-hover) !important; }
+        :is(.btn-secondary,.hdr-nav-btn,.menu-btn,#homeBtn,.bm-topic,.bd-lv,.moro-step-btn,.moro-ft-btn,.moro-tab,.fb-btn-cancel,.focus-btn,.drawer-home,.read-btn):active { transform: scale(0.98); }
+        :is(.fb-btn-cancel,.moro-ft-btn,.moro-step-btn) { border-radius: 12px; }
+        :is(.bd-lv[aria-pressed="true"],.bm-topic[aria-pressed="true"],.moro-tab.active) { background: var(--accent-primary) !important; color: var(--accent-ink) !important; }
+        .bd-lv[aria-pressed="true"] span { color: var(--accent-ink) !important; opacity: 0.85; }
+
+        /* Tier 3 — Quiet Typographic Utility & Destructive Semantic */
+        :is(.back-link,.b-full,.b-link,.ob-skip,.bm-clear,.moro-chk-reset) {
+            background: transparent; border: none; border-radius: 999px; color: var(--accent-primary); font-weight: 600;
+            transition: background 0.16s ease, transform 0.14s ease;
+        }
+        :is(.back-link,.b-full,.b-link,.ob-skip,.bm-clear,.moro-chk-reset):hover { background: var(--surface-control); }
+        :is(.back-link,.b-full,.b-link,.ob-skip,.bm-clear,.moro-chk-reset):active { transform: scale(0.98); }
+        .leave-btn-leave { min-height: 44px; border-radius: 12px; border: 1px solid transparent !important; background: var(--danger-fill) !important; color: var(--danger-ink) !important; font-weight: 600; transition: transform 0.14s ease, opacity 0.16s ease; }
+        .leave-btn-leave:hover { opacity: 0.9; }
+        .leave-btn-leave:active { transform: scale(0.98); }
 
         /* Printable Lab Sign-Off Sheet */
         .moro-lab-print-btn { padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.12); color: #fff; font-size: 11.5px; font-weight: 600; cursor: pointer; }
@@ -2191,6 +2298,7 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
 <main id="homeView" data-pending>
     <section class="vb ob" id="obView" aria-labelledby="obH">
         <div class="ob-inner">
+            <div class="ob-finish-wrap"><div class="finish-seg" id="obFinishSeg" role="radiogroup" aria-label="Appearance finish"></div></div>
             <div class="ob-mark"><img id="obMoroLogo" alt="MoRo - Technology of Tomorrow"></div>
             <div class="ob-stage">
                 <h1 class="ob-h1" id="obH">How do you work with MoRo?</h1>
@@ -2350,11 +2458,11 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
 
 <div class="read-panel" id="readPanel" role="dialog" aria-label="Reading options" hidden>
     <fieldset class="rp-theme">
-        <legend>Theme</legend>
+        <legend>Finish</legend>
         <div class="rp-seg">
-            <label><input type="radio" name="rpTheme" value="light" onchange="setTheme(this.value)" checked><span>Light</span></label>
-            <label><input type="radio" name="rpTheme" value="dark" onchange="setTheme(this.value)"><span>Dark</span></label>
-            <label><input type="radio" name="rpTheme" value="auto" onchange="setTheme(this.value)"><span>Auto</span></label>
+            <label><input type="radio" name="rpTheme" value="silver" onchange="setTheme(this.value)" checked><span>Silver</span></label>
+            <label><input type="radio" name="rpTheme" value="titanium" onchange="setTheme(this.value)"><span>Titanium</span></label>
+            <label><input type="radio" name="rpTheme" value="obsidian" onchange="setTheme(this.value)"><span>Obsidian</span></label>
         </div>
     </fieldset>
     <fieldset class="rp-theme rp-touch">
@@ -2687,24 +2795,35 @@ function leaveForDifacto(e) {
     return true;
 }
 window.addEventListener('beforeunload', e => { if (!leavingForSite && examHasAnswers()) { e.preventDefault(); e.returnValue = ''; } });
-// ── Reading options: theme, hide the module list, focus mode (remembered on this device) ──
-let readTheme = 'light', sideCollapsed = false, focusMode = false, readReturn = null;
+// ── Reading options: unified 3-finish theme, hide the module list, focus mode (remembered on this device) ──
+let readTheme = 'silver', sideCollapsed = false, focusMode = false, readReturn = null;
+function normalizeThemeId(v) {
+    if (v === 'obsidian' || v === 'dark') return 'obsidian';
+    if (v === 'titanium') return 'titanium';
+    return 'silver';
+}
 function readGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function readSet(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
 function inReading() { return document.getElementById('moduleView').style.display === 'block'; }
-function darkNow() { return readTheme === 'dark' || (readTheme === 'auto' && !!window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); }
-function loadReadPrefs() { const t = readGet('moroTheme'); readTheme = ['light', 'dark', 'auto'].includes(t) ? t : 'light'; sideCollapsed = readGet('moroSidebar') === '1'; focusMode = readGet('moroFocus') === '1'; slidesOn = readGet('moroSlides') === '1'; loadTextSize(); }
+function darkNow() { return readTheme === 'obsidian'; }
+function loadReadPrefs() { readTheme = normalizeThemeId(readGet('moroTheme')); sideCollapsed = readGet('moroSidebar') === '1'; focusMode = readGet('moroFocus') === '1'; slidesOn = readGet('moroSlides') === '1'; loadTextSize(); }
 function applyReadPrefs() {
     const b = document.body, dark = darkNow();
     b.classList.toggle('read-dark', dark); b.classList.toggle('sidebar-collapsed', sideCollapsed); b.classList.toggle('focus-mode', focusMode); b.classList.toggle('slides-on', slidesOn); applyTextSize();
-    const m = document.querySelector('meta[name="theme-color"]'); if (m) { if (!m.dataset.base) m.dataset.base = m.getAttribute('content'); m.setAttribute('content', dark && inReading() ? '#12151A' : m.dataset.base); }
+    if (typeof applyTheme === 'function') applyTheme(readTheme, true);
     document.querySelectorAll('input[name="rpTheme"]').forEach(r => { r.checked = r.value === readTheme; });
     document.querySelectorAll('input[name="rpStyle"]').forEach(r => { r.checked = (r.value === 'slides') === slidesOn; });
     updateRibbon();
     const sb = document.getElementById('rpSidebar'), fm = document.getElementById('rpFocus'); if (sb) sb.checked = sideCollapsed; if (fm) fm.checked = focusMode;
 }
 function readSay(t) { const s = document.getElementById('readStatus'); if (s) { s.textContent = ''; setTimeout(() => { s.textContent = t; }, 30); } }
-function setTheme(v) { readTheme = ['light', 'dark', 'auto'].includes(v) ? v : 'light'; readSet('moroTheme', readTheme === 'light' ? null : readTheme); applyReadPrefs(); readSay((readTheme === 'dark' ? 'Dark' : readTheme === 'auto' ? 'Automatic' : 'Light') + ' theme on.'); }
+function setTheme(v) {
+    readTheme = normalizeThemeId(v);
+    readSet('moroTheme', readTheme);
+    applyReadPrefs();
+    const lbl = readTheme === 'obsidian' ? 'Obsidian' : (readTheme === 'titanium' ? 'Titanium' : 'Silver');
+    readSay(lbl + ' finish on.');
+}
 function setSidebarCollapsed(on) {
     sideCollapsed = !!on; readSet('moroSidebar', on ? '1' : null); applyReadPrefs(); readSay(on ? 'Module list hidden.' : 'Module list shown.');
     const t = document.getElementById(on ? 'sidebarExpand' : 'navCollapse'); if (t && !document.getElementById('readPanel').contains(document.activeElement)) { try { t.focus({ preventScroll: true }); } catch (e) {} }
@@ -5316,26 +5435,31 @@ function clearModuleFilters() {
 }
 const THEMES = [
     { id: 'silver',   label: 'Silver',   meta: '#F5F5F7', sw: 'linear-gradient(135deg,#FFFFFF,#D2D2D7)' },
-    { id: 'titanium', label: 'Titanium', meta: '#EAE6DF', sw: 'linear-gradient(135deg,#D5CFC4,#8E887E)' },
-    { id: 'obsidian', label: 'Obsidian', meta: '#000000', sw: 'linear-gradient(135deg,#3A3A3C,#000000)' }
+    { id: 'titanium', label: 'Titanium', meta: '#E8E6E1', sw: 'linear-gradient(135deg,#D5CFC4,#8E887E)' },
+    { id: 'obsidian', label: 'Obsidian', meta: '#0B0C0E', sw: 'linear-gradient(135deg,#3A3A3C,#0B0C0E)' }
 ];
-function applyTheme(id) {
-    const t = THEMES.find(x => x.id === id) || THEMES[0];
+function applyTheme(id, fromReadPrefs) {
+    const norm = (typeof normalizeThemeId === 'function') ? normalizeThemeId(id) : (id === 'dark' ? 'obsidian' : (id === 'titanium' || id === 'obsidian' ? id : 'silver'));
+    const t = THEMES.find(x => x.id === norm) || THEMES[0];
+    if (typeof readTheme !== 'undefined') readTheme = t.id;
     if (t.id === 'silver') document.documentElement.removeAttribute('data-theme');
     else document.documentElement.setAttribute('data-theme', t.id);
+    if (document.body && document.body.classList) document.body.classList.toggle('read-dark', t.id === 'obsidian');
     try { localStorage.setItem('moroTheme', t.id); } catch (e) {}
     const mc = document.querySelector('meta[name="theme-color"]'); if (mc) mc.setAttribute('content', t.meta);
+    if (typeof document.querySelectorAll === 'function') {
+        document.querySelectorAll('input[name="rpTheme"]').forEach(r => { r.checked = r.value === t.id; });
+    }
     renderFinishSeg(t.id);
     return t;
 }
 function renderFinishSeg(activeId) {
-    const seg = document.getElementById('finishSeg'); if (!seg) return;
-    seg.innerHTML = THEMES.map(t => `<button type="button" class="finish-btn" role="radio" aria-checked="${t.id === activeId}" data-theme="${t.id}" onclick="applyTheme('${t.id}')"><span class="finish-sw" style="background:${t.sw}" aria-hidden="true"></span><span>${escapeHtml(t.label)}</span></button>`).join('');
+    const markup = THEMES.map(t => `<button type="button" class="finish-btn" role="radio" aria-checked="${t.id === activeId}" data-theme="${t.id}" onclick="applyTheme('${t.id}')"><span class="finish-sw" style="background:${t.sw}" aria-hidden="true"></span><span>${escapeHtml(t.label)}</span></button>`).join('');
+    ['finishSeg', 'obFinishSeg'].forEach(id => { const seg = document.getElementById(id); if (seg) seg.innerHTML = markup; });
 }
 function initTheme() {
     let saved = 'silver';
     try { saved = localStorage.getItem('moroTheme') || 'silver'; } catch (e) {}
-    if (!THEMES.some(x => x.id === saved)) saved = 'silver';
     applyTheme(saved);
     document.addEventListener('keydown', e => {
         if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && document.body.classList.contains('home-mode') && !document.body.classList.contains('ob-mode')) {

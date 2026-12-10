@@ -133,39 +133,50 @@ assert(hsFault.includes('SAFETY FAULT') && hsFault.includes('ISO/TS 15066'), 'CR
 const rosHtml = widgetSandbox.moroProductWidgetHTML('L4B-M6', 0, { widget: { type: 'ros2-tf-inspector' } });
 assert(rosHtml.includes('id="moroRos2Tf"') && rosHtml.includes('map → odom'), 'ros2-tf-inspector must render #moroRos2Tf');
 
-// ── 2b. Apple / Jony Ive 3-Finish Segmented Control (Silver / Titanium / Obsidian) ──
+// ── 2b. Apple / Jony Ive Unified 3-Finish Engine (Silver / Titanium / Obsidian + Legacy Migration + 3-Tier Tokens) ──
+assert(html.includes('--surface-control:') && html.includes('--accent-primary:') && html.includes('--danger-fill:'), 'index.html must define 3-tier Apple button tokens');
+assert(html.includes('value="silver"') && html.includes('value="titanium"') && html.includes('value="obsidian"'), 'Aa readPanel must use Silver/Titanium/Obsidian radios');
 const tStart = mainJs.indexOf('const THEMES = [');
 const tEnd = mainJs.indexOf('function renderModuleBrowser()');
 assert(tStart > 0 && tEnd > tStart, 'Could not slice THEMES / applyTheme functions');
 const themeSlice = mainJs.slice(tStart, tEnd);
-const attrs = {}, stored = {};
-const finishSeg = { innerHTML: '' }, metaTc = { setAttribute() {} };
+const attrs = {}, stored = {}, bodyClasses = new Set();
+const finishSeg = { innerHTML: '' }, obFinishSeg = { innerHTML: '' }, metaTc = { setAttribute() {} };
+const rpRadios = [{ value: 'silver', checked: false }, { value: 'titanium', checked: false }, { value: 'obsidian', checked: false }];
 const themeSandbox = {
     escapeHtml: s => String(s),
     localStorage: { setItem: (k, v) => { stored[k] = v; }, getItem: k => stored[k] || null },
     document: {
+        body: { classList: { toggle: (c, on) => on ? bodyClasses.add(c) : bodyClasses.delete(c) } },
         documentElement: {
             setAttribute: (k, v) => { attrs[k] = v; },
             getAttribute: k => attrs[k] || null,
             removeAttribute: k => { delete attrs[k]; }
         },
-        getElementById: id => id === 'finishSeg' ? finishSeg : null,
+        getElementById: id => id === 'finishSeg' ? finishSeg : (id === 'obFinishSeg' ? obFinishSeg : null),
         querySelector: sel => sel.includes('theme-color') ? metaTc : null,
+        querySelectorAll: sel => sel.includes('rpTheme') ? rpRadios : [],
         addEventListener() {}
     }
 };
 vm.createContext(themeSandbox);
 vm.runInContext(themeSlice, themeSandbox);
 assert.strictEqual(vm.runInContext('THEMES.length', themeSandbox), 3, 'Must define 3 Apple finishes');
+themeSandbox.applyTheme('dark'); // legacy migration check
+assert.strictEqual(attrs['data-theme'], 'obsidian', 'Legacy dark must migrate cleanly to obsidian');
+assert.strictEqual(bodyClasses.has('read-dark'), true, 'Obsidian must sync body.read-dark');
+assert.strictEqual(rpRadios.find(r => r.value === 'obsidian').checked, true, 'Aa readPanel radio must sync with Obsidian');
+assert(obFinishSeg.innerHTML.includes('Obsidian'), 'Welcome screen finish seg must render');
 themeSandbox.applyTheme('titanium');
 assert.strictEqual(attrs['data-theme'], 'titanium');
+assert.strictEqual(bodyClasses.has('read-dark'), false, 'Titanium must clear body.read-dark');
+assert.strictEqual(rpRadios.find(r => r.value === 'titanium').checked, true);
 assert(finishSeg.innerHTML.includes('aria-checked="true"') && finishSeg.innerHTML.includes('Titanium'));
 assert.strictEqual(stored.moroTheme, 'titanium');
-themeSandbox.applyTheme('obsidian');
-assert.strictEqual(attrs['data-theme'], 'obsidian');
 themeSandbox.applyTheme('silver');
 assert.strictEqual(attrs['data-theme'], undefined, 'Silver default must remove data-theme');
-console.log('[OK] Canonical 2.0 m ISO 3691-4 safety-zone math, Phase 2 & Phase 3 simulators, practicalLab & 3 Apple finishes passed');
+assert.strictEqual(rpRadios.find(r => r.value === 'silver').checked, true);
+console.log('[OK] Canonical 2.0 m ISO 3691-4 safety-zone math, Phase 2 & Phase 3 simulators, practicalLab & unified 3-finish Apple DS passed');
 
 // ── 3. Offline playVideoCard() transcript-first fallback ──
 const vStart = mainJs.indexOf('function playVideoCard(');
