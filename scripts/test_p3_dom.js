@@ -112,7 +112,18 @@ const labHtml = widgetSandbox.renderPracticalLabCard({
     passFailRubric: ['Pass: Zero safety violations'],
     digitalTwinFallback: 'Recorded BMS walkthrough'
 });
-assert(labHtml.includes('id="moroPracticalLab"') && labHtml.includes('Pre-Lab Safety'), 'renderPracticalLabCard must render #moroPracticalLab');
+assert(labHtml.includes('id="moroPracticalLab"') && labHtml.includes('Pre-Lab Safety') && labHtml.includes('Print Sign-Off'), 'renderPracticalLabCard must render #moroPracticalLab with Print Sign-Off');
+
+const cdHtml = widgetSandbox.moroProductWidgetHTML('L4A-M1', 0, { widget: { type: 'concept-diagram', mode: 'system-arch' } });
+assert(cdHtml.includes('id="moroConceptDiag"') && cdHtml.includes('OPC-UA'), 'concept-diagram must render #moroConceptDiag');
+const cyHtml = widgetSandbox.moroProductWidgetHTML('L3B-M7', 0, { widget: { type: 'cycle-estimator-sim' } });
+assert(cyHtml.includes('id="moroCycleSim"'), 'cycle-estimator-sim must render #moroCycleSim');
+assert.strictEqual(widgetSandbox.evalCycleEstimate(40, 8).okTol, true, '±8 mm must pass ±10 mm datum');
+assert.strictEqual(widgetSandbox.evalCycleEstimate(40, 14).okTol, false, '±14 mm must flag collision risk');
+const cncHtml = widgetSandbox.moroProductWidgetHTML('L4B-M1', 0, { widget: { type: 'cnc-tending-sim' } });
+assert(cncHtml.includes('id="moroCncSim"'), 'cnc-tending-sim must render #moroCncSim');
+const audHtml = widgetSandbox.moroProductWidgetHTML('L5-M7', 0, { widget: { type: 'site-audit-sim' } });
+assert(audHtml.includes('id="moroAuditSim"'), 'site-audit-sim must render #moroAuditSim');
 
 const hsHtml = widgetSandbox.moroProductWidgetHTML('L4A-M7', 0, { widget: { type: 'handshake-timing-sim', mode: 'fanuc-arm' } });
 assert(hsHtml.includes('id="moroHandshakeSim"') && hsHtml.includes('ISO 10218-2'), 'handshake-timing-sim must render #moroHandshakeSim');

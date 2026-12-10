@@ -38,7 +38,10 @@
           "term": "Digital twin",
           "note": "A dimensionally accurate virtual model of the physical workcell used to test logic and clearances safely offline."
         }
-      ]
+      ],
+      "widget": {
+        "type": "cycle-estimator-sim"
+      }
     },
     {
       "sectionId": 2,

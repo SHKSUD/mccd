@@ -2132,6 +2132,71 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
         html[data-theme="aurora"] .bm-tag, html[data-theme="carbon"] .bm-tag, html[data-theme="cobalt"] .bm-tag { background: rgba(56,189,248,0.14); border-color: rgba(56,189,248,0.3); color: #7DD3FC; }
         html[data-theme="aurora"] .bm-tag.sim, html[data-theme="carbon"] .bm-tag.sim, html[data-theme="cobalt"] .bm-tag.sim { background: rgba(245,158,11,0.16); border-color: rgba(245,158,11,0.35); color: #FCD34D; }
         html[data-theme="aurora"] .b-num.b-split, html[data-theme="carbon"] .b-num.b-split, html[data-theme="cobalt"] .b-num.b-split { background: var(--white); border-color: var(--orange); color: var(--orange); }
+
+        /* Extend Robotics Themes (Aurora / Carbon / Cobalt) to ALL Inner Views (Lessons, Exams, Glossary, Videos, Vault, Drawer & Modals) */
+        html[data-theme="aurora"] body.inner-y:not(.home-mode):not(.ob-mode) { --y-ink: #ECFDF5; --y-mute: #94A3B8; --y-line: #16333D; --y-blue: #10B981; --y-blue-d: #34D399; --y-tint: rgba(16,185,129,0.12); background: #071318; }
+        html[data-theme="carbon"] body.inner-y:not(.home-mode):not(.ob-mode) { --y-ink: #F1F5F9; --y-mute: #94A3B8; --y-line: #282E39; --y-blue: #F59E0B; --y-blue-d: #FBBF24; --y-tint: rgba(245,158,11,0.12); background: #111318; }
+        html[data-theme="cobalt"] body.inner-y:not(.home-mode):not(.ob-mode) { --y-ink: #F8FAFC; --y-mute: #93C5FD; --y-line: #1E325A; --y-blue: #38BDF8; --y-blue-d: #7DD3FC; --y-tint: rgba(56,189,248,0.12); background: #0B1426; }
+        html[data-theme="aurora"] body.inner-y:not(.home-mode):not(.ob-mode) .back-bar,
+        html[data-theme="carbon"] body.inner-y:not(.home-mode):not(.ob-mode) .back-bar,
+        html[data-theme="cobalt"] body.inner-y:not(.home-mode):not(.ob-mode) .back-bar,
+        html[data-theme="aurora"] body.inner-y:not(.home-mode):not(.ob-mode) .sticky-actions,
+        html[data-theme="carbon"] body.inner-y:not(.home-mode):not(.ob-mode) .sticky-actions,
+        html[data-theme="cobalt"] body.inner-y:not(.home-mode):not(.ob-mode) .sticky-actions { background: rgba(13,20,30,0.92); border-color: var(--y-line); }
+        html[data-theme="aurora"] body.inner-y:not(.home-mode):not(.ob-mode) .question-block,
+        html[data-theme="carbon"] body.inner-y:not(.home-mode):not(.ob-mode) .question-block,
+        html[data-theme="cobalt"] body.inner-y:not(.home-mode):not(.ob-mode) .question-block,
+        html[data-theme="aurora"] body.inner-y:not(.home-mode):not(.ob-mode) .option,
+        html[data-theme="carbon"] body.inner-y:not(.home-mode):not(.ob-mode) .option,
+        html[data-theme="cobalt"] body.inner-y:not(.home-mode):not(.ob-mode) .option,
+        html[data-theme="aurora"] body.inner-y:not(.home-mode):not(.ob-mode) .assessment-intro,
+        html[data-theme="carbon"] body.inner-y:not(.home-mode):not(.ob-mode) .assessment-intro,
+        html[data-theme="cobalt"] body.inner-y:not(.home-mode):not(.ob-mode) .assessment-intro,
+        html[data-theme="aurora"] body.inner-y:not(.home-mode):not(.ob-mode) .btn-secondary,
+        html[data-theme="carbon"] body.inner-y:not(.home-mode):not(.ob-mode) .btn-secondary,
+        html[data-theme="cobalt"] body.inner-y:not(.home-mode):not(.ob-mode) .btn-secondary,
+        html[data-theme="aurora"] body.inner-y:not(.home-mode):not(.ob-mode) .menu-btn,
+        html[data-theme="carbon"] body.inner-y:not(.home-mode):not(.ob-mode) .menu-btn,
+        html[data-theme="cobalt"] body.inner-y:not(.home-mode):not(.ob-mode) .menu-btn,
+        html[data-theme="aurora"] body.inner-y:not(.home-mode):not(.ob-mode) #homeBtn,
+        html[data-theme="carbon"] body.inner-y:not(.home-mode):not(.ob-mode) #homeBtn,
+        html[data-theme="cobalt"] body.inner-y:not(.home-mode):not(.ob-mode) #homeBtn,
+        html[data-theme="aurora"] .moro-widget, html[data-theme="carbon"] .moro-widget, html[data-theme="cobalt"] .moro-widget,
+        html[data-theme="aurora"] .moro-lab-card, html[data-theme="carbon"] .moro-lab-card, html[data-theme="cobalt"] .moro-lab-card,
+        html[data-theme="aurora"] .moro-lab-rubric, html[data-theme="carbon"] .moro-lab-rubric, html[data-theme="cobalt"] .moro-lab-rubric,
+        html[data-theme="aurora"] .moro-viz-stage, html[data-theme="carbon"] .moro-viz-stage, html[data-theme="cobalt"] .moro-viz-stage,
+        html[data-theme="aurora"] .mod-spec-card, html[data-theme="carbon"] .mod-spec-card, html[data-theme="cobalt"] .mod-spec-card,
+        html[data-theme="aurora"] .drawer, html[data-theme="carbon"] .drawer, html[data-theme="cobalt"] .drawer,
+        html[data-theme="aurora"] .leave-modal, html[data-theme="carbon"] .leave-modal, html[data-theme="cobalt"] .leave-modal,
+        html[data-theme="aurora"] .fb-modal, html[data-theme="carbon"] .fb-modal, html[data-theme="cobalt"] .fb-modal { background: var(--white); border-color: var(--divider); color: var(--navy); }
+        html[data-theme="aurora"] body.inner-y:not(.home-mode):not(.ob-mode) .nav-item:hover,
+        html[data-theme="carbon"] body.inner-y:not(.home-mode):not(.ob-mode) .nav-item:hover,
+        html[data-theme="cobalt"] body.inner-y:not(.home-mode):not(.ob-mode) .nav-item:hover,
+        html[data-theme="aurora"] body.inner-y:not(.home-mode):not(.ob-mode) .option:hover,
+        html[data-theme="carbon"] body.inner-y:not(.home-mode):not(.ob-mode) .option:hover,
+        html[data-theme="cobalt"] body.inner-y:not(.home-mode):not(.ob-mode) .option:hover { background: rgba(255,255,255,0.06); }
+        html[data-theme="aurora"] .moro-ft-btn, html[data-theme="carbon"] .moro-ft-btn, html[data-theme="cobalt"] .moro-ft-btn,
+        html[data-theme="aurora"] .moro-step-btn, html[data-theme="carbon"] .moro-step-btn, html[data-theme="cobalt"] .moro-step-btn,
+        html[data-theme="aurora"] .moro-tab, html[data-theme="carbon"] .moro-tab, html[data-theme="cobalt"] .moro-tab { background: rgba(255,255,255,0.06); border-color: var(--divider); color: #E2E8F0; }
+        html[data-theme="aurora"] .moro-lab-lockout, html[data-theme="carbon"] .moro-lab-lockout, html[data-theme="cobalt"] .moro-lab-lockout { background: rgba(220,38,38,0.14); }
+        html[data-theme="aurora"] .moro-lab-lockout strong, html[data-theme="carbon"] .moro-lab-lockout strong, html[data-theme="cobalt"] .moro-lab-lockout strong { color: #FCA5A5; }
+        html[data-theme="aurora"] .moro-comp-pill, html[data-theme="carbon"] .moro-comp-pill, html[data-theme="cobalt"] .moro-comp-pill { background: rgba(56,189,248,0.14); color: #93C5FD; border-color: rgba(56,189,248,0.35); }
+        html[data-theme="aurora"] body.inner-y:not(.home-mode):not(.ob-mode) .btn-primary,
+        html[data-theme="carbon"] body.inner-y:not(.home-mode):not(.ob-mode) .btn-primary,
+        html[data-theme="cobalt"] body.inner-y:not(.home-mode):not(.ob-mode) .btn-primary { color: #071318; }
+
+        /* Printable Lab Sign-Off Sheet */
+        .moro-lab-print-btn { padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.12); color: #fff; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+        .moro-lab-print-btn:hover { background: rgba(255,255,255,0.22); }
+        .moro-lab-signoff { display: none; margin-top: 14px; padding-top: 12px; border-top: 1px dashed #94A3B8; font-size: 12.5px; }
+        .moro-lab-signoff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+        @media print {
+            body.printing-lab * { visibility: hidden; }
+            body.printing-lab #moroPracticalLab, body.printing-lab #moroPracticalLab * { visibility: visible; }
+            body.printing-lab #moroPracticalLab { position: fixed; inset: 0; margin: 0; border: 1px solid #000; background: #fff !important; color: #000 !important; }
+            body.printing-lab .moro-lab-print-btn { display: none !important; }
+            body.printing-lab .moro-lab-signoff { display: block !important; }
+        }
     </style>
 </head>
 <body>
@@ -4246,7 +4311,157 @@ function moroProductWidgetHTML(moduleId, secIdx, secObj) {
     if (wType === 'ros2-tf-inspector') {
         return renderRos2TfWidget();
     }
+    if (wType === 'concept-diagram') {
+        const mode = (secObj && secObj.widget && secObj.widget.mode) || 'system-arch';
+        return renderConceptDiagramWidget(mode);
+    }
+    if (wType === 'cycle-estimator-sim') {
+        return renderCycleEstimatorWidget();
+    }
+    if (wType === 'cnc-tending-sim') {
+        return renderCncTendingWidget();
+    }
+    if (wType === 'site-audit-sim') {
+        return renderSiteAuditWidget();
+    }
     return '';
+}
+
+const MORO_CONCEPT_DIAGRAMS = {
+    'system-arch': {
+        title: 'MoRo Plant System Architecture & I/O Stack',
+        tag: 'WP3 Concept Diagram',
+        layers: [
+            { id: 'mes', label: '1. Enterprise / MES / WMS', color: '#1A5276', detail: 'REST / JSON order dispatch and inventory traceability. Owns production priority and buffer checks; decoupled from real-time safety.' },
+            { id: 'scada', label: '2. Plant SCADA (OPC-UA)', color: '#7D6608', detail: 'Read-only TLS/certificate telemetry exposing fleet KPIs, charger occupancy, and structured alarm severity (Info / Warning / Critical).' },
+            { id: 'fleet', label: '3. ANT Fleet Manager (OT VLAN)', color: '#0A1D44', detail: 'Traffic arbitration, single-occupancy corridor locks, mission queuing, and staggered opportunity charging over 802.11r/k/v Wi-Fi.' },
+            { id: 'safety', label: '4. Deterministic Safety Layer (PL d)', color: '#DC2626', detail: 'Onboard ISO 3691-4 LiDAR protective fields (0.8 m / 0.3 m) + hardwired EN ISO 13849-1 Cat 3 / PL d Safety PLC & dual-channel E-Stops.' }
+        ],
+        svg: `<svg viewBox="0 0 520 175" role="img" aria-label="MoRo 4-layer plant architecture block diagram">
+            <rect x="20" y="10" width="225" height="32" rx="7" fill="#1A5276"/><text x="132" y="30" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">MES / WMS (REST API)</text>
+            <rect x="275" y="10" width="225" height="32" rx="7" fill="#7D6608"/><text x="387" y="30" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">Plant SCADA (OPC-UA)</text>
+            <line x1="132" y1="42" x2="210" y2="62" stroke="#64748B" stroke-width="2"/><line x1="387" y1="42" x2="310" y2="62" stroke="#64748B" stroke-width="2"/>
+            <rect x="70" y="62" width="380" height="36" rx="8" fill="#0A1D44"/><text x="260" y="84" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">ANT Fleet Manager (Traffic, Missions, Charging · OT VLAN)</text>
+            <line x1="175" y1="98" x2="175" y2="122" stroke="#64748B" stroke-width="2"/><line x1="345" y1="98" x2="345" y2="122" stroke="#64748B" stroke-width="2"/>
+            <rect x="20" y="122" width="225" height="40" rx="8" fill="#DC2626"/><text x="132" y="140" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">MoRo Onboard Safety</text><text x="132" y="154" text-anchor="middle" fill="#FEE2E2" font-size="9.5">ISO 3691-4 LiDAR + E-Stop</text>
+            <rect x="275" y="122" width="225" height="40" rx="8" fill="#991B1B"/><text x="387" y="140" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Cell Safety PLC + FANUC I/O</text><text x="387" y="154" text-anchor="middle" fill="#FEE2E2" font-size="9.5">EN ISO 13849-1 PL d / Cat 3</text>
+        </svg>`
+    },
+    'zone-layout': {
+        title: 'Factory Floor Zone-Layout & Speed Profile Concept Diagram',
+        tag: 'WP3 Zone Diagram',
+        layers: [
+            { id: 'nom', label: 'Nominal Transit (1.2 m/s)', color: '#16A34A', detail: 'Main wide production aisles with 2.0 m warning / 0.8 m protective stop fields and clear floor markings (OSHA 1910.176).' },
+            { id: 'red', label: 'Reduced Corridor (0.6 m/s)', color: '#D97706', detail: 'Pedestrian crossings, blind corners, and single-occupancy narrow corridors (1.4 m warning / 0.5 m protective stop).' },
+            { id: 'dock', label: 'Docking Approach (0.25 m/s)', color: '#2E6DB4', detail: 'Final ±1 cm station alignment into CNC/FANUC cells and charging docks (0.8 m warning / 0.3 m protective stop).' },
+            { id: 'forb', label: 'Keep-Out / Guarded Cell', color: '#DC2626', detail: 'Forbidden autonomous planning zone covering fixed robot envelopes, drop-offs, and forklift loading bays.' }
+        ],
+        svg: `<svg viewBox="0 0 520 175" role="img" aria-label="Factory floor AMR speed and safety zone map">
+            <rect x="14" y="14" width="492" height="147" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+            <rect x="24" y="24" width="210" height="58" rx="6" fill="rgba(22,163,74,0.18)" stroke="#16A34A"/><text x="129" y="57" text-anchor="middle" fill="#166534" font-size="11" font-weight="700">Nominal Aisle (1.2 m/s)</text>
+            <rect x="244" y="24" width="120" height="127" rx="6" fill="rgba(217,119,6,0.18)" stroke="#D97706"/><text x="304" y="84" text-anchor="middle" fill="#92400E" font-size="10.5" font-weight="700">Reduced</text><text x="304" y="98" text-anchor="middle" fill="#92400E" font-size="10">0.6 m/s</text>
+            <rect x="374" y="24" width="122" height="60" rx="6" fill="rgba(46,109,180,0.18)" stroke="#2E6DB4"/><text x="435" y="58" text-anchor="middle" fill="#1E3A8A" font-size="10.5" font-weight="700">Dock (0.25 m/s)</text>
+            <rect x="374" y="94" width="122" height="57" rx="6" fill="rgba(220,38,38,0.16)" stroke="#DC2626" stroke-dasharray="5 3"/><text x="435" y="126" text-anchor="middle" fill="#991B1B" font-size="10.5" font-weight="700">Keep-Out Cell</text>
+            <rect x="24" y="94" width="210" height="57" rx="6" fill="#E2E8F0" stroke="#64748B"/><text x="129" y="126" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="700">Off-Aisle Staging &amp; Charger</text>
+        </svg>`
+    }
+};
+function renderConceptDiagramWidget(mode) {
+    const d = MORO_CONCEPT_DIAGRAMS[mode] || MORO_CONCEPT_DIAGRAMS['system-arch'];
+    const first = d.layers[0];
+    return `<div class="moro-widget" id="moroConceptDiag" data-mode="${escapeHtml(mode)}">
+        <div class="moro-w-head"><div class="moro-w-title">&#128208; ${escapeHtml(d.title)}</div><span class="moro-w-tag">${escapeHtml(d.tag)}</span></div>
+        <div class="moro-w-body">
+            <div class="moro-viz-stage">${d.svg}</div>
+            <div class="moro-tabs" style="margin-top:10px;">${d.layers.map((l, i) => `<button type="button" class="moro-tab moro-cd-tab${i === 0 ? ' active' : ''}" data-i="${i}" onclick="selectConceptLayer('${escapeHtml(mode)}', ${i})">${escapeHtml(l.label)}</button>`).join('')}</div>
+            <div class="moro-triage-panel" id="moroConceptPanel" style="border-left-color:${first.color}"><p><strong>${escapeHtml(first.label)}:</strong> ${escapeHtml(first.detail)}</p></div>
+        </div>
+    </div>`;
+}
+function selectConceptLayer(mode, idx) {
+    const d = MORO_CONCEPT_DIAGRAMS[mode] || MORO_CONCEPT_DIAGRAMS['system-arch'];
+    const l = d.layers[idx] || d.layers[0];
+    document.querySelectorAll('.moro-cd-tab').forEach(b => b.classList.toggle('active', Number(b.dataset.i) === idx));
+    const pnl = document.getElementById('moroConceptPanel');
+    if (pnl) { pnl.style.borderLeftColor = l.color; pnl.innerHTML = `<p><strong>${escapeHtml(l.label)}:</strong> ${escapeHtml(l.detail)}</p>`; }
+}
+
+function evalCycleEstimate(distM, offsetMm) {
+    const transitSec = Math.round((distM / 1.0) + 18); // nominal travel + docking/handshake overhead
+    const okTol = offsetMm <= 10;
+    return {
+        transitSec,
+        okTol,
+        msg: okTol
+            ? `PASS (±${offsetMm} mm within ±10 mm / ±1 cm datum): Estimated round-trip cell cycle ≈ ${transitSec * 2} s (including docking & FANUC handshake).`
+            : `COLLISION RISK (±${offsetMm} mm exceeds ±10 mm MoRo docking spec): Re-tune ROBOGUIDE fixture datum or docking spline before floor install.`
+    };
+}
+function renderCycleEstimatorWidget() {
+    const ev = evalCycleEstimate(40, 8);
+    return `<div class="moro-widget" id="moroCycleSim">
+        <div class="moro-w-head"><div class="moro-w-title">&#9201; ROBOGUIDE Tolerance &amp; Cell Cycle Estimator</div><span class="moro-w-tag">Digital Twin Sim</span></div>
+        <div class="moro-w-body">
+            <div class="moro-slider-row"><label for="moroCyDist">One-Way Route:</label><input id="moroCyDist" type="range" min="10" max="120" step="5" value="40" oninput="updateCycleSim()"><span class="moro-slider-val" id="moroCyDistVal">40 m</span></div>
+            <div class="moro-slider-row"><label for="moroCyOff">Docking Offset:</label><input id="moroCyOff" type="range" min="2" max="18" step="1" value="8" oninput="updateCycleSim()"><span class="moro-slider-val" id="moroCyOffVal">±8 mm</span></div>
+            <div class="moro-triage-panel" id="moroCyclePanel" style="border-left-color:#16A34A"><p>${escapeHtml(ev.msg)}</p></div>
+        </div>
+    </div>`;
+}
+function updateCycleSim() {
+    const d = Number(document.getElementById('moroCyDist')?.value || 40);
+    const o = Number(document.getElementById('moroCyOff')?.value || 8);
+    const dv = document.getElementById('moroCyDistVal'); if (dv) dv.textContent = `${d} m`;
+    const ov = document.getElementById('moroCyOffVal'); if (ov) ov.textContent = `±${o} mm`;
+    const ev = evalCycleEstimate(d, o);
+    const pnl = document.getElementById('moroCyclePanel');
+    if (pnl) { pnl.style.borderLeftColor = ev.okTol ? '#16A34A' : '#DC2626'; pnl.innerHTML = `<p>${escapeHtml(ev.msg)}</p>`; }
+}
+
+const CNC_TEND_CHECKS = [
+    'CNC cycle complete, spindle stopped (0 RPM), and chuck/fixture state verified.',
+    'CNC guard door interlock verified and FANUC tending arm confirmed at Safe Home.',
+    'Floor traction area & docking fiducials inspected free of coolant/chip buildup.',
+    'MoRo docked within ±1 cm datum, holding brakes engaged, and Cell Ready asserted.'
+];
+function renderCncTendingWidget() {
+    return `<div class="moro-widget" id="moroCncSim">
+        <div class="moro-w-head"><div class="moro-w-title">&#9881; CNC Machine-Tending Pre-Exchange Interlock Drill</div><span class="moro-w-tag">L4B Cell Gate</span></div>
+        <div class="moro-w-body">
+            <div class="moro-chk-list">${CNC_TEND_CHECKS.map((c, i) => `<label class="moro-chk-item"><input type="checkbox" onchange="updateCncSim()"><span><strong>Check ${i + 1}:</strong> ${escapeHtml(c)}</span></label>`).join('')}</div>
+            <div class="moro-gate-status" id="moroCncStatus">HOLD — Complete all 4 CNC spindle, door, coolant &amp; datum checks before part exchange.</div>
+        </div>
+    </div>`;
+}
+function updateCncSim() {
+    const w = document.getElementById('moroCncSim'); if (!w) return;
+    const tot = w.querySelectorAll('input[type="checkbox"]').length;
+    const dn = w.querySelectorAll('input[type="checkbox"]:checked').length;
+    const st = document.getElementById('moroCncStatus');
+    if (st) { st.classList.toggle('ready', dn === tot); st.textContent = dn === tot ? 'EXCHANGE AUTHORIZED — Safe to execute MoRo + FANUC CNC part transfer.' : `HOLD — ${dn} of ${tot} CNC interlocks verified.`; }
+}
+
+const SITE_AUDIT_CHECKS = [
+    'Aisle widths & swept paths verified for largest deployed MoRo variant + load (ISO 3691-4 / OSHA 1910.176).',
+    'All FANUC / CRX cell entries protected by EN ISO 13849-1 PL d / ISO 10218-2 safety guarding or muting.',
+    'OSHA 1910.147 LOTO stations, battery isolation area, and OT Wi-Fi roaming heatmap signed off.',
+    'Role-based L1–L5 training cohorts, Training Kits (1–5), and offline portal packs staged.'
+];
+function renderSiteAuditWidget() {
+    return `<div class="moro-widget" id="moroAuditSim">
+        <div class="moro-w-head"><div class="moro-w-title">&#128203; Client Site Readiness &amp; Safety Blocker Audit (L5)</div><span class="moro-w-tag">Consulting Tool</span></div>
+        <div class="moro-w-body">
+            <div class="moro-chk-list">${SITE_AUDIT_CHECKS.map((c, i) => `<label class="moro-chk-item"><input type="checkbox" onchange="updateAuditSim()"><span><strong>Gate ${i + 1}:</strong> ${escapeHtml(c)}</span></label>`).join('')}</div>
+            <div class="moro-gate-status" id="moroAuditStatus">BLOCKED — Resolve all 4 site safety &amp; training readiness gates before commissioning sign-off.</div>
+        </div>
+    </div>`;
+}
+function updateAuditSim() {
+    const w = document.getElementById('moroAuditSim'); if (!w) return;
+    const tot = w.querySelectorAll('input[type="checkbox"]').length;
+    const dn = w.querySelectorAll('input[type="checkbox"]:checked').length;
+    const st = document.getElementById('moroAuditStatus');
+    if (st) { st.classList.toggle('ready', dn === tot); st.textContent = dn === tot ? 'SITE READY — Cleared for commissioning & L1–L5 cohort rollout.' : `BLOCKED — ${dn} of ${tot} readiness gates passed.`; }
 }
 
 const MORO_HANDSHAKE_MODES = {
@@ -4343,10 +4558,19 @@ function selectRos2Node(key) {
     if (pnl) pnl.innerHTML = `<p><span class="moro-badge-pill">${escapeHtml(n.qos)}</span><code>${escapeHtml(n.topic)}</code></p><p>${escapeHtml(n.desc)}</p>`;
 }
 
+function printLabRubric() {
+    document.body.classList.add('printing-lab');
+    const cleanup = () => document.body.classList.remove('printing-lab');
+    window.addEventListener('afterprint', cleanup, { once: true });
+    try { window.print(); } catch (e) { cleanup(); }
+    setTimeout(cleanup, 1500);
+}
 function renderPracticalLabCard(lab) {
     const e = escapeHtml;
+    const learner = (typeof loadLearnerName === 'function' && loadLearnerName()) || '_________________________';
+    const today = new Date().toISOString().slice(0, 10);
     return `<div class="moro-lab-card" id="moroPracticalLab">
-        <div class="moro-lab-head"><span>&#128295; Hands-On Practical Lab &amp; Rubric: ${e(lab.title || '')}</span><span class="moro-w-tag">${e(lab.labCode || 'LAB')}</span></div>
+        <div class="moro-lab-head"><span>&#128295; Hands-On Practical Lab &amp; Rubric: ${e(lab.title || '')}</span><span style="display:flex;align-items:center;gap:8px;"><span class="moro-w-tag">${e(lab.labCode || 'LAB')}</span><button type="button" class="moro-lab-print-btn" onclick="printLabRubric()">Print Sign-Off</button></span></div>
         <div class="moro-lab-body">
             <div class="moro-lab-lockout">
                 <strong>Pre-Lab Safety &amp; Interlock Gate</strong>
@@ -4359,6 +4583,15 @@ function renderPracticalLabCard(lab) {
                 <ul class="content-list" style="margin:6px 0 0;">${(lab.passFailRubric || []).map(r => `<li>${e(r)}</li>`).join('')}</ul>
             </div>
             ${lab.digitalTwinFallback ? `<p style="margin:10px 0 0;font-size:12.5px;color:var(--muted);"><strong>Digital-Twin Alternative:</strong> ${e(lab.digitalTwinFallback)}</p>` : ''}
+            <div class="moro-lab-signoff">
+                <strong>Official Practical Assessment Sign-Off (${e(lab.labCode || 'LAB')})</strong>
+                <div class="moro-lab-signoff-grid">
+                    <div>Learner: ${e(learner)}</div>
+                    <div>Date: ${today}</div>
+                    <div>Result: &#9744; PASS &nbsp;&nbsp; &#9744; REMEDIATE</div>
+                    <div>Certified Assessor Signature: ___________________</div>
+                </div>
+            </div>
         </div>
     </div>`;
 }

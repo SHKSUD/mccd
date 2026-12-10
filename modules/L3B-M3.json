@@ -23,7 +23,11 @@
           "term": "ANT",
           "note": "MoRo's Human-Machine Interface (HMI) platform — introduced in L1-M3."
         }
-      ]
+      ],
+      "widget": {
+        "type": "concept-diagram",
+        "mode": "zone-layout"
+      }
     },
     {
       "sectionId": 2,

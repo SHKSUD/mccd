@@ -36,7 +36,10 @@
         "Conduct a structured plant readiness audit covering floor geometry, Wi-Fi/OT, safety standards, and workforce training needs",
         "Map client roles accurately onto the 7-level MoRo Academy pathway (L1 through L5)"
       ],
-      "content": "Master Instructors frequently serve as technical consultants during customer plant assessments and partner center launches. A structured readiness audit evaluates aisle widths, floor slopes/expansion joints, FANUC/CRX cell interfaces, OSHA/ISO safety compliance gaps, and shift-level training cohorts—producing a clear rollout roadmap without overpromising unverified hardware capabilities."
+      "content": "Master Instructors frequently serve as technical consultants during customer plant assessments and partner center launches. A structured readiness audit evaluates aisle widths, floor slopes/expansion joints, FANUC/CRX cell interfaces, OSHA/ISO safety compliance gaps, and shift-level training cohorts—producing a clear rollout roadmap without overpromising unverified hardware capabilities.",
+      "widget": {
+        "type": "site-audit-sim"
+      }
     },
     {
       "sectionId": 2,

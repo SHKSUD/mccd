@@ -27,7 +27,10 @@
           "term": "machine tending",
           "note": "The task of loading raw material into and unloading finished parts from a machine, automated here by MoRo."
         }
-      ]
+      ],
+      "widget": {
+        "type": "cnc-tending-sim"
+      }
     },
     {
       "sectionId": 2,

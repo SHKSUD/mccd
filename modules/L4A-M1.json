@@ -40,6 +40,10 @@
         "duration": "0:30",
         "transcript": "Where MoRo plugs into the factory. Fixed machines: a request, ready, complete handshake. OPC-UA: data out to SCADA. MES and WMS APIs: orders in, reports out. A custom REST API: bespoke, application-specific needs. Example: the MES sends a production order. MoRo does the move; status goes to SCADA.",
         "placeholder": true
+      },
+      "widget": {
+        "type": "concept-diagram",
+        "mode": "system-arch"
       }
     },
     {
