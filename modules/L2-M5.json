@@ -86,7 +86,7 @@
         "Understand the general threshold for escalation versus self-resolution",
         "Know what information to include when escalating"
       ],
-      "content": "As a general rule: if an issue resolves on its own within a normal operational pattern (a brief pause that clears, a single retry that succeeds), no escalation is needed. If it recurs, persists, or falls outside anything covered in this curriculum, escalate with what you observed - timing, symptoms, anything unusual in the environment. Keep your site's DiFacto error code reference table handy when logging recurring faults for escalation."
+      "content": "As a general rule: if an issue resolves on its own within a normal operational pattern (a brief pause that clears, a single retry that succeeds), no escalation is needed. Day-1 Fault-Clearing & Escalation SOP: (1) Secure — confirm 2.0 m clearance and check whether E-Stop or LiDAR Protective Stop is active; (2) Classify — check the ANT Fleet Manager alarm banner (Operator-clearable: Obstacle Timeout, Latched E-Stop after hazard check, Dock Target Blocked, Minor Localization Drift vs. L3A Escalation: repeating clear-aisle protective stop, BMS thermal/cell alarm, drive overcurrent, PLC handshake fault); (3) Clear & Verify Once — clear authorized floor interrupts, press Safety Reset, and observe one test cycle; (4) Log & Escalate — if the fault repeats or is on the L3A list, record unit ID, timestamp, exact Fleet Manager alarm text, and last mission step before escalating."
     }
   ],
   "quiz": {

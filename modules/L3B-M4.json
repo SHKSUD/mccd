@@ -53,7 +53,7 @@
         "Understand the general concept of digital I/O configuration for this integration",
         "Recognize why correct I/O mapping matters for reliable handshake behavior"
       ],
-      "content": "The handshake signals are carried over digital I/O points that must be correctly mapped between MoRo's system and the FANUC controller. Incorrect mapping - a signal wired to the wrong I/O point - produces unreliable or failed handshakes even when both systems are otherwise functioning correctly. Follow your site's electrical integration schematic and DiFacto I/O mapping table when assigning digital I/O points.",
+      "content": "The handshake signals are carried over 24V DC digital I/O points (or fieldbus equivalents) mapped between MoRo's interface and the FANUC controller. Standard MoRo <-> FANUC Handshake Signal Table: DO1 `MoRo_In_Position` (docked at ±1 cm datum), DO2 `MoRo_Transfer_Request`, DI1 `FANUC_Cell_Ready` (robot clear of envelope), DI2 `FANUC_Transfer_Permit`, DI3 `FANUC_Cycle_Complete`, plus hardwired `Safety_Zone_Clear` / E-Stop interlock. Loss of `FANUC_Cell_Ready` or `Safety_Zone_Clear` must fail-safe halt transfer immediately. Follow your site's electrical schematic and DiFacto I/O mapping table when assigning points.",
       "keyTerms": [
         {
           "term": "Digital I/O point",

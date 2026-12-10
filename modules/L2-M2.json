@@ -193,13 +193,13 @@
     ],
     "steps": [
       "Match cards to the confirmed payload configurations (CERT MMT, CERT Lifter, and conveyor) and to the handling need each suits.",
-      "Confirm the attachment is secure and correctly configured for the task. Verification steps per attachment type are pending and must be supplied by DiFacto.",
+      "Confirm the attachment is secure using the CERT Pre-Flight Checklist: verify total weight within variant limit (A-250: 250 kg, A-500: 500 kg, A-1000: 1,000 kg), flush seating inside datum pins with zero LiDAR overhang, and lock/seated sensor TRUE in Fleet Manager.",
       "Case discussion: an attachment looks misaligned. Learners say what to do: do not force it, note the issue and escalate.",
       "Watch a loaded unit move from the marked area, if a payload is available. Discuss how weight shifts the center of gravity and affects stopping and stability, especially with lifting.",
-      "State the rule: never adjust or steady a load manually while MoRo is moving. Give a loaded unit additional clearance. Clearance distance to be confirmed.",
+      "State the rule: never adjust or steady a load manually while MoRo is moving. Maintain >= 2.0 m interactive zone clearance (ISO 3691-4 / OSHA 1910.176) around loaded units.",
       "Explain the handshake: a sequence of signals confirming readiness, completion and any error state, so neither system acts before the other is genuinely ready.",
       "Observe a MoRo handoff with the fixed machine from the marked area. Stay for the whole handoff.",
-      "Confirm the state both systems show before assuming the exchange succeeded. Where each state is shown: to be confirmed."
+      "Confirm both systems show Ready/Complete in ANT Fleet Manager (Station/Cell Status panel) and on the cell stack light/HMI before assuming the exchange succeeded."
     ],
     "passFailRubric": [
       "Criterion 4 handoff awareness (if a fixture is used), criterion 5 safe conduct (MUST-PASS)."

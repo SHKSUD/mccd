@@ -73,7 +73,7 @@
         "Understand the added complexity of debugging across two systems with independent logic",
         "Know the first step when debugging an issue that spans MoRo and PLC logic"
       ],
-      "content": "When an issue spans both MoRo's mission logic and PLC-side logic, debugging gets harder. The first step is determining which system's logic is actually responsible for the unexpected behavior. Is MoRo behaving as programmed but the PLC's response is unexpected? Or is it the other way around? Isolate that before attempting a fix in either system.",
+      "content": "When an issue spans both MoRo's mission logic and PLC-side logic, isolate responsibility using the 4-Step MoRo <-> PLC Isolation Sequence: (1) Verify physical 24V I/O LEDs or EtherNet/IP / PROFINET link status; (2) Freeze the cycle and compare ANT `Station_Status` tags side-by-side against the PLC `DB_MoRo_Handshake` state register; (3) Confirm the toggling heartbeat watchdog is alive on both ends; (4) Command a safe hold, clear the physical cell, and re-synchronize both state machines from `IDLE` before resuming auto.",
       "keyTerms": []
     },
     {

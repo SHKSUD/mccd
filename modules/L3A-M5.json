@@ -49,7 +49,7 @@
         "Understand the general structure of a fault code hierarchy",
         "Know how to navigate from a general fault category to a specific cause"
       ],
-      "content": "Fault codes are typically organized hierarchically - a broad category (navigation, power, communication, mechanical) narrowing down to a specific code identifying the precise issue. Working a fault code tree means starting broad and narrowing systematically, rather than guessing at a specific cause before confirming the general category. Keep your site's DiFacto fault-code reference table on hand to look up exact error definitions and recommended actions.",
+      "content": "Fault codes are organized hierarchically across four MoRo diagnostic domains: (1) NAV / SLAM (localization confidence drop, map mismatch, LiDAR scan timeout); (2) PWR / BMS (LFP pack over-temp, cell delta-V imbalance, wireless charger coil handshake timeout); (3) DRV / MECH (left/right drive motor overcurrent, encoder quadrature fault, brake-release interlock open); and (4) COM / CELL (ANT Server Wi-Fi dropout, PLC/FANUC handshake timeout, CERT top-module lock sensor open). Working a fault code tree means isolating the domain in the ANT diagnostic view (LiDAR point-cloud overlay, wheel odometry ticks, BMS telemetry, safety relay channel state) before swapping parts. Keep your site's DiFacto fault-code reference table on hand for exact OEM code numbers.",
       "keyTerms": [
         {
           "term": "fault code tree",

@@ -52,7 +52,7 @@
         "Understand the general requirement for successful wireless charging",
         "Know that charging depends on MoRo aligning correctly with the dock, and that a failed or incomplete docking is worth noticing"
       ],
-      "content": "Wireless charging requires MoRo to align within the dock's receiver tolerance as defined in your facility's DiFacto dock installation guide. Operationally, if a unit appears docked but isn't visibly charging (per its status indicator), that's worth flagging rather than assuming charging is underway."
+      "content": "Wireless charging requires MoRo to align within ±1 cm of the wireless dock's receiver target as defined in your facility's DiFacto dock installation guide. Day-1 Docking & Charging Recovery SOP: (1) Confirm the dock pad is free of metal debris or strapping and alignment markers are clean; (2) Verify both Fleet Manager telemetry and the unit's charging LED show active charging; (3) If MoRo is docked but not charging, abort the dock mission, jog 1.5 m clear in <= 0.25 m/s Manual mode, and re-trigger Dock & Charge once; (4) If charging still fails or a BMS thermal alarm appears, log the alarm and escalate to L3A."
     },
     {
       "sectionId": 4,
@@ -183,10 +183,10 @@
     "steps": [
       "Recap the battery facts from the lesson: all models use LFP batteries, 8 hours of runtime, wireless charging in under 1 hour.",
       "Watch MoRo align with the dock and charge with no plug.",
-      "Find the charging and low-battery indicators. Indicator reference to be confirmed.",
+      "Find the charging and low-battery indicators in Fleet Manager battery telemetry (SoC %, Charging/Idle state) and on the MoRo chassis charging status LED.",
       "Scenario: a unit behaves unusually and shows a low-battery indicator. Learners treat the low battery as context and report what they observe in the normal way. It is not an emergency.",
       "Habit: use charging windows during the shift rather than waiting until a unit is critically low.",
-      "Learners do not open the unit or inspect the battery pack. Proposed rule: DiFacto to confirm."
+      "Learners must not open the unit or inspect the battery pack (escalate BMS/pack faults to L3A)."
     ],
     "passFailRubric": [
       "Criterion 5 safe conduct (MUST-PASS), criterion 6 reporting. A battery-specific criterion to be added once DiFacto confirms the docking steps."

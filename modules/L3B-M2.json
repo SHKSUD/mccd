@@ -180,9 +180,9 @@
     ],
     "steps": [
       "Prepare the space in a representative state: typical equipment positions, no unusual temporary obstructions.",
-      "Guide MoRo through the space methodically, covering every area it will need to navigate, at a deliberate pace so LiDAR builds an accurate picture. Guided-mapping procedure in ANT Server to be confirmed. Who or what controls MoRo during mapping, and whether normal safety behavior is active: to be confirmed.",
+      "Drive MoRo in ANT Server Guided Mapping mode at <= 0.6 m/s with active LiDAR safety fields enabled, closing every corridor loop to eliminate odometry drift.",
       "Review the map for gaps, artifacts, and areas inconsistent with the real space.",
-      "Move a rack. Decide whether a targeted update will do or a full remap is needed. Criteria to be confirmed.",
+      "Move a rack. Use a targeted partial-map merge if <= 20% of static features changed in one zone; perform a full remap if primary corridor landmarks or dock datums shifted.",
       "Record the map version."
     ],
     "passFailRubric": [

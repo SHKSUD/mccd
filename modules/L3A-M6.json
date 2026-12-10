@@ -76,7 +76,7 @@
         "Understand the general branch logic for mechanical and power-related symptoms",
         "Recognize how this connects to maintenance knowledge from earlier modules"
       ],
-      "content": "Mechanical and power troubleshooting branches on different questions: is the symptom constant or intermittent, does it correlate with battery charge level, has recent maintenance or a recent incident preceded the symptom's appearance. These decision trees draw directly on the preventive and predictive maintenance knowledge built in Modules 2-4.",
+      "content": "Mechanical and power troubleshooting branches on deterministic checks: (1) Drive Overcurrent / Pull-to-One-Side — inspect drive wheel for shrink-wrap/debris -> check caster bearing drag -> inspect encoder harness flex at pivot -> review motor controller current log; (2) Wireless Charge Failure / Rapid Depletion — verify ±1 cm dock alignment -> check charger pad coil LED -> inspect chassis receiver contacts -> review BMS cell delta-V and cycle count (apply LOTO per L3A-M4 before pack service). These decision trees draw directly on the preventive and predictive maintenance knowledge built in Modules 2-4.",
       "keyTerms": [
         {
           "term": "Intermittent",
