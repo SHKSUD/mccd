@@ -6,7 +6,7 @@
   "duration": "6 hrs",
   "nextModule": "L3A-M5",
   "previousModule": "L3A-M3",
-  "prerequisite": "L3A-M3 (60%)",
+  "prerequisite": "L3A-M3 (80%)",
   "contentStatus": "Draft for DiFacto review.",
   "sections": [
     {
@@ -47,7 +47,7 @@
         "Understand general categories of battery-related diagnostic signals",
         "Distinguish normal aging from an abnormal issue"
       ],
-      "content": "Diagnostic signals worth tracking include charge time (taking meaningfully longer than expected), runtime per charge (shorter than the unit's typical pattern), and charging behavior (failing to reach full charge, or charging unevenly). A gradual, consistent decline across these metrics usually reflects normal aging; a sudden change is more likely to indicate an actual fault."
+      "content": "Diagnostic signals worth tracking include charge time (taking meaningfully longer than expected), runtime per charge (shorter than the unit's typical pattern), and charging behavior (failing to reach full charge, or charging unevenly). A gradual, consistent decline across these metrics usually reflects normal aging; a sudden change is more likely to indicate an actual fault. MoRo BMS Diagnostic & Safe Battery Handling: Inspect BMS State of Health (SoH %), max cell-voltage delta (mV), pack temperature (°C), and cycle count via the diagnostic interface [exact BMS thresholds: TBD DiFacto Input]. Never charge or reconnect a swollen, odorous, or over-temperature (> 45 °C) pack; isolate under OSHA 1910.147 LOTO and follow site hazardous-battery quarantine protocol."
     },
     {
       "sectionId": 4,
@@ -106,11 +106,15 @@
         "duration": "0:30",
         "transcript": "Handling a battery safely. LFP is generally safer than many lithium chemistries. It still needs care. Lockout and tagout before any physical battery work. Watch for damage, unusual heat or swelling. Those go beyond routine replacement. Escalate immediately; do not keep handling.",
         "placeholder": true
+      },
+      "widget": {
+        "type": "interlock-gate-sim",
+        "mode": "loto-battery"
       }
     }
   ],
   "quiz": {
-    "passingScore": 60,
+    "passingScore": 80,
     "questions": [
       {
         "id": 1,
@@ -154,7 +158,8 @@
           "Remaining capacity against the unit's actual operational runtime need"
         ],
         "correctAnswer": 2,
-        "feedback": "Correct. Fitness for actual operational use matters more than comparison to original spec alone."
+        "feedback": "Correct. Fitness for actual operational use matters more than comparison to original spec alone.",
+        "safetyCritical": true
       },
       {
         "id": 5,
@@ -165,8 +170,38 @@
           "Stop handling the battery and escalate immediately"
         ],
         "correctAnswer": 2,
-        "feedback": "Correct. Physical damage, unusual heat, or swelling is beyond routine replacement: stop handling the battery and escalate immediately."
+        "feedback": "Correct. Physical damage, unusual heat, or swelling is beyond routine replacement: stop handling the battery and escalate immediately.",
+        "safetyCritical": true
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "OSHA 1910.147",
+      "summary": "Control of hazardous energy (Lockout / Tagout — LOTO)"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L3A-LAB4",
+    "title": "Battery health review",
+    "preLabSafetyLockout": [
+      "Apply OSHA 1910.147 Lockout/Tagout (LOTO) at main DC disconnect and verify zero-energy state before opening service panels or disconnecting BMS leads.",
+      "Verify wheel chocks/brakes and clear 2.0 m work perimeter before post-service functional restart."
+    ],
+    "steps": [
+      "Open the diagnostic interface and find the battery data: charge cycle history, temperature behavior during charging, and cell-level data where available. Screens and data points to be confirmed.",
+      "Decide whether the decline is gradual and expected, or a sudden change in charging or runtime behavior.",
+      "Compare remaining capacity with the unit's actual runtime need, not only the original specification.",
+      "Decide: replace now, or monitor. Replacement thresholds to be confirmed.",
+      "Scenario cards (no real battery handling): physical damage, unusual heat, or swelling. Learners say: stop handling the battery and escalate immediately."
+    ],
+    "passFailRubric": [
+      "Criterion 1 safe working (MUST-PASS, battery handling), criterion 4 judgment."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

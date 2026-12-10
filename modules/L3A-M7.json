@@ -6,7 +6,7 @@
   "duration": "6 hrs",
   "nextModule": "L3A Certification Assessment",
   "previousModule": "L3A-M6",
-  "prerequisite": "L3A-M6 (60%)",
+  "prerequisite": "L3A-M6 (80%)",
   "contentStatus": "Draft for DiFacto review.",
   "sections": [
     {
@@ -106,7 +106,7 @@
     }
   ],
   "quiz": {
-    "passingScore": 60,
+    "passingScore": 80,
     "questions": [
       {
         "id": 1,
@@ -164,5 +164,36 @@
         "feedback": "Correct. Together with Modules 1 to 6, this drill prepares you for the L3A assessment toward Technician certification."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "OSHA 1910.147",
+      "summary": "Control of hazardous energy (Lockout / Tagout — LOTO)"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L3A-LAB7",
+    "title": "Maintenance simulation and field drill",
+    "preLabSafetyLockout": [
+      "Apply OSHA 1910.147 Lockout/Tagout (LOTO) at main DC disconnect and verify zero-energy state before opening service panels or disconnecting BMS leads.",
+      "Verify wheel chocks/brakes and clear 2.0 m work perimeter before post-service functional restart."
+    ],
+    "steps": [
+      "Receive the scenario with no step-by-step guidance.",
+      "Confirm the category of fault first, then narrow down systematically. Do not guess under time pressure.",
+      "Complete lockout/tagout before any physical work.",
+      "Use proper E-stop procedure during testing and careful handling around powered systems. Definitions pending.",
+      "Decide whether the issue is within field-serviceable scope. If not, escalate using the L3A-M5 criteria.",
+      "Document the diagnosis and the work.",
+      "Debrief against the L3A practical rubric in the Assessment Framework."
+    ],
+    "passFailRubric": [
+      "All six criteria. Criterion 1 safe working is MUST-PASS and criterion 6 (method under time pressure) is scored."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

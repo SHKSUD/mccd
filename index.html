@@ -2197,6 +2197,38 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
         .moro-dual-meta { padding: 10px 12px; font-size: 12.5px; color: #334155; line-height: 1.45; }
         .moro-dual-meta strong { display: block; color: #0A1D44; font-size: 13.5px; margin-bottom: 3px; }
         @media (max-width: 680px) { .moro-spec-layout { grid-template-columns: 1fr; } }
+        .moro-viz-stage { background: #F8FAFC; border: 1px solid var(--divider); border-radius: 8px; padding: 10px; margin: 10px 0; overflow: hidden; }
+        .moro-viz-stage svg { width: 100%; height: auto; display: block; }
+        .moro-slider-row { display: flex; align-items: center; gap: 10px; margin: 10px 0; flex-wrap: wrap; }
+        .moro-slider-row label { font-size: 12.5px; font-weight: 600; color: var(--navy); }
+        .moro-slider-row input[type="range"] { flex: 1; min-width: 150px; accent-color: var(--orange); }
+        .moro-slider-val { font-size: 13px; font-weight: 700; color: var(--orange-ink); min-width: 54px; text-align: right; font-variant-numeric: tabular-nums; }
+        .moro-badge-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.3px; background: rgba(10,29,68,0.08); color: var(--navy); margin-right: 6px; }
+        .moro-comp-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0 14px; }
+        .moro-comp-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin-right: 4px; }
+        .moro-comp-pill { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600; background: #EFF6FF; color: #1E3A8A; border: 1px solid #BFDBFE; cursor: help; }
+        .moro-lab-card { margin: 20px 0; border: 1px solid var(--divider); border-radius: 10px; background: var(--white); overflow: hidden; }
+        .moro-lab-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 11px 14px; background: #0A1D44; color: #FFFFFF; font-size: 13px; font-weight: 700; }
+        .moro-lab-body { padding: 14px; font-size: 13.5px; line-height: 1.55; }
+        .moro-lab-lockout { padding: 10px 12px; border-left: 4px solid #DC2626; background: #FEF2F2; border-radius: 6px; margin-bottom: 12px; }
+        .moro-lab-lockout strong { color: #991B1B; display: block; margin-bottom: 4px; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.4px; }
+        .moro-lab-rubric { margin-top: 12px; padding: 10px 12px; background: #F8FAFC; border: 1px solid var(--divider); border-radius: 6px; }
+        .moro-ft-opts { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+        .moro-ft-btn { text-align: left; padding: 9px 12px; border: 1px solid var(--divider); border-radius: 7px; background: var(--white); color: var(--navy); font-size: 13px; font-weight: 600; cursor: pointer; }
+        .moro-ft-btn:hover { border-color: var(--orange); background: #FFF7ED; }
+        .moro-gate-status { margin-top: 10px; padding: 9px 12px; border-radius: 7px; font-size: 12.5px; font-weight: 700; background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+        .moro-gate-status.ready { background: #ECFDF5; color: #065F46; border-color: #A7F3D0; }
+        .moro-lab-print-btn { padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.12); color: #fff; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+        .moro-lab-signoff { display: none; margin-top: 14px; padding-top: 12px; border-top: 1px dashed #94A3B8; font-size: 12.5px; }
+        .moro-lab-signoff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+        .gate-lock-card { background: var(--white); border: 1px solid var(--divider); border-left: 4px solid #D97706; border-radius: 12px; padding: 22px 24px; margin: 18px 0; }
+        @media print {
+            body.printing-lab * { visibility: hidden; }
+            body.printing-lab #moroPracticalLab, body.printing-lab #moroPracticalLab * { visibility: visible; }
+            body.printing-lab #moroPracticalLab { position: fixed; inset: 0; margin: 0; border: 1px solid #000; background: #fff !important; color: #000 !important; }
+            body.printing-lab .moro-lab-print-btn { display: none !important; }
+            body.printing-lab .moro-lab-signoff { display: block !important; }
+        }
     </style>
 </head>
 <body>
@@ -2392,7 +2424,7 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
             <h2 class="b-h2" id="bExamsH">Level exams</h2>
             <p class="b-sub">Finish every module in a level to unlock its exam.</p>
             <ul class="ex-list" id="bExamList"></ul>
-            <p class="b-sub ex-more" id="bExamMore">Exams for Levels 3A to 5 are coming soon.</p>
+            <p class="b-sub ex-more" id="bExamMore">All 7 level exams (L1 through L5) are live. Written pass plus in-person practical from Level 2 upward.</p>
         </section>
 
     </div>
@@ -2501,10 +2533,10 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
         <div class="faq">
             <details class="faq-item"><summary>Where should I start?</summary><p>Everyone starts with Level 1, then Level 2. After that, choose the track that matches your role: Technician (Levels 3A and 4A) or Programmer (Levels 3B and 4B). Level 5 is for people who will train others.</p></details>
             <details class="faq-item"><summary>Do I need a technical background?</summary><p>Not for Level 1, which is open to everyone and assumes none. Later levels are written for specific roles, such as maintenance technicians and automation programmers.</p></details>
-            <details class="faq-item"><summary>Which MoRo models does this cover?</summary><p>One curriculum covers the A-250, A-500 and A-1200. Where the models differ in ways that matter, such as navigation accuracy, the modules say so.</p></details>
+            <details class="faq-item"><summary>Which MoRo models does this cover?</summary><p>One curriculum covers the A-250, A-500 and A-1000. Where the models differ in ways that matter, such as payload rating and top modules, the modules say so.</p></details>
             <details class="faq-item"><summary>How is the training delivered?</summary><p>Theory is online, at your own pace. From Level 2 upward, learning is combined with hands-on practice on a MoRo unit.</p></details>
-            <details class="faq-item"><summary>How do I pass a module?</summary><p>Each module ends with a knowledge check. Score 60% or more to complete it. You can retake it as many times as you need.</p></details>
-            <details class="faq-item"><summary>Do I get a certificate?</summary><p>You can download a certificate of completion for every module you pass. Level certification, which combines all the modules in a level with a level assessment, is in development.</p></details>
+            <details class="faq-item"><summary>How do I pass a module?</summary><p>Each module ends with a knowledge check. Score 80% or more (and answer all safety-critical questions correctly) to complete it and unlock the next module. You can retake it as many times as you need.</p></details>
+            <details class="faq-item"><summary>Do I get a certificate?</summary><p>You can download a certificate of completion for every module you pass, and all 7 level certification exams (L1 through L5) are live once you complete the modules in each level.</p></details>
             <details class="faq-item"><summary>Is my progress saved?</summary><p>Yes, on the device and browser you are using. Signing in to carry your progress across devices is in development.</p></details>
         </div>
     </section>
@@ -2627,6 +2659,7 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
         <button class="drawer-lock drawer-offline" id="drawerOffline" onclick="menuOffline(event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Use offline</button>
         <a class="drawer-lock drawer-site" href="https://www.difacto.com/" target="_top" rel="noopener" data-difacto-site onclick="return leaveForDifacto(event)">DiFacto website</a>
         <button class="drawer-lock drawer-welcome" id="drawerWelcome" onclick="menuWelcome()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>Welcome screen</button>
+        <button class="drawer-lock" id="drawerReviewBtn" onclick="toggleReviewerBypass()">Reviewer bypass: OFF</button>
         <button class="drawer-lock" id="drawerLockBtn" onclick="lockSite()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg> Lock this session</button>
     </div>
 </div>
@@ -3336,10 +3369,17 @@ function isAppleTouch() { return /iPad|iPhone|iPod/.test(navigator.userAgent || 
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 window.addEventListener('appinstalled', () => { installEvt = null; const p = document.getElementById('installPanel'); if (p && !p.hidden) renderInstallPanel(); });
 function offlineItems() {
-    const items = ['modules-index.json', 'glossary.json'];
+    const items = [
+        'canonical-specs.json', 'modules-index.json', 'glossary.json', 'module-cards.json', 'videos-index.json',
+        'images/moro-a250-lifter.png', 'images/moro-a250-mmt.png',
+        'cards/e-stop-and-unexpected-behaviour.pdf', 'cards/handshake-signals.pdf',
+        'cards/startup-sequence.pdf', 'cards/working-alongside-moro.pdf'
+    ];
     Object.keys(MODULE_TITLES).forEach(l => (MODULE_TITLES[l] || []).forEach((t, i) => { if (t !== null) items.push(`modules/${l}-M${i + 1}.json`); }));
     Object.keys(EXAM_META).forEach(l => items.push(`exams/${l}.json`));
-    return items;
+    if (typeof HOME_VIDEO !== 'undefined' && HOME_VIDEO.poster) items.push(HOME_VIDEO.poster);
+    if (typeof DEMO_VIDEOS !== 'undefined') DEMO_VIDEOS.forEach(id => items.push(`videos/${id}.jpg`));
+    return Array.from(new Set(items));
 }
 function savedWhen() { const t = readGet('moroOfflineSavedAt'); if (!t) return ''; const d = new Date(t); return isNaN(d) ? '' : d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }); }
 function renderInstallPanel() {
@@ -3499,11 +3539,42 @@ function goHome() {
 // ═══════════════════════════════════════════════════
 // MODULE LOADER
 // ═══════════════════════════════════════════════════
+// ── SOW 1 Progressive Evaluation Gates (80% module pass + sequential unlock, with SME Reviewer Bypass) ──
+(function () { try { const q = new URLSearchParams(location.search).get('review'); if (q === '1') sessionStorage.setItem('moroReviewer', '1'); else if (q === '0') sessionStorage.removeItem('moroReviewer'); } catch (e) {} })();
+function reviewerBypass() { try { return sessionStorage.getItem('moroReviewer') === '1' || localStorage.getItem('moroReviewer') === '1'; } catch (e) { return false; } }
+function syncReviewerBtn() { const b = document.getElementById('drawerReviewBtn'); if (b) b.textContent = `Reviewer bypass: ${reviewerBypass() ? 'ON' : 'OFF'}`; }
+function toggleReviewerBypass(forceOn) {
+    const next = typeof forceOn === 'boolean' ? forceOn : !reviewerBypass();
+    try { if (next) sessionStorage.setItem('moroReviewer', '1'); else { sessionStorage.removeItem('moroReviewer'); localStorage.removeItem('moroReviewer'); } } catch (e) {}
+    syncReviewerBtn();
+    return next;
+}
+function prerequisiteModulesFor(moduleId) {
+    const m = /^(L\d[AB]?)-M(\d+)$/.exec(moduleId); if (!m) return [];
+    const lv = m[1], num = parseInt(m[2], 10);
+    if (num > 1) return [`${lv}-M${num - 1}`];
+    if (lv === 'L1') return [];
+    if (lv === 'L2') return ['L1-M5'];
+    if (lv === 'L3A' || lv === 'L3B') return ['L2-M6'];
+    if (lv === 'L4A') return ['L3A-M7'];
+    if (lv === 'L4B') return ['L3B-M6'];
+    if (lv === 'L5') return ['L4A-M6', 'L4B-M5'];
+    return [];
+}
+function isModuleUnlocked(moduleId) {
+    if (reviewerBypass()) return true;
+    const reqs = prerequisiteModulesFor(moduleId);
+    if (!reqs.length) return true;
+    const done = getCompletedModules();
+    return reqs.some(r => done.includes(r));
+}
+
 async function loadModule(moduleId) {
     if (!okToLeaveExam()) return;
     closePathway(true);
     pushRoute(`?module=${moduleId}`);
     setPageTitle(moduleId);
+    syncReviewerBtn();
     await swapView(() => {
         document.body.classList.remove('home-mode', 'ob-mode');
         document.getElementById('homeView').style.display = 'none';
@@ -3521,6 +3592,29 @@ async function loadModule(moduleId) {
         document.getElementById('sidebarModuleLabel').textContent = 'Loading...';
         applyReadPrefs();
     });
+
+    if (!isModuleUnlocked(moduleId)) {
+        const reqs = prerequisiteModulesFor(moduleId);
+        const target = reqs[0] || 'L1-M1';
+        const reqLabel = reqs.map(r => `${r} (${resolveModuleTitle(r)})`).join(' or ');
+        document.getElementById('sidebarModuleLabel').textContent = `${moduleId} \u00B7 Locked`;
+        document.getElementById('mainContent').innerHTML = `
+            <div class="view active">
+                <div class="section-eyebrow">SOW 1 Progressive Gate &middot; 80% Pass Required</div>
+                <div class="section-title" role="heading" aria-level="1">Complete prerequisite to unlock ${escapeHtml(moduleId)}</div>
+                <div class="gate-lock-card">
+                    <p class="body-text" style="margin-bottom:10px;">Per the MoRo Academy progression policy, learners complete each module at <strong>80% or higher</strong> (including all safety-critical questions) before advancing.</p>
+                    <p class="body-text" style="margin-bottom:0;"><strong>Required first:</strong> ${escapeHtml(reqLabel)}</p>
+                </div>
+                <div class="btn-row">
+                    <button class="btn btn-primary" onclick="loadModule('${escapeHtml(target)}')">Open ${escapeHtml(target)} &rarr;</button>
+                    <button class="btn btn-secondary" onclick="toggleReviewerBypass(true); loadModule('${escapeHtml(moduleId)}')">DiFacto Reviewer Bypass</button>
+                    <button class="btn btn-secondary" onclick="goHome()">&#8592; Back to My learning</button>
+                </div>
+            </div>`;
+        focusHeading();
+        return;
+    }
 
     try {
         const response = await fetch(`./modules/${moduleId}.json`);
@@ -3667,18 +3761,26 @@ function renderSection(index) {
         : '');
 
     const specCardHTML = isFirst ? moduleSpecCardHTML(data.moduleId) : '';
-    const productWidgetHTML = moroProductWidgetHTML(data.moduleId, index);
+    const complianceBarHTML = (isFirst && data.complianceRefs && data.complianceRefs.length)
+        ? `<div class="moro-comp-bar" aria-label="Applicable safety standards"><span class="moro-comp-lbl">Standards:</span>${data.complianceRefs.map(c => `<span class="moro-comp-pill" title="${escapeHtml(c.summary || '')}">${escapeHtml(c.code)}</span>`).join('')}</div>`
+        : '';
+    const practicalLabHTML = (index === data.sections.length - 1 && data.practicalLab)
+        ? renderPracticalLabCard(data.practicalLab)
+        : '';
+    const productWidgetHTML = moroProductWidgetHTML(data.moduleId, index, sec);
 
     document.getElementById('mainContent').innerHTML = `
         <div class="view active">
             <div class="eyebrow-row"><div class="section-eyebrow">Section ${index + 1} of ${data.sections.length}<span class="sec-time"> \u00B7 about ${readMinutes(sec)} min read</span></div>${focusBtnHtml()}</div>
             <div class="section-title" role="heading" aria-level="1">${sec.title}</div>
             <div class="section-rule"></div>
+            ${complianceBarHTML}
             ${specCardHTML}
             ${objectivesHTML}
             ${videoHTML}
             <p class="body-text">${sec.content}</p>
             ${productWidgetHTML}
+            ${practicalLabHTML}
             ${keyTermsHTML}
             <div class="btn-row sticky-actions">
                 ${prevBtn}
@@ -3746,8 +3848,9 @@ function toggleMoroChk(cb) {
 function resetMoroChk() {
     document.querySelectorAll('#moroDockChk input[type="checkbox"]').forEach(cb => { cb.checked = false; toggleMoroChk(cb); });
 }
-function moroProductWidgetHTML(moduleId, secIdx) {
-    if (moduleId === 'L1-M1' && secIdx === 0) {
+function moroProductWidgetHTML(moduleId, secIdx, secObj) {
+    const wType = (secObj && secObj.widget && secObj.widget.type) || '';
+    if (wType === 'spec-switcher' || (moduleId === 'L1-M1' && secIdx === 0)) {
         const s = MORO_SPECS['A-250-MMT'];
         return `<div class="moro-widget">
             <div class="moro-w-head"><div class="moro-w-title">&#129302; Interactive MoRo Lineup &amp; Spec Switcher</div><span class="moro-w-tag">MoRo Product Spec</span></div>
@@ -3791,6 +3894,7 @@ function moroProductWidgetHTML(moduleId, secIdx) {
                     <p><strong>Operator Action:</strong> ${l.action}</p>
                     <p><strong>Escalation:</strong> ${l.escalate}</p>
                 </div>
+                <p style="margin:8px 0 0;font-size:11.5px;color:var(--muted);"><em>Note: Baseline indicator convention — confirm final hardware LED color reference against DiFacto unit manual before site sign-off.</em></p>
             </div>
         </div>`;
     }
@@ -3808,7 +3912,178 @@ function moroProductWidgetHTML(moduleId, secIdx) {
             </div>
         </div>`;
     }
+    if (wType === 'safety-zone-sim' || (moduleId === 'L1-M4' && secIdx === 1)) {
+        return `<div class="moro-widget" id="moroZoneViz" data-mode="nominal" data-dist="1.8">
+            <div class="moro-w-head"><div class="moro-w-title">&#128737; ISO 3691-4 Safety-Zone &amp; Chassis E-Stop Visualizer</div><span class="moro-w-tag">2.0 m Canonical</span></div>
+            <div class="moro-w-body">
+                <div class="moro-tabs">
+                    <button type="button" class="moro-tab moro-zone-tab active" data-k="nominal" onclick="setMoroZoneMode('nominal')">Nominal Transit</button>
+                    <button type="button" class="moro-tab moro-zone-tab" data-k="reduced" onclick="setMoroZoneMode('reduced')">Corridor / Reduced</button>
+                    <button type="button" class="moro-tab moro-zone-tab" data-k="docking" onclick="setMoroZoneMode('docking')">Docking Approach</button>
+                </div>
+                <div class="moro-viz-stage" id="moroZoneSvg">${renderMoroZoneSvg('nominal', 1.8)}</div>
+                <div class="moro-slider-row">
+                    <label for="moroZoneDist">Obstacle Distance:</label>
+                    <input id="moroZoneDist" type="range" min="0.2" max="3.0" step="0.1" value="1.8" oninput="setMoroZoneDist(this.value)">
+                    <span class="moro-slider-val" id="moroZoneDistVal">1.8 m</span>
+                </div>
+                <div class="moro-triage-panel" id="moroZonePanel" style="border-left-color:#D97706">${renderMoroZonePanel('nominal', 1.8)}</div>
+            </div>
+        </div>`;
+    }
+    if (wType === 'fault-tree-sim') return renderFaultTreeWidget((secObj && secObj.widget && secObj.widget.mode) || 'operator');
+    if (wType === 'interlock-gate-sim') return renderInterlockGateWidget((secObj && secObj.widget && secObj.widget.mode) || 'loto-battery');
+    if (wType === 'concept-diagram') return renderConceptDiagramWidget((secObj && secObj.widget && secObj.widget.mode) || 'system-arch');
+    if (wType === 'cnc-tending-sim') return renderCncTendingWidget();
     return '';
+}
+
+const MORO_ZONE_MODES = {
+    nominal: { label: 'Nominal Transit', warn: 2.0, stop: 0.8, maxSpeed: '1.2 m/s' },
+    reduced: { label: 'Corridor / Reduced', warn: 1.4, stop: 0.5, maxSpeed: '0.6 m/s' },
+    docking: { label: 'Docking Approach', warn: 0.8, stop: 0.3, maxSpeed: '0.25 m/s' }
+};
+function evalMoroZone(modeKey, dist) {
+    const m = MORO_ZONE_MODES[modeKey] || MORO_ZONE_MODES.nominal, d = parseFloat(dist);
+    if (d <= m.stop) return { state: 'PROTECTIVE STOP (Safe Halt)', color: '#DC2626', led: 'Solid Red', speed: '0% (Braked)', rule: 'ISO 3691-4 safety-rated LiDAR field breached. Drive power cut immediately; MoRo holds position until cleared.', osha: 'Do not step across front bumper or push MoRo. Verify E-Stop positions at corners and confirm clear aisle.' };
+    if (d <= m.warn) return { state: 'WARNING FIELD (Controlled Deceleration)', color: '#D97706', led: 'Flashing Amber', speed: 'Reduced (~40%)', rule: 'Obstacle inside 2.0 m interactive warning field. MoRo decelerates smoothly and prepares for protective stop.', osha: 'Yield marked travel lane and keep clear of the ankle-height LiDAR scan plane.' };
+    return { state: 'CLEAR AISLE (Normal Autonomous Travel)', color: '#16A34A', led: 'Solid Green', speed: '100% (' + m.maxSpeed + ')', rule: 'No obstruction inside active fields. MoRo tracks planned ANT SLAM trajectory.', osha: 'Keep pallets, carts, and feet behind floor lane markings.' };
+}
+function renderMoroZoneSvg(modeKey, dist) {
+    const m = MORO_ZONE_MODES[modeKey] || MORO_ZONE_MODES.nominal, d = parseFloat(dist), ox = 95, scale = 120;
+    const warnW = Math.round(m.warn * scale), stopW = Math.round(m.stop * scale), obsX = Math.min(470, Math.round(ox + d * scale)), ev = evalMoroZone(modeKey, d);
+    return `<svg viewBox="0 0 500 180" role="img" aria-label="MoRo chassis E-stop callouts and ISO 3691-4 safety scanner fields">
+        <rect x="20" y="54" width="74" height="72" rx="10" fill="#0A1D44"/><text x="57" y="92" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">MoRo</text>
+        <circle cx="24" cy="58" r="5" fill="#DC2626" stroke="#fff" stroke-width="1.5"/><circle cx="90" cy="58" r="5" fill="#DC2626" stroke="#fff" stroke-width="1.5"/>
+        <text x="57" y="46" text-anchor="middle" fill="#DC2626" font-size="9" font-weight="700">E-Stop Corners [TBD]</text>
+        <rect x="${ox}" y="38" width="${warnW}" height="104" rx="8" fill="rgba(217,119,6,0.16)" stroke="#D97706" stroke-dasharray="4 3"/>
+        <rect x="${ox}" y="52" width="${stopW}" height="76" rx="6" fill="rgba(220,38,38,0.22)" stroke="#DC2626"/>
+        <text x="${ox + stopW / 2}" y="94" text-anchor="middle" fill="#991B1B" font-size="10" font-weight="700">Stop ${m.stop}m</text>
+        <text x="${ox + warnW - 44}" y="52" text-anchor="middle" fill="#92400E" font-size="10" font-weight="700">Warn ${m.warn}m</text>
+        <circle cx="${obsX}" cy="90" r="11" fill="${ev.color}" stroke="#fff" stroke-width="2"/><text x="${obsX}" y="122" text-anchor="middle" fill="${ev.color}" font-size="10" font-weight="700">${d.toFixed(1)}m</text>
+    </svg>`;
+}
+function renderMoroZonePanel(modeKey, dist) {
+    const ev = evalMoroZone(modeKey, dist);
+    return `<p><span class="moro-badge-pill">${ev.led}</span><strong>${ev.state}</strong> &middot; Speed: ${ev.speed}</p><p><strong>ISO 3691-4 Behavior:</strong> ${ev.rule}</p><p><strong>Floor Action:</strong> ${ev.osha}</p>`;
+}
+function setMoroZoneMode(modeKey) {
+    const w = document.getElementById('moroZoneViz'); if (!w) return;
+    w.dataset.mode = modeKey;
+    w.querySelectorAll('.moro-zone-tab').forEach(b => b.classList.toggle('active', b.dataset.k === modeKey));
+    const d = w.dataset.dist || '1.8', ev = evalMoroZone(modeKey, d);
+    const s = document.getElementById('moroZoneSvg'); if (s) s.innerHTML = renderMoroZoneSvg(modeKey, d);
+    const p = document.getElementById('moroZonePanel'); if (p) { p.style.borderLeftColor = ev.color; p.innerHTML = renderMoroZonePanel(modeKey, d); }
+}
+function setMoroZoneDist(val) {
+    const w = document.getElementById('moroZoneViz'); if (!w) return;
+    w.dataset.dist = val;
+    const lbl = document.getElementById('moroZoneDistVal'); if (lbl) lbl.textContent = `${parseFloat(val).toFixed(1)} m`;
+    setMoroZoneMode(w.dataset.mode || 'nominal');
+}
+
+function printLabRubric() {
+    document.body.classList.add('printing-lab');
+    const cleanup = () => document.body.classList.remove('printing-lab');
+    window.addEventListener('afterprint', cleanup, { once: true });
+    try { window.print(); } catch (e) { cleanup(); }
+    setTimeout(cleanup, 1500);
+}
+function renderPracticalLabCard(lab) {
+    const e = escapeHtml, learner = (typeof loadLearnerName === 'function' && loadLearnerName()) || '_________________________', today = new Date().toISOString().slice(0, 10);
+    return `<div class="moro-lab-card" id="moroPracticalLab">
+        <div class="moro-lab-head"><span>&#128295; Hands-On Practical Lab &amp; Rubric: ${e(lab.title || '')}</span><span style="display:flex;align-items:center;gap:8px;"><span class="moro-w-tag">${e(lab.labCode || 'LAB')}</span><button type="button" class="moro-lab-print-btn" onclick="printLabRubric()">Print Sign-Off</button></span></div>
+        <div class="moro-lab-body">
+            <div class="moro-lab-lockout"><strong>Pre-Lab Safety &amp; Interlock Gate</strong><ul class="content-list" style="margin:0;">${(lab.preLabSafetyLockout || []).map(s => `<li>${e(s)}</li>`).join('')}</ul></div>
+            <strong>Execution Steps</strong><ol class="content-list" style="margin:6px 0 10px 18px;">${(lab.steps || []).map(s => `<li>${e(s)}</li>`).join('')}</ol>
+            <div class="moro-lab-rubric"><strong>Pass / Fail Assessment Rubric</strong><ul class="content-list" style="margin:6px 0 0;">${(lab.passFailRubric || []).map(r => `<li>${e(r)}</li>`).join('')}</ul></div>
+            ${lab.digitalTwinFallback ? `<p style="margin:10px 0 0;font-size:12.5px;color:var(--muted);"><strong>Digital-Twin Alternative:</strong> ${e(lab.digitalTwinFallback)}</p>` : ''}
+            <div class="moro-lab-signoff"><strong>Official Practical Assessment Sign-Off (${e(lab.labCode || 'LAB')})</strong><div class="moro-lab-signoff-grid"><div>Learner: ${e(learner)}</div><div>Date: ${today}</div><div>Result: &#9744; PASS &nbsp;&nbsp; &#9744; REMEDIATE</div><div>Certified Assessor Signature: ___________________</div></div></div>
+        </div></div>`;
+}
+
+const MORO_FAULT_TREES = {
+    operator: {
+        title: 'Operator Fault-Tree & Escalation Simulator (L2)',
+        scenarios: [
+            { id: 'lidar', label: 'Solid Red — Clear Aisle', symptom: 'MoRo halts in an open aisle with a solid red status light and safety-field fault.', branches: [
+                { choice: 'Inspect floor for low-lying debris/shrink-wrap and check LiDAR lens visually outside 2.0 m', outcome: 'SAFE RECOVERY: Clear visible debris, verify path clear, and press authorized reset. Escalate to L3A if fault persists.', ok: true },
+                { choice: 'Push MoRo manually out of the aisle while powered on', outcome: 'SAFETY VIOLATION (ISO 3691-4): Never push a powered MoRo or step across its front scanner arc.', ok: false }
+            ]},
+            { id: 'slam', label: 'Localization Lost', symptom: 'ANT Fleet Manager shows localization confidence dropped near a newly stacked pallet row.', branches: [
+                { choice: 'Hold mission, clear transient clutter, run ANT Relocalize on Map against fixed walls/pillars', outcome: 'SAFE RECOVERY: Restoring static landmarks and relocalizing recovers ±1 cm accuracy safely.', ok: true },
+                { choice: 'Disable localization alarms and force mission resume', outcome: 'SAFETY VIOLATION: Never dispatch an unlocalized unit.', ok: false }
+            ]}
+        ]
+    },
+    technician: {
+        title: 'Technician Root-Cause Decision Tree (L3A)',
+        scenarios: [
+            { id: 'bms', label: 'BMS Over-Temp / Imbalance', symptom: 'Unit logs BMS thermal warning (52 °C) and 140 mV cell delta after opportunity charging.', branches: [
+                { choice: 'Remove from fleet, apply OSHA 1910.147 LOTO, inspect charger contacts & pack swelling, quarantine pack', outcome: 'VERIFIED L3A ACTION: Isolating energy and quarantining stressed lithium packs prevents thermal runaway.', ok: true },
+                { choice: 'Force a fast-charge cycle to rebalance cells', outcome: 'HAZARDOUS ACTION: Charging an over-temperature lithium pack risks thermal runaway.', ok: false }
+            ]},
+            { id: 'plc', label: 'Safety PLC Discrepancy', symptom: 'Dual-channel E-Stop monitor reports Channel A/B discrepancy at docking station.', branches: [
+                { choice: 'Apply LOTO, inspect dual-channel wiring/contacts with meter, verify cross-fault test, escalate if PLC faults', outcome: 'VERIFIED L3A ACTION: EN ISO 13849-1 Cat 3 / PL d requires resolving channel discrepancies physically.', ok: true },
+                { choice: 'Bridge Channel A to Channel B temporarily', outcome: 'AUTOMATIC FAIL (EN ISO 13849-1): Defeating redundancy destroys PL d protection.', ok: false }
+            ]}
+        ]
+    }
+};
+function renderFaultTreeBody(mode, scIdx, branchIdx) {
+    const cfg = MORO_FAULT_TREES[mode] || MORO_FAULT_TREES.operator, sc = cfg.scenarios[scIdx] || cfg.scenarios[0], res = typeof branchIdx === 'number' && sc.branches[branchIdx] ? sc.branches[branchIdx] : null;
+    return `<p style="margin:0 0 8px;"><strong>Observed Fault:</strong> ${escapeHtml(sc.symptom)}</p><div class="moro-ft-opts">${sc.branches.map((b, i) => `<button type="button" class="moro-ft-btn" onclick="chooseFaultBranch('${mode}', ${scIdx}, ${i})">${i + 1}. ${escapeHtml(b.choice)}</button>`).join('')}</div>${res ? `<div class="moro-triage-panel" style="margin-top:10px;border-left-color:${res.ok ? '#16A34A' : '#DC2626'}"><p><strong>${res.ok ? '&#9989; Verified Path' : '&#9940; Hazard / Protocol Error'}:</strong> ${escapeHtml(res.outcome)}</p></div>` : ''}`;
+}
+function renderFaultTreeWidget(mode) {
+    const cfg = MORO_FAULT_TREES[mode] || MORO_FAULT_TREES.operator;
+    return `<div class="moro-widget" id="moroFaultTree" data-mode="${escapeHtml(mode)}" data-sc="0"><div class="moro-w-head"><div class="moro-w-title">&#128269; ${escapeHtml(cfg.title)}</div><span class="moro-w-tag">Decision Tree</span></div><div class="moro-w-body"><div class="moro-tabs">${cfg.scenarios.map((s, i) => `<button type="button" class="moro-tab moro-ft-tab${i === 0 ? ' active' : ''}" data-i="${i}" onclick="setFaultScenario('${escapeHtml(mode)}', ${i})">${escapeHtml(s.label)}</button>`).join('')}</div><div id="moroFaultBody">${renderFaultTreeBody(mode, 0, null)}</div></div></div>`;
+}
+function setFaultScenario(mode, scIdx) {
+    const w = document.getElementById('moroFaultTree'); if (!w) return;
+    w.dataset.sc = String(scIdx);
+    w.querySelectorAll('.moro-ft-tab').forEach(b => b.classList.toggle('active', Number(b.dataset.i) === scIdx));
+    const body = document.getElementById('moroFaultBody'); if (body) body.innerHTML = renderFaultTreeBody(mode, scIdx, null);
+}
+function chooseFaultBranch(mode, scIdx, branchIdx) { const body = document.getElementById('moroFaultBody'); if (body) body.innerHTML = renderFaultTreeBody(mode, scIdx, branchIdx); }
+
+const MORO_INTERLOCK_GATES = {
+    'loto-battery': { title: 'OSHA 1910.147 LOTO & Battery Zero-Energy Gate', tag: 'L3A Safety Gate', readyText: 'ZERO-ENERGY VERIFIED — Authorized to service battery pack.', blockedText: 'LOCKED — Complete all 4 LOTO & PPE checks first.', checks: ['Unit removed from Fleet Manager queue and chocked in maintenance bay.', 'Main DC disconnect OFF and personal OSHA 1910.147 LOTO padlock & tag applied.', 'Zero-voltage state verified at service terminals with calibrated meter.', 'Insulated PPE donned and pack checked for swelling, odor, or heat (> 45 °C).'] },
+    'fanuc-handshake': { title: 'FANUC ↔ MoRo I/O Handshake & Fail-Safe Gate', tag: 'L3B Interlock Gate', readyText: 'INTERLOCK VERIFIED — Handshake & fail-safe timeout passed.', blockedText: 'HOLD — Verify all 4 Request/Ready/Complete & fail-safe checks.', checks: ['MoRo Docked/Request asserts ONLY after ±1 cm datum & brake lock.', 'Cell Ready drops immediately if guard door opens or arm leaves Safe Home.', 'Simulated Cell Ready loss mid-transfer halts transfer safely within timeout.', 'Hardwired E-Stop loop (EN ISO 13849-1) tested independently of 24 V process I/O.'] },
+    'safety-plc': { title: 'EN ISO 13849-1 PL d / Cat 3 Safety PLC Gate', tag: 'L4A Safety Gate', readyText: 'PL d / CAT 3 GATE PASSED — Ready for FS Eng sign-off.', blockedText: 'NOT AUTHORIZED — Complete all 4 dual-channel safety checks.', checks: ['Task-based Risk Assessment completed with PLr >= PL d documented.', 'Dual-channel E-Stop cross-fault injection verified safe stop.', 'Cell entry muting validates robot presence and blocks personnel entry.', 'External manual reset required after any safety stop (no auto-restart).'] }
+};
+function renderInterlockGateWidget(mode) {
+    const g = MORO_INTERLOCK_GATES[mode] || MORO_INTERLOCK_GATES['loto-battery'];
+    return `<div class="moro-widget" id="moroInterlockGate" data-mode="${escapeHtml(mode)}"><div class="moro-w-head"><div class="moro-w-title">&#128274; ${escapeHtml(g.title)}</div><span class="moro-w-tag">${escapeHtml(g.tag)}</span></div><div class="moro-w-body"><div class="moro-chk-list">${g.checks.map((c, i) => `<label class="moro-chk-item"><input type="checkbox" onchange="toggleInterlockGate(this)"><span><strong>Gate ${i + 1}:</strong> ${escapeHtml(c)}</span></label>`).join('')}</div><div class="moro-gate-status" id="moroGateStatus">${escapeHtml(g.blockedText)}</div></div></div>`;
+}
+function toggleInterlockGate(cb) {
+    const w = document.getElementById('moroInterlockGate'); if (!w) return;
+    const item = cb.closest('.moro-chk-item'); if (item) item.classList.toggle('done', cb.checked);
+    const tot = w.querySelectorAll('input[type="checkbox"]').length, dn = w.querySelectorAll('input[type="checkbox"]:checked').length, g = MORO_INTERLOCK_GATES[w.dataset.mode] || MORO_INTERLOCK_GATES['loto-battery'];
+    const st = document.getElementById('moroGateStatus'); if (st) { st.classList.toggle('ready', dn === tot); st.textContent = dn === tot ? g.readyText : g.blockedText; }
+}
+
+const MORO_CONCEPT_DIAGRAMS = {
+    'system-arch': { title: 'MoRo 4-Layer Plant Architecture & Safety Stack', tag: 'L4A Diagram', layers: [{ label: 'MES/WMS (REST)', color: '#1A5276', detail: 'Production order dispatch & inventory milestones; decoupled from real-time safety.' }, { label: 'SCADA (OPC-UA)', color: '#7D6608', detail: 'TLS-authenticated read-only fleet KPIs and alarm severities.' }, { label: 'ANT Fleet Manager', color: '#0A1D44', detail: 'Traffic locks, mission queuing, and staggered opportunity charging on OT VLAN.' }, { label: 'Safety Layer (PL d)', color: '#DC2626', detail: 'Onboard ISO 3691-4 LiDAR + hardwired EN ISO 13849-1 Cat 3 / PL d Safety PLC.' }], svg: `<svg viewBox="0 0 520 155" role="img" aria-label="MoRo 4-layer architecture"><rect x="20" y="8" width="225" height="30" rx="6" fill="#1A5276"/><text x="132" y="27" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">MES / WMS (REST API)</text><rect x="275" y="8" width="225" height="30" rx="6" fill="#7D6608"/><text x="387" y="27" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">SCADA (OPC-UA)</text><rect x="70" y="54" width="380" height="34" rx="7" fill="#0A1D44"/><text x="260" y="75" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">ANT Fleet Manager (OT VLAN · Traffic &amp; Charging)</text><rect x="20" y="104" width="225" height="38" rx="7" fill="#DC2626"/><text x="132" y="127" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">ISO 3691-4 Onboard LiDAR</text><rect x="275" y="104" width="225" height="38" rx="7" fill="#991B1B"/><text x="387" y="127" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">EN ISO 13849-1 Safety PLC</text></svg>` },
+    'zone-layout': { title: 'Factory Floor Speed & Safety Zone Map', tag: 'L3B Diagram', layers: [{ label: 'Nominal (1.2 m/s)', color: '#16A34A', detail: '2.0 m warning / 0.8 m protective stop in wide aisles.' }, { label: 'Reduced (0.6 m/s)', color: '#D97706', detail: '1.4 m warning / 0.5 m protective stop at blind corners & crossings.' }, { label: 'Docking (0.25 m/s)', color: '#2E6DB4', detail: '0.8 m warning / 0.3 m protective stop for ±1 cm station alignment.' }], svg: `<svg viewBox="0 0 520 140" role="img" aria-label="Floor zone layout"><rect x="16" y="14" width="150" height="110" rx="7" fill="rgba(22,163,74,0.18)" stroke="#16A34A"/><text x="91" y="73" text-anchor="middle" fill="#166534" font-size="11" font-weight="700">Nominal 1.2 m/s</text><rect x="182" y="14" width="150" height="110" rx="7" fill="rgba(217,119,6,0.18)" stroke="#D97706"/><text x="257" y="73" text-anchor="middle" fill="#92400E" font-size="11" font-weight="700">Reduced 0.6 m/s</text><rect x="348" y="14" width="156" height="110" rx="7" fill="rgba(46,109,180,0.18)" stroke="#2E6DB4"/><text x="426" y="73" text-anchor="middle" fill="#1E3A8A" font-size="11" font-weight="700">Dock 0.25 m/s</text></svg>` }
+};
+function renderConceptDiagramWidget(mode) {
+    const d = MORO_CONCEPT_DIAGRAMS[mode] || MORO_CONCEPT_DIAGRAMS['system-arch'], first = d.layers[0];
+    return `<div class="moro-widget" id="moroConceptDiag"><div class="moro-w-head"><div class="moro-w-title">&#128208; ${escapeHtml(d.title)}</div><span class="moro-w-tag">${escapeHtml(d.tag)}</span></div><div class="moro-w-body"><div class="moro-viz-stage">${d.svg}</div><div class="moro-tabs" style="margin-top:8px;">${d.layers.map((l, i) => `<button type="button" class="moro-tab moro-cd-tab${i === 0 ? ' active' : ''}" data-i="${i}" onclick="selectConceptLayer('${escapeHtml(mode)}', ${i})">${escapeHtml(l.label)}</button>`).join('')}</div><div class="moro-triage-panel" id="moroConceptPanel" style="border-left-color:${first.color}"><p><strong>${escapeHtml(first.label)}:</strong> ${escapeHtml(first.detail)}</p></div></div></div>`;
+}
+function selectConceptLayer(mode, idx) {
+    const d = MORO_CONCEPT_DIAGRAMS[mode] || MORO_CONCEPT_DIAGRAMS['system-arch'], l = d.layers[idx] || d.layers[0];
+    document.querySelectorAll('.moro-cd-tab').forEach(b => b.classList.toggle('active', Number(b.dataset.i) === idx));
+    const pnl = document.getElementById('moroConceptPanel'); if (pnl) { pnl.style.borderLeftColor = l.color; pnl.innerHTML = `<p><strong>${escapeHtml(l.label)}:</strong> ${escapeHtml(l.detail)}</p>`; }
+}
+
+const CNC_TEND_CHECKS = ['CNC cycle complete & spindle 0 RPM confirmed.', 'Guard door interlocked & FANUC tending arm at Safe Home.', 'Floor & docking fiducials free of coolant/chips.', 'MoRo docked within ±1 cm with holding brakes engaged & Cell Ready TRUE.'];
+function renderCncTendingWidget() {
+    return `<div class="moro-widget" id="moroCncSim"><div class="moro-w-head"><div class="moro-w-title">&#9881; CNC Machine-Tending Pre-Exchange Interlock Drill</div><span class="moro-w-tag">L4B Cell Gate</span></div><div class="moro-w-body"><div class="moro-chk-list">${CNC_TEND_CHECKS.map((c, i) => `<label class="moro-chk-item"><input type="checkbox" onchange="updateCncSim()"><span><strong>Check ${i + 1}:</strong> ${escapeHtml(c)}</span></label>`).join('')}</div><div class="moro-gate-status" id="moroCncStatus">HOLD — Complete all 4 CNC spindle, door, coolant &amp; datum checks.</div></div></div>`;
+}
+function updateCncSim() {
+    const w = document.getElementById('moroCncSim'); if (!w) return;
+    const tot = w.querySelectorAll('input[type="checkbox"]').length, dn = w.querySelectorAll('input[type="checkbox"]:checked').length, st = document.getElementById('moroCncStatus');
+    if (st) { st.classList.toggle('ready', dn === tot); st.textContent = dn === tot ? 'EXCHANGE AUTHORIZED — Safe to execute MoRo + FANUC CNC part transfer.' : `HOLD — ${dn} of ${tot} CNC interlocks verified.`; }
 }
 
 // ── 10-Field Module Specification Card (Tier 3) ──
@@ -3848,7 +4123,7 @@ function hydrateModuleSpecCard(moduleId) {
 // ═══ WHICH VIDEOS THE VISITOR SEES ═══
 // 'demo' shows only DEMO_VIDEOS (for the client preview). Every video file stays in the repository and in the build.
 // To show all videos: set VIDEO_MODE to 'all', or open the site with ?vid=all (this browser tab only). ?vid=demo goes back.
-const VIDEO_MODE = 'demo', DEMO_VIDEOS = ['V002', 'V003', 'V005', 'V006', 'V007', 'V009', 'V010', 'V014', 'V015', 'V016', 'V017', 'V018', 'V019', 'V021', 'V023', 'V027'];
+const VIDEO_MODE = 'demo', DEMO_VIDEOS = ['V002', 'V003', 'V005', 'V006', 'V007', 'V009', 'V010', 'V014', 'V015', 'V016', 'V017', 'V018', 'V019', 'V021', 'V023', 'V027', 'V048'];
 (function () { try { const q = new URLSearchParams(location.search).get('vid'); if (q === 'all') sessionStorage.setItem('moroAllVideos', '1'); else if (q === 'demo') sessionStorage.removeItem('moroAllVideos'); } catch (e) {} })();
 function videosAll() { if (VIDEO_MODE === 'all') return true; try { return sessionStorage.getItem('moroAllVideos') === '1' || localStorage.getItem('moroAllVideos') === '1'; } catch (e) { return false; } }
 function videoVisible(id) { return videosAll() || DEMO_VIDEOS.includes(id); }
@@ -4547,8 +4822,13 @@ function renderHomeC() {
 // ═══════════════════════════════════════════════════
 const EXAM_MAX_ATTEMPTS = 2;   // first attempt plus one re-sit, as the curriculum design specifies
 const EXAM_META = {
-    L1: { count: 20, passMark: 70, certification: 'DiFacto Certified IMR Awareness Practitioner', practical: false },
-    L2: { count: 30, passMark: 80, certification: 'DiFacto Certified IMR Operator', practical: true }
+    L1:  { count: 20, passMark: 70, certification: 'DiFacto Certified IMR Awareness Practitioner', practical: false },
+    L2:  { count: 30, passMark: 80, certification: 'DiFacto Certified IMR Operator', practical: true },
+    L3A: { count: 28, passMark: 80, certification: 'DiFacto Certified IMR Maintenance Technician', practical: true },
+    L3B: { count: 24, passMark: 80, certification: 'DiFacto Certified IMR Mission Programmer', practical: true },
+    L4A: { count: 24, passMark: 85, certification: 'DiFacto Certified IMR Systems Engineer', practical: true },
+    L4B: { count: 25, passMark: 85, certification: 'DiFacto Certified IMR Advanced Programmer', practical: true },
+    L5:  { count: 24, passMark: 85, certification: 'DiFacto Certified IMR Master Instructor', practical: true }
 };
 let currentExam = null, examRun = null;
 function getExamStore() { try { return JSON.parse(localStorage.getItem('moroExams') || '{}') || {}; } catch (e) { return {}; } }
@@ -5419,7 +5699,7 @@ function submitQuiz() {
     const total = quiz.questions.length;
     const pass = quiz.passingScore || 80;
     const needed = Math.ceil(total * pass / 100);
-    let score = 0;
+    let score = 0, safetyMissed = 0;
 
     quiz.questions.forEach((q, i) => {
         const sel = document.querySelector(`input[name="q${i}"]:checked`);
@@ -5428,29 +5708,32 @@ function submitQuiz() {
         if (!sel) {
             fb.classList.add('show', 'incorrect');
             fb.textContent = 'Please select an answer.';
+            if (q.safetyCritical) safetyMissed++;
         } else {
             const ok = parseInt(sel.value) === q.correctAnswer;
             fb.classList.add('show', ok ? 'correct' : 'incorrect');
-            fb.textContent = quizFeedbackText(q, ok);
-            if (ok) score++;
+            fb.textContent = quizFeedbackText(q, ok) + (!ok && q.safetyCritical ? ' [Safety-critical item: must answer correctly to pass.]' : '');
+            if (ok) score++; else if (q.safetyCritical) safetyMissed++;
         }
         requestAnimationFrame(() => fb.classList.add('fade-in'));
     });
 
     const card = document.getElementById('scoreCard');
-    const passed = score >= needed;
+    const passed = score >= needed && safetyMissed === 0;
     const learnerName = loadLearnerName();
     const namePrefix = learnerName ? `${learnerName}, ` : '';
 
     document.getElementById('scoreNum').textContent = score;
-    document.getElementById('scoreBadge').textContent = `${score} / ${total} \u2014 ${passed ? 'PASS' : 'Not Yet'}`;
+    document.getElementById('scoreBadge').textContent = `${score} / ${total} \u2014 ${passed ? 'PASS' : (safetyMissed > 0 ? 'SAFETY REVIEW REQUIRED' : 'Not Yet')}`;
     document.getElementById('scoreBadge').className = `score-badge ${passed ? 'pass' : 'fail'}`;
 
     const scoreSub = card.querySelector('.score-sub');
     if (scoreSub) {
         scoreSub.textContent = passed
-            ? `${namePrefix}well done \u2014 ${score} out of ${total} correct.`
-            : `${namePrefix}${score} out of ${total} correct \u2014 review the sections above and try again.`;
+            ? `${namePrefix}well done \u2014 ${score} out of ${total} correct (80%+ & all safety-critical items passed).`
+            : (safetyMissed > 0
+                ? `${namePrefix}you missed ${safetyMissed} safety-critical question${safetyMissed === 1 ? '' : 's'}. All safety-critical items must be answered correctly to unlock the next module.`
+                : `${namePrefix}${score} out of ${total} correct (${needed} needed for ${pass}%) \u2014 review the sections above and try again.`);
     }
 
     card.classList.add('show');

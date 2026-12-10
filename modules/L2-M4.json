@@ -6,7 +6,7 @@
   "duration": "1 hr",
   "nextModule": "L2-M5",
   "previousModule": "L2-M3",
-  "prerequisite": "L2-M3 (60%)",
+  "prerequisite": "L2-M3 (80%)",
   "contentStatus": "Draft for DiFacto review.",
   "sections": [
     {
@@ -102,7 +102,7 @@
     }
   ],
   "quiz": {
-    "passingScore": 60,
+    "passingScore": 80,
     "questions": [
       {
         "id": 1,
@@ -160,5 +160,35 @@
         "feedback": "Correct. Fleet monitoring is about recognizing deviation from normal group behavior."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "OSHA 1910.176",
+      "summary": "Handling materials — safe clearances and aisle markings"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L2-LAB5",
+    "title": "Two-unit fleet view and deadlock recognition",
+    "preLabSafetyLockout": [
+      "Confirm aisle markings and 2.0 m interactive zone clearance (ISO 3691-4 / OSHA 1910.176).",
+      "Verify MoRo E-Stop accessibility, LiDAR window cleanliness, and Ready status before mission dispatch."
+    ],
+    "steps": [
+      "Start two units on separate missions.",
+      "In the fleet view, identify each unit's status and mission.",
+      "Watch the units avoid each other. This is handled by Fleet Manager, not by the operator and not by each unit alone.",
+      "On the map, point out a shared path (several units, coordinated automatically) and a reserved route (prioritized for specific traffic patterns).",
+      "Show or describe a deadlock: two or more units each waiting on the other. Fleet Manager is designed to resolve it, typically by directing one unit to reroute. If it lasts longer than expected, flag it. How long \"longer than expected\" is: to be confirmed.",
+      "Monitor patterns across units, not one unit continuously: what does normal look like for the group, and which unit deviates?"
+    ],
+    "passFailRubric": [
+      "Criterion 2 monitoring, criterion 5 safe conduct (MUST-PASS)."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

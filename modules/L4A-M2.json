@@ -6,7 +6,7 @@
   "duration": "7 hrs",
   "nextModule": "L4A-M3",
   "previousModule": "L4A-M1",
-  "prerequisite": "L4A-M1 (60%)",
+  "prerequisite": "L4A-M1 (80%)",
   "contentStatus": "Draft for DiFacto review.",
   "sections": [
     {
@@ -37,7 +37,7 @@
         "Understand the general pattern of event-triggered mission assignment",
         "Recognize common production events that might trigger a MoRo mission"
       ],
-      "content": "A common integration pattern: when the MES records a production run as complete, or the WMS records a new order needing fulfillment, that event can automatically trigger a MoRo mission - moving the finished product, or initiating a pick operation - without requiring a human operator to manually assign the mission each time.",
+      "content": "A common integration pattern: when the MES records a production run as complete, or the WMS records a new order needing fulfillment, that event can automatically trigger a MoRo mission - moving the finished product, or initiating a pick operation - without requiring a human operator to manually assign the mission each time. MoRo MES/WMS Integration Contract: MES owns production priority and inventory state; ANT Fleet Manager owns physical traffic arbitration and opportunity charging. Publish order milestones (`accepted`, `arrived_pickup`, `load_confirmed`, `arrived_dropoff`, `completed`, `faulted`) with store-and-forward reconciliation across transient IT glitches.",
       "keyTerms": [],
       "video": {
         "id": "V026",
@@ -105,7 +105,7 @@
     }
   ],
   "quiz": {
-    "passingScore": 60,
+    "passingScore": 80,
     "questions": [
       {
         "id": 1,
@@ -163,5 +163,30 @@
         "feedback": "Correct. A well-designed integration handles failures explicitly (queue and retry, alert someone, or fall back to a safe default) rather than silently losing data or blocking MoRo's physical operation."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L4A-LAB2",
+    "title": "MES/WMS closed-loop test",
+    "preLabSafetyLockout": [
+      "Validate EN ISO 13849-1 PL d / Cat 3 dual-channel E-Stop continuity and safety PLC mute/interlock logic before autonomous motion.",
+      "Confirm risk-assessment sign-off and cell perimeter guarding (ISO 10218-2 / ISO 3691-4)."
+    ],
+    "steps": [
+      "Define the event: a completed production run, or a new order.",
+      "Define the mission it triggers and the status that returns: mission ID, status, location.",
+      "Map the data: how MoRo's fields correspond to the MES or WMS fields.",
+      "Test the trigger direction. Then separately test the reporting direction.",
+      "Test a failed report: plan for queuing and retry, alerting, or a safe default, so a failed report does not silently lose data or block MoRo's physical work."
+    ],
+    "passFailRubric": [
+      "Criterion 3 MES/WMS integration, criterion 4 failure handling."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

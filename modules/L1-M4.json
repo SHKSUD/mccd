@@ -6,7 +6,7 @@
   "duration": "1.5 hrs",
   "nextModule": "L1-M5",
   "previousModule": "L1-M3",
-  "prerequisite": "L1-M3 (60%)",
+  "prerequisite": "L1-M3 (80%)",
   "contentStatus": "Draft for DiFacto review.",
   "sections": [
     {
@@ -52,7 +52,10 @@
           "term": "interactive zone",
           "note": "The sensor-monitored distance (currently 2m) around MoRo within which its behavior automatically adjusts based on proximity."
         }
-      ]
+      ],
+      "widget": {
+        "type": "safety-zone-sim"
+      }
     },
     {
       "sectionId": 3,
@@ -147,7 +150,7 @@
     }
   ],
   "quiz": {
-    "passingScore": 60,
+    "passingScore": 80,
     "questions": [
       {
         "id": 1,
@@ -169,7 +172,8 @@
           "5 meters"
         ],
         "correctAnswer": 1,
-        "feedback": "Correct. This course uses 2 meters per DiFacto guidance; always verify your site's configured safety zones."
+        "feedback": "Correct. This course uses 2 meters per DiFacto guidance; always verify your site's configured safety zones.",
+        "safetyCritical": true
       },
       {
         "id": 3,
@@ -180,7 +184,8 @@
           "You want to hold a mission for a few minutes"
         ],
         "correctAnswer": 1,
-        "feedback": "Correct. E-stop is for genuine safety concerns, where waiting for MoRo's own sensors to react is not an option. It is not routine control."
+        "feedback": "Correct. E-stop is for genuine safety concerns, where waiting for MoRo's own sensors to react is not an option. It is not routine control.",
+        "safetyCritical": true
       },
       {
         "id": 4,
@@ -202,8 +207,23 @@
           "Diagnose the technical cause yourself before reporting"
         ],
         "correctAnswer": 0,
-        "feedback": "Correct. Diagnosis isn't expected at this level — stop if needed, and report early."
+        "feedback": "Correct. Diagnosis isn't expected at this level — stop if needed, and report early.",
+        "safetyCritical": true
       }
     ]
-  }
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "ANSI B56.5",
+      "summary": "Safety standard for driverless, automatic guided industrial vehicles"
+    },
+    {
+      "code": "OSHA 1910.176",
+      "summary": "Handling materials — safe clearances and aisle markings"
+    }
+  ]
 }

@@ -6,7 +6,7 @@
   "duration": "6 hrs",
   "nextModule": "L3A-M7",
   "previousModule": "L3A-M5",
-  "prerequisite": "L3A-M5 (60%)",
+  "prerequisite": "L3A-M5 (80%)",
   "contentStatus": "Draft for DiFacto review.",
   "sections": [
     {
@@ -62,7 +62,11 @@
         "Understand the general branch logic for navigation-related symptoms",
         "Recognize how this connects to sensor and mapping knowledge from earlier training"
       ],
-      "content": "Navigation-related troubleshooting typically branches on questions like: is the issue isolated to one area of the map or does it occur everywhere, has anything physically changed in that area, does the issue correlate with specific lighting or surface conditions. Consult DiFacto's navigation troubleshooting guide for the standard decision flow and branch criteria."
+      "content": "Navigation-related troubleshooting typically branches on questions like: is the issue isolated to one area of the map or does it occur everywhere, has anything physically changed in that area, does the issue correlate with specific lighting or surface conditions. Consult DiFacto's navigation troubleshooting guide for the standard decision flow and branch criteria. Structured MoRo Fault Trees (Interactive Simulator Below): Technicians follow deterministic single-variable branches for (1) Solid Red Protective Stop in Clear Aisle (optics -> low debris -> scanner diagnostics -> safety relay), (2) SLAM Delocalization (moved racks/glare -> LiDAR plane -> wheel odometry), (3) BMS Over-Temp / Cell Imbalance (LOTO -> charger contacts -> pack quarantine), and (4) Drive Overcurrent on Turns (wheel drag -> encoder cable flex).",
+      "widget": {
+        "type": "fault-tree-sim",
+        "mode": "technician"
+      }
     },
     {
       "sectionId": 4,
@@ -108,7 +112,7 @@
     }
   ],
   "quiz": {
-    "passingScore": 60,
+    "passingScore": 80,
     "questions": [
       {
         "id": 1,
@@ -166,5 +170,38 @@
         "feedback": "Correct. Technician field experience, well-documented, feeds the improvement of decision trees."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "ANSI B56.5",
+      "summary": "Safety standard for driverless, automatic guided industrial vehicles"
+    },
+    {
+      "code": "OSHA 1910.147",
+      "summary": "Control of hazardous energy (Lockout / Tagout — LOTO)"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L3A-LAB6",
+    "title": "Decision tree walk-through",
+    "preLabSafetyLockout": [
+      "Apply OSHA 1910.147 Lockout/Tagout (LOTO) at main DC disconnect and verify zero-energy state before opening service panels or disconnecting BMS leads.",
+      "Verify wheel chocks/brakes and clear 2.0 m work perimeter before post-service functional restart."
+    ],
+    "steps": [
+      "Start from a broad symptom category.",
+      "Answer each branch from what you observe: Is the issue isolated to one map area or everywhere? Has anything physically changed in that area? Does it appear with specific lighting or surface conditions?",
+      "Resist skipping ahead to a cause that seems likely.",
+      "If the tree ends without a confident root cause, escalate using the criteria from L3A-M5.",
+      "Write down one improvement to the tree from your experience. Discuss how field experience feeds back into updating trees."
+    ],
+    "passFailRubric": [
+      "Criterion 2 structured diagnosis, criterion 4 judgment."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

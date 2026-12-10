@@ -6,7 +6,7 @@
   "duration": "7 hrs",
   "nextModule": "L3B-M3",
   "previousModule": "L3B-M1",
-  "prerequisite": "L3B-M1 (60%)",
+  "prerequisite": "L3B-M1 (80%)",
   "contentStatus": "Draft for DiFacto review.",
   "sections": [
     {
@@ -52,7 +52,7 @@
         "Know that mapping guides MoRo through the space methodically, covering every area, at a deliberate pace",
         "Recognize pacing and coverage considerations"
       ],
-      "content": "During mapping, MoRo is guided through the space methodically, ensuring full coverage of areas it will need to navigate operationally. Moving at a deliberate pace, rather than rushing, allows LiDAR to build an accurate picture as it goes. Follow DiFacto's ANT Server mapping guide for the step-by-step guided-mapping workflow.",
+      "content": "During mapping, MoRo is guided through the space methodically, ensuring full coverage of areas it will need to navigate operationally. Moving at a deliberate pace, rather than rushing, allows LiDAR to build an accurate picture as it goes. Follow DiFacto's ANT Server mapping guide for the step-by-step guided-mapping workflow. ANT SLAM Mapping SOP: Clear temporary pallets/forklifts so only permanent walls and pillars enter the static map; drive MoRo at reduced speed (<= 0.6 m/s) closing every corridor loop to eliminate odometry drift; clean ghost points in ANT Map Editor, lock ±1 cm docking datums, and version-control the map before fleet rollout.",
       "keyTerms": [
         {
           "term": "ANT Server",
@@ -102,7 +102,7 @@
     }
   ],
   "quiz": {
-    "passingScore": 60,
+    "passingScore": 80,
     "questions": [
       {
         "id": 1,
@@ -160,5 +160,34 @@
         "feedback": "Correct. Larger or more complex facilities may require multi-zone or multi-floor map management."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "ANSI B56.5",
+      "summary": "Safety standard for driverless, automatic guided industrial vehicles"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L3B-LAB2",
+    "title": "Mapping pass and map review",
+    "preLabSafetyLockout": [
+      "Confirm test zone boundaries, reduced-speed profile (<= 0.6 m/s), and live E-Stop reach during mapping or commissioning.",
+      "Verify handshake/interlock fail-safe behavior (loss of Cell Ready halts transfer) prior to live run."
+    ],
+    "steps": [
+      "Prepare the space in a representative state: typical equipment positions, no unusual temporary obstructions.",
+      "Guide MoRo through the space methodically, covering every area it will need to navigate, at a deliberate pace so LiDAR builds an accurate picture. Guided-mapping procedure in ANT Server to be confirmed. Who or what controls MoRo during mapping, and whether normal safety behavior is active: to be confirmed.",
+      "Review the map for gaps, artifacts, and areas inconsistent with the real space.",
+      "Move a rack. Decide whether a targeted update will do or a full remap is needed. Criteria to be confirmed.",
+      "Record the map version."
+    ],
+    "passFailRubric": [
+      "Criterion 1 site assessment and mapping, criterion 5 records and handoff, criterion 6 safe conduct (MUST-PASS)."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

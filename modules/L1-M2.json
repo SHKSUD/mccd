@@ -6,7 +6,7 @@
   "duration": "1.5 hrs",
   "nextModule": "L1-M3",
   "previousModule": "L1-M1",
-  "prerequisite": "L1-M1 (60%)",
+  "prerequisite": "L1-M1 (80%)",
   "contentStatus": "Draft for DiFacto review.",
   "sections": [
     {
@@ -108,7 +108,7 @@
     }
   ],
   "quiz": {
-    "passingScore": 60,
+    "passingScore": 80,
     "questions": [
       {
         "id": 1,

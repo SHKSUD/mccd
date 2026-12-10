@@ -6,7 +6,7 @@
   "duration": "6 hrs",
   "nextModule": "L3B-M2",
   "previousModule": "L2-M6",
-  "prerequisite": "L2-M6 (60%), L2 certification complete",
+  "prerequisite": "L2-M6 (80%), L2 certification complete",
   "contentStatus": "Draft for DiFacto review.",
   "sections": [
     {
@@ -104,7 +104,7 @@
     }
   ],
   "quiz": {
-    "passingScore": 60,
+    "passingScore": 80,
     "questions": [
       {
         "id": 1,
@@ -162,5 +162,25 @@
         "feedback": "Correct. A newly programmed mission has not been validated yet, so it is tested, adjusted and retested before routine use."
       }
     ]
+  },
+  "practicalLab": {
+    "labCode": "L3B-LAB1",
+    "title": "Programming a mission",
+    "preLabSafetyLockout": [
+      "Confirm test zone boundaries, reduced-speed profile (<= 0.6 m/s), and live E-Stop reach during mapping or commissioning.",
+      "Verify handshake/interlock fail-safe behavior (loss of Cell Ready halts transfer) prior to live run."
+    ],
+    "steps": [
+      "Choose three waypoints. For each, check reachability (can MoRo navigate there and stop precisely?) and clearance (is there enough space for the operation intended at that point?).",
+      "Create the waypoints. Exact ANT steps to be confirmed against the live system.",
+      "Connect them in a fixed order to make a linear mission.",
+      "Test the mission. Identify problems, adjust waypoints or sequencing, and retest until it is reliable.",
+      "Only then add one conditional branch. Test again.",
+      "Write the intent of the mission so a later editor does not break it."
+    ],
+    "passFailRubric": [
+      "L3B practical rubric (Assessment Framework 6.3): criterion 2 mission programming, criterion 6 safe conduct (MUST-PASS)."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

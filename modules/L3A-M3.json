@@ -6,7 +6,7 @@
   "duration": "5 hrs",
   "nextModule": "L3A-M4",
   "previousModule": "L3A-M2",
-  "prerequisite": "L3A-M2 (60%)",
+  "prerequisite": "L3A-M2 (80%)",
   "contentStatus": "Draft for DiFacto review.",
   "sections": [
     {
@@ -66,7 +66,7 @@
         "Understand the purpose of a structured inspection checklist",
         "Recognize how to use a checklist as a tool for comparison over time, not just a one-time pass/fail"
       ],
-      "content": "An inspection checklist's real value comes from consistency over time - recording actual values (not just pass/fail) where possible, so this inspection can be compared against the last one. A checklist that only records 'OK' or 'not OK' misses the gradual trends that predictive maintenance depends on noticing. Use your facility's DiFacto preventive inspection checklist for the exact items verified at each inspection point.",
+      "content": "An inspection checklist's real value comes from consistency over time - recording actual values (not just pass/fail) where possible, so this inspection can be compared against the last one. A checklist that only records 'OK' or 'not OK' misses the gradual trends that predictive maintenance depends on noticing. Use your facility's DiFacto preventive inspection checklist for the exact items verified at each inspection point. Condition-Monitoring Thresholds on MoRo: Track drive-motor baseline current per route (> +15% rise signals wheel/bearing drag or floor debris wrap), LiDAR localization match score, docking retry count, and charger contact temperature during opportunity charging to schedule intervention before unplanned downtime.",
       "keyTerms": [
         {
           "term": "Inspection checklist",
@@ -106,7 +106,7 @@
     }
   ],
   "quiz": {
-    "passingScore": 60,
+    "passingScore": 80,
     "questions": [
       {
         "id": 1,
@@ -164,5 +164,34 @@
         "feedback": "Correct. Both skills share the same foundation of recognizing normal versus abnormal."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "OSHA 1910.147",
+      "summary": "Control of hazardous energy (Lockout / Tagout — LOTO)"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L3A-LAB3",
+    "title": "Predictive inspection and reading a trend",
+    "preLabSafetyLockout": [
+      "Apply OSHA 1910.147 Lockout/Tagout (LOTO) at main DC disconnect and verify zero-energy state before opening service panels or disconnecting BMS leads.",
+      "Verify wheel chocks/brakes and clear 2.0 m work perimeter before post-service functional restart."
+    ],
+    "steps": [
+      "Give each learner four inspection records. Some show pass/fail only, some show actual values.",
+      "Ask which records show a trend. Learners see that a pass/fail record cannot.",
+      "Identify gradual signs: a component slightly noisier, a charging cycle slightly longer, a sensor reading within range but moving one way.",
+      "Decide: act now, keep watching, or ignore. Discuss the two errors: acting on every minor fluctuation, and acting too late.",
+      "Complete the inspection checklist the same way every time, recording actual values."
+    ],
+    "passFailRubric": [
+      "Criterion 3 inspection quality, criterion 4 judgment, criterion 5 records."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

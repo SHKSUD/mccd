@@ -40,6 +40,10 @@
         "duration": "0:30",
         "transcript": "Where MoRo plugs into the factory. Fixed machines: a request, ready, complete handshake. OPC-UA: data out to SCADA. MES and WMS APIs: orders in, reports out. A custom REST API: bespoke, application-specific needs. Example: the MES sends a production order. MoRo does the move; status goes to SCADA.",
         "placeholder": true
+      },
+      "widget": {
+        "type": "concept-diagram",
+        "mode": "system-arch"
       }
     },
     {
@@ -50,7 +54,7 @@
         "Understand the concept of system architecture in this context",
         "Recognize the components a MoRo-integrated architecture typically includes"
       ],
-      "content": "A system architecture describes how different components - MoRo units, fixed machinery, control systems, and data systems - connect and communicate as a whole. Rather than thinking about MoRo in isolation, Systems Engineers think about the complete picture: what data flows where, what triggers what, and how failure in one component affects the others.",
+      "content": "A system architecture describes how different components - MoRo units, fixed machinery, control systems, and data systems - connect and communicate as a whole. Rather than thinking about MoRo in isolation, Systems Engineers think about the complete picture: what data flows where, what triggers what, and how failure in one component affects the others. MoRo 4-Layer Reference Architecture: Layer 1 (Enterprise MES/WMS REST orders) -> Layer 2 (Plant SCADA OPC-UA telemetry) -> Layer 3 (ANT Fleet Manager traffic locks & charging on isolated OT VLAN) -> Layer 4 (Deterministic onboard ISO 3691-4 LiDAR + EN ISO 13849-1 PL d Safety PLC hardwired independently of IT networks).",
       "keyTerms": [
         {
           "term": "system architecture",
@@ -109,7 +113,7 @@
     }
   ],
   "quiz": {
-    "passingScore": 60,
+    "passingScore": 80,
     "questions": [
       {
         "id": 1,
@@ -167,5 +171,34 @@
         "feedback": "Correct. Good documentation lets future engineers maintain the system without reverse-engineering it."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "EN ISO 13849-1",
+      "summary": "Safety-related parts of control systems (Performance Level d / Cat 3)"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L4A-LAB1",
+    "title": "Architecture mapping workshop",
+    "preLabSafetyLockout": [
+      "Validate EN ISO 13849-1 PL d / Cat 3 dual-channel E-Stop continuity and safety PLC mute/interlock logic before autonomous motion.",
+      "Confirm risk-assessment sign-off and cell perimeter guarding (ISO 10218-2 / ISO 3691-4)."
+    ],
+    "steps": [
+      "Draw the three layers: floor, supervisory, enterprise. Place the PLC, SCADA and MES.",
+      "Place MoRo at the floor level and show how its data and status surface upward.",
+      "For each connection, ask: if this component fails, what happens? Aim for predictable degradation, not catastrophic failure.",
+      "Find tight coupling and redesign it so components depend on each other as little as possible.",
+      "Write the rationale so the engineer who maintains this later can follow it."
+    ],
+    "passFailRubric": [
+      "L4A practical rubric (Assessment Framework 6.4): criterion 1 architecture, criterion 2 coupling and failure modes."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

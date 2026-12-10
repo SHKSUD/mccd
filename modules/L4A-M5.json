@@ -6,7 +6,7 @@
   "duration": "7 hrs",
   "nextModule": "L4A-M6",
   "previousModule": "L4A-M4",
-  "prerequisite": "L4A-M4 (60%)",
+  "prerequisite": "L4A-M4 (80%)",
   "contentStatus": "Draft for DiFacto review.",
   "sections": [
     {
@@ -28,7 +28,7 @@
         "Understand general factors influencing how many units a cell requires",
         "Recognize the trade-offs involved in fleet sizing decisions"
       ],
-      "content": "Fleet size for a cell depends on three things. Throughput requirements - how much material needs to move, and how quickly. Physical space - more units need more room to operate without excessive congestion. And redundancy needs - whether the cell can tolerate a unit being temporarily out of service. Oversizing wastes capital. Undersizing creates a throughput bottleneck. Getting this right requires modeling actual operational demand, not guessing.",
+      "content": "Fleet size for a cell depends on three things. Throughput requirements - how much material needs to move, and how quickly. Physical space - more units need more room to operate without excessive congestion. And redundancy needs - whether the cell can tolerate a unit being temporarily out of service. Oversizing wastes capital. Undersizing creates a throughput bottleneck. Getting this right requires modeling actual operational demand, not guessing. Multi-Robot Cell Clearance & Buffer Engineering: Size aisles, turning radii, and off-aisle staging pockets around the largest deployed MoRo variant + loaded envelope (`A-250` vs. `A-500` vs. `A-1000`) plus ISO 3691-4 / OSHA 1910.176 margins, and position chargers near peak-demand centroids to minimize deadhead travel.",
       "keyTerms": [
         {
           "term": "throughput",
@@ -113,7 +113,7 @@
     }
   ],
   "quiz": {
-    "passingScore": 60,
+    "passingScore": 80,
     "questions": [
       {
         "id": 1,
@@ -171,5 +171,38 @@
         "feedback": "Correct. Phased, incremental validation reduces risk compared to full deployment at once."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "ISO 10218-2",
+      "summary": "Safety requirements for industrial robot systems and integration"
+    },
+    {
+      "code": "OSHA 1910.176",
+      "summary": "Handling materials — safe clearances and aisle markings"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L4A-LAB5",
+    "title": "Multi-unit cell design and phased validation",
+    "preLabSafetyLockout": [
+      "Validate EN ISO 13849-1 PL d / Cat 3 dual-channel E-Stop continuity and safety PLC mute/interlock logic before autonomous motion.",
+      "Confirm risk-assessment sign-off and cell perimeter guarding (ISO 10218-2 / ISO 3691-4)."
+    ],
+    "steps": [
+      "Size the fleet from three factors: throughput, physical space, and redundancy. Model actual demand, do not guess. Avoid oversizing (wasted capital) and undersizing (bottleneck).",
+      "Design the layout: where shared paths and reserved routes make sense, and clearance for multiple units.",
+      "Design queuing at a shared CNC station, using the request-ready-complete handshake.",
+      "Design for graceful degradation: avoid a single point of failure so one unit going offline does not collapse throughput.",
+      "Plan validation: start with fewer units, confirm coordination works, then scale up in steps."
+    ],
+    "passFailRubric": [
+      "Criterion 5 cell and fleet design."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

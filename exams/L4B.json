@@ -1,0 +1,312 @@
+{
+  "levelId": "L4B",
+  "title": "Level 4B Exam",
+  "levelName": "IMR Advanced Programmer",
+  "certification": "DiFacto Certified IMR Advanced Programmer",
+  "passMark": 85,
+  "practical": "The Level 4B practical assessment (CNC machine-tending cycle, PLC workflow interlocks, CERT MMT/Lifter commissioning, fleet optimization, and peer-reviewed capstone) is completed with a senior technical assessor.",
+  "maxAttempts": 2,
+  "questionCount": 25,
+  "questions": [
+    {
+      "id": 1,
+      "sourceModule": "L4B-M1",
+      "question": "In a MoRo + FANUC CNC machine-tending cell, what state checks must be verified before MoRo docks to exchange a part tray?",
+      "options": [
+        "CNC cycle complete, spindle stopped, cell door/robot in safe home position, and Cell Ready interlock asserted",
+        "Only that the CNC machine power indicator is green",
+        "That the operator waved from across the aisle"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Full machine-state and safe-home confirmation prevents collisions with active spindles, doors, or tending arms."
+    },
+    {
+      "id": 2,
+      "sourceModule": "L4B-M1",
+      "question": "Why is ±1 cm docking repeatability critical at a CNC machine-tending interface?",
+      "options": [
+        "Fixed FANUC arms or indexing conveyors rely on predictable tray datum coordinates to pick parts without crashing or faulting",
+        "Because LiDAR cannot operate within 1 meter of metal",
+        "To let MoRo skip handshake signals"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Tight mechanical/sensor docking repeatability ensures clean part pickup and eliminates fixture jams."
+    },
+    {
+      "id": 3,
+      "sourceModule": "L4B-M1",
+      "question": "How should a CNC tending workflow handle a rejected/scrap part flagged by in-process gauging?",
+      "options": [
+        "Route the tray or part via a dedicated quarantine/rework destination tag rather than feeding downstream assembly",
+        "Mix scrap parts into finished-goods totes and sort at shipping",
+        "Halt the entire plant fleet indefinitely"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Explicit quality-status routing preserves traceability and keeps suspect parts out of downstream stations."
+    },
+    {
+      "id": 4,
+      "sourceModule": "L4B-M1",
+      "question": "What happens if a CNC machine finishes early while MoRo is still in transit with a raw blank tray?",
+      "options": [
+        "The CNC holds in a safe 'Waiting for Tender' state with interlocked door closed until MoRo docks and handshakes",
+        "The CNC opens its guard door and ejects the part onto the floor",
+        "MoRo exceeds its speed zone limit to catch up"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Asynchronous waiting states keep cycle coordination safe without violating speed or guarding limits."
+    },
+    {
+      "id": 5,
+      "sourceModule": "L4B-M1",
+      "question": "Which failure mode is unique to high-coolant CNC environments and must be accounted for in tending missions?",
+      "options": [
+        "Coolant mist/chips on floor traction surfaces or docking fiducials, requiring drip pans, wiper maintenance, and slip-checked speed profiles",
+        "Excessive Wi-Fi bandwidth from coolant pumps",
+        "Battery overcharging from spindle vibration"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Floor fluids and chips affect braking friction and optical/docking targets if not controlled."
+    },
+    {
+      "id": 6,
+      "sourceModule": "L4B-M2",
+      "question": "When programming a PLC-coordinated multi-step workflow with MoRo, why is an explicit state machine preferred over independent timer delays?",
+      "options": [
+        "State machines transition only on verified sensor/handshake conditions and recover deterministically from pauses or E-Stops",
+        "Timers cannot run longer than 5 seconds in a PLC",
+        "State machines eliminate the need for input sensors"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Sensor-confirmed state transitions prevent blind motion when a cycle pauses or runs slower than nominal."
+    },
+    {
+      "id": 7,
+      "sourceModule": "L4B-M2",
+      "question": "What is the purpose of a watchdog/heartbeat bit between the cell PLC and MoRo's interface controller?",
+      "options": [
+        "Detect frozen PLC logic or dropped communication links within a bounded timeout and drive the interface to a safe hold",
+        "Synchronize wall clocks across the office",
+        "Increase top-module lift speed"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. A toggling heartbeat immediately catches silent comms freezes that static DC signals would miss."
+    },
+    {
+      "id": 8,
+      "sourceModule": "L4B-M2",
+      "question": "After an E-Stop or fault occurs mid-handshake in a PLC-controlled cell, how must recovery proceed?",
+      "options": [
+        "Verify physical part/actuator state, clear safety fault, re-home/re-sync PLC and MoRo states, then resume under operator confirmation",
+        "Automatically resume actuator motion the instant the E-Stop button is twisted out",
+        "Force PLC output coils manually while MoRo is undocking"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Controlled re-synchronization prevents double-loading, crashes, or unexpected restart hazards (EN ISO 13849-1)."
+    },
+    {
+      "id": 9,
+      "sourceModule": "L4B-M2",
+      "question": "Why should PLC-to-MoRo I/O address maps reserve explicit 'Fault/Abort' and 'Part Present' verification bits?",
+      "options": [
+        "To confirm physical payload transfer succeeded and distinguish clean completion from an aborted cycle",
+        "To use up spare PLC card terminals",
+        "Because Fleet Manager requires exactly 64 bits per station"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Physical presence confirmation prevents ghost-part cycles and enables clean exception routing."
+    },
+    {
+      "id": 10,
+      "sourceModule": "L4B-M2",
+      "question": "During PLC workflow commissioning, what should be verified when power is cycled on the cell PLC while MoRo is docked?",
+      "options": [
+        "All outputs default to a fail-safe off/hold state and MoRo does not initiate uncommanded undocking or transfer",
+        "MoRo immediately drives away at full speed",
+        "The PLC automatically clears all fault history"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Power-loss/restart fail-safe testing proves predictable behavior during real plant power blips."
+    },
+    {
+      "id": 11,
+      "sourceModule": "L4B-M3",
+      "question": "What are the two standard DiFacto CERT top modules covered in L4B integration, and how do they differ?",
+      "options": [
+        "CERT MMT (Material Movement Top for tray/cell handover) and CERT Lifter (Lift Only vertical deck for under-ride rack/cart pickup)",
+        "Material Movement Trolley and Lift & Rotate turntable",
+        "Forklift mast and overhead crane gantry"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Standard DiFacto CERT top modules are MMT (Material Movement Top) and Lifter (Lift Only)."
+    },
+    {
+      "id": 12,
+      "sourceModule": "L4B-M3",
+      "question": "Before commanding MoRo to travel after a CERT Lifter pickup, which interlocks must confirm true?",
+      "options": [
+        "Lift deck at travel height/locked state, load seated within limits, and no overhanging payload breaching safety scanner planes",
+        "Only that the lift motor ran for 3 seconds",
+        "That the battery is above 95%"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Unseated loads or overhanging carts can shift during braking or trigger false safety-scanner stops."
+    },
+    {
+      "id": 13,
+      "sourceModule": "L4B-M3",
+      "question": "When integrating a CERT top module onto a MoRo A-250 or A-500 base, how must payload mass and center of gravity (CoG) be validated?",
+      "options": [
+        "Include both top-module dead weight and maximum live payload within the variant's rated capacity and stability envelope",
+        "Count only the live part weight and ignore the top-module weight",
+        "Exceed the 250 kg rating by 20% if speed is reduced"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Total carried mass (top module + fixture + payload) and CoG height govern braking stability under ISO 3691-4."
+    },
+    {
+      "id": 14,
+      "sourceModule": "L4B-M3",
+      "question": "What safety check is required before servicing or swapping a CERT top module on the MoRo chassis?",
+      "options": [
+        "Apply OSHA 1910.147 LOTO, lower lift mechanism to zero-potential mechanical rest, and disconnect power/signal harnesses",
+        "Leave the Lifter raised to maximum height so bolts are easier to reach",
+        "Swap harnesses hot so Fleet Manager stays online"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Both electrical and gravitational (raised deck) energy must be isolated before mechanical servicing."
+    },
+    {
+      "id": 15,
+      "sourceModule": "L4B-M3",
+      "question": "Why must top-module footprint and load overhang be reflected in MoRo's configured safety-zone and footprint parameters?",
+      "options": [
+        "So collision avoidance, turning clearance, and protective stop distances protect the full loaded envelope—not just the bare chassis",
+        "So the UI renders a nicer icon",
+        "To disable warning fields when carrying a rack"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Dynamic footprint/zone switching ensures a loaded cart never clips racks or personnel on corners."
+    },
+    {
+      "id": 16,
+      "sourceModule": "L4B-M4",
+      "question": "When optimizing a multi-robot fleet for higher throughput, which bottleneck should be analyzed first?",
+      "options": [
+        "Station dwell/handshake wait times, intersection queuing, and deadhead ratios using Fleet Manager analytics",
+        "Raising robot transit speed above site safety limits",
+        "Shortening safety scanner protective zones"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Reducing wait times, routing congestion, and empty deadhead trips boosts throughput without compromising safety."
+    },
+    {
+      "id": 17,
+      "sourceModule": "L4B-M4",
+      "question": "How does opportunity charging optimization improve 24/7 fleet availability compared to deep-discharge batch charging?",
+      "options": [
+        "Short, staggered top-ups during natural idle gaps keep batteries in a healthy SoC band and avoid simultaneous fleet charging troughs",
+        "It eliminates the need for battery health monitoring",
+        "It allows robots to run down to 0% SoC safely"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Staggered opportunity charging flattens charger demand, extends cycle life, and keeps active robot count steady."
+    },
+    {
+      "id": 18,
+      "sourceModule": "L4B-M4",
+      "question": "What dispatch policy balances urgent line-side replenishment against routine WIP transfers?",
+      "options": [
+        "Priority-weighted queuing with aging so urgent starvation orders preempt routine tasks without starving low-priority jobs forever",
+        "Strict FIFO with zero priority tiers",
+        "Random robot assignment regardless of distance"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Priority queues with aging protect critical production lines while ensuring routine moves still complete."
+    },
+    {
+      "id": 19,
+      "sourceModule": "L4B-M4",
+      "question": "After tuning traffic zones and mission routes, how do you prove the optimization succeeded without introducing regressions?",
+      "options": [
+        "Compare before/after cycle-time distributions, deadhead percentage, congestion stops, and safety-stop counts over a full shift",
+        "Observe one single mission run cleanly",
+        "Ask one operator if the floor feels faster"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Controlled before/after shift telemetry verifies genuine gains and catches unintended queuing shifts."
+    },
+    {
+      "id": 20,
+      "sourceModule": "L4B-M4",
+      "question": "What typically causes 'oscillating congestion' at a busy 4-way factory intersection?",
+      "options": [
+        "Overlapping bidirectional traffic locks without clear approach staging or directional bypass loops",
+        "Too many spare batteries in the maintenance crib",
+        "Having glossary terms enabled in the training portal"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Clean directional loops and properly sized lock zones eliminate intersection thrashing."
+    },
+    {
+      "id": 21,
+      "sourceModule": "L4B-M5",
+      "question": "What deliverables must a Level 4B Capstone Project package include for peer review?",
+      "options": [
+        "System/cell architecture, I/O & safety interlock matrix, mission logic, test/fault-injection evidence, and commissioning runbook",
+        "Only a 2-slide marketing overview",
+        "Raw undocumented PLC code with no safety sign-off"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. A job-ready capstone demonstrates complete engineering rigor from safety matrix to verified commissioning."
+    },
+    {
+      "id": 22,
+      "sourceModule": "L4B-M5",
+      "question": "During peer review of a capstone cell design, what defect must be flagged as a mandatory blocker before deployment?",
+      "options": [
+        "Relying on a non-safety Wi-Fi message instead of a safety-rated interlock to stop a CNC/FANUC hazard during docking",
+        "Using camelCase instead of snake_case in a mission name",
+        "Including an optional digital-twin backup video"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Any safety-architecture violation is a hard blocker until corrected to EN ISO 13849-1 / ISO 10218-2."
+    },
+    {
+      "id": 23,
+      "sourceModule": "L4B-M5",
+      "question": "Why must capstone validation include fault-injection scenarios (e.g., mid-cycle E-Stop, handshake timeout, obstacle stall)?",
+      "options": [
+        "Happy-path testing alone hides unsafe recovery states and deadlock loops that occur in real production",
+        "To prove the robot can ignore E-Stops",
+        "Because normal missions never finish on time"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Proving clean recovery under abnormal conditions separates lab demos from production-grade automation."
+    },
+    {
+      "id": 24,
+      "sourceModule": "L4B-M5",
+      "question": "How should a capstone handover prepare plant L2 Operators and L3A Technicians for Day-2 ownership?",
+      "options": [
+        "Provide concise SOPs, fault-code escalation tables, PM checklists, and a live walkthrough of recovery procedures",
+        "Keep all troubleshooting procedures restricted to the original programmer",
+        "Skip operator briefings since the cell is automated"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Sustainable automation requires clear Day-2 operational and maintenance documentation."
+    },
+    {
+      "id": 25,
+      "sourceModule": "L4B-M5",
+      "question": "What is the role of post-deployment lessons-learned documentation after capstone sign-off?",
+      "options": [
+        "Feed verified cycle-time, layout, and I/O lessons back into DiFacto's reusable cell templates and training curriculum",
+        "Archive the file unread immediately",
+        "Delete test records to save disk space"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Capturing field lessons improves future cell deployments and keeps academy training grounded in reality."
+    }
+  ]
+}

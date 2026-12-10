@@ -6,7 +6,7 @@
   "duration": "10 hrs",
   "nextModule": "L4B-M5",
   "previousModule": "L4B-M3",
-  "prerequisite": "L4B-M3 (60%)",
+  "prerequisite": "L4B-M3 (80%)",
   "contentStatus": "Draft for DiFacto review.",
   "sections": [
     {
@@ -37,7 +37,7 @@
         "Know that logged mission data reveals where genuine inefficiency exists",
         "Recognize the role of data logging (from L2-M6) in this process"
       ],
-      "content": "Optimization starts with data - the logging introduced conceptually in L2-M6 becomes the actual working material here. Analyzing mission timing, route patterns, and congestion points across a fleet's operational history reveals where genuine inefficiency exists, rather than optimizing based on intuition about where problems might be.",
+      "content": "Optimization starts with data - the logging introduced conceptually in L2-M6 becomes the actual working material here. Analyzing mission timing, route patterns, and congestion points across a fleet's operational history reveals where genuine inefficiency exists, rather than optimizing based on intuition about where problems might be. Fleet Throughput Optimization on MoRo: Reduce station dwell/handshake latency, eliminate bidirectional intersection thrashing with one-way loops, tune staggered opportunity charging SoC bands, and apply priority-with-aging dispatch queues — never shorten ISO 3691-4 safety fields or exceed speed zones.",
       "keyTerms": [
         {
           "term": "congestion point",
@@ -105,7 +105,7 @@
     }
   ],
   "quiz": {
-    "passingScore": 60,
+    "passingScore": 80,
     "questions": [
       {
         "id": 1,
@@ -163,5 +163,34 @@
         "feedback": "Correct. Consistent measurement distinguishes genuine optimization from well-intentioned guessing."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "OSHA 1910.176",
+      "summary": "Handling materials — safe clearances and aisle markings"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L4B-LAB4",
+    "title": "Fleet optimization, before and after",
+    "preLabSafetyLockout": [
+      "Confirm CNC/cell door interlock, chuck/spindle 0 RPM feedback, and E-Stop loop continuity prior to automated tending cycle.",
+      "Verify payload mass + CERT top-module weight stay within variant rating (A-250 / A-500 / A-1000) and deck lock is engaged."
+    ],
+    "steps": [
+      "Analyze the logs to find where genuine inefficiency exists. Do not optimize on intuition.",
+      "Choose one change: a route, a waypoint placement or the task distribution toward balanced utilization.",
+      "Validate the change against realistic operating variation, not only the ideal case.",
+      "Measure the result against the same metrics, with consistent data before and after.",
+      "Record the change and the evidence."
+    ],
+    "passFailRubric": [
+      "Build 6. Safety gate (MUST-PASS)."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

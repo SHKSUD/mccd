@@ -6,7 +6,7 @@
   "duration": "7 hrs",
   "nextModule": "L4A-M4",
   "previousModule": "L4A-M2",
-  "prerequisite": "L4A-M2 (60%)",
+  "prerequisite": "L4A-M2 (80%)",
   "contentStatus": "Draft for DiFacto review.",
   "sections": [
     {
@@ -37,7 +37,7 @@
         "Understand the general concept of data exposure via OPC-UA",
         "Recognize the kind of MoRo data typically made available this way"
       ],
-      "content": "OPC-UA exposes MoRo's data as a structured set of accessible points - status, location, mission state - that other systems can read without needing MoRo-specific integration knowledge. This is distinct from direct REST API integration (taught to Programmers in L3B-M5): OPC-UA is specifically the industry-standard path for SCADA and similar systems to pull data, while the REST API suits more custom, application-specific integration.",
+      "content": "OPC-UA exposes MoRo's data as a structured set of accessible points - status, location, mission state - that other systems can read without needing MoRo-specific integration knowledge. This is distinct from direct REST API integration (taught to Programmers in L3B-M5): OPC-UA is specifically the industry-standard path for SCADA and similar systems to pull data, while the REST API suits more custom, application-specific integration. MoRo OPC-UA & SCADA Telemetry Contract: Expose TLS-authenticated OPC-UA tags for fleet utilization, active/faulted unit counts, mission queue wait time, charger occupancy, and structured alarm severity (`Info`, `Warning`, `Critical/Safety`) [exact OPC-UA namespace: TBD DiFacto Input]. SCADA comms loss must never induce unsafe robot stops.",
       "keyTerms": [
         {
           "term": "REST API",
@@ -110,7 +110,7 @@
     }
   ],
   "quiz": {
-    "passingScore": 60,
+    "passingScore": 80,
     "questions": [
       {
         "id": 1,
@@ -168,5 +168,34 @@
         "feedback": "Correct. The client connects but cannot read some data, which points to permission configuration rather than a connection-level failure."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "EN ISO 13849-1",
+      "summary": "Safety-related parts of control systems (Performance Level d / Cat 3)"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L4A-LAB3",
+    "title": "OPC-UA connection and troubleshooting",
+    "preLabSafetyLockout": [
+      "Validate EN ISO 13849-1 PL d / Cat 3 dual-channel E-Stop continuity and safety PLC mute/interlock logic before autonomous motion.",
+      "Confirm risk-assessment sign-off and cell perimeter guarding (ISO 10218-2 / ISO 3691-4)."
+    ],
+    "steps": [
+      "Decide whether OPC-UA or a custom REST API fits: by what the receiving system expects.",
+      "Configure the connection with security certificates and access permissions. Security configuration is never optional.",
+      "Read MoRo's status in the SCADA view alongside other equipment.",
+      "Troubleshoot three categories: certificate, network or firewall, permission. Ask: is it a connection-level or a permission-level failure?",
+      "Document the configuration."
+    ],
+    "passFailRubric": [
+      "Criterion 3 integration, criterion 2 coupling and failure modes."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

@@ -106,7 +106,7 @@
     }
   ],
   "quiz": {
-    "passingScore": 60,
+    "passingScore": 80,
     "questions": [
       {
         "id": 1,
@@ -164,5 +164,34 @@
         "feedback": "Correct. Specific feedback given close to the moment of the action helps learners improve their next attempt."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "OSHA 1910.176",
+      "summary": "Handling materials — safe clearances and aisle markings"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L5-LAB1",
+    "title": "Teach-back session",
+    "preLabSafetyLockout": [
+      "Brief all learners on floor markings, 2.0 m interactive zone, and E-Stop location before energizing lab hardware.",
+      "Verify facilitator E-Stop access and digital-twin fallback readiness before observed delivery."
+    ],
+    "steps": [
+      "Plan a short session: start by connecting the topic to the learners' actual jobs. Explain briefly, then give guided hands-on practice. Do not rely on demonstration alone.",
+      "Deliver it to peers. After explaining, do not ask \"any questions?\" Ask a learner to explain or show the step back.",
+      "When a learner errs, give specific feedback close to the action, aimed at the next attempt.",
+      "Peers give feedback against the observed delivery rubric.",
+      "Note one habit to change."
+    ],
+    "passFailRubric": [
+      "Observed delivery rubric (Assessment Framework 6.6): competencies 1 session structure, 2 relevance, 5 checking understanding, 6 feedback."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

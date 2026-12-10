@@ -4,7 +4,7 @@
   "levelName": "IMR Operator",
   "certification": "DiFacto Certified IMR Operator",
   "passMark": 80,
-  "practical": "The Level 2 practical assessment (run 3 missions and 2 fault recoveries) is completed in person with an instructor. This written exam is the first part.",
+  "practical": "The Level 2 practical assessment (run 3 missions, verify A-250-MMT docking alignment & battery charging sequence, and complete 2 fault recoveries) is completed in person with an instructor. This written exam is the first part.",
   "maxAttempts": 2,
   "questionCount": 30,
   "questions": [

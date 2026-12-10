@@ -6,7 +6,7 @@
   "duration": "16 hrs",
   "nextModule": "L5-M3",
   "previousModule": "L5-M1",
-  "prerequisite": "L5-M1 (60%)",
+  "prerequisite": "L5-M1 (80%)",
   "contentStatus": "Draft for DiFacto review.",
   "sections": [
     {
@@ -28,7 +28,7 @@
         "Understand the concept of assessment validity",
         "Recognize common ways an assessment can fail to measure what it intends to"
       ],
-      "content": "A valid assessment actually measures the competency it claims to measure - a common failure mode is an assessment that tests recall of facts when the real goal is practical competency, or vice versa. This curriculum's own two-part structure (written plus practical, from L2 onward) exists specifically to address this: written alone can't validate hands-on skill, and practical alone doesn't confirm conceptual understanding.",
+      "content": "A valid assessment actually measures the competency it claims to measure - a common failure mode is an assessment that tests recall of facts when the real goal is practical competency, or vice versa. This curriculum's own two-part structure (written plus practical, from L2 onward) exists specifically to address this: written alone can't validate hands-on skill, and practical alone doesn't confirm conceptual understanding. MoRo Academy Assessment Governance: From Level 2 upward, certification requires BOTH written exam mastery (`L1: 70%`, `L2/L3A/L3B: 80%`, `L4A/L4B/L5: 85%`) AND observed practical rubric sign-off. Any safety or LOTO violation during a practical is a non-compensatory automatic fail requiring coaching and formal re-test.",
       "keyTerms": [
         {
           "term": "assessment validity",
@@ -101,7 +101,7 @@
     }
   ],
   "quiz": {
-    "passingScore": 60,
+    "passingScore": 80,
     "questions": [
       {
         "id": 1,
@@ -159,5 +159,34 @@
         "feedback": "Correct. A high failure rate on one question may mean unclear wording, not hard content. It is a signal worth investigating for assessment quality issues."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "ANSI B56.5",
+      "summary": "Safety standard for driverless, automatic guided industrial vehicles"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L5-LAB2",
+    "title": "Assessment design workshop",
+    "preLabSafetyLockout": [
+      "Brief all learners on floor markings, 2.0 m interactive zone, and E-Stop location before energizing lab hardware.",
+      "Verify facilitator E-Stop access and digital-twin fallback readiness before observed delivery."
+    ],
+    "steps": [
+      "Read the sample assessment. Does it measure the competency it claims, or only recall?",
+      "Rewrite two items as scenarios with plausible wrong answers and feedback for every option.",
+      "Break a vague practical criterion into specific, observable criteria, so two evaluators would agree.",
+      "Examine a passing threshold: is it set on real minimum competency, not arbitrarily high or low?",
+      "Investigate a question that most candidates fail: unclear wording, or content out of line with a revised module?"
+    ],
+    "passFailRubric": [
+      "No dedicated competency. Assessed through the curriculum exam and competency 8, judgment and accuracy."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

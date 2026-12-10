@@ -1,0 +1,300 @@
+{
+  "levelId": "L4A",
+  "title": "Level 4A Exam",
+  "levelName": "IMR Systems Engineer",
+  "certification": "DiFacto Certified IMR Systems Engineer",
+  "passMark": 85,
+  "practical": "The Level 4A practical assessment (system architecture review, MES/OPC-UA interface test, EN ISO 13849-1 safety PLC interlock validation, and multi-robot cell design defense) is completed with a senior engineering assessor.",
+  "maxAttempts": 2,
+  "questionCount": 24,
+  "questions": [
+    {
+      "id": 1,
+      "sourceModule": "L4A-M1",
+      "question": "In a layered industrial AMR architecture, why should real-time safety control remain decoupled from high-level MES/WMS scheduling?",
+      "options": [
+        "Safety functions require deterministic, certified hardware response independent of enterprise network latency or IT outages",
+        "Because MES servers cannot transmit numeric timestamps",
+        "Decoupling removes the need for Fleet Manager"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Deterministic safety (onboard LiDAR + safety PLC) must operate reliably even if enterprise IT networks drop."
+    },
+    {
+      "id": 2,
+      "sourceModule": "L4A-M1",
+      "question": "Which architectural factor most directly governs fleet sizing for a plant material-handling deployment?",
+      "options": [
+        "Peak hourly move demand, route cycle time, charging duty cycle, and congestion/buffer allowance",
+        "Total square footage of the office building",
+        "The number of Wi-Fi SSIDs broadcast on site"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Accurate fleet sizing models peak throughput, round-trip times, opportunity charging overhead, and traffic queuing."
+    },
+    {
+      "id": 3,
+      "sourceModule": "L4A-M1",
+      "question": "Why must OT network design for MoRo fleets include seamless Wi-Fi roaming (802.11r/k/v) and dedicated VLAN segmentation?",
+      "options": [
+        "To prevent Fleet Manager heartbeat timeouts during AP handoffs and isolate robot control traffic from corporate broadcast storms",
+        "To allow robots to browse public websites faster",
+        "Because LiDAR data is processed in the public cloud"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Fast roaming and OT VLAN isolation keep fleet coordination, traffic locks, and telemetry rock-solid."
+    },
+    {
+      "id": 4,
+      "sourceModule": "L4A-M1",
+      "question": "What is the role of a Single Point of Failure (SPOF) analysis during MoRo system design?",
+      "options": [
+        "Identify critical bottlenecks—such as a single charger, narrow bridge aisle, or unbacked server—and design redundancy or fallback modes",
+        "Eliminate all backup chargers to lower BOM count",
+        "Ensure only one operator has Fleet Manager access"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Addressing SPOFs early protects plant OEE and simplifies recovery during component outages."
+    },
+    {
+      "id": 5,
+      "sourceModule": "L4A-M2",
+      "question": "When integrating MoRo Fleet Manager with a plant MES/WMS, which layer should own physical traffic arbitration and battery scheduling?",
+      "options": [
+        "Fleet Manager owns traffic, routing, and charging; MES/WMS owns production order priority and inventory state",
+        "MES directly drives MoRo wheel motors over REST",
+        "Operators manually enter every WMS barcode into each robot"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Clean separation of concerns keeps enterprise ERP/MES decoupled from real-time fleet kinematics and charging."
+    },
+    {
+      "id": 6,
+      "sourceModule": "L4A-M2",
+      "question": "How should an MES-to-Fleet Manager bridge handle an order whose destination buffer is already full?",
+      "options": [
+        "Reject or queue the transport order cleanly with a structured status code rather than dispatching a robot to block the aisle",
+        "Dispatch MoRo anyway and let it wait indefinitely in the main travel lane",
+        "Cancel all other plant orders"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Buffer-state pre-checks prevent aisle congestion and cascading fleet deadlocks."
+    },
+    {
+      "id": 7,
+      "sourceModule": "L4A-M2",
+      "question": "What telemetry events should Fleet Manager publish back to MES/WMS for end-to-end material traceability?",
+      "options": [
+        "Order accepted, arrived at pickup, load confirmed, arrived at drop-off, completed, or faulted with reason code",
+        "Only raw LiDAR point clouds every 50 ms",
+        "Only daily battery voltage averages"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Lifecycle milestone events synchronize physical material movement with digital inventory records."
+    },
+    {
+      "id": 8,
+      "sourceModule": "L4A-M2",
+      "question": "What is the purpose of a store-and-forward queue or reconciliation job between MES and Fleet Manager?",
+      "options": [
+        "Recover cleanly from transient network interruptions without losing or duplicating material transfer orders",
+        "Bypass authentication checks during shift change",
+        "Slow down robot transit speed intentionally"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Resilient queuing and state reconciliation guarantee order integrity across brief IT/OT hiccups."
+    },
+    {
+      "id": 9,
+      "sourceModule": "L4A-M3",
+      "question": "Why is OPC-UA preferred over legacy proprietary polling protocols for connecting MoRo systems to plant SCADA?",
+      "options": [
+        "OPC-UA provides standardized information models, built-in TLS/certificate security, and publish/subscribe or subscription efficiency",
+        "OPC-UA requires zero network configuration or authentication",
+        "OPC-UA replaces hardwired safety relays"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. OPC-UA delivers vendor-neutral data modeling with modern industrial cybersecurity."
+    },
+    {
+      "id": 10,
+      "sourceModule": "L4A-M3",
+      "question": "Which KPIs belong on a plant SCADA/Andon dashboard monitoring a MoRo fleet?",
+      "options": [
+        "Fleet utilization, active/faulted robot count, mission queue wait time, charger occupancy, and station starvation alerts",
+        "Individual operator home addresses",
+        "Unfiltered raw Ethernet packet dumps"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Actionable operational KPIs let supervisors spot bottlenecks, charger shortages, and fault spikes early."
+    },
+    {
+      "id": 11,
+      "sourceModule": "L4A-M3",
+      "question": "How should OPC-UA communication loss between SCADA and Fleet Manager affect running MoRo units?",
+      "options": [
+        "Robots continue safely under Fleet Manager/onboard safety rules while SCADA raises a comms-loss alarm",
+        "All robots immediately trigger mechanical brake lockups in mid-aisle",
+        "SCADA silently displays stale green status without warning"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. SCADA is supervisory; comms loss must flag stale data clearly without inducing unsafe stops."
+    },
+    {
+      "id": 12,
+      "sourceModule": "L4A-M3",
+      "question": "Why should OPC-UA tags expose structured alarm severity (Info, Warning, Critical/Safety) rather than a single boolean fault bit?",
+      "options": [
+        "Maintenance and operations can prioritize safety/hard faults immediately while batching minor warnings",
+        "SCADA screens cannot render boolean values",
+        "Severity levels disable alarm logging"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Classified alarms prevent alarm fatigue and route safety-critical events to the right responder fast."
+    },
+    {
+      "id": 13,
+      "sourceModule": "L4A-M4",
+      "question": "Under EN ISO 13849-1, what does achieving Performance Level d (PL d) with Category 3 architecture require for a cell E-Stop or safety interlock?",
+      "options": [
+        "Dual-channel redundancy with cross-fault detection so a single hardware fault does not cause loss of the safety function",
+        "A single normally-open pushbutton wired into a standard non-safety PLC input",
+        "A software pop-up button on an operator tablet"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Category 3 / PL d requires redundant channels and diagnostic coverage so single faults are detected safely."
+    },
+    {
+      "id": 14,
+      "sourceModule": "L4A-M4",
+      "question": "When MoRo enters a guarded robotic workcell interface, how must safety-zone muting or interlock handoff be engineered?",
+      "options": [
+        "Through a safety-rated PLC validating position/presence sensors and stopping hazardous cell motion whenever personnel can access the opening",
+        "By permanently jumpering the cell light curtain",
+        "By relying solely on a verbal callout from the floor operator"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Controlled muting/interlocking under EN ISO 13849-1 & ISO 10218-2 prevents human entry into active robot hazards."
+    },
+    {
+      "id": 15,
+      "sourceModule": "L4A-M4",
+      "question": "What is the mandatory prerequisite before selecting a required Performance Level (PLr) for a MoRo-integrated cell?",
+      "options": [
+        "A documented task-based Risk Assessment (ISO 12100 / ISO 3691-4 / ISO 10218-2) evaluating severity, frequency, and avoidance",
+        "Copying the lowest PL from an unrelated conveyor project",
+        "Waiting until after the first near-miss incident"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. PLr is derived formally from hazard severity (S), exposure frequency (F), and possibility of avoidance (P)."
+    },
+    {
+      "id": 16,
+      "sourceModule": "L4A-M4",
+      "question": "When must a certified Functional Safety Engineer (FS Eng) or third-party safety specialist sign off on a MoRo cell?",
+      "options": [
+        "For custom safety PLC logic, light-curtain muting, collaborative zone sharing, or any modification to certified safety functions",
+        "Only when changing wall paint color in the warehouse",
+        "Never, if the standard PLC compiles without syntax errors"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Formal safety validation and independent review are essential whenever safety-related control functions are engineered."
+    },
+    {
+      "id": 17,
+      "sourceModule": "L4A-M5",
+      "question": "In a multi-robot cell with shared pickup/drop-off bays, what layout feature prevents queuing robots from blocking main factory aisles?",
+      "options": [
+        "Dedicated off-aisle staging/buffer pockets and clear one-way ingress/egress loops",
+        "Parking waiting robots directly across pedestrian crosswalks",
+        "Removing all traffic zones around the cell"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Off-aisle staging preserves main corridor throughput and OSHA 1910.176 pedestrian clearance."
+    },
+    {
+      "id": 18,
+      "sourceModule": "L4A-M5",
+      "question": "How should mixed-fleet cells (e.g., MoRo A-250 + A-1000 sharing aisles with fixed FANUC arms) handle clearance geometry?",
+      "options": [
+        "Design aisle widths, turning radii, and buffer clearances around the largest vehicle + load envelope plus safety margins",
+        "Size aisles strictly for the smallest A-250 chassis",
+        "Allow A-1000 units to overhang into pedestrian lanes on turns"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Worst-case vehicle + load swept path plus ISO 3691-4 clearance margins must govern shared corridor geometry."
+    },
+    {
+      "id": 19,
+      "sourceModule": "L4A-M5",
+      "question": "What happens to multi-robot cell throughput if charging stations are placed far from the highest-frequency mission loop?",
+      "options": [
+        "Deadhead transit time rises, effectively reducing available fleet capacity and requiring extra units",
+        "Battery state of health improves automatically",
+        "Docking accuracy becomes tighter"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Strategic charger placement near demand centroids minimizes non-value-added deadhead travel."
+    },
+    {
+      "id": 20,
+      "sourceModule": "L4A-M5",
+      "question": "Before finalizing a multi-robot cell layout, why is discrete-event or digital-twin traffic simulation valuable?",
+      "options": [
+        "It exposes intersection bottlenecks, charger contention, and deadlock scenarios before concrete anchors or guards are installed",
+        "It replaces physical E-Stop testing after installation",
+        "It eliminates the need for SLAM mapping"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Simulation validates capacity and traffic flow cheaply before capital equipment is bolted down."
+    },
+    {
+      "id": 21,
+      "sourceModule": "L4A-M6",
+      "question": "What makes a MoRo fleet architecture scalable from a 3-robot pilot to a 30-robot plant-wide deployment?",
+      "options": [
+        "Standardized station interfaces, zoned traffic architecture, centralized Fleet Manager HA/backups, and modular charger capacity",
+        "Custom hand-coded IP rules inside each individual robot",
+        "Sharing one charger across all 30 robots"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Standardized interfaces, zoned routing, and scalable charging/server infrastructure allow smooth fleet growth."
+    },
+    {
+      "id": 22,
+      "sourceModule": "L4A-M6",
+      "question": "How should Fleet Manager server resilience be designed for a 24/7 high-availability manufacturing plant?",
+      "options": [
+        "UPS power, automated nightly config/map backups, documented failover/restore runbook, and monitored server health",
+        "Running Fleet Manager on an unbacked personal laptop on the shop floor",
+        "Updating OS patches automatically mid-shift without maintenance windows"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Production OT servers require controlled patching, power protection, and tested disaster recovery."
+    },
+    {
+      "id": 23,
+      "sourceModule": "L4A-M6",
+      "question": "When rolling out a Fleet Manager or robot firmware upgrade across a 20-unit fleet, what is the lowest-risk strategy?",
+      "options": [
+        "Canary validation on 1–2 lab/pilot units with rollback backup before phased wave rollout during planned downtime",
+        "Upgrade all 20 units simultaneously during peak production",
+        "Upgrade half the fleet permanently and never update the other half"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Canary testing with verified rollback protects production continuity and keeps fleet versions aligned."
+    },
+    {
+      "id": 24,
+      "sourceModule": "L4A-M6",
+      "question": "Which governance metric best confirms that a scaled MoRo deployment is sustaining long-term value?",
+      "options": [
+        "On-time delivery rate, fleet MTBF/MTTR, zero safety-bypass incidents, and operator self-sufficiency",
+        "Total number of pages printed in the training manual",
+        "Maximum instantaneous robot speed in an empty corridor"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Operational reliability, safety discipline, and on-time material flow measure true deployment health."
+    }
+  ]
+}

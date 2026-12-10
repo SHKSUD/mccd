@@ -6,7 +6,7 @@
   "duration": "1.5 hrs",
   "nextModule": "L2-M3",
   "previousModule": "L2-M1",
-  "prerequisite": "L2-M1 (60%)",
+  "prerequisite": "L2-M1 (80%)",
   "contentStatus": "Draft for DiFacto review.",
   "sections": [
     {
@@ -29,13 +29,13 @@
         }
       ],
       "video": {
-        "id": "V008",
-        "src": "videos/V008.mp4",
-        "poster": "videos/V008.jpg",
-        "title": "How MoRo carries loads in 30 seconds",
-        "duration": "0:30",
-        "transcript": "How MoRo carries loads, in 30 seconds. MoRo supports confirmed payload configurations including CERT top modules (MMT and Lifter) and conveyor attachments. Each suits a different material handling need. The configuration changes what you check. Before a transfer: confirm the top module is secure and correctly configured.",
-        "placeholder": true
+        "id": "V048",
+        "src": "videos/V048.mp4",
+        "poster": "videos/V048.jpg",
+        "title": "MoRo + FANUC CNC Machine Tending",
+        "duration": "0:08",
+        "transcript": "MoRo operating alongside a FANUC robot in a live CNC machine-tending cell. MoRo transports raw and finished parts autonomously, docks accurately at the cell interface, and coordinates payload transfer with fixed automation.",
+        "placeholder": false
       }
     },
     {
@@ -46,7 +46,7 @@
         "Know that a payload attachment must be confirmed secure and correctly configured before a mission is assigned",
         "Know why attachment verification matters before mission assignment"
       ],
-      "content": "Before a mission involving material transfer begins, the payload attachment must be confirmed secure and correctly configured for the task. An improperly seated or mismatched attachment risks dropped material or a failed handoff mid-mission. Follow the DiFacto equipment checklist for your specific payload attachment type before starting a transfer mission."
+      "content": "Before a mission involving material transfer begins, the payload attachment must be confirmed secure and correctly configured for the task. An improperly seated or mismatched attachment risks dropped material or a failed handoff mid-mission. Follow the DiFacto equipment checklist for your specific payload attachment type before starting a transfer mission. CERT MMT & Lifter Pre-Flight Checklist: (1) Confirm total payload + CERT top-module dead weight is within variant capacity (A-250: 250 kg, A-500: 500 kg, A-1000: 1,000 kg); (2) Verify tray/cart sits flush inside datum pins with zero overhang into the LiDAR scan plane; (3) Confirm top-module lock/seated sensor reads TRUE in Fleet Manager before starting transit."
     },
     {
       "sectionId": 3,
@@ -109,7 +109,7 @@
     }
   ],
   "quiz": {
-    "passingScore": 60,
+    "passingScore": 80,
     "questions": [
       {
         "id": 1,
@@ -142,7 +142,8 @@
           "Stay close so you can steady the load if it shifts"
         ],
         "correctAnswer": 1,
-        "feedback": "Correct. A loaded unit behaves differently: give it additional clearance, and never adjust or steady a load manually while MoRo is in motion."
+        "feedback": "Correct. A loaded unit behaves differently: give it additional clearance, and never adjust or steady a load manually while MoRo is in motion.",
+        "safetyCritical": true
       },
       {
         "id": 4,
@@ -153,7 +154,8 @@
           "When the handshake has stalled"
         ],
         "correctAnswer": 1,
-        "feedback": "Correct. Do not walk away just because MoRo appears to stop. Confirm the state both systems show before assuming the exchange succeeded."
+        "feedback": "Correct. Do not walk away just because MoRo appears to stop. Confirm the state both systems show before assuming the exchange succeeded.",
+        "safetyCritical": true
       },
       {
         "id": 5,
@@ -167,5 +169,41 @@
         "feedback": "Correct. Do not force a misaligned attachment into place. Note the issue and escalate."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "ANSI B56.5",
+      "summary": "Safety standard for driverless, automatic guided industrial vehicles"
+    },
+    {
+      "code": "OSHA 1910.176",
+      "summary": "Handling materials — safe clearances and aisle markings"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L2-LAB2",
+    "title": "Payload configurations and the loaded unit and L2-LAB3: Handoff with a fixed machine and the stalled handshake",
+    "preLabSafetyLockout": [
+      "Confirm aisle markings and 2.0 m interactive zone clearance (ISO 3691-4 / OSHA 1910.176).",
+      "Verify MoRo E-Stop accessibility, LiDAR window cleanliness, and Ready status before mission dispatch."
+    ],
+    "steps": [
+      "Match cards to the confirmed payload configurations (CERT MMT, CERT Lifter, and conveyor) and to the handling need each suits.",
+      "Confirm the attachment is secure and correctly configured for the task. Verification steps per attachment type are pending and must be supplied by DiFacto.",
+      "Case discussion: an attachment looks misaligned. Learners say what to do: do not force it, note the issue and escalate.",
+      "Watch a loaded unit move from the marked area, if a payload is available. Discuss how weight shifts the center of gravity and affects stopping and stability, especially with lifting.",
+      "State the rule: never adjust or steady a load manually while MoRo is moving. Give a loaded unit additional clearance. Clearance distance to be confirmed.",
+      "Explain the handshake: a sequence of signals confirming readiness, completion and any error state, so neither system acts before the other is genuinely ready.",
+      "Observe a MoRo handoff with the fixed machine from the marked area. Stay for the whole handoff.",
+      "Confirm the state both systems show before assuming the exchange succeeded. Where each state is shown: to be confirmed."
+    ],
+    "passFailRubric": [
+      "Criterion 4 handoff awareness (if a fixture is used), criterion 5 safe conduct (MUST-PASS)."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

@@ -6,7 +6,7 @@
   "duration": "10 hrs",
   "nextModule": "L4B-M4",
   "previousModule": "L4B-M2",
-  "prerequisite": "L4B-M2 (60%)",
+  "prerequisite": "L4B-M2 (80%)",
   "contentStatus": "Draft for DiFacto review.",
   "sections": [
     {
@@ -31,13 +31,13 @@
       "title": "Mechanics of MMT & Lifter Stability",
       "learningObjectives": [
         "Understand the mechanical stability factors of MMT and Lifter actuation",
-        "Recognize how load height and trolley engagement alter center of gravity"
+        "Recognize how load height and MMT load engagement alter center of gravity"
       ],
       "content": "CERT Lifter and MMT configurations must manage load stability as vertical lift height changes or as heavy trolleys engage and disengage. This compounds the center-of-gravity considerations introduced in L2-M2's safety coverage. A unit's stability profile shifts whenever lift height changes or an MMT latch transfers load weight.",
       "keyTerms": [
         {
           "term": "center of gravity",
-          "note": "The point where a load's weight is balanced; it shifts during Lifter elevation and MMT trolley transfers."
+          "note": "The point where a load's weight is balanced; it shifts during Lifter elevation and CERT MMT payload transfers."
         }
       ],
       "video": {
@@ -46,7 +46,7 @@
         "poster": "videos/V039.jpg",
         "title": "CERT top module stability in 30 seconds",
         "duration": "0:30",
-        "transcript": "CERT top module stability, in 30 seconds. Active top modules like MMT and Lifter change how weight sits on the robot. As a Lifter raises or an MMT latches a trolley, the center of gravity shifts. Account for load height, latch state, and deceleration limits together.",
+        "transcript": "CERT top module stability, in 30 seconds. Active top modules like MMT and Lifter change how weight sits on the robot. As a Lifter raises or an MMT latches a payload module, the center of gravity shifts. Account for load height, latch state, and deceleration limits together.",
         "placeholder": true
       }
     },
@@ -73,7 +73,7 @@
       "keyTerms": [
         {
           "term": "actuated envelope",
-          "note": "The full 3D space occupied by the robot and its CERT top module across all lift heights and trolley states."
+          "note": "The full 3D space occupied by the robot and its CERT top module across all lift heights and payload module states."
         }
       ]
     },
@@ -106,7 +106,7 @@
     }
   ],
   "quiz": {
-    "passingScore": 60,
+    "passingScore": 80,
     "questions": [
       {
         "id": 1,
@@ -121,20 +121,21 @@
       },
       {
         "id": 2,
-        "question": "How do Lifter elevation and MMT trolley transfers affect load stability?",
+        "question": "How do Lifter elevation and CERT MMT payload transfers affect load stability?",
         "options": [
           "Stability depends only on floor smoothness, not lift height",
           "Stability is fixed once the robot leaves the dock",
-          "Stability shifts as lift height changes or a trolley latches and transfers weight"
+          "Stability shifts as lift height changes or an MMT payload latches and transfers weight"
         ],
         "correctAnswer": 2,
-        "feedback": "Correct. Lift height and trolley engagement alter the center of gravity during operation."
+        "feedback": "Correct. Lift height and MMT load engagement alter the center of gravity during operation.",
+        "safetyCritical": true
       },
       {
         "id": 3,
         "question": "What clearance consideration is specific to MMT and Lifter configurations?",
         "options": [
-          "The full actuated envelope, including overhanging trolleys and raised lift heights",
+          "The full actuated envelope, including overhanging payloads and raised lift heights",
           "Only the floor-level clearance beneath the unloaded base",
           "Only the charging dock width"
         ],
@@ -150,7 +151,8 @@
           "Reduced battery charging speed"
         ],
         "correctAnswer": 0,
-        "feedback": "Correct. Handshakes must wait for verified confirmation that lift positioning or MMT latching is complete."
+        "feedback": "Correct. Handshakes must wait for verified confirmation that lift positioning or MMT latching is complete.",
+        "safetyCritical": true
       },
       {
         "id": 5,
@@ -164,5 +166,34 @@
         "feedback": "Correct. Full operational envelope testing ensures stability, sensing, and handshake timing hold up across real conditions."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "OSHA 1910.147",
+      "summary": "Control of hazardous energy (Lockout / Tagout — LOTO)"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L4B-LAB3",
+    "title": "Lift-and-rotate configuration",
+    "preLabSafetyLockout": [
+      "Confirm CNC/cell door interlock, chuck/spindle 0 RPM feedback, and E-Stop loop continuity prior to automated tending cycle.",
+      "Verify payload mass + CERT top-module weight stay within variant rating (A-250 / A-500 / A-1000) and deck lock is engaged."
+    ],
+    "steps": [
+      "Explain the two simultaneous degrees of freedom: vertical position and rotational orientation. Stability changes continuously as height and angle change.",
+      "Work out the swept area during rotation at various lift heights, beyond the simple loaded footprint, and check cell clearance.",
+      "Set the configuration parameters. Parameters and safe operating ranges are pending.",
+      "Adjust the handshake timing from L3B-M4 for the extra time the combined movements take. Otherwise you risk a premature signal exchange before positioning is complete.",
+      "Validate across the full range of lift heights and rotation angles the application needs, not a single position."
+    ],
+    "passFailRubric": [
+      "Design 3, Test 7, Test 8. Safety gate (MUST-PASS)."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

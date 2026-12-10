@@ -6,7 +6,7 @@
   "duration": "12 hrs",
   "nextModule": "L5-M5",
   "previousModule": "L5-M3",
-  "prerequisite": "L5-M3 (60%)",
+  "prerequisite": "L5-M3 (80%)",
   "contentStatus": "Draft for DiFacto review.",
   "sections": [
     {
@@ -28,7 +28,7 @@
         "Understand the proposed minimum lab specification for L2 and above",
         "Recognize how lab requirements scale with the level being taught"
       ],
-      "content": "Delivering L2 and above requires, at minimum: a MoRo lab unit (such as the A-250-MMT), Fleet Manager and ANT Server installation, Wi-Fi configured for fleet communication, adequate clear floor space for mission demonstration, a payload fixture, and safety barriers or pedestrian markings. L3A and above add further requirements - maintenance tools, spare sensor units, network switching for VLAN training, and FANUC controller access (even simulated) for integration modules.",
+      "content": "Delivering L2 and above requires, at minimum: a MoRo lab unit (such as the A-250-MMT), Fleet Manager and ANT Server installation, Wi-Fi configured for fleet communication, adequate clear floor space for mission demonstration, a payload fixture, and safety barriers or pedestrian markings. L3A and above add further requirements - maintenance tools, spare sensor units, network switching for VLAN training, and FANUC controller access (even simulated) for integration modules. MoRo Training Lab Infrastructure Baseline: Stage at least one A-250-MMT training unit, ANT Server workstation, >= 10 x 8 m taped demo perimeter with >= 2.0 m learner standoff, verified E-Stop access, OSHA 1910.147 LOTO lock kit (L3A+), offline PWA cache pack, and printed A5 floor cards (`cards/*.pdf`).",
       "keyTerms": [
         {
           "term": "ANT Server",
@@ -104,7 +104,7 @@
     }
   ],
   "quiz": {
-    "passingScore": 60,
+    "passingScore": 80,
     "questions": [
       {
         "id": 1,
@@ -162,5 +162,38 @@
         "feedback": "Correct. The presence of learners creates added pressure for quick, reliable resolution."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "OSHA 1910.147",
+      "summary": "Control of hazardous energy (Lockout / Tagout — LOTO)"
+    },
+    {
+      "code": "OSHA 1910.176",
+      "summary": "Handling materials — safe clearances and aisle markings"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L5-LAB4",
+    "title": "Lab setup and validation audit",
+    "preLabSafetyLockout": [
+      "Brief all learners on floor markings, 2.0 m interactive zone, and E-Stop location before energizing lab hardware.",
+      "Verify facilitator E-Stop access and digital-twin fallback readiness before observed delivery."
+    ],
+    "steps": [
+      "Audit the lab against the minimum specification: a MoRo unit (A-250-MMT), ANT Server, Wi-Fi for fleet communication, clear floor space, a payload fixture, safety barriers or pedestrian markings. For L3A and above add maintenance tools, spare sensor units, network switching for VLAN training, and FANUC controller access (even simulated).",
+      "Validate end to end: network connectivity, the mapped floor space, and representative training scenarios. A lab with every component can still fail on the day.",
+      "Plan for preventive maintenance of the training unit: lab equipment often sees heavier and more varied use.",
+      "Prepare a backup plan: an alternate demonstration approach or a secondary unit.",
+      "Write the audit findings."
+    ],
+    "passFailRubric": [
+      "Competency 7 training environment and safety (MUST-PASS)."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

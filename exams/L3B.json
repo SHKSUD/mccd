@@ -1,0 +1,300 @@
+{
+  "levelId": "L3B",
+  "title": "Level 3B Exam",
+  "levelName": "IMR Mission Programmer",
+  "certification": "DiFacto Certified IMR Mission Programmer",
+  "passMark": 80,
+  "practical": "The Level 3B practical assessment (SLAM map build, zone/traffic rules, FANUC I/O handshake verification, and live commissioning mission) is completed in person with a certified instructor.",
+  "maxAttempts": 2,
+  "questionCount": 24,
+  "questions": [
+    {
+      "id": 1,
+      "sourceModule": "L3B-M1",
+      "question": "When designing a reusable MoRo mission in ANT Fleet Manager, why should repetitive actions be structured as modular sub-missions?",
+      "options": [
+        "Modular sub-missions simplify updates, reduce logic duplication, and make exception handling consistent",
+        "Because MoRo can only execute one waypoint per mission",
+        "Sub-missions automatically disable obstacle avoidance"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Modular sub-missions keep mission libraries maintainable and easier to test across stations."
+    },
+    {
+      "id": 2,
+      "sourceModule": "L3B-M1",
+      "question": "What must every mission include to handle blocked aisles or unavailable stations gracefully?",
+      "options": [
+        "Defined timeout, retry, and safe-park/escalation branches",
+        "An infinite retry loop with zero operator alerts",
+        "Automatic disabling of the 2.0 m interactive zone"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Bounded retries and clear fallback/alert paths prevent silent deadlocks on the factory floor."
+    },
+    {
+      "id": 3,
+      "sourceModule": "L3B-M1",
+      "question": "Before deploying a new mission sequence to a live production fleet, what is the standard validation order?",
+      "options": [
+        "Dry-run logic review, reduced-speed empty test run, then loaded verification with E-Stop supervision",
+        "Deploy directly to all units at full speed during peak shift",
+        "Test only the final docking step and skip transit waypoints"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Staged commissioning (dry run → empty low-speed → loaded) catches waypoint and timing bugs safely."
+    },
+    {
+      "id": 4,
+      "sourceModule": "L3B-M1",
+      "question": "Why should mission naming conventions encode station, direction, and payload state (e.g., `CNC02_LOAD_RAW`)?",
+      "options": [
+        "Operators and logs can immediately identify mission intent during monitoring and fault triage",
+        "Fleet Manager rejects names shorter than 15 characters",
+        "It increases LiDAR scanning frequency"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Descriptive, consistent naming reduces operator dispatch errors and speeds up log analysis."
+    },
+    {
+      "id": 5,
+      "sourceModule": "L3B-M2",
+      "question": "When driving MoRo to capture a new SLAM map, why should temporary pallets and parked forklifts be cleared first?",
+      "options": [
+        "Temporary clutter gets baked into the static map, degrading future localization when those items move",
+        "SLAM cannot detect wooden pallets",
+        "Cleared aisles allow mapping at maximum top speed"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Clean static landmarks (walls, pillars, fixed machines) produce stable long-term SLAM localization."
+    },
+    {
+      "id": 6,
+      "sourceModule": "L3B-M2",
+      "question": "Why is loop closure important when mapping a large multi-aisle facility?",
+      "options": [
+        "Returning to previously mapped landmarks lets SLAM correct accumulated odometry drift across the map",
+        "It locks all doors automatically during mapping",
+        "It deletes older charging stations from the map"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Loop closure aligns start and end geometry so corridors and docking stations remain dimensionally accurate."
+    },
+    {
+      "id": 7,
+      "sourceModule": "L3B-M2",
+      "question": "After capturing a raw SLAM map, what post-processing step is required before placing production waypoints?",
+      "options": [
+        "Clean transient noise/ghost points, verify scale/landmarks, and validate docking alignment tolerances",
+        "Erase all permanent building pillars from the map",
+        "Turn off localization confidence alarms"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Removing transient noise while keeping fixed walls/pillars ensures high localization confidence."
+    },
+    {
+      "id": 8,
+      "sourceModule": "L3B-M2",
+      "question": "How should map updates be managed when a plant permanently relocates a rack row or machine cell?",
+      "options": [
+        "Version-control the map, re-map/update the changed zone, verify localization, and roll out cleanly to the fleet",
+        "Let each robot run a different map version indefinitely",
+        "Keep the old map and tell operators to ignore localization warnings"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Controlled map versioning keeps all fleet units synchronized with the physical layout."
+    },
+    {
+      "id": 9,
+      "sourceModule": "L3B-M3",
+      "question": "Where should a Reduced-Speed Zone (`≤ 0.6 m/s`) be configured on the Fleet Manager map?",
+      "options": [
+        "Blind corners, pedestrian crossings, narrow corridors, and cell entry approaches",
+        "Only inside the battery charging bay",
+        "Nowhere, because LiDAR stops are always sufficient at full speed"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Speed zones enforce ISO 3691-4 / OSHA 1910.176 safe stopping margins in congested or low-visibility areas."
+    },
+    {
+      "id": 10,
+      "sourceModule": "L3B-M3",
+      "question": "What traffic rule prevents two MoRo units from deadlocking head-to-head inside a single-lane corridor?",
+      "options": [
+        "One-way lane directionality or a mutually exclusive single-occupancy traffic zone with entry waiting nodes",
+        "Setting both robots to maximum speed so one arrives first",
+        "Removing the corridor from the map"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Directional lanes and single-occupancy locks prevent nose-to-nose deadlocks in narrow passages."
+    },
+    {
+      "id": 11,
+      "sourceModule": "L3B-M3",
+      "question": "What is the purpose of a Keep-Out (Forbidden) Zone on the MoRo map?",
+      "options": [
+        "Prevent MoRo from planning or entering hazardous areas such as drop-offs, forklift docks, or guarded robot envelopes",
+        "Mark areas where MoRo should increase speed",
+        "Indicate where operators should store empty pallets"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Forbidden zones keep autonomous path planning out of physical hazards and restricted workcells."
+    },
+    {
+      "id": 12,
+      "sourceModule": "L3B-M3",
+      "question": "When configuring a Docking Approach Zone (`≤ 0.25 m/s`), why is the safety scanner profile tightened?",
+      "options": [
+        "To permit controlled close approach to the fixture while still enforcing a protective stop at close range (`0.3 m`)",
+        "To disable E-Stop buttons during docking",
+        "To allow MoRo to push misaligned carts into place"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Reduced speed allows shorter safe stopping distances required for accurate ±1 cm station docking."
+    },
+    {
+      "id": 13,
+      "sourceModule": "L3B-M4",
+      "question": "In a standard MoRo ↔ FANUC digital I/O handshake, what is the correct signal sequence for a safe part transfer?",
+      "options": [
+        "MoRo Docked/Request → Cell Ready/Safe → Transfer Execute → Transfer Complete → Clear & Undock",
+        "Undock immediately after arriving, then check if the FANUC arm moved",
+        "Send Transfer Complete before docking to save cycle time"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Interlocked Request → Ready → Complete handshakes ensure neither machine moves while the other is in the interface."
+    },
+    {
+      "id": 14,
+      "sourceModule": "L3B-M4",
+      "question": "What must happen if the FANUC cell's 'Cell Ready' signal drops mid-transfer or never asserts within the timeout window?",
+      "options": [
+        "MoRo holds position in a safe state, aborts/pauses the transfer, and raises an operator/PLC alarm",
+        "MoRo forces the top module actuator anyway and departs",
+        "MoRo disables its E-Stop circuit"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Fail-safe handshake logic halts motion on signal loss or timeout to prevent collisions or dropped loads."
+    },
+    {
+      "id": 15,
+      "sourceModule": "L3B-M4",
+      "question": "Why are digital I/O handshake lines tested with forced/simulated faults during commissioning?",
+      "options": [
+        "To prove fail-safe behavior under wire-break, timeout, and unexpected-state conditions before live parts run",
+        "To wear in the relay contacts faster",
+        "Because normal signals cannot be read on a PLC"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Fault-injection testing verifies that abnormal I/O states always fail safe per EN ISO 13849-1 / ISO 10218-2."
+    },
+    {
+      "id": 16,
+      "sourceModule": "L3B-M4",
+      "question": "What is the key architectural difference between standard process handshake I/O and hardwired safety interlocks?",
+      "options": [
+        "Process I/O coordinates sequence timing; safety-rated dual-channel interlocks (EN ISO 13849-1) enforce physical E-Stop/hazard protection",
+        "Standard Wi-Fi REST calls replace all hardwired E-Stops",
+        "There is no difference as long as both use 24 V DC"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Non-safety handshake I/O must never be relied upon as the sole protection against hazardous motion."
+    },
+    {
+      "id": 17,
+      "sourceModule": "L3B-M5",
+      "question": "When integrating Fleet Manager with an external WMS/MES via REST API, how should mission dispatch requests handle network retries?",
+      "options": [
+        "Use idempotent request keys and status polling so a retry does not dispatch duplicate robots to the same station",
+        "Fire three identical requests every second until a robot arrives",
+        "Disable API authentication to reduce latency"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Idempotency and state checks prevent double-dispatches and station congestion during transient Wi-Fi glitches."
+    },
+    {
+      "id": 18,
+      "sourceModule": "L3B-M5",
+      "question": "Which security practice is mandatory for custom API integrations into Fleet Manager?",
+      "options": [
+        "Authenticated tokens/credentials on an isolated OT VLAN with least-privilege endpoints",
+        "Open unauthenticated HTTP endpoints accessible from the guest Wi-Fi",
+        "Hardcoding administrator passwords inside shared floor PDFs"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Industrial OT integrations require network segmentation, authentication, and least-privilege access."
+    },
+    {
+      "id": 19,
+      "sourceModule": "L3B-M5",
+      "question": "Why should an API integration monitor Fleet Manager robot state (`idle`, `charging`, `faulted`) before queuing high-priority missions?",
+      "options": [
+        "To avoid starving low-battery units and to alert MES promptly if no healthy robot can fulfill the order",
+        "Because APIs cannot read JSON payloads otherwise",
+        "To bypass charging thresholds automatically"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. State-aware dispatching maintains fleet availability and gives MES accurate cycle-time visibility."
+    },
+    {
+      "id": 20,
+      "sourceModule": "L3B-M5",
+      "question": "Where must API payload schemas, error codes, and webhook endpoints be documented during a project?",
+      "options": [
+        "In a versioned Interface Control Document (ICD) shared between controls, IT/OT, and DiFacto engineering",
+        "Only inside comments in a temporary test script",
+        "Nowhere, since JSON is self-explanatory"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. A controlled ICD ensures predictable behavior across firmware updates and shift handovers."
+    },
+    {
+      "id": 21,
+      "sourceModule": "L3B-M6",
+      "question": "What is the first activity during a structured Site Commissioning checklist?",
+      "options": [
+        "Physical site readiness audit (floor flatness, aisle widths, Wi-Fi coverage, charging power, and safety markings)",
+        "Running a 24-hour endurance test before mapping",
+        "Training L5 instructors before installing the charger"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Verifying physical, network, and safety prerequisites prevents cascading commissioning delays."
+    },
+    {
+      "id": 22,
+      "sourceModule": "L3B-M6",
+      "question": "What does a Site Acceptance Test (SAT) confirm before handing a commissioned MoRo system to plant operations?",
+      "options": [
+        "All missions, throughput targets, safety zones, E-Stops, and station handshakes meet agreed acceptance criteria",
+        "Only that the robot powers on and connects to Wi-Fi",
+        "That operators no longer need L1/L2 training"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Formal SAT sign-off verifies both operational throughput and safety compliance under real conditions."
+    },
+    {
+      "id": 23,
+      "sourceModule": "L3B-M6",
+      "question": "Before leaving a newly commissioned site, what baseline artifacts must be backed up and handed over?",
+      "options": [
+        "Signed-off SLAM map, mission library, traffic/zone config, I/O mapping table, and SAT report",
+        "Only a photo of the charging station",
+        "Temporary debug logs with no configuration backup"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Complete configuration backups enable fast recovery after hardware swaps or layout changes."
+    },
+    {
+      "id": 24,
+      "sourceModule": "L3B-M6",
+      "question": "During commissioning endurance testing, a unit repeatedly pauses at a shiny stainless-steel machine guard. What is the right fix?",
+      "options": [
+        "Apply matte anti-reflective tape or adjust approach geometry/map zones and re-verify safety clearance",
+        "Disable the front safety LiDAR in that aisle",
+        "Increase transit speed so it passes the guard faster"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Mitigating specular reflection physically or geometrically preserves full ISO 3691-4 safety protection."
+    }
+  ]
+}

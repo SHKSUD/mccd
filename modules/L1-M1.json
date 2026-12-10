@@ -151,11 +151,20 @@
           "term": "FANUC cell pairing",
           "note": "A deployment pattern where MoRo delivers or retrieves materials at a stationary FANUC robotic workcell."
         }
-      ]
+      ],
+      "video": {
+        "id": "V048",
+        "src": "videos/V048.mp4",
+        "poster": "videos/V048.jpg",
+        "title": "MoRo + FANUC CNC Machine Tending",
+        "duration": "0:08",
+        "transcript": "MoRo operating alongside a FANUC robot in a live CNC machine-tending cell. MoRo transports raw and finished parts autonomously, docks accurately at the cell interface, and coordinates payload transfer with fixed automation.",
+        "placeholder": false
+      }
     }
   ],
   "quiz": {
-    "passingScore": 60,
+    "passingScore": 80,
     "questions": [
       {
         "id": 1,

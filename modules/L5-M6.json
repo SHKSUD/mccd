@@ -6,7 +6,7 @@
   "duration": "12 hrs",
   "nextModule": "DiFacto Master IMR Instructor Certification Complete",
   "previousModule": "L5-M5",
-  "prerequisite": "L5-M5 (60%)",
+  "prerequisite": "L5-M5 (80%)",
   "contentStatus": "Draft for DiFacto review.",
   "sections": [
     {
@@ -33,7 +33,7 @@
         "Understand the general format of an observed delivery assessment",
         "Recognize what's being evaluated during the observation"
       ],
-      "content": "An observed delivery assessment means an experienced evaluator - senior faculty, working alongside DiFacto - watches the candidate actually teach a real or representative session. What's being evaluated isn't just technical accuracy, but the pedagogical skills built throughout L5: structuring the session, checking for understanding, giving effective feedback, and managing the training environment.",
+      "content": "An observed delivery assessment means an experienced evaluator - senior faculty, working alongside DiFacto - watches the candidate actually teach a real or representative session. What's being evaluated isn't just technical accuracy, but the pedagogical skills built throughout L5: structuring the session, checking for understanding, giving effective feedback, and managing the training environment. Observed Delivery & Cohort Close-Out: Assessors verify 4 pillars (MoRo technical accuracy, unwavering lab safety discipline, adult explain-back engagement, and fair practical rubric scoring). Close every cohort with attendance roster, written exam scores, signed practical rubrics, and `[TBD: DiFacto Input]` feedback log.",
       "keyTerms": [],
       "video": {
         "id": "V047",
@@ -96,7 +96,7 @@
     }
   ],
   "quiz": {
-    "passingScore": 60,
+    "passingScore": 80,
     "questions": [
       {
         "id": 1,
@@ -154,5 +154,34 @@
         "feedback": "Correct. Certified Master Instructors become part of DiFacto's scaling mechanism for training delivery."
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "OSHA 1910.176",
+      "summary": "Handling materials — safe clearances and aisle markings"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L5-LAB6",
+    "title": "Observed delivery rehearsal",
+    "preLabSafetyLockout": [
+      "Brief all learners on floor markings, 2.0 m interactive zone, and E-Stop location before energizing lab hardware.",
+      "Verify facilitator E-Stop access and digital-twin fallback readiness before observed delivery."
+    ],
+    "steps": [
+      "Teach the planned session to colleagues or in another low-stakes setting.",
+      "A colleague scores the rehearsal against the eight competencies: structure, relevance, explanation, hands-on practice, checking understanding, feedback, training environment and safety, judgment and accuracy.",
+      "Apply the feedback principles from L5-M1 to your own technique.",
+      "Repeat the weakest part.",
+      "Confirm the logistics for the formal observed assessment."
+    ],
+    "passFailRubric": [
+      "All eight competencies. Competency 7 training environment and safety is MUST-PASS."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

@@ -27,7 +27,10 @@
           "term": "machine tending",
           "note": "The task of loading raw material into and unloading finished parts from a machine, automated here by MoRo."
         }
-      ]
+      ],
+      "widget": {
+        "type": "cnc-tending-sim"
+      }
     },
     {
       "sectionId": 2,
@@ -37,7 +40,7 @@
         "Understand the general cycle of a CNC machine tending operation",
         "Recognize where the handshake sits within this cycle"
       ],
-      "content": "A typical machine tending cycle works like this: MoRo delivers raw material to the CNC machine. The handshake sequence, covered in L3B-M4, confirms readiness. The CNC completes its machining operation. Then MoRo retrieves the finished part and delivers the next raw material. This cycle repeats continuously during production, which makes reliability at each handshake point operationally critical.",
+      "content": "A typical machine tending cycle works like this: MoRo delivers raw material to the CNC machine. The handshake sequence, covered in L3B-M4, confirms readiness. The CNC completes its machining operation. Then MoRo retrieves the finished part and delivers the next raw material. This cycle repeats continuously during production, which makes reliability at each handshake point operationally critical. MoRo + FANUC CNC Tending Interlock Matrix: Verify CNC cycle complete, spindle 0 RPM, guard door interlocked, FANUC arm at Safe Home, floor free of coolant/chips, and MoRo docked within ±1 cm with brakes engaged before asserting `Cell_Ready` -> `Transfer_Execute` -> `Transfer_Complete`.",
       "keyTerms": [
         {
           "term": "handshake",
@@ -110,7 +113,7 @@
     }
   ],
   "quiz": {
-    "passingScore": 60,
+    "passingScore": 80,
     "questions": [
       {
         "id": 1,
@@ -132,7 +135,8 @@
           "Leaves the cell until an operator restarts the mission"
         ],
         "correctAnswer": 1,
-        "feedback": "Correct. In the typical cycle MoRo retrieves the finished part and then delivers the next raw material."
+        "feedback": "Correct. In the typical cycle MoRo retrieves the finished part and then delivers the next raw material.",
+        "safetyCritical": true
       },
       {
         "id": 3,
@@ -165,8 +169,42 @@
           "A handful of cycles proves the integration for any production length"
         ],
         "correctAnswer": 1,
-        "feedback": "Correct. Extended testing surfaces issues that wouldn't appear in a brief validation run."
+        "feedback": "Correct. Extended testing surfaces issues that wouldn't appear in a brief validation run.",
+        "safetyCritical": true
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "EN ISO 13849-1",
+      "summary": "Safety-related parts of control systems (Performance Level d / Cat 3)"
+    },
+    {
+      "code": "ISO 10218-2",
+      "summary": "Safety requirements for industrial robot systems and integration"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L4B-LAB1",
+    "title": "CNC machine tending cycle",
+    "preLabSafetyLockout": [
+      "Confirm CNC/cell door interlock, chuck/spindle 0 RPM feedback, and E-Stop loop continuity prior to automated tending cycle.",
+      "Verify payload mass + CERT top-module weight stay within variant rating (A-250 / A-500 / A-1000) and deck lock is engaged."
+    ],
+    "steps": [
+      "Choose the payload approach for the parts: depends heavily on their geometry, weight and loading orientation (for example gripper-style handling or tray-based transfer).",
+      "Build the cycle: deliver raw material, handshake, CNC processes, retrieve the finished part, deliver the next raw material.",
+      "Compare MoRo's cycle with the CNC's processing time. If MoRo is slower it becomes the bottleneck. If it is much faster it sits idle waiting.",
+      "Design exception handling for a rejected part, a CNC fault mid-cycle and a material shortage: the cell pauses cleanly and alerts appropriately. The safe paused state, who is alerted and the restart path: to be confirmed.",
+      "Run an extended continuous test, long enough to surface issues visible only after many repetitions."
+    ],
+    "passFailRubric": [
+      "Capstone rubric (Assessment Framework 6.5): Design 2, Build 4, Build 5, Test 7. Safety gate (MUST-PASS)."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

@@ -6,7 +6,7 @@
   "duration": "1 hr",
   "nextModule": "L2-M4",
   "previousModule": "L2-M2",
-  "prerequisite": "L2-M2 (60%)",
+  "prerequisite": "L2-M2 (80%)",
   "contentStatus": "Draft for DiFacto review.",
   "sections": [
     {
@@ -102,7 +102,7 @@
     }
   ],
   "quiz": {
-    "passingScore": 60,
+    "passingScore": 80,
     "questions": [
       {
         "id": 1,
@@ -146,7 +146,8 @@
           "Consistent, moderate charging using opportunistic windows"
         ],
         "correctAnswer": 2,
-        "feedback": "Correct. Opportunistic, moderate charging supports battery longevity over repeated full-depletion cycles."
+        "feedback": "Correct. Opportunistic, moderate charging supports battery longevity over repeated full-depletion cycles.",
+        "safetyCritical": true
       },
       {
         "id": 5,
@@ -157,8 +158,39 @@
           "Treat the low battery as context and report what you observe in the normal way"
         ],
         "correctAnswer": 2,
-        "feedback": "Correct. Low battery is useful context, not an emergency requiring intervention beyond normal reporting."
+        "feedback": "Correct. Low battery is useful context, not an emergency requiring intervention beyond normal reporting.",
+        "safetyCritical": true
       }
     ]
+  },
+  "complianceRefs": [
+    {
+      "code": "ISO 3691-4",
+      "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
+    },
+    {
+      "code": "OSHA 1910.147",
+      "summary": "Control of hazardous energy (Lockout / Tagout — LOTO)"
+    }
+  ],
+  "practicalLab": {
+    "labCode": "L2-LAB4",
+    "title": "Charging dock and battery indicators",
+    "preLabSafetyLockout": [
+      "Confirm aisle markings and 2.0 m interactive zone clearance (ISO 3691-4 / OSHA 1910.176).",
+      "Verify MoRo E-Stop accessibility, LiDAR window cleanliness, and Ready status before mission dispatch."
+    ],
+    "steps": [
+      "Recap the battery facts from the lesson: all models use LFP batteries, 8 hours of runtime, wireless charging in under 1 hour.",
+      "Watch MoRo align with the dock and charge with no plug.",
+      "Find the charging and low-battery indicators. Indicator reference to be confirmed.",
+      "Scenario: a unit behaves unusually and shows a low-battery indicator. Learners treat the low battery as context and report what they observe in the normal way. It is not an emergency.",
+      "Habit: use charging windows during the shift rather than waiting until a unit is critically low.",
+      "Learners do not open the unit or inspect the battery pack. Proposed rule: DiFacto to confirm."
+    ],
+    "passFailRubric": [
+      "Criterion 5 safe conduct (MUST-PASS), criterion 6 reporting. A battery-specific criterion to be added once DiFacto confirms the docking steps."
+    ],
+    "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }
 }

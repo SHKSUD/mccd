@@ -6,7 +6,7 @@
   "duration": "2 hrs",
   "nextModule": "L1-M4",
   "previousModule": "L1-M2",
-  "prerequisite": "L1-M2 (60%)",
+  "prerequisite": "L1-M2 (80%)",
   "contentStatus": "Draft for DiFacto review.",
   "sections": [
     {
@@ -70,7 +70,7 @@
         "List the startup sequence: visual check, power on, wait for the ready state, then assign a mission",
         "Understand why the ready state matters before assigning work"
       ],
-      "content": "Startup follows a defined sequence, not a single action. Before power-on, conduct a visual check to confirm the intended path is clear and sensors are unobstructed. On power-on, MoRo runs an internal diagnostic — verifying battery charge, navigation calibration, and safety system function — before reporting a ready state. Operators must wait until MoRo reports the ready state before assigning a mission; assigning work before diagnostics complete is a common, avoidable cause of interrupted starts.",
+      "content": "Startup follows a defined sequence, not a single action. Before power-on, conduct a visual check to confirm the intended path is clear and sensors are unobstructed. On power-on, MoRo runs an internal diagnostic — verifying battery charge, navigation calibration, and safety system function — before reporting a ready state. Operators must wait until MoRo reports the ready state before assigning a mission; assigning work before diagnostics complete is a common, avoidable cause of interrupted starts. Standard MoRo A-250-MMT startup SOP: (1) Walk 360° around chassis confirming LiDAR windows are clean and the 2.0 m perimeter is clear; (2) Confirm all E-Stop mushrooms are released; (3) Switch main power ON and wait for ANT onboard self-test to complete; (4) Confirm Fleet Manager displays green Ready state and localization confidence before assigning any mission [exact switch/LED location: TBD DiFacto Input].",
       "keyTerms": [
         {
           "term": "internal diagnostic",
@@ -160,7 +160,7 @@
     }
   ],
   "quiz": {
-    "passingScore": 60,
+    "passingScore": 80,
     "questions": [
       {
         "id": 1,

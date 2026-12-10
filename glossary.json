@@ -1,10 +1,30 @@
 {
-  "version": "2026-11-11",
-  "count": 135,
+  "version": "2026-12-07",
+  "count": 139,
   "terms": [
     {
+      "key": "3-step-risk-check",
+      "term": "3-step risk check",
+      "note": "Spot the hazard, keep clear of the interactive zone, and report unsafe conditions before entering a robot lane.",
+      "firstModule": "L1-M4",
+      "modules": [
+        "L1-M4"
+      ],
+      "others": []
+    },
+    {
+      "key": "actuated-envelope",
+      "term": "actuated envelope",
+      "note": "The full 3D space occupied by the robot and its CERT top module across all lift heights and payload module states.",
+      "firstModule": "L4B-M3",
+      "modules": [
+        "L4B-M3"
+      ],
+      "others": []
+    },
+    {
       "key": "adult-learning",
-      "term": "Adult learning",
+      "term": "adult learning",
       "note": "The idea that adults learn best when material is clearly relevant to their own work and experience.",
       "firstModule": "L5-M1",
       "modules": [
@@ -60,12 +80,32 @@
           "note": "MoRo's Human-Machine Interface (HMI) platform, used for fleet monitoring, mission control, and programming."
         },
         {
+          "module": "L2-M4",
+          "note": "MoRo's Human-Machine Interface (HMI) platform, used for fleet monitoring, mission control, and programming."
+        },
+        {
+          "module": "L2-M5",
+          "note": "MoRo's Human-Machine Interface (HMI) platform, used for fleet monitoring, mission control, and programming."
+        },
+        {
+          "module": "L2-M6",
+          "note": "MoRo's Human-Machine Interface (HMI) platform, used for fleet monitoring, mission control, and programming."
+        },
+        {
+          "module": "L3A-M5",
+          "note": "MoRo's Human-Machine Interface (HMI) platform, used for fleet monitoring, mission control, and programming."
+        },
+        {
           "module": "L3B-M1",
           "note": "MoRo's Human-Machine Interface (HMI) platform, used for fleet monitoring, mission control, and programming — introduced in L1-M3."
         },
         {
           "module": "L3B-M3",
           "note": "MoRo's Human-Machine Interface (HMI) platform — introduced in L1-M3."
+        },
+        {
+          "module": "L3B-M6",
+          "note": "MoRo's Human-Machine Interface (HMI) platform, used for fleet monitoring, mission control, and programming."
         }
       ]
     },
@@ -87,7 +127,7 @@
     },
     {
       "key": "assessment-validity",
-      "term": "Assessment validity",
+      "term": "assessment validity",
       "note": "Whether an assessment actually measures the competency it is intended to measure, rather than a proxy for it.",
       "firstModule": "L5-M2",
       "modules": [
@@ -97,7 +137,7 @@
     },
     {
       "key": "audible-alarm",
-      "term": "Audible alarm",
+      "term": "audible alarm",
       "note": "A sound-based signal MoRo uses to communicate states requiring faster attention than a visual check allows.",
       "firstModule": "L1-M4",
       "modules": [
@@ -117,7 +157,7 @@
     },
     {
       "key": "autonomous",
-      "term": "Autonomous",
+      "term": "autonomous",
       "note": "Operating and making routing decisions independently, without requiring a human operator to direct each action.",
       "firstModule": "L1-M1",
       "modules": [
@@ -127,7 +167,7 @@
     },
     {
       "key": "autonomous-mode",
-      "term": "Autonomous mode",
+      "term": "autonomous mode",
       "note": "MoRo's default operating state, in which it executes missions independently.",
       "firstModule": "L1-M3",
       "modules": [
@@ -158,7 +198,7 @@
     {
       "key": "calibration",
       "term": "Calibration",
-      "note": "Checking and adjusting a sensor so its readings stay accurate.",
+      "note": "Verifying that a sensor's readings are still accurate.",
       "firstModule": "L3A-M2",
       "modules": [
         "L3A-M2"
@@ -167,7 +207,7 @@
     },
     {
       "key": "capacity-degradation",
-      "term": "Capacity degradation",
+      "term": "capacity degradation",
       "note": "The gradual, expected loss of a battery's maximum charge capacity over repeated use cycles.",
       "firstModule": "L3A-M4",
       "modules": [
@@ -177,7 +217,7 @@
     },
     {
       "key": "capstone-project",
-      "term": "Capstone project",
+      "term": "capstone project",
       "note": "A substantial project that shows you can combine everything in the track, assessed on the work itself.",
       "firstModule": "L4B-M5",
       "modules": [
@@ -197,8 +237,8 @@
     },
     {
       "key": "center-of-gravity",
-      "term": "Center of gravity",
-      "note": "The point where a load's weight is balanced; it affects how stable the load is.",
+      "term": "center of gravity",
+      "note": "The point where a load's weight is balanced; it shifts during Lifter elevation and CERT MMT payload transfers.",
       "firstModule": "L4B-M3",
       "modules": [
         "L4B-M3"
@@ -207,11 +247,21 @@
     },
     {
       "key": "centralized-infrastructure",
-      "term": "Centralized infrastructure",
+      "term": "centralized infrastructure",
       "note": "One system monitoring and managing all sites from a single place.",
       "firstModule": "L4A-M6",
       "modules": [
         "L4A-M6"
+      ],
+      "others": []
+    },
+    {
+      "key": "cert-top-module",
+      "term": "CERT top module",
+      "note": "DiFacto's confirmed active payload interfaces, including MMT (Mobile Machine Tending) and Lifter modules.",
+      "firstModule": "L4B-M3",
+      "modules": [
+        "L4B-M3"
       ],
       "others": []
     },
@@ -227,7 +277,7 @@
     },
     {
       "key": "checking-for-understanding",
-      "term": "Checking for understanding",
+      "term": "checking for understanding",
       "note": "Asking learners to show or explain what they have understood, instead of assuming silence means comprehension.",
       "firstModule": "L5-M1",
       "modules": [
@@ -255,7 +305,7 @@
     },
     {
       "key": "co-delivery",
-      "term": "Co-delivery",
+      "term": "co-delivery",
       "note": "Two trainers, such as a MoRo instructor and a FANUC-side trainer, delivering one session together.",
       "firstModule": "L5-M3",
       "modules": [
@@ -275,7 +325,7 @@
     },
     {
       "key": "conditional-logic",
-      "term": "Conditional logic",
+      "term": "conditional logic",
       "note": "Mission logic where the next action depends on whether a specified condition is met.",
       "firstModule": "L2-M6",
       "modules": [
@@ -285,7 +335,7 @@
     },
     {
       "key": "congestion-point",
-      "term": "Congestion point",
+      "term": "congestion point",
       "note": "A place where units regularly queue or slow each other down.",
       "firstModule": "L4B-M4",
       "modules": [
@@ -296,7 +346,7 @@
     {
       "key": "control-access",
       "term": "Control access",
-      "note": "Permission to send commands in, such as assigning missions or triggering actions.",
+      "note": "A kind of API access for sending commands in, such as assigning missions or triggering actions.",
       "firstModule": "L3B-M5",
       "modules": [
         "L3B-M5"
@@ -305,7 +355,7 @@
     },
     {
       "key": "corrective-feedback",
-      "term": "Corrective feedback",
+      "term": "corrective feedback",
       "note": "Specific guidance on what to adjust in the next attempt.",
       "firstModule": "L5-M1",
       "modules": [
@@ -315,7 +365,7 @@
     },
     {
       "key": "corrective-maintenance",
-      "term": "Corrective maintenance",
+      "term": "corrective maintenance",
       "note": "Maintenance performed after a failure has already occurred.",
       "firstModule": "L3A-M1",
       "modules": [
@@ -325,7 +375,7 @@
     },
     {
       "key": "cycle-time",
-      "term": "Cycle time",
+      "term": "cycle time",
       "note": "The time it takes for a mission to complete from start to finish.",
       "firstModule": "L2-M6",
       "modules": [
@@ -336,7 +386,7 @@
       "others": [
         {
           "module": "L4B-M1",
-          "note": "The time MoRo needs to complete one full tending loop, from delivery to retrieval."
+          "note": "The time MoRo needs for its own part of one tending loop, from delivery to retrieval. It is compared with the CNC's processing time."
         },
         {
           "module": "L4B-M4",
@@ -346,7 +396,7 @@
     },
     {
       "key": "data-mapping",
-      "term": "Data mapping",
+      "term": "data mapping",
       "note": "Defining how fields in one system correspond to fields in another, so the same information means the same thing on both sides.",
       "firstModule": "L4A-M2",
       "modules": [
@@ -356,8 +406,8 @@
     },
     {
       "key": "deadlock",
-      "term": "Deadlock",
-      "note": "A situation where two or more units are each waiting on the other, with neither able to proceed without intervention.",
+      "term": "deadlock",
+      "note": "A situation where two or more units are each waiting on the other, with neither able to proceed.",
       "firstModule": "L2-M4",
       "modules": [
         "L2-M4",
@@ -372,7 +422,7 @@
     },
     {
       "key": "debrief",
-      "term": "Debrief",
+      "term": "debrief",
       "note": "A structured conversation after a session to review what happened and what to adjust.",
       "firstModule": "L5-M5",
       "modules": [
@@ -382,7 +432,7 @@
     },
     {
       "key": "decision-tree",
-      "term": "Decision tree",
+      "term": "decision tree",
       "note": "A structured diagnostic sequence of yes/no or condition-based questions leading systematically toward identifying a root cause.",
       "firstModule": "L3A-M6",
       "modules": [
@@ -397,16 +447,6 @@
       "firstModule": "L3A-M3",
       "modules": [
         "L3A-M3"
-      ],
-      "others": []
-    },
-    {
-      "key": "degrees-of-freedom",
-      "term": "Degrees of freedom",
-      "note": "The independent ways a load can move; here, vertical position and rotation.",
-      "firstModule": "L4B-M3",
-      "modules": [
-        "L4B-M3"
       ],
       "others": []
     },
@@ -438,11 +478,21 @@
     },
     {
       "key": "distributed-infrastructure",
-      "term": "Distributed infrastructure",
+      "term": "distributed infrastructure",
       "note": "Each site largely runs independently, with only reporting shared centrally.",
       "firstModule": "L4A-M6",
       "modules": [
         "L4A-M6"
+      ],
+      "others": []
+    },
+    {
+      "key": "docking-verification",
+      "term": "docking verification",
+      "note": "Confirming physical alignment (±1 cm) and active charge telemetry in Fleet Manager before leaving a docked unit.",
+      "firstModule": "L2-M3",
+      "modules": [
+        "L2-M3"
       ],
       "others": []
     },
@@ -499,7 +549,7 @@
     },
     {
       "key": "escalation",
-      "term": "Escalation",
+      "term": "escalation",
       "note": "Reporting an issue to the appropriate point of contact rather than resolving it yourself.",
       "firstModule": "L1-M5",
       "modules": [
@@ -515,7 +565,7 @@
     },
     {
       "key": "exception-handling",
-      "term": "Exception handling",
+      "term": "exception handling",
       "note": "Designing in advance what the cell does when something goes wrong, such as a CNC fault or a rejected part.",
       "firstModule": "L4B-M1",
       "modules": [
@@ -537,8 +587,18 @@
       "others": []
     },
     {
+      "key": "fanuc-cell-pairing",
+      "term": "FANUC cell pairing",
+      "note": "A deployment pattern where MoRo delivers or retrieves materials at a stationary FANUC robotic workcell.",
+      "firstModule": "L1-M1",
+      "modules": [
+        "L1-M1"
+      ],
+      "others": []
+    },
+    {
       "key": "fault-code-tree",
-      "term": "Fault code tree",
+      "term": "fault code tree",
       "note": "A hierarchical structure organizing fault codes from broad category down to specific identified cause.",
       "firstModule": "L3A-M5",
       "modules": [
@@ -558,7 +618,7 @@
     },
     {
       "key": "firewall",
-      "term": "Firewall",
+      "term": "firewall",
       "note": "A network control that allows or blocks connections between systems based on rules.",
       "firstModule": "L4A-M3",
       "modules": [
@@ -578,7 +638,7 @@
     },
     {
       "key": "fleet-status",
-      "term": "Fleet status",
+      "term": "fleet status",
       "note": "A real-time view of where each MoRo unit is and what state it's in.",
       "firstModule": "L1-M3",
       "modules": [
@@ -598,7 +658,7 @@
     },
     {
       "key": "graceful-degradation",
-      "term": "Graceful degradation",
+      "term": "graceful degradation",
       "note": "Continuing to operate at reduced capacity when part of the system fails, instead of stopping completely.",
       "firstModule": "L4A-M5",
       "modules": [
@@ -608,7 +668,7 @@
     },
     {
       "key": "handshake",
-      "term": "Handshake",
+      "term": "handshake",
       "note": "A signal exchange between two coordinating systems confirming readiness, completion, or error state before an action proceeds.",
       "firstModule": "L2-M2",
       "modules": [
@@ -624,7 +684,7 @@
         },
         {
           "module": "L4A-M5",
-          "note": "The agreed exchange of signals (request, ready, complete) that lets MoRo and a fixed machine hand work to each other safely."
+          "note": "The agreed exchange of signals (request, ready, complete) that lets MoRo and a fixed machine hand work to each other."
         },
         {
           "module": "L4B-M1",
@@ -695,7 +755,7 @@
     },
     {
       "key": "interactive-zone",
-      "term": "Interactive zone",
+      "term": "interactive zone",
       "note": "The sensor-monitored distance (currently 2m) around MoRo within which its behavior automatically adjusts based on proximity.",
       "firstModule": "L1-M1",
       "modules": [
@@ -706,7 +766,7 @@
     },
     {
       "key": "interlock",
-      "term": "Interlock",
+      "term": "interlock",
       "note": "A device or arrangement that prevents a machine from operating unless safe conditions are met.",
       "firstModule": "L4A-M4",
       "modules": [
@@ -726,7 +786,7 @@
     },
     {
       "key": "internal-diagnostic",
-      "term": "Internal diagnostic",
+      "term": "internal diagnostic",
       "note": "MoRo's automatic self-check of its systems (battery, navigation, safety) run at startup.",
       "firstModule": "L1-M3",
       "modules": [
@@ -782,19 +842,18 @@
       ]
     },
     {
-      "key": "cert-top-module",
-      "term": "CERT top module (MMT & Lifter)",
-      "note": "Active top modules mounted on the MoRo mobile base — MMT (Mobile Machine Tending) and Lifter — for vertical rack lifting or cell-to-cell parts transfer.",
-      "firstModule": "L4B-M3",
+      "key": "live-demo-zone",
+      "term": "live demo zone",
+      "note": "The marked or barriered floor area where the A-250-MMT lab unit runs supervised demonstrations while trainees observe from outside.",
+      "firstModule": "L1-M5",
       "modules": [
-        "L4B-M3"
+        "L1-M5"
       ],
-      "others": [],
-      "definition": "Confirmed active payload modules mounted on MoRo, including the MMT (Mobile Machine Tending) and Lifter."
+      "others": []
     },
     {
       "key": "localization",
-      "term": "Localization",
+      "term": "localization",
       "note": "Determining one's own position within a known or partially known environment.",
       "firstModule": "L1-M2",
       "modules": [
@@ -805,7 +864,7 @@
     {
       "key": "lockout-tagout",
       "term": "Lockout/tagout (LOTO)",
-      "note": "A safety procedure that locks and tags a power source so equipment cannot start while someone works on it.",
+      "note": "A safety procedure confirming equipment is de-energized and physically secured before maintenance work begins.",
       "firstModule": "L3A-M4",
       "modules": [
         "L3A-M4",
@@ -825,7 +884,7 @@
     },
     {
       "key": "machine-tending",
-      "term": "Machine tending",
+      "term": "machine tending",
       "note": "The task of loading raw material into and unloading finished parts from a machine, automated here by MoRo.",
       "firstModule": "L4B-M1",
       "modules": [
@@ -855,7 +914,7 @@
     },
     {
       "key": "manual-override",
-      "term": "Manual override",
+      "term": "manual override",
       "note": "Operator-initiated direct control of MoRo, used for specific non-routine situations.",
       "firstModule": "L1-M3",
       "modules": [
@@ -875,7 +934,7 @@
     },
     {
       "key": "mental-model",
-      "term": "Mental model",
+      "term": "mental model",
       "note": "A learner's internal picture of how the whole system works.",
       "firstModule": "L5-M3",
       "modules": [
@@ -885,7 +944,7 @@
     },
     {
       "key": "mentorship",
-      "term": "Mentorship",
+      "term": "mentorship",
       "note": "An ongoing supportive relationship in which an experienced instructor helps a newer one develop.",
       "firstModule": "L5-M5",
       "modules": [
@@ -911,7 +970,7 @@
     },
     {
       "key": "mission",
-      "term": "Mission",
+      "term": "mission",
       "note": "A defined task assigned to MoRo — for example, moving a part from one station to another.",
       "firstModule": "L1-M1",
       "modules": [
@@ -921,13 +980,13 @@
       "others": [
         {
           "module": "L2-M1",
-          "note": "A defined task assigned to MoRo, with a clear start, objective, and completion condition."
+          "note": "A defined task assigned to MoRo, with a clear origin, destination, and completion condition."
         }
       ]
     },
     {
       "key": "mission-logic",
-      "term": "Mission logic",
+      "term": "mission logic",
       "note": "The sequence of steps and conditions that tells MoRo what to do during a mission.",
       "firstModule": "L4B-M2",
       "modules": [
@@ -937,7 +996,7 @@
     },
     {
       "key": "mission-status",
-      "term": "Mission status",
+      "term": "mission status",
       "note": "The current and queued tasks assigned to a unit.",
       "firstModule": "L1-M3",
       "modules": [
@@ -947,7 +1006,7 @@
     },
     {
       "key": "observed-delivery",
-      "term": "Observed delivery",
+      "term": "observed delivery",
       "note": "A live teaching session watched and assessed by an evaluator.",
       "firstModule": "L5-M6",
       "modules": [
@@ -977,8 +1036,8 @@
     },
     {
       "key": "operational-envelope",
-      "term": "Operational envelope",
-      "note": "The complete range of positions and conditions the application will use.",
+      "term": "operational envelope",
+      "note": "The complete range of payload weights, lift heights, and docking conditions the application will use.",
       "firstModule": "L4B-M3",
       "modules": [
         "L4B-M3"
@@ -986,8 +1045,18 @@
       "others": []
     },
     {
+      "key": "osha-floor-safety",
+      "term": "OSHA floor safety",
+      "note": "Workplace safety practices covering marked aisles, PPE, pinch-point awareness, and hazard reporting around automated equipment.",
+      "firstModule": "L1-M4",
+      "modules": [
+        "L1-M4"
+      ],
+      "others": []
+    },
+    {
       "key": "passing-threshold",
-      "term": "Passing threshold",
+      "term": "passing threshold",
       "note": "The minimum score or standard a candidate must reach to pass.",
       "firstModule": "L5-M2",
       "modules": [
@@ -997,7 +1066,7 @@
     },
     {
       "key": "payback-timeline",
-      "term": "Payback timeline",
+      "term": "payback timeline",
       "note": "How long a deployment takes to earn back its cost.",
       "firstModule": "L4A-M6",
       "modules": [
@@ -1007,7 +1076,7 @@
     },
     {
       "key": "payload",
-      "term": "Payload",
+      "term": "payload",
       "note": "The maximum weight a unit is rated to carry safely.",
       "firstModule": "L1-M1",
       "modules": [
@@ -1017,7 +1086,7 @@
     },
     {
       "key": "payload-configuration",
-      "term": "Payload configuration",
+      "term": "payload configuration",
       "note": "The specific attachment or module fitted to MoRo for handling a given type of material transfer.",
       "firstModule": "L2-M2",
       "modules": [
@@ -1027,7 +1096,7 @@
     },
     {
       "key": "peer-review",
-      "term": "Peer review",
+      "term": "peer review",
       "note": "Evaluation of your work by others who have completed or are completing the same track.",
       "firstModule": "L4B-M5",
       "modules": [
@@ -1037,7 +1106,7 @@
     },
     {
       "key": "performance-level",
-      "term": "Performance level",
+      "term": "performance level",
       "note": "A measure defined by EN ISO 13849 quantifying how reliably a safety function must perform, scaled to the assessed risk.",
       "firstModule": "L4A-M4",
       "modules": [
@@ -1063,7 +1132,7 @@
     },
     {
       "key": "positioning-accuracy",
-      "term": "Positioning accuracy",
+      "term": "positioning accuracy",
       "note": "How precisely MoRo can determine and maintain its actual physical position, expressed as a margin of error.",
       "firstModule": "L1-M2",
       "modules": [
@@ -1073,7 +1142,7 @@
     },
     {
       "key": "predictive-maintenance",
-      "term": "Predictive maintenance",
+      "term": "predictive maintenance",
       "note": "Maintenance triggered by observed signs of degradation, performed before failure occurs.",
       "firstModule": "L3A-M1",
       "modules": [
@@ -1089,7 +1158,7 @@
     },
     {
       "key": "preventive-maintenance",
-      "term": "Preventive maintenance",
+      "term": "preventive maintenance",
       "note": "Scheduled maintenance performed regardless of current condition, to prevent future failure.",
       "firstModule": "L3A-M1",
       "modules": [
@@ -1105,7 +1174,7 @@
     },
     {
       "key": "procedural-knowledge",
-      "term": "Procedural knowledge",
+      "term": "procedural knowledge",
       "note": "Knowing how to do something, as opposed to knowing facts about it.",
       "firstModule": "L5-M1",
       "modules": [
@@ -1115,7 +1184,7 @@
     },
     {
       "key": "programmed-logic",
-      "term": "Programmed logic",
+      "term": "programmed logic",
       "note": "Predefined rules and responses MoRo follows based on what its sensors detect — not independent judgment.",
       "firstModule": "L1-M5",
       "modules": [
@@ -1125,7 +1194,7 @@
     },
     {
       "key": "re-sit",
-      "term": "Re-sit",
+      "term": "re-sit",
       "note": "Another attempt at an assessment after an unsuccessful one.",
       "firstModule": "L5-M6",
       "modules": [
@@ -1146,7 +1215,7 @@
     {
       "key": "read-access",
       "term": "Read access",
-      "note": "Permission to pull data out, such as fleet status, mission history and unit health.",
+      "note": "A kind of API access for pulling data out, such as fleet status, mission history and unit health.",
       "firstModule": "L3B-M5",
       "modules": [
         "L3B-M5"
@@ -1155,7 +1224,7 @@
     },
     {
       "key": "ready-state",
-      "term": "Ready state",
+      "term": "ready state",
       "note": "The confirmed status indicating MoRo has passed its startup diagnostic and can accept mission assignments.",
       "firstModule": "L1-M3",
       "modules": [
@@ -1165,7 +1234,7 @@
     },
     {
       "key": "redundancy",
-      "term": "Redundancy",
+      "term": "redundancy",
       "note": "Spare capacity, such as an extra unit, so the cell keeps working when one part is unavailable.",
       "firstModule": "L4A-M5",
       "modules": [
@@ -1175,8 +1244,8 @@
     },
     {
       "key": "request-ready-complete-sequence",
-      "term": "Request/ready/complete sequence",
-      "note": "The three-stage signal exchange confirming readiness before, during, and after a MoRo-FANUC interaction.",
+      "term": "request/ready/complete sequence",
+      "note": "The three-stage signal exchange between MoRo and the FANUC controller: request, ready, and complete.",
       "firstModule": "L3B-M4",
       "modules": [
         "L3B-M4"
@@ -1185,8 +1254,8 @@
     },
     {
       "key": "reserved-route",
-      "term": "Reserved route",
-      "note": "A floor route prioritized or dedicated for specific traffic patterns within the fleet.",
+      "term": "reserved route",
+      "note": "A floor route prioritized for specific traffic patterns for specific traffic patterns within the fleet.",
       "firstModule": "L2-M4",
       "modules": [
         "L2-M4",
@@ -1211,13 +1280,13 @@
       "others": [
         {
           "module": "L4A-M3",
-          "note": "A standard way for external software to communicate with a system programmatically, used here to extend MoRo's integration capability."
+          "note": "A standard way for external software to communicate with a system programmatically."
         }
       ]
     },
     {
       "key": "risk-assessment",
-      "term": "Risk assessment",
+      "term": "risk assessment",
       "note": "A structured review of a hazard's likelihood and severity, used to decide how much protection a safety function needs.",
       "firstModule": "L4A-M4",
       "modules": [
@@ -1228,7 +1297,7 @@
     {
       "key": "roi-modeling",
       "term": "ROI modeling",
-      "note": "Economic analysis of deployment cost against expected returns (throughput, labor reduction) to justify and validate a scaling decision.",
+      "note": "Economic analysis of deployment cost against expected returns (throughput, reduced labor dependency) to justify and validate a scaling decision.",
       "firstModule": "L4A-M6",
       "modules": [
         "L4A-M6"
@@ -1237,7 +1306,7 @@
     },
     {
       "key": "root-cause",
-      "term": "Root cause",
+      "term": "root cause",
       "note": "The underlying issue producing an observed symptom, as distinct from the symptom itself.",
       "firstModule": "L3A-M5",
       "modules": [
@@ -1253,7 +1322,7 @@
     },
     {
       "key": "rubric",
-      "term": "Rubric",
+      "term": "rubric",
       "note": "A structured set of criteria used to score work consistently, here covering design, build, testing, and documentation.",
       "firstModule": "L4B-M5",
       "modules": [
@@ -1269,7 +1338,7 @@
     },
     {
       "key": "safety-plc",
-      "term": "Safety PLC",
+      "term": "safety PLC",
       "note": "A PLC designed specifically to run safety functions, such as monitoring E-stops and interlocks.",
       "firstModule": "L4A-M4",
       "modules": [
@@ -1279,7 +1348,7 @@
     },
     {
       "key": "safety-related-control-function",
-      "term": "Safety-related control function",
+      "term": "safety-related control function",
       "note": "Any part of a control system specifically responsible for preventing or mitigating hazards, such as E-stop circuits or safety interlocks.",
       "firstModule": "L4A-M4",
       "modules": [
@@ -1300,7 +1369,7 @@
     },
     {
       "key": "security-certificate",
-      "term": "Security certificate",
+      "term": "security certificate",
       "note": "A digital credential that lets two systems verify each other's identity before exchanging data.",
       "firstModule": "L4A-M3",
       "modules": [
@@ -1310,8 +1379,8 @@
     },
     {
       "key": "self-assessment",
-      "term": "Self-assessment",
-      "note": "The learner's own judgment of what went well and what to change, given before feedback.",
+      "term": "self-assessment",
+      "note": "The new instructor's own judgment of what went well and what to change, given before feedback.",
       "firstModule": "L5-M5",
       "modules": [
         "L5-M5"
@@ -1320,7 +1389,7 @@
     },
     {
       "key": "shared-path",
-      "term": "Shared path",
+      "term": "shared path",
       "note": "A floor route multiple MoRo units can use, with automatic coordination to avoid conflicts.",
       "firstModule": "L2-M4",
       "modules": [
@@ -1336,8 +1405,8 @@
     },
     {
       "key": "single-point-of-failure",
-      "term": "Single point of failure",
-      "note": "One component whose failure stops the whole cell.",
+      "term": "single point of failure",
+      "note": "A design where the whole cell works only if every unit is available at the same time.",
       "firstModule": "L4A-M5",
       "modules": [
         "L4A-M5"
@@ -1346,7 +1415,7 @@
     },
     {
       "key": "situational-awareness",
-      "term": "Situational awareness",
+      "term": "situational awareness",
       "note": "Ongoing attentiveness to your surroundings and how they may change, particularly around active equipment.",
       "firstModule": "L1-M4",
       "modules": [
@@ -1392,7 +1461,7 @@
     },
     {
       "key": "standardization",
-      "term": "Standardization",
+      "term": "standardization",
       "note": "Using the same configuration at every site so it is easier to maintain and train for.",
       "firstModule": "L4A-M6",
       "modules": [
@@ -1402,7 +1471,7 @@
     },
     {
       "key": "state-machine",
-      "term": "State machine",
+      "term": "state machine",
       "note": "A way of organizing logic as a set of defined states and the conditions that move it from one to the next.",
       "firstModule": "L4B-M2",
       "modules": [
@@ -1412,7 +1481,7 @@
     },
     {
       "key": "status-indicator",
-      "term": "Status indicator",
+      "term": "status indicator",
       "note": "A visual signal (light) on the MoRo unit itself that communicates its current operating state.",
       "firstModule": "L1-M3",
       "modules": [
@@ -1422,21 +1491,11 @@
     },
     {
       "key": "supervisory-control",
-      "term": "Supervisory control",
+      "term": "supervisory control",
       "note": "Overseeing an automated system's operation without directly performing each action yourself.",
       "firstModule": "L1-M3",
       "modules": [
         "L1-M3"
-      ],
-      "others": []
-    },
-    {
-      "key": "swept-area",
-      "term": "Swept area",
-      "note": "The full area a load passes through while it rotates, not just its resting footprint.",
-      "firstModule": "L4B-M3",
-      "modules": [
-        "L4B-M3"
       ],
       "others": []
     },
@@ -1452,7 +1511,7 @@
     },
     {
       "key": "system-architecture",
-      "term": "System architecture",
+      "term": "system architecture",
       "note": "The overall design describing how different components of an automated cell connect and communicate.",
       "firstModule": "L4A-M1",
       "modules": [
@@ -1462,7 +1521,7 @@
     },
     {
       "key": "system-of-record",
-      "term": "System of record",
+      "term": "system of record",
       "note": "The system whose data is treated as the authoritative record of what happened, such as an MES for production.",
       "firstModule": "L4A-M2",
       "modules": [
@@ -1472,7 +1531,7 @@
     },
     {
       "key": "throughput",
-      "term": "Throughput",
+      "term": "throughput",
       "note": "The total amount of material or work moved over a given period.",
       "firstModule": "L2-M6",
       "modules": [
@@ -1503,7 +1562,7 @@
     },
     {
       "key": "utilization",
-      "term": "Utilization",
+      "term": "utilization",
       "note": "The share of time a unit spends doing useful work rather than waiting.",
       "firstModule": "L4B-M4",
       "modules": [
@@ -1513,7 +1572,7 @@
     },
     {
       "key": "variant",
-      "term": "Variant",
+      "term": "variant",
       "note": "One of the three MoRo models (A-250, A-500, A-1000), differing primarily in payload capacity and speed.",
       "firstModule": "L1-M1",
       "modules": [
@@ -1523,8 +1582,8 @@
     },
     {
       "key": "version-control",
-      "term": "Version control",
-      "note": "Keeping a record of every change to logic, with who changed it and why, so earlier versions can be recovered.",
+      "term": "version control",
+      "note": "Keeping clear records of what changed, when, and why, on both the PLC side and the MoRo side.",
       "firstModule": "L4B-M2",
       "modules": [
         "L4B-M2"
@@ -1553,7 +1612,7 @@
     },
     {
       "key": "waypoint",
-      "term": "Waypoint",
+      "term": "waypoint",
       "note": "A specific, defined location on MoRo's map used as a reference point within a programmed mission.",
       "firstModule": "L3B-M1",
       "modules": [

@@ -1,0 +1,300 @@
+{
+  "levelId": "L5",
+  "title": "Level 5 Exam",
+  "levelName": "IMR Master Instructor",
+  "certification": "DiFacto Certified IMR Master Instructor",
+  "passMark": 85,
+  "practical": "The Level 5 practical assessment (observed live cohort delivery, practical rubric calibration, lab safety setup, and instructor coaching debrief) is evaluated by a DiFacto Master Assessor.",
+  "maxAttempts": 2,
+  "questionCount": 24,
+  "questions": [
+    {
+      "id": 1,
+      "sourceModule": "L5-M1",
+      "question": "According to adult-learning principles applied in the MoRo Academy, how do industrial learners retain safety and operational skills best?",
+      "options": [
+        "When concepts are tied immediately to real floor scenarios, hands-on demonstration, and explain-back practice",
+        "Through 4 hours of uninterrupted slide reading with zero questions",
+        "By memorizing standard clause numbers without seeing a robot"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Adults retain practical industrial skills when relevance, active practice, and immediate feedback are combined."
+    },
+    {
+      "id": 2,
+      "sourceModule": "L5-M1",
+      "question": "When delivering an L1 Awareness session to mixed-experience floor personnel, how should the instructor handle a learner who minimizes AMR safety rules?",
+      "options": [
+        "Anchor the discussion in concrete ISO 3691-4 / OSHA hazard mechanics and stopping-distance demonstrations rather than arguing personally",
+        "Skip the safety module to avoid friction",
+        "Let the learner step inside the active travel lane to prove a point"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Demonstrable standards-based mechanics and respectful engagement build genuine safety buy-in."
+    },
+    {
+      "id": 3,
+      "sourceModule": "L5-M1",
+      "question": "Why is the 'Explain-Back' technique built into MoRo hands-on labs?",
+      "options": [
+        "Having learners articulate why a step matters (e.g., waiting for Ready state) verifies real comprehension rather than passive nodding",
+        "To fill extra time at the end of a shift",
+        "To replace written certification exams"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Explain-back quickly reveals hidden misconceptions before learners operate live equipment."
+    },
+    {
+      "id": 4,
+      "sourceModule": "L5-M1",
+      "question": "How should an instructor pace a cohort where half the learners are new operators and half are experienced technicians?",
+      "options": [
+        "Hold a clear baseline for core safety/operations while assigning extension diagnostic questions or peer-check roles to experienced learners",
+        "Teach strictly at L4 engineering depth and leave new operators behind",
+        "Skip all hands-on labs and lecture only"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Differentiated prompts keep advanced learners engaged without compromising foundational mastery."
+    },
+    {
+      "id": 5,
+      "sourceModule": "L5-M2",
+      "question": "Why does the MoRo Academy pair written exams with scored practical assessments from Level 2 upward?",
+      "options": [
+        "Written tests verify conceptual knowledge, while practical rubrics verify safe, repeatable real-world execution under observation",
+        "Because written exams cannot be graded digitally",
+        "Only to extend total course hours"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Job readiness on industrial robotics requires both sound mental models and demonstrated floor competence."
+    },
+    {
+      "id": 6,
+      "sourceModule": "L5-M2",
+      "question": "What makes a practical assessment rubric fair and consistent across different instructors and training sites?",
+      "options": [
+        "Observable pass/fail criteria, explicit automatic-fail safety gates, and standardized scoring thresholds",
+        "Each instructor inventing personal pass marks on the spot",
+        "Grading purely on how quickly a learner finishes"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Explicit observable criteria and safety gates ensure certification means the same standard everywhere."
+    },
+    {
+      "id": 7,
+      "sourceModule": "L5-M2",
+      "question": "A learner passes the written L2 exam with 90% but bypasses a pre-mission path check and steps across a moving MoRo during the practical. What is the required outcome?",
+      "options": [
+        "Record a practical fail on the safety criterion, debrief immediately, coach, and schedule a formal practical re-test",
+        "Average the two scores and issue the certificate anyway",
+        "Ignore the practical because the written score was high"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Safety violations are non-compensatory; high written scores never override an unsafe practical performance."
+    },
+    {
+      "id": 8,
+      "sourceModule": "L5-M2",
+      "question": "How should an instructor use item-level quiz and exam miss patterns across a cohort?",
+      "options": [
+        "Identify recurring instructional gaps or ambiguous explanations and refine delivery or submit curriculum feedback",
+        "Lower the passing score until everyone passes",
+        "Share the exact answer key before the re-sit"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Cohort miss analysis drives continuous improvement in both facilitation and course materials."
+    },
+    {
+      "id": 9,
+      "sourceModule": "L5-M3",
+      "question": "What is the primary goal of the FANUC Co-Training Module at Level 5?",
+      "options": [
+        "Equip Master Instructors to teach safe MoRo + fixed FANUC cell interaction, handshake boundaries, and joint lab coordination",
+        "Certify learners to redesign FANUC servo amplifiers from scratch",
+        "Replace OEM FANUC robotics certification entirely"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Co-training aligns mobile AMR instruction with fixed FANUC workcell safety and integration standards."
+    },
+    {
+      "id": 10,
+      "sourceModule": "L5-M3",
+      "question": "During a joint MoRo + FANUC training demonstration, which safety rule must be enforced without exception?",
+      "options": [
+        "Learners remain outside the guarded FANUC envelope and marked MoRo interface zone; E-Stops for both systems are briefed and accessible",
+        "Learners may stand inside the cell boundary to film close-up videos",
+        "Only the MoRo E-Stop needs to be active"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Dual-system cells carry combined hazards under ISO 3691-4 and ISO 10218-2 and require strict boundary control."
+    },
+    {
+      "id": 11,
+      "sourceModule": "L5-M3",
+      "question": "When co-delivering a cell lab alongside a FANUC specialist, how should instructor responsibilities be divided?",
+      "options": [
+        "Pre-agreed roles covering safety officer/E-Stop authority, MoRo operation, FANUC teach-pendant control, and learner observation",
+        "Both instructors issuing conflicting commands simultaneously",
+        "Leaving safety monitoring unassigned while focusing on slides"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Clear co-facilitation roles eliminate ambiguity during live robotic cell demonstrations."
+    },
+    {
+      "id": 12,
+      "sourceModule": "L5-M3",
+      "question": "If physical FANUC cell hardware is unavailable during a co-training workshop, what is the approved instructional fallback?",
+      "options": [
+        "Use the documented digital-twin / ROBOGUIDE simulation and CNC walkthrough video paired with interactive handshake drills",
+        "Cancel the safety briefing entirely",
+        "Skip handshake concepts and sign off learners anyway"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Digital-twin alternatives preserve conceptual and sequence mastery while noting practical hardware sign-off separately."
+    },
+    {
+      "id": 13,
+      "sourceModule": "L5-M4",
+      "question": "What physical setup is mandatory before running any live MoRo hands-on lab?",
+      "options": [
+        "Clearly taped demo perimeter with ≥ 2.0 m clearance, unobstructed LiDAR landmarks, verified E-Stop access, and charged/inspected MoRo unit",
+        "Running MoRo in an unmarked hallway with foot traffic",
+        "Turning off overhead lighting to highlight LED colors"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Controlled lab geometry, clear markings, and pre-checked hardware are foundational to safe training delivery."
+    },
+    {
+      "id": 14,
+      "sourceModule": "L5-M4",
+      "question": "Why should every training lab maintain an offline-ready Academy portal pack (`Save everything for offline use`) and printed floor quick-reference cards?",
+      "options": [
+        "Plant training rooms frequently have restricted or intermittent Wi-Fi; offline readiness prevents instructional downtime",
+        "Because web browsers delete JSON files every 5 minutes",
+        "So learners never have to interact with the robot"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Offline PWA caching plus A5 quick-reference cards guarantee uninterrupted lab delivery in industrial facilities."
+    },
+    {
+      "id": 15,
+      "sourceModule": "L5-M4",
+      "question": "How should lab equipment be reset between learner cohorts?",
+      "options": [
+        "Return MoRo to charger, restore clean baseline SLAM map/missions, clear simulated faults, and inspect E-Stops and LiDAR lenses",
+        "Leave injected training faults active for the next unsuspecting group",
+        "Power off the charging station overnight"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Standardized lab reset ensures every cohort starts from a safe, predictable baseline."
+    },
+    {
+      "id": 16,
+      "sourceModule": "L5-M4",
+      "question": "When preparing a L3A Maintenance lab involving LOTO and battery inspection, what must the instructor stage beforehand?",
+      "options": [
+        "Personal LOTO locks/tags, zero-energy verification checklist, insulated PPE, and clearly marked safe-service staging area",
+        "Only a standard screwdriver",
+        "A live production unit still assigned to active factory missions"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Authentic OSHA 1910.147 tooling and isolated training hardware reinforce real workplace habits."
+    },
+    {
+      "id": 17,
+      "sourceModule": "L5-M5",
+      "question": "What is the most effective way for a Master Instructor to coach a newly certified instructor after an observed session?",
+      "options": [
+        "Deliver specific, behavior-based feedback (what worked, one or two high-impact improvements) backed by concrete moments from the session",
+        "Interrupt and take over the microphone in front of learners for minor pacing issues",
+        "Give only a generic 'good job' with zero actionable notes"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Timely, specific, respectful coaching builds instructor confidence and raises delivery quality fast."
+    },
+    {
+      "id": 18,
+      "sourceModule": "L5-M5",
+      "question": "When IS it mandatory for a mentoring Master Instructor to step in immediately during a trainee instructor's live lab?",
+      "options": [
+        "Whenever an imminent safety violation occurs (e.g., learner crossing active zone, skipped LOTO, unmonitored E-Stop)",
+        "Whenever the trainee reads a slide slightly slower than planned",
+        "Never, under any circumstances"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Physical safety always overrides coaching etiquette; non-safety feedback waits for the private debrief."
+    },
+    {
+      "id": 19,
+      "sourceModule": "L5-M5",
+      "question": "How does a structured co-teaching progression (Observe → Co-Deliver → Lead with Observation) benefit new instructors?",
+      "options": [
+        "It builds mastery gradually while maintaining consistent learner quality and lab safety throughout ramp-up",
+        "It delays certification unnecessarily with no measurable milestones",
+        "It eliminates the need for the L5 written exam"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Scaffolded progression verifies both technical accuracy and live classroom/lab command."
+    },
+    {
+      "id": 20,
+      "sourceModule": "L5-M5",
+      "question": "Why should Master Instructors run periodic rubric calibration sessions across sites?",
+      "options": [
+        "To prevent grading drift so 'Pass' at Site A represents the exact same operational competence as 'Pass' at Site B",
+        "To make exams harder every month arbitrarily",
+        "To eliminate practical assessments"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Inter-rater calibration protects the credibility of DiFacto Academy certifications."
+    },
+    {
+      "id": 21,
+      "sourceModule": "L5-M6",
+      "question": "During the L5 Observed Delivery assessment, what four dimensions are evaluated by the DiFacto Master Assessor?",
+      "options": [
+        "Technical accuracy, lab safety discipline, learner engagement/pedagogy, and accurate practical rubric administration",
+        "Slide animation count, speaking volume alone, and room temperature",
+        "Speed of talking through slides without pausing for questions"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Master Instructors must model technical mastery, unwavering safety, effective facilitation, and fair assessment."
+    },
+    {
+      "id": 22,
+      "sourceModule": "L5-M6",
+      "question": "If a learner asks a site-specific technical question whose answer is marked `[TBD: DiFacto Input]` or unknown to the instructor, what is the right response?",
+      "options": [
+        "State clearly that it is site-specific/unconfirmed, avoid guessing safety limits, log the question, and follow up with verified DiFacto data",
+        "Invent a plausible number so you look authoritative",
+        "Tell the learner the question is irrelevant"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Never improvising unverified safety or hardware specifications is a core Master Instructor integrity standard."
+    },
+    {
+      "id": 23,
+      "sourceModule": "L5-M6",
+      "question": "What post-delivery records must a certified instructor submit to close out a training cohort?",
+      "options": [
+        "Attendance roster, written exam scores, signed practical rubrics, and learner/site feedback notes",
+        "Only an informal text message saying everyone passed",
+        "Nothing, since local browser storage is sufficient for enterprise records"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Complete cohort documentation supports certification issuance, compliance audits, and curriculum refinement."
+    },
+    {
+      "id": 24,
+      "sourceModule": "L5-M6",
+      "question": "How does a DiFacto Certified Master Instructor maintain currency after initial L5 certification?",
+      "options": [
+        "Track firmware/safety standard updates, participate in instructor refreshers, and review field feedback from deployed sites",
+        "Teach the original slide deck unchanged for ten years",
+        "Stop attending technical briefings once certified"
+      ],
+      "correctAnswer": 0,
+      "feedback": "Correct. Continuous technical currency keeps Academy delivery aligned with evolving MoRo hardware and safety standards."
+    }
+  ]
+}
