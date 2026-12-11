@@ -94,7 +94,7 @@
         "Understand the general process of building an initial map",
         "Know that maps need updating when the factory layout changes"
       ],
-      "content": "Before MoRo operates independently in a space, an initial mapping pass is required — the unit is guided through the area to build its baseline map using LiDAR and SLAM. Once established, this map isn't permanent: if the factory layout changes (equipment relocated, new obstacles introduced), the map needs updating to reflect reality. Follow your facility's DiFacto operational SOP for the scheduled map update cadence and re-mapping procedure."
+      "content": "Before MoRo operates independently in a space, an initial mapping pass is required — the unit is guided through the area to build its baseline map using LiDAR and SLAM. Once established, this map isn't permanent: if the factory layout changes (a rack is moved or pallets are stacked in a clear aisle), tell your supervisor or MoRo operator because MoRo's stored map still expects the old layout until updated per your facility's DiFacto SOP."
     },
     {
       "sectionId": 6,
@@ -145,14 +145,14 @@
       },
       {
         "id": 4,
-        "question": "Two different MoRo variants work on your floor. What should you assume about their positioning accuracy?",
+        "question": "Two different MoRo variants work on your floor. What should you know about their rated positioning accuracy?",
         "options": [
-          "It is identical on every unit",
-          "It may differ, so check which variant you are working with",
-          "The largest variant is the most precise"
+          "All three variants (A-250, A-500, A-1000) are rated at ±1 cm positioning accuracy",
+          "Only the A-250 can dock accurately; larger units cannot",
+          "Accuracy changes randomly on every shift"
         ],
-        "correctAnswer": 1,
-        "feedback": "Correct. Positioning accuracy is not identical across variants, so do not assume every unit is equally precise."
+        "correctAnswer": 0,
+        "feedback": "Correct. MoRo is rated at ±1 cm positioning accuracy across the A-250, A-500, and A-1000 variants (always verify site-specific station clearances)."
       },
       {
         "id": 5,

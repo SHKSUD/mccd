@@ -65,7 +65,7 @@
         "Know what emergency stop does and when to use it",
         "Understand that E-stop is a last resort, not routine control"
       ],
-      "content": "Emergency stop (E-stop) halts MoRo immediately, overriding any current operation regardless of mode or mission. It exists for situations where waiting for MoRo's own sensors to respond isn't acceptable — a person in immediate danger, unexpected equipment failure, any scenario where seconds matter. E-stop is not a substitute for a routine mission pause, which is a separate, lower-severity action. Reserve E-stop for genuine safety concerns.",
+      "content": "Emergency stop (E-stop) halts MoRo immediately, overriding any current operation regardless of mode or mission. Physical Location & Press-Don't-Reset Rule: Red mushroom E-stop buttons with yellow surrounds are mounted on MoRo's accessible chassis corners (front and rear). Press firmly inward to latch immediately in any genuine safety emergency (person in danger, unexpected motion, equipment hazard). As a floor worker, never twist-release or reset a latched E-stop yourself — step clear and let an authorized L2 operator verify the hazard and reset safely. Reserve E-stop for genuine safety concerns, not routine pauses.",
       "keyTerms": [
         {
           "term": "E-stop",
@@ -120,7 +120,7 @@
         "Recognize that MoRo uses audible alarms to communicate specific states",
         "Understand that different alarm patterns carry different meanings"
       ],
-      "content": "In addition to visual status indicators (covered in Module 3), MoRo uses audible alarms for situations requiring faster attention than a screen check allows. Different patterns correspond to different states — routine notifications are distinguishable from urgent ones. Refer to your site's MoRo hardware manual for the complete alarm-to-meaning reference table.",
+      "content": "In addition to chassis LEDs (covered in Module 3), MoRo uses audible cues for faster floor awareness without checking a screen. Day-1 Audible Cue Quick-Guide: (1) Soft steady motion chime = unit moving normally in aisle (give way outside 2.0 m); (2) Repeated warning pulse = obstacle detected inside interactive zone or turning/docking (step back and keep clear); (3) Urgent continuous/fast alarm = protective stop, E-stop, or fault (stay clear and notify the shift operator). Confirm any site-specific tones against your facility's DiFacto hardware manual.",
       "keyTerms": [
         {
           "term": "audible alarm",
@@ -196,7 +196,8 @@
           "It is switched off"
         ],
         "correctAnswer": 1,
-        "feedback": "Correct. A stationary MoRo may be paused, not finished, so it can start moving again."
+        "feedback": "Correct. A stationary MoRo may be paused, not finished, so it can start moving again.",
+        "safetyCritical": true
       },
       {
         "id": 5,

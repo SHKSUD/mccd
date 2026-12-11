@@ -56,7 +56,7 @@
         "Understand the general categories of mechanical inspection",
         "Know which mechanical components are checked for wear"
       ],
-      "content": "Mechanical preventive checks generally cover wheel condition and wear, structural fasteners (confirming nothing has loosened from vibration over time), and drive component function. Consult DiFacto's technical maintenance specification for exact inspection steps and acceptable wear tolerances. Tiered MoRo PM Baseline (A-250 / A-500 / A-1000): Daily — inspect LiDAR windows (lint-free optical cloth only), E-stop mushrooms, drive wheel debris wrap; Weekly — verify ±1 cm docking repeatability, charging contact cleanliness, brake hold test; 500-hr / Quarterly — check drive wheel tread/odometry wear, caster bearings, CERT top-module fastener torque, and harness strain relief [exact OEM torque & hour intervals: TBD DiFacto Input]."
+      "content": "Mechanical preventive checks generally cover wheel condition and wear, structural fasteners (confirming nothing has loosened from vibration over time), and drive component function. Consult DiFacto's technical maintenance specification for exact inspection steps and acceptable wear tolerances. Tiered MoRo PM Baseline (A-250 / A-500 / A-1000): Daily — inspect LiDAR windows (lint-free optical cloth only), E-stop mushrooms, drive wheel debris wrap; Weekly — verify ±1 cm docking repeatability, charging contact cleanliness, brake hold test; 500-hr / Quarterly — check drive wheel tread/odometry wear, caster bearings, CERT top-module fastener torque, and harness strain relief (verify exact fastener torque and hour limits against the unit's DiFacto Maintenance Manual)."
     },
     {
       "sectionId": 4,
@@ -183,13 +183,13 @@
       "Verify wheel chocks/brakes and clear 2.0 m work perimeter before post-service functional restart."
     ],
     "steps": [
-      "Isolate the unit using the confirmed procedure. Procedure pending.",
+      "Isolate the unit using the 4-step MoRo OSHA 1910.147 LOTO sequence (de-queue, wheel chocks, zero-potential deck rest, DC isolator locked/tagged, 0 V verified).",
       "Select the checklist for this point in the schedule. An early-life check differs from a check at much higher operating hours.",
-      "Inspect mechanical components for wear: wheels, fasteners, drive components. Inspect each item properly; do not mark from memory. Wear tolerances to be confirmed.",
-      "Clean the LiDAR and other sensors and verify calibration. Cleaning method and verification steps to be confirmed.",
-      "Check the software version. Supported version and who authorizes updates to be confirmed.",
+      "Inspect mechanical components for wear: drive wheel tread/odometry wear, caster bearings, structural fasteners, and CERT top-module mounts against DiFacto Maintenance Manual wear/torque limits. Inspect each item properly; do not mark from memory.",
+      "Clean the LiDAR optical windows using a lint-free optical cloth only (no abrasive solvents) and run a ±1 cm docking repeatability / sensor alignment verification check.",
+      "Check the installed MoRo firmware and ANT client version against the site's approved software baseline and log any scheduled authorized update.",
       "Record what was done, when, and any deviation.",
-      "If a developing issue appears, shift to the predictive and diagnostic approach. Whether the unit stays in service: to be confirmed."
+      "If a developing issue appears, shift to the predictive and diagnostic approach (L3A-M3/M5); remove the unit from service immediately if any safety-critical fault (E-stop, LiDAR, brake, or battery thermal anomaly) is found."
     ],
     "passFailRubric": [
       "Criterion 3 inspection quality, criterion 5 records, criterion 1 safe working (MUST-PASS)."

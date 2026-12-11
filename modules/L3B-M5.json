@@ -37,7 +37,7 @@
         "Understand the general categories of functionality available via the API",
         "Recognize the distinction between read access and control access"
       ],
-      "content": "At a conceptual level, MoRo's API exposes two broad categories: read access (fleet status, mission history, unit health - pulling data out) and control access (assigning missions, triggering actions - pushing commands in). Refer to your site's DiFacto ANT API specification for exact endpoint schemas, authentication tokens, and rate limits. MoRo Fleet Manager REST API Pattern: Authenticate on dedicated OT VLAN using least-privilege tokens; use idempotent mission-order IDs (`POST /api/missions` [exact endpoint schema: TBD DiFacto Input]), poll/subscribe to robot state (`idle`, `charging`, `faulted`), and verify destination buffer readiness before dispatch.",
+      "content": "At a conceptual level, MoRo's API exposes two broad categories: read access (fleet status, mission history, unit health - pulling data out) and control access (assigning missions, triggering actions - pushing commands in). Refer to your site's DiFacto ANT API specification for exact endpoint schemas, authentication tokens, and rate limits. MoRo Fleet Manager REST API Pattern: Authenticate on dedicated OT VLAN using least-privilege tokens; use idempotent mission-order IDs (`POST /api/missions` (confirm exact REST endpoint paths and payload schemas in the site's DiFacto ANT API Reference)), poll/subscribe to robot state (`idle`, `charging`, `faulted`), and verify destination buffer readiness before dispatch. Using idempotent mission-order IDs ensures that if a network timeout triggers a retry, Fleet Manager recognizes the original request instead of dispatching duplicate robot missions.",
       "keyTerms": [
         {
           "term": "Read access",
@@ -70,7 +70,7 @@
         "Understand the general principle of API authentication",
         "Recognize why access control matters for a system with physical-world control capability"
       ],
-      "content": "Because API control access means a request can move physical equipment, authentication and access control are not optional considerations - they're central to safe integration design. The specific authentication mechanism (API keys, tokens, or another method) will be detailed here once confirmed, but the underlying principle holds regardless of mechanism: only authorized systems should have control-level API access, and that access should be scoped as narrowly as the integration actually requires.",
+      "content": "Because API control access means a request can move physical equipment, authentication and access control are not optional considerations - they're central to safe integration design. Authenticate over the dedicated OT VLAN using least-privilege scoped API tokens/credentials per the site's DiFacto ANT API Reference: only authorized systems should have control-level API access, and that access should be scoped as narrowly as the integration actually requires.",
       "keyTerms": [
         {
           "term": "Authentication",
@@ -106,7 +106,7 @@
         "Understand that an integration isn't a one-time build",
         "Recognize ongoing responsibilities once an integration is live"
       ],
-      "content": "Once live, a custom integration needs monitoring the same way any production system does - watching for failed requests, unexpected behavior, or changes on either side (MoRo's API or the external system) that break assumptions the integration was built on. Treat an integration as something you maintain, not something you build once and forget."
+      "content": "Once live, a custom integration needs monitoring the same way any production system does - watching for failed requests, unexpected behavior, or changes on either side (MoRo's API or the external system) that break assumptions the integration was built on. Treat an integration as something you maintain, not something you build once and forget. Document all REST payload schemas, HTTP error codes, retry policies, and webhook endpoints in the Site Integration Spec so future engineers can maintain and audit the interface safely."
     }
   ],
   "quiz": {
@@ -194,7 +194,7 @@
       "Monitor the integration: failed requests, unexpected behavior, and changes on either side."
     ],
     "passFailRubric": [
-      "Criterion 6 safe conduct (MUST-PASS). A criterion for scoping read and control access to be added."
+      "L3B Practical Scorecard: least-privilege API read/control access scoping, idempotent retry safety, Site Integration Spec documentation, and criterion 6 safe conduct (MUST-PASS)."
     ],
     "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }

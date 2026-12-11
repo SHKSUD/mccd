@@ -84,7 +84,7 @@
         "Understand what co-delivery with a FANUC-side trainer might involve",
         "Recognize that co-delivery by two instructors may be more effective for advanced troubleshooting"
       ],
-      "content": "For more complex integration training, co-delivery alongside a FANUC-side trainer may be more effective than one instructor covering both sides alone - particularly for advanced troubleshooting scenarios. This module will cover how to plan and coordinate that kind of session. Co-delivery logistics and scheduling are coordinated between the DiFacto training lead and the partner FANUC instructor.",
+      "content": "For more complex integration training, co-delivery alongside a FANUC-side trainer may be more effective than one instructor covering both sides alone - particularly for advanced troubleshooting scenarios. This module will cover how to plan and coordinate that kind of session. Co-delivery logistics and scheduling are coordinated between the DiFacto training lead and the partner FANUC instructor. Standard Co-Delivery Split: The DiFacto Instructor owns MoRo safety zones, ±1 cm docking, and ANT Server handshake tags; the FANUC Trainer owns teach-pendant jog, DCS/cell guarding, and robot-side I/O; both jointly brief dual E-Stop locations and run the `Cell_Ready` -> `Transfer_Execute` fault-injection drill.",
       "keyTerms": [
         {
           "term": "co-delivery",
@@ -188,11 +188,11 @@
     "steps": [
       "Explain the combined system to a learner who is new to one side: the handshake from both sides.",
       "Anticipate the common confusion: learners think each system acts independently. In fact each waits on signals from the other. Address it early and build on L3B-M4.",
-      "Plan a co-delivery session: roles, who leads, who covers each side. Co-delivery protocol is being finalized.",
+      "Plan a co-delivery session using the Standard Co-Delivery Split: assign MoRo/ANT topics to the DiFacto Instructor, DCS/pendant topics to the FANUC Trainer, and schedule a joint dual-E-Stop safety briefing and handshake fault drill.",
       "Decide when co-delivery is more effective, for example advanced troubleshooting."
     ],
     "passFailRubric": [
-      "Competency 3 explanation, competency 8 judgment and accuracy. Co-training content pending."
+      "L5 Observed Delivery Rubric: Cross-system explanation clarity, co-delivery boundary control, and dual-cell safety discipline (ISO 3691-4 + ISO 10218-2)."
     ],
     "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }

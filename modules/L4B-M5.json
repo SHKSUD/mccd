@@ -187,7 +187,7 @@
       "Verify payload mass + CERT top-module weight stay within variant rating (A-250 / A-500 / A-1000) and deck lock is engaged."
     ],
     "steps": [
-      "Kickoff: review the brief and the rubric in the Assessment Framework (ten criteria).",
+      "Kickoff: review the capstone brief and the 10-criterion L4B Capstone Rubric (Design, Build, Extended Test, Documentation, and MUST-PASS Safety Gate).",
       "Design review: requirements, integration design, payload choice.",
       "Build and test: end to end, extended testing, repeated handshake validation, exception handling.",
       "Document: change records and a handover another engineer can maintain.",

@@ -102,7 +102,7 @@
         "Understand the transition from commissioning to live operation",
         "Know that operators must understand the live configuration and that commissioning decisions must be documented"
       ],
-      "content": "Commissioning isn't complete at technical go-live - it includes ensuring the site's operators (L1-L2 certified) understand the specific mission set and configuration now live at their facility, and that documentation of the commissioning decisions (map version, mission logic, integration points) exists for future reference. A commissioning that works technically but leaves the operating team unprepared hasn't actually succeeded."
+      "content": "Commissioning isn't complete at technical go-live - it includes ensuring the site's operators (L1-L2 certified) understand the specific mission set and configuration now live at their facility, and that documentation of the commissioning decisions (map version, mission logic, integration points) exists for future reference. A commissioning that works technically but leaves the operating team unprepared hasn't actually succeeded. Formal handover requires passing a Site Acceptance Test (SAT) proving sustained end-to-end reliability under real plant conditions, plus archiving a complete baseline backup package (validated SLAM map, mission configurations, zone rules, and I/O mapping table) before leaving the site."
     }
   ],
   "quiz": {
@@ -187,13 +187,13 @@
       "Verify handshake/interlock fail-safe behavior (loss of Cell Ready halts transfer) prior to live run."
     ],
     "steps": [
-      "Assess the site: layout, clearances, network, existing machine positions, and any site-specific safety considerations. What these considerations are and who owns them: to be confirmed.",
+      "Assess the site: layout, clearances, network, existing machine positions, and site-specific safety considerations (pedestrian crossings, blind corners, FANUC cell envelopes, Wi-Fi dead zones), confirming sign-off ownership with the Site EHS Lead and Automation Engineer.",
       "Build the map, mapping in a lower-activity period where possible. Resolve with the \"representative state\" guidance.",
       "Program the core, highest-value missions first. Start narrow.",
       "Validate each integration point individually and repeatedly under realistic variation.",
       "Go live with the narrow validated mission set. Watch the first weeks closely.",
       "Hand off: operators understand the live mission set and configuration.",
-      "Document the map version, mission logic and integration points."
+      "Complete formal Site Acceptance Test (SAT) sign-off and archive the baseline backup package (validated map version, mission configs, zone rules, and I/O integration table)."
     ],
     "passFailRubric": [
       "Criteria 4 commissioning sequence, 5 records and handoff, 6 safe conduct (MUST-PASS)."

@@ -18,7 +18,8 @@
         "Place a traffic cone beside the unit while leaving the battery connected"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. OSHA 1910.147 requires physical isolation, LOTO application, and zero-energy verification before servicing."
+      "feedback": "Correct. OSHA 1910.147 requires physical isolation, LOTO application, and zero-energy verification before servicing.",
+      "safetyCritical": true
     },
     {
       "id": 2,
@@ -186,7 +187,8 @@
         "Store it inside a closed metal tool cabinet until the next shift"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Thermal runaway risks demand immediate isolation and site emergency/hazmat battery handling procedures."
+      "feedback": "Correct. Thermal runaway risks demand immediate isolation and site emergency/hazmat battery handling procedures.",
+      "safetyCritical": true
     },
     {
       "id": 16,
@@ -342,7 +344,8 @@
         "Taking two extra minutes to verify torque and connector latching"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Any safety or LOTO violation is an immediate fail; referencing approved documentation is encouraged."
+      "feedback": "Correct. Any safety or LOTO violation is an immediate fail; referencing approved documentation is encouraged.",
+      "safetyCritical": true
     }
   ]
 }

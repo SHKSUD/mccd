@@ -65,7 +65,7 @@
         "Understand the difference between a symptom and a root cause",
         "Apply a structured approach to isolating root cause"
       ],
-      "content": "A symptom (MoRo stops repeatedly in one area) and a root cause (a specific sensor degrading, a map inconsistency, a mechanical issue) aren't the same thing - treating the symptom without identifying the cause means the issue recurs. Structured root cause work means ruling out categories systematically: confirm the symptom is reproducible, isolate which subsystem is implicated, then narrow within that subsystem using the fault code tree and diagnostic interface together.",
+      "content": "A symptom (MoRo stops repeatedly in one area) and a root cause (a specific sensor degrading, a map inconsistency, a mechanical issue) aren't the same thing - treating the symptom without identifying the cause means the issue recurs. Structured root cause work means ruling out categories systematically: confirm the symptom is reproducible, isolate which subsystem is implicated, then narrow within that subsystem using the fault code tree and diagnostic interface together. Follow three core bench isolation rules: (1) change only one variable at a time so you know which action resolved the fault; (2) when an intermittent fault appears only on sharp turns, inspect flexing drive/encoder harnesses and strain reliefs; and (3) when MoRo stops with a solid-red safety-field fault in a visually clear aisle, inspect the LiDAR optical window for smudges, debris, or mounting shift first.",
       "keyTerms": [
         {
           "term": "root cause",
@@ -182,7 +182,7 @@
     ],
     "steps": [
       "Give a symptom card: \"MoRo stops repeatedly in one area.\"",
-      "Confirm the symptom can be reproduced. Conditions for reproducing on a live unit: to be confirmed.",
+      "Confirm the symptom can be reproduced safely: run controlled reproduction in <= 0.25 m/s Manual mode or a cleared maintenance test bay with active LiDAR safety fields.",
       "Identify which subsystem is involved.",
       "Narrow down within it using the fault code tree and the diagnostic interface together.",
       "State the root cause and the symptom separately. Explain why fixing only the symptom means the issue returns.",

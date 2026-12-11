@@ -56,7 +56,7 @@
         "Understand the general configuration approach for a shared path",
         "Recognize what makes a shared path configuration effective"
       ],
-      "content": "A shared path allows multiple units through with automatic coordination - the configuration work involves defining the path boundaries and confirming the coordination logic handles the facility's actual traffic volume without creating unexpected congestion. Refer to your site's ANT zone-configuration guide for the exact parameter settings on shared corridors.",
+      "content": "A shared path allows multiple units through with automatic coordination - the configuration work involves defining the path boundaries and confirming the coordination logic handles the facility's actual traffic volume without creating unexpected congestion. Refer to your site's ANT zone-configuration guide for the exact parameter settings on shared corridors. Standard MoRo ANT zone profiles include: Reduced-Speed Zones (<= 0.6 m/s) at pedestrian crossings and blind corners; Docking Approach Zones (<= 0.25 m/s) where the safety scanner profile is tightened for final ±1 cm dock engagement; and Keep-Out (Forbidden) Zones that physically block MoRo from entering restricted areas or reflective hazard zones.",
       "keyTerms": [
         {
           "term": "Shared path",
@@ -72,7 +72,7 @@
         "Understand the general configuration approach for a reserved route",
         "Recognize appropriate use cases for route reservation versus shared paths"
       ],
-      "content": "A reserved route prioritizes or dedicates a path for specific traffic - appropriate when a particular route is time-sensitive or when a bottleneck location genuinely needs single-unit-at-a-time access rather than coordinated sharing. Over-using reserved routes where shared paths would suffice can create unnecessary rigidity in fleet operations.",
+      "content": "A reserved route prioritizes or dedicates a path for specific traffic - appropriate when a particular route is time-sensitive or when a bottleneck location genuinely needs single-unit-at-a-time access rather than coordinated sharing. Over-using reserved routes where shared paths would suffice can create unnecessary rigidity in fleet operations. In a single-lane corridor where two units cannot pass, configure a single-occupancy corridor mutex (one-way traffic token) so two MoRo units never enter head-to-head and deadlock.",
       "keyTerms": [
         {
           "term": "Reserved route",
@@ -187,12 +187,12 @@
     "steps": [
       "List the facility's actual traffic patterns: where is fleet density high, where are passages narrow for simultaneous traffic, which routes are time-sensitive?",
       "Decide for each path: shared path (multiple units, automatic coordination) or reserved route (time-sensitive, or a bottleneck needing one unit at a time).",
-      "Configure the choice. ANT configuration steps to be confirmed.",
+      "Configure the zones in ANT Fleet Manager: draw Reduced-Speed (<= 0.6 m/s), Docking Approach (<= 0.25 m/s), Keep-Out (Forbidden), and single-lane corridor mutex rules matching the site traffic map.",
       "Test with realistic traffic volume, not one or two units. Watch for congestion or deadlock.",
       "Revisit the configuration when the fleet or layout changes."
     ],
     "passFailRubric": [
-      "No dedicated criterion. Falls under criterion 4 commissioning sequence and criterion 6 safe conduct (MUST-PASS). A zone-configuration criterion to be added."
+      "L3B Practical Scorecard: zone configuration accuracy (Reduced-Speed <= 0.6 m/s, Docking Approach <= 0.25 m/s, Keep-Out, and single-lane corridor mutex verified under multi-unit load), criterion 4 commissioning sequence, and criterion 6 safe conduct (MUST-PASS)."
     ],
     "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }

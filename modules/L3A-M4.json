@@ -47,7 +47,7 @@
         "Understand general categories of battery-related diagnostic signals",
         "Distinguish normal aging from an abnormal issue"
       ],
-      "content": "Diagnostic signals worth tracking include charge time (taking meaningfully longer than expected), runtime per charge (shorter than the unit's typical pattern), and charging behavior (failing to reach full charge, or charging unevenly). A gradual, consistent decline across these metrics usually reflects normal aging; a sudden change is more likely to indicate an actual fault. MoRo BMS Diagnostic & Safe Battery Handling: Inspect BMS State of Health (SoH %), max cell-voltage delta (mV), pack temperature (°C), and cycle count via the diagnostic interface [exact BMS thresholds: TBD DiFacto Input]. Never charge or reconnect a swollen, odorous, or over-temperature (> 45 °C) pack; isolate under OSHA 1910.147 LOTO and follow site hazardous-battery quarantine protocol."
+      "content": "Diagnostic signals worth tracking include charge time (taking meaningfully longer than expected), runtime per charge (shorter than the unit's typical pattern), and charging behavior (failing to reach full charge, or charging unevenly). A gradual, consistent decline across these metrics usually reflects normal aging; a sudden change is more likely to indicate an actual fault. MoRo BMS Diagnostic & Safe Battery Handling: Inspect BMS State of Health (SoH %), max cell-voltage delta (mV), pack temperature (°C), and cycle count via the diagnostic interface (verify exact OEM pack replacement thresholds in the DiFacto Battery Service Spec). Never charge or reconnect a swollen, odorous, or over-temperature (> 45 °C) pack; isolate under OSHA 1910.147 LOTO and follow site hazardous-battery quarantine protocol."
     },
     {
       "sectionId": 4,
@@ -193,10 +193,10 @@
       "Verify wheel chocks/brakes and clear 2.0 m work perimeter before post-service functional restart."
     ],
     "steps": [
-      "Open the diagnostic interface and find the battery data: charge cycle history, temperature behavior during charging, and cell-level data where available. Screens and data points to be confirmed.",
+      "Open the technician diagnostic interface and inspect BMS telemetry: State of Health (SoH %), max cell-voltage delta (mV), pack temperature (°C), charge cycle history, and charging temperature curve.",
       "Decide whether the decline is gradual and expected, or a sudden change in charging or runtime behavior.",
       "Compare remaining capacity with the unit's actual runtime need, not only the original specification.",
-      "Decide: replace now, or monitor. Replacement thresholds to be confirmed.",
+      "Decide: replace now, or continue monitoring, weighing remaining capacity against shift runtime demand and DiFacto Battery Service Spec replacement limits.",
       "Scenario cards (no real battery handling): physical damage, unusual heat, or swelling. Learners say: stop handling the battery and escalate immediately."
     ],
     "passFailRubric": [

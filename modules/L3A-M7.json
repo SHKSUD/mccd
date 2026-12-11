@@ -33,7 +33,7 @@
         "Understand the general format of the field drill",
         "Know what's being assessed beyond the final fix"
       ],
-      "content": "The drill presents a realistic fault scenario on an actual or simulated MoRo unit, with a defined time window to diagnose and resolve it. Assessment isn't limited to whether the fix is correct - the approach matters too: did you follow structured diagnostic methodology (from L3A-M5), did you document appropriately, did you make the correct call on whether the issue was within field-serviceable scope or required escalation. Drill scenarios and facility setup requirements are configured by your site's training lead in line with DiFacto's operations checklist.",
+      "content": "The drill presents a realistic fault scenario on an actual or simulated MoRo unit, with a defined time window to diagnose and resolve it. Assessment isn't limited to whether the fix is correct - the approach matters too: did you follow structured diagnostic methodology (from L3A-M5), did you document appropriately, did you make the correct call on whether the issue was within field-serviceable scope or required escalation. Drill scenarios and facility setup requirements are configured by your site's training lead in line with DiFacto's operations checklist. In multi-fault drills (for example, obstructed LiDAR + low battery + Wi-Fi drop), always triage strictly by risk: (1) life-safety and LiDAR/E-stop hazards first, (2) power/battery stability second, and (3) network/comms recovery third.",
       "keyTerms": [
         {
           "term": "Field-serviceable",
@@ -102,7 +102,7 @@
         "Understand how this module completes the L3A certification requirement",
         "Recognize what DiFacto Certified IMR Technician status represents"
       ],
-      "content": "Successfully completing this drill, alongside the written and practical components of Modules 1 through 6, prepares you for the L3A assessment toward DiFacto Certified IMR Technician status. This certification represents verified competency, not just completed coursework - the field drill exists specifically to make that distinction real."
+      "content": "Successfully completing this drill, alongside the written and practical components of Modules 1 through 6, prepares you for the L3A assessment toward DiFacto Certified IMR Technician status. This certification represents verified competency, not just completed coursework - the field drill exists specifically to make that distinction real. A repair is never closed until the technician completes a post-repair functional verification in a cleared 2.0 m zone and delivers a handover briefing to the floor supervisor confirming the root cause, fix, and safe return-to-service status."
     }
   ],
   "quiz": {
@@ -150,7 +150,8 @@
           "Pass if finished within the time window"
         ],
         "correctAnswer": 1,
-        "feedback": "Correct. A technically correct fix that bypasses safety procedure does not pass."
+        "feedback": "Correct. A technically correct fix that bypasses safety procedure does not pass.",
+        "safetyCritical": true
       },
       {
         "id": 5,
@@ -186,10 +187,10 @@
       "Receive the scenario with no step-by-step guidance.",
       "Confirm the category of fault first, then narrow down systematically. Do not guess under time pressure.",
       "Complete lockout/tagout before any physical work.",
-      "Use proper E-stop procedure during testing and careful handling around powered systems. Definitions pending.",
+      "Maintain active E-stop readiness during powered testing, keep hands/tools clear of drive wheels and CERT lift pinch points, and re-apply full OSHA 1910.147 LOTO before any physical adjustment.",
       "Decide whether the issue is within field-serviceable scope. If not, escalate using the L3A-M5 criteria.",
       "Document the diagnosis and the work.",
-      "Debrief against the L3A practical rubric in the Assessment Framework."
+      "Debrief against the L3A Practical Assessment Scorecard (confirming diagnostic methodology, safety compliance, escalation judgment, and documentation)."
     ],
     "passFailRubric": [
       "All six criteria. Criterion 1 safe working is MUST-PASS and criterion 6 (method under time pressure) is scored."

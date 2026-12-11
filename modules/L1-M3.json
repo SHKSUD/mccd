@@ -150,7 +150,7 @@
         "Recognize what MoRo's status indicators communicate at a glance",
         "Know the three general kinds of status signal: normal operation, waiting or paused, and attention-needed"
       ],
-      "content": "Beyond the dashboard, MoRo communicates status directly through visual indicators — useful for floor-level awareness without checking a screen. These fall into general categories: normal operation, waiting/paused, and attention-needed. Refer to your unit's DiFacto hardware guide for the exact LED color-and-pattern legend.",
+      "content": "Beyond the dashboard, MoRo communicates status directly through chassis LED strips — useful for floor-level awareness without checking a screen. Day-1 LED Quick-Guide: (1) Steady Green / Blue = Ready or running a normal autonomous mission; (2) Flashing Amber / Yellow = Waiting, paused, or slowed inside the 2.0 m warning zone (do not step in front or touch); (3) Solid or Flashing Red = Protective stop, latched E-stop, or system fault (stay clear and alert the operator). Always confirm any site-customized blink patterns against your facility's DiFacto legend.",
       "keyTerms": [
         {
           "term": "status indicator",
@@ -193,7 +193,8 @@
           "Nothing, because E-stop works only in autonomous mode"
         ],
         "correctAnswer": 1,
-        "feedback": "Correct. E-stop works the same in manual and autonomous modes: it takes immediate priority and halts all operation regardless of current state."
+        "feedback": "Correct. E-stop works the same in manual and autonomous modes: it takes immediate priority and halts all operation regardless of current state.",
+        "safetyCritical": true
       },
       {
         "id": 4,

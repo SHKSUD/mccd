@@ -162,7 +162,8 @@
         "A software pop-up button on an operator tablet"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Category 3 / PL d requires redundant channels and diagnostic coverage so single faults are detected safely."
+      "feedback": "Correct. Category 3 / PL d requires redundant channels and diagnostic coverage so single faults are detected safely.",
+      "safetyCritical": true
     },
     {
       "id": 14,
@@ -174,7 +175,8 @@
         "By relying solely on a verbal callout from the floor operator"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Controlled muting/interlocking under EN ISO 13849-1 & ISO 10218-2 prevents human entry into active robot hazards."
+      "feedback": "Correct. Controlled muting/interlocking under EN ISO 13849-1 & ISO 10218-2 prevents human entry into active robot hazards.",
+      "safetyCritical": true
     },
     {
       "id": 15,
@@ -198,7 +200,8 @@
         "Never, if the standard PLC compiles without syntax errors"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Formal safety validation and independent review are essential whenever safety-related control functions are engineered."
+      "feedback": "Correct. Formal safety validation and independent review are essential whenever safety-related control functions are engineered.",
+      "safetyCritical": true
     },
     {
       "id": 17,

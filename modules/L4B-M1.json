@@ -199,11 +199,11 @@
       "Choose the payload approach for the parts: depends heavily on their geometry, weight and loading orientation (for example gripper-style handling or tray-based transfer).",
       "Build the cycle: deliver raw material, handshake, CNC processes, retrieve the finished part, deliver the next raw material.",
       "Compare MoRo's cycle with the CNC's processing time. If MoRo is slower it becomes the bottleneck. If it is much faster it sits idle waiting.",
-      "Design exception handling for a rejected part, a CNC fault mid-cycle and a material shortage: the cell pauses cleanly and alerts appropriately. The safe paused state, who is alerted and the restart path: to be confirmed.",
+      "Design exception handling for a rejected part, a CNC fault mid-cycle and a material shortage: the cell pauses cleanly and alerts appropriately. On fault, assert `Cell_Hold` (spindle 0 RPM, MoRo brakes engaged), raise a `Warning/Critical` alert to the line supervisor via ANT Fleet Manager, and require physical cell clearance plus manual `IDLE` re-synchronization before resuming auto.",
       "Run an extended continuous test, long enough to surface issues visible only after many repetitions."
     ],
     "passFailRubric": [
-      "Capstone rubric (Assessment Framework 6.5): Design 2, Build 4, Build 5, Test 7. Safety gate (MUST-PASS)."
+      "L4B Practical Rubric: Payload/cell design, CNC handshake build, continuous-cycle endurance test, and deterministic safe-hold exception handling (Safety Gate: MUST-PASS)."
     ],
     "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }

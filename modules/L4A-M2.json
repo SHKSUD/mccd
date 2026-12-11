@@ -73,7 +73,7 @@
         "Understand the concept of data mapping between MoRo and MES/WMS",
         "Recognize why consistent data mapping matters"
       ],
-      "content": "MoRo's data fields (mission ID, status, location) and the MES/WMS's fields (order ID, production status, inventory location) don't automatically align - data mapping defines how these correspond. Inconsistent or incorrect mapping is a common source of integration failures that look like a connectivity problem but are actually a data definition mismatch.",
+      "content": "MoRo's data fields (mission ID, status, location) and the MES/WMS's fields (order ID, production status, inventory location) don't automatically align - data mapping defines how these correspond. Inconsistent or incorrect mapping is a common source of integration failures that look like a connectivity problem but are actually a data definition mismatch. Standard MoRo <-> MES/WMS Payload Contract: Map `order_id` <-> `correlation_id`, `pickup_station` / `dropoff_station` <-> ANT `station_id`, `priority` (1-5), and a unique `idempotency_key` on every dispatch POST so retries never spawn duplicate missions. Status webhooks return `QUEUED | IN_PROGRESS | COMPLETED | FAILED` with an explicit fault code, and HTTP `4xx/5xx` reporting failures buffer locally without blocking physical robot motion.",
       "keyTerms": [
         {
           "term": "data mapping",

@@ -46,7 +46,7 @@
         "Understand general categories of early warning signs",
         "Recognize that predictive indicators are often subtle, not dramatic"
       ],
-      "content": "Predictive signs tend to be gradual rather than sudden: slightly increased noise or vibration from a drive component, a battery charging cycle that takes marginally longer than it used to, a sensor reading that's technically within range but trending in one direction over time. None of these individually demand immediate action - but tracked over time, they indicate when proactive attention is worthwhile.",
+      "content": "Predictive signs tend to be gradual rather than sudden: slightly increased noise or vibration from a drive component, a battery charging cycle that takes marginally longer than it used to, a sensor reading that's technically within range but trending in one direction over time. None of these individually demand immediate action - but tracked over time, they indicate when proactive attention is worthwhile. Concrete MoRo bench indicators to watch include a gradual 15-20% rise in drive motor current on the same route over several weeks (indicating bearing drag, wheel flat-spotting, or wrapped debris), ±1 cm docking retry counts creeping above zero per shift, or BMS opportunity-charge duration steadily lengthening on the same workload.",
       "keyTerms": [
         {
           "term": "Vibration",
@@ -66,7 +66,7 @@
         "Understand the purpose of a structured inspection checklist",
         "Recognize how to use a checklist as a tool for comparison over time, not just a one-time pass/fail"
       ],
-      "content": "An inspection checklist's real value comes from consistency over time - recording actual values (not just pass/fail) where possible, so this inspection can be compared against the last one. A checklist that only records 'OK' or 'not OK' misses the gradual trends that predictive maintenance depends on noticing. Use your facility's DiFacto preventive inspection checklist for the exact items verified at each inspection point. Condition-Monitoring Thresholds on MoRo: Track drive-motor baseline current per route (> +15% rise signals wheel/bearing drag or floor debris wrap), LiDAR localization match score, docking retry count, and charger contact temperature during opportunity charging to schedule intervention before unplanned downtime.",
+      "content": "An inspection checklist's real value comes from consistency over time - recording actual values (not just pass/fail) where possible, so this inspection can be compared against the last one. A checklist that only records 'OK' or 'not OK' misses the gradual trends that predictive maintenance depends on noticing. Use your facility's DiFacto preventive inspection checklist for the exact items verified at each inspection point. Condition-Monitoring Thresholds on MoRo: Track drive-motor baseline current per route (> +15% rise signals wheel/bearing drag or floor debris wrap), LiDAR localization match score, docking retry count, and charger contact temperature during opportunity charging to schedule intervention before unplanned downtime. Always log measurable bench values—such as peak drive motor current (A), BMS State of Health (SoH %) and cell delta-V (mV), docking retry counts, and wheel tread condition—so consecutive PM visits form an actionable trend line.",
       "keyTerms": [
         {
           "term": "Inspection checklist",

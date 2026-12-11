@@ -126,7 +126,8 @@
         "Only the MoRo E-Stop needs to be active"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Dual-system cells carry combined hazards under ISO 3691-4 and ISO 10218-2 and require strict boundary control."
+      "feedback": "Correct. Dual-system cells carry combined hazards under ISO 3691-4 and ISO 10218-2 and require strict boundary control.",
+      "safetyCritical": true
     },
     {
       "id": 11,
@@ -198,7 +199,8 @@
         "A live production unit still assigned to active factory missions"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Authentic OSHA 1910.147 tooling and isolated training hardware reinforce real workplace habits."
+      "feedback": "Correct. Authentic OSHA 1910.147 tooling and isolated training hardware reinforce real workplace habits.",
+      "safetyCritical": true
     },
     {
       "id": 17,
@@ -263,7 +265,7 @@
     {
       "id": 22,
       "sourceModule": "L5-M6",
-      "question": "If a learner asks a site-specific technical question whose answer is marked `[TBD: DiFacto Input]` or unknown to the instructor, what is the right response?",
+      "question": "If a learner asks a site-specific technical question whose answer depends on the Site Integration Specification or is unknown to the instructor, what is the right response?",
       "options": [
         "State clearly that it is site-specific/unconfirmed, avoid guessing safety limits, log the question, and follow up with verified DiFacto data",
         "Invent a plausible number so you look authoritative",

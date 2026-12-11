@@ -58,7 +58,7 @@
         "Understand the key parameters involved in configuring CERT top modules",
         "Recognize the relationship between configuration limits and load-specific requirements"
       ],
-      "content": "Configuration parameters for CERT top modules typically include Lifter stroke height limits, speed and acceleration caps when raised, and MMT latch-confirmation timeouts, all calibrated to the specific load being handled. Follow DiFacto's payload technical documentation for the exact configuration workflow and safe operating ranges for each CERT module.",
+      "content": "Configuration parameters for CERT top modules typically include Lifter stroke height limits, speed and acceleration caps when raised, and MMT latch-confirmation timeouts, all calibrated to the specific load being handled. Follow DiFacto's payload technical documentation for the exact configuration workflow and safe operating ranges for each CERT module. Commissioning Checklist: (1) Set CERT Lifter upper/lower stroke limits and verify dual home/raised limit switches; (2) Enforce raised-mast speed (`<= 0.5 m/s`) and reduced acceleration caps; (3) Configure CERT MMT docking tolerance (`±1 cm`) and latch-engagement sensor timeout; (4) Update MoRo's configured safety-zone footprint to include the full loaded overhang before live transfer.",
       "keyTerms": []
     },
     {
@@ -179,20 +179,20 @@
   ],
   "practicalLab": {
     "labCode": "L4B-LAB3",
-    "title": "Lift-and-rotate configuration",
+    "title": "CERT MMT & CERT Lifter Configuration",
     "preLabSafetyLockout": [
       "Confirm CNC/cell door interlock, chuck/spindle 0 RPM feedback, and E-Stop loop continuity prior to automated tending cycle.",
       "Verify payload mass + CERT top-module weight stay within variant rating (A-250 / A-500 / A-1000) and deck lock is engaged."
     ],
     "steps": [
-      "Explain the two simultaneous degrees of freedom: vertical position and rotational orientation. Stability changes continuously as height and angle change.",
-      "Work out the swept area during rotation at various lift heights, beyond the simple loaded footprint, and check cell clearance.",
-      "Set the configuration parameters. Parameters and safe operating ranges are pending.",
-      "Adjust the handshake timing from L3B-M4 for the extra time the combined movements take. Otherwise you risk a premature signal exchange before positioning is complete.",
-      "Validate across the full range of lift heights and rotation angles the application needs, not a single position."
+      "Verify CERT Lifter vertical stroke limits and CERT MMT mechanical latch-engagement sensors; explain how Center of Gravity (CoG) shifts during lift elevation and MMT payload transfer.",
+      "Measure the full actuated payload envelope (base chassis + overhang/fixture clearance) and update MoRo safety-zone footprint parameters to prevent sensor occlusion.",
+      "Configure raised-platform speed/acceleration derating caps, Lifter stroke limits, and MMT latch-confirmation timeouts per the DiFacto Site Integration Specification.",
+      "Tie the L3B-M4 station handshake to verified limit-switch / latch-sensor confirmation (never fixed blind timers) so `Transfer_Complete` cannot assert prematurely.",
+      "Validate end-to-end across the full operational envelope: empty-to-rated payload (A-250/A-500/A-1000 limits), all target Lifter heights, and every MMT docking station."
     ],
     "passFailRubric": [
-      "Design 3, Test 7, Test 8. Safety gate (MUST-PASS)."
+      "L4B Practical Rubric: Actuated envelope & CoG verification, sensor-confirmed handshake gating, and full-load validation across all stations (Safety Gate: MUST-PASS)."
     ],
     "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }

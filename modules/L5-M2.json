@@ -53,7 +53,7 @@
         "Understand the considerations behind setting a passing threshold",
         "Recognize this curriculum's own threshold as a worked example"
       ],
-      "content": "A passing threshold should reflect genuine minimum competency for the role, not be set arbitrarily high (creating unnecessary failure and frustration) or low (certifying people who aren't actually ready). The module checks in this curriculum use a 60% passing threshold - a concrete example of this principle in practice, worth examining rather than just copying by default.",
+      "content": "A passing threshold should reflect genuine minimum competency for the role, not be set arbitrarily high (creating unnecessary failure and frustration) or low (certifying people who aren't actually ready). The module checks in this curriculum enforce an 80% passing threshold with mandatory 100% accuracy on safety-critical items (alongside level exam gates of 70% at L1, 80% at L2/L3, and 85% at L4/L5) - a concrete example of aligning pass gates to real shop-floor risk.",
       "keyTerms": [
         {
           "term": "passing threshold",

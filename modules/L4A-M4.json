@@ -204,7 +204,7 @@
     "steps": [
       "Identify the hazards in the cell brief and the safety-related control functions.",
       "Record the risk assessment performed and the performance level required. Use only levels and requirements DiFacto provides for MoRo cells.",
-      "Show how the design meets the level. Confirm the combined system, not just each component: for example, a cell-wide E-stop also halts MoRo. How MoRo interfaces with a cell safety PLC: to be confirmed.",
+      "Show how the design meets the level. Confirm the combined system, not just each component: for example, a cell-wide E-stop also halts MoRo. Verify dual-channel OSSD safety LiDAR + dual-channel E-Stop wiring with External Device Monitoring (EDM) feedback into the cell Safety PLC driving Safe Torque Off (STO) / Safe Stop 1 (SS1) on MoRo traction drives.",
       "Write the documentation: the risk assessment, the performance level targeted, how the design meets it.",
       "Decide whether the cell is novel or high-risk and a functional safety specialist should be involved."
     ],

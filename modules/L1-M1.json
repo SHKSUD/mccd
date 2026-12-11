@@ -119,7 +119,7 @@
         "Know the interactive zone distance used in this course (currently 2 meters)",
         "Understand the basic safe-behavior rules around an active MoRo unit"
       ],
-      "content": "MoRo maintains a 2-meter interactive zone, monitored continuously by onboard sensors. Within this zone, MoRo's behavior adjusts automatically based on proximity — slowing or stopping as needed — without requiring human intervention. If you're in MoRo's path, it will detect you and stop; wait for it to clear or move aside, and never attempt to push or manually reposition it. If MoRo stops unexpectedly, don't touch it — it may resume moving — instead, alert the operator or supervisor. If you hear an alarm, move clear and notify the operator. This 2-meter figure is DiFacto's baseline operational clearance; always verify facility-specific thresholds against your site's deployed safety plan.",
+      "content": "MoRo maintains a 2-meter interactive zone, monitored continuously by onboard sensors. Within this zone, MoRo's behavior adjusts automatically based on proximity — slowing or stopping as needed — without requiring human intervention. If you're in MoRo's path, it will detect you and stop; wait for it to clear or move aside, and never attempt to push, manually reposition, or step over a stopped unit. If MoRo stops unexpectedly, don't touch it — it may resume moving — instead, alert the operator or supervisor. If you hear an alarm, move clear and notify the operator. This 2-meter figure is DiFacto's baseline operational clearance; always verify facility-specific thresholds against your site's deployed safety plan.",
       "keyTerms": [
         {
           "term": "interactive zone",
@@ -219,7 +219,8 @@
           "Touching it cancels its mission"
         ],
         "correctAnswer": 1,
-        "feedback": "Correct. A stopped MoRo may resume moving. Alert the operator or supervisor."
+        "feedback": "Correct. A stopped MoRo may resume moving. Alert the operator or supervisor.",
+        "safetyCritical": true
       }
     ]
   }

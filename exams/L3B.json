@@ -198,7 +198,8 @@
         "There is no difference as long as both use 24 V DC"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Non-safety handshake I/O must never be relied upon as the sole protection against hazardous motion."
+      "feedback": "Correct. Non-safety handshake I/O must never be relied upon as the sole protection against hazardous motion.",
+      "safetyCritical": true
     },
     {
       "id": 17,

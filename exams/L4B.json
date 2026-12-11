@@ -102,7 +102,8 @@
         "Force PLC output coils manually while MoRo is undocking"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Controlled re-synchronization prevents double-loading, crashes, or unexpected restart hazards (EN ISO 13849-1)."
+      "feedback": "Correct. Controlled re-synchronization prevents double-loading, crashes, or unexpected restart hazards (EN ISO 13849-1).",
+      "safetyCritical": true
     },
     {
       "id": 9,
@@ -150,7 +151,8 @@
         "That the battery is above 95%"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Unseated loads or overhanging carts can shift during braking or trigger false safety-scanner stops."
+      "feedback": "Correct. Unseated loads or overhanging carts can shift during braking or trigger false safety-scanner stops.",
+      "safetyCritical": true
     },
     {
       "id": 13,
@@ -174,7 +176,8 @@
         "Swap harnesses hot so Fleet Manager stays online"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Both electrical and gravitational (raised deck) energy must be isolated before mechanical servicing."
+      "feedback": "Correct. Both electrical and gravitational (raised deck) energy must be isolated before mechanical servicing.",
+      "safetyCritical": true
     },
     {
       "id": 15,
@@ -186,7 +189,8 @@
         "To disable warning fields when carrying a rack"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Dynamic footprint/zone switching ensures a loaded cart never clips racks or personnel on corners."
+      "feedback": "Correct. Dynamic footprint/zone switching ensures a loaded cart never clips racks or personnel on corners.",
+      "safetyCritical": true
     },
     {
       "id": 16,

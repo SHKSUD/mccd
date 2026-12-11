@@ -195,6 +195,7 @@
     "steps": [
       "Start from a broad symptom category.",
       "Answer each branch from what you observe: Is the issue isolated to one map area or everywhere? Has anything physically changed in that area? Does it appear with specific lighting or surface conditions?",
+      "Run a second pass on a Mechanical/Power fault branch from Section 4: trace Drive Overcurrent / Pull-to-One-Side (wheel debris -> caster drag -> encoder harness -> motor current log) or Wireless Charge Failure (±1 cm dock alignment -> coil cleanliness -> BMS temp/delta-V).",
       "Resist skipping ahead to a cause that seems likely.",
       "If the tree ends without a confident root cause, escalate using the criteria from L3A-M5.",
       "Write down one improvement to the tree from your experience. Discuss how field experience feeds back into updating trees."

@@ -56,7 +56,7 @@
         "Understand the concept of a handshake in machine coordination",
         "Recognize the operator-level implication of handshake states"
       ],
-      "content": "When MoRo coordinates with another machine - loading from or delivering to a CNC station, for example - the two systems exchange a handshake: a sequence of signals confirming readiness, completion, and any error state, so neither system acts before the other is genuinely ready. At the operator level, you don't need to manage this sequence directly, but you should recognize when a handshake has stalled (the exchange pauses and doesn't progress) as a signal worth flagging. Refer to your site's station integration guide for the specific handshake signal states and timing configured on that cell.",
+      "content": "When MoRo coordinates with another machine - loading from or delivering to a CNC station, for example - the two systems exchange a handshake: a sequence of signals confirming readiness, completion, and any error state, so neither system acts before the other is genuinely ready. At the operator level, you don't need to manage this sequence directly, but you should recognize when a handshake has stalled (the exchange pauses and doesn't progress) by checking ANT Fleet Manager (Station/Cell Status panel) and the cell stack light/HMI, then flagging it immediately.",
       "keyTerms": [
         {
           "term": "handshake",
@@ -85,7 +85,7 @@
         "Understand how a loaded payload changes MoRo's operating behavior",
         "Know the additional awareness required around a loaded unit"
       ],
-      "content": "A loaded MoRo behaves differently from an empty one - weight distribution shifts its center of gravity, which affects stopping behavior and stability, particularly when operating with an elevated Lifter top module or heavy MMT load. Give loaded units additional clearance, and never attempt to adjust or steady a load manually while MoRo is in motion."
+      "content": "A loaded MoRo behaves differently from an empty one - weight distribution shifts its center of gravity, which affects stopping behavior and stability, particularly when operating with an elevated Lifter top module or heavy MMT load. Maintain >= 2.0 m interactive zone clearance (ISO 3691-4 / OSHA 1910.176) around loaded units, and never attempt to adjust or steady a load manually while MoRo is in motion."
     },
     {
       "sectionId": 5,

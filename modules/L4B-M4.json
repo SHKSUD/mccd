@@ -80,7 +80,7 @@
         "Understand how to validate that an optimization change actually improved performance",
         "Recognize the risk of assuming improvement without measurement"
       ],
-      "content": "Any optimization change should be measured against the same metrics used to identify the original opportunity - confirming throughput or cycle time genuinely improved, not just assuming it did because the change seemed logical. Before-and-after comparison using consistent data is what separates genuine optimization from well-intentioned guessing.",
+      "content": "Any optimization change should be measured against the same metrics used to identify the original opportunity - confirming throughput or cycle time genuinely improved, not just assuming it did because the change seemed logical. Before-and-after comparison using consistent data is what separates genuine optimization from well-intentioned guessing. Core MoRo Fleet KPIs to compare before and after any tuning change: completed missions per hour, average station dwell/handshake latency (seconds), deadhead (unloaded) travel percentage, intersection queue wait time, and charger occupancy / opportunity-charge SoC stability.",
       "keyTerms": [],
       "video": {
         "id": "V040",

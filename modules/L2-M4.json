@@ -82,7 +82,7 @@
         "Understand what a deadlock is in a multi-robot context",
         "Know that the system is designed to resolve deadlocks automatically"
       ],
-      "content": "A deadlock occurs when two or more units reach a situation where each is waiting on the other to move first, with neither able to proceed. Fleet Manager is designed to detect and resolve this automatically - typically by directing one unit to reroute. If you observe units that appear mutually stalled for longer than expected, that's worth flagging rather than assuming it will always self-resolve.",
+      "content": "A deadlock occurs when two or more units reach a situation where each is waiting on the other to move first, with neither able to proceed. Fleet Manager is designed to detect and resolve this automatically - typically by directing one unit to reroute. If two units remain mutually stalled for more than 60-90 seconds without rerouting, pause the lower-priority unit in ANT Fleet Manager or escalate to the line supervisor rather than assuming it will always self-resolve.",
       "keyTerms": [
         {
           "term": "deadlock",
@@ -183,7 +183,7 @@
       "In the fleet view, identify each unit's status and mission.",
       "Watch the units avoid each other. This is handled by Fleet Manager, not by the operator and not by each unit alone.",
       "On the map, point out a shared path (several units, coordinated automatically) and a reserved route (prioritized for specific traffic patterns).",
-      "Show or describe a deadlock: two or more units each waiting on the other. Fleet Manager is designed to resolve it, typically by directing one unit to reroute. If it lasts longer than expected, flag it. How long \"longer than expected\" is: to be confirmed.",
+      "Show or describe a deadlock: two or more units each waiting on the other. Fleet Manager is designed to resolve it, typically by directing one unit to reroute. If mutual stall persists beyond 60-90 seconds, pause the lower-priority unit in ANT Fleet Manager or flag it.",
       "Monitor patterns across units, not one unit continuously: what does normal look like for the group, and which unit deviates?"
     ],
     "passFailRubric": [

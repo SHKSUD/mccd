@@ -53,7 +53,7 @@
         "Understand the general concept of digital I/O configuration for this integration",
         "Recognize why correct I/O mapping matters for reliable handshake behavior"
       ],
-      "content": "The handshake signals are carried over 24V DC digital I/O points (or fieldbus equivalents) mapped between MoRo's interface and the FANUC controller. Standard MoRo <-> FANUC Handshake Signal Table: DO1 `MoRo_In_Position` (docked at ±1 cm datum), DO2 `MoRo_Transfer_Request`, DI1 `FANUC_Cell_Ready` (robot clear of envelope), DI2 `FANUC_Transfer_Permit`, DI3 `FANUC_Cycle_Complete`, plus hardwired `Safety_Zone_Clear` / E-Stop interlock. Loss of `FANUC_Cell_Ready` or `Safety_Zone_Clear` must fail-safe halt transfer immediately. Follow your site's electrical schematic and DiFacto I/O mapping table when assigning points.",
+      "content": "The handshake signals are carried over 24V DC digital I/O points (or fieldbus equivalents) mapped between MoRo's interface and the FANUC controller. Standard MoRo <-> FANUC Handshake Signal Table: DO1 `MoRo_In_Position` (docked at ±1 cm datum), DO2 `MoRo_Transfer_Request`, DI1 `FANUC_Cell_Ready` (robot clear of envelope), DI2 `FANUC_Transfer_Permit`, DI3 `FANUC_Cycle_Complete`, plus hardwired `Safety_Zone_Clear` / E-Stop interlock. Loss of `FANUC_Cell_Ready` or `Safety_Zone_Clear` must fail-safe halt transfer immediately. Follow your site's electrical schematic and DiFacto I/O mapping table when assigning points. Critical Safety Boundary: standard 24V DC process handshake I/O coordinates workflow timing only and is NEVER a substitute for hardwired safety interlocks (dual-channel E-stop, safety light curtains, or EN ISO 13849 PL d / Cat 3 circuits).",
       "keyTerms": [
         {
           "term": "Digital I/O point",
@@ -73,7 +73,7 @@
         "Understand the testing approach for a newly configured handshake",
         "Recognize the importance of testing under realistic, repeated conditions"
       ],
-      "content": "A handshake configuration should be tested through multiple complete cycles, not just once - a sequence that works correctly on a single test but fails intermittently on repetition indicates a timing or configuration issue that a single successful test would miss. This connects directly to the validation approach covered in the commissioning capstone (L3B-M6).",
+      "content": "A handshake configuration should be tested through multiple complete cycles, not just once - a sequence that works correctly on a single test but fails intermittently on repetition indicates a timing or configuration issue that a single successful test would miss. This connects directly to the validation approach covered in the commissioning capstone (L3B-M6). During commissioning, also run forced/simulated fault-injection tests—intentionally dropping `DI1 FANUC_Cell_Ready` mid-transfer or simulating a timeout—to prove MoRo halts safely before live production begins.",
       "video": {
         "id": "V028",
         "src": "videos/V028.mp4",
@@ -96,7 +96,7 @@
         "Apply troubleshooting methodology (familiar from the Technician track) to handshake issues",
         "Understand common categories of handshake failure"
       ],
-      "content": "When a handshake stalls, troubleshooting generally starts by identifying which side of the exchange failed to signal - is MoRo not sending its request, is FANUC not responding with ready, or is the complete signal not registering. Isolating which stage failed narrows the investigation significantly before looking deeper into wiring, configuration, or timing causes."
+      "content": "When a handshake stalls, troubleshooting generally starts by identifying which side of the exchange failed to signal - is MoRo not sending its request, is FANUC not responding with ready, or is the complete signal not registering. Isolating which stage failed narrows the investigation significantly before looking deeper into wiring, configuration, or timing causes. If `FANUC_Cell_Ready` (DI1) drops mid-transfer or fails to assert within the configured timeout window, MoRo must immediately halt/abort the transfer in a safe state and raise an operator alarm rather than forcing motion."
     },
     {
       "sectionId": 6,
@@ -143,7 +143,8 @@
           "The handshake becomes unreliable or fails, even if both systems work"
         ],
         "correctAnswer": 2,
-        "feedback": "Correct. Correct I/O mapping is essential for reliable handshake behavior."
+        "feedback": "Correct. Correct I/O mapping is essential for reliable handshake behavior.",
+        "safetyCritical": true
       },
       {
         "id": 4,
@@ -192,7 +193,7 @@
     ],
     "steps": [
       "Recap the three signals: request (MoRo has arrived and is ready), ready (the FANUC controller can proceed), complete (the exchange closes once the interaction finishes).",
-      "Map each signal to the correct digital input or output point. I/O mapping procedures are being finalized with DiFacto engineering.",
+      "Map each signal to the 24V DC MoRo <-> FANUC I/O table from Section 3 (DO1 MoRo_In_Position, DO2 MoRo_Transfer_Request, DI1 FANUC_Cell_Ready, DI2 FANUC_Transfer_Permit), keeping standard process I/O strictly separate from hardwired safety interlocks.",
       "Run one full cycle. A single success proves nothing.",
       "Run many complete cycles. An intermittent failure on repetition points to a timing or configuration issue.",
       "Create a stall. Identify which side failed to signal: request not sent, ready not returned, or complete not registering.",

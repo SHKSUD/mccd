@@ -82,7 +82,7 @@
         "Understand MoRo's general behavior when battery runs low",
         "Know the appropriate operator response"
       ],
-      "content": "MoRo is designed to manage its own low-battery state - prioritizing a return to charging before depletion becomes operationally disruptive. If you notice a unit behaving unusually and a low-battery indicator is present, treat it as context for what you're observing rather than an emergency requiring intervention beyond normal reporting."
+      "content": "MoRo is designed to manage its own low-battery state - prioritizing a return to charging before depletion becomes operationally disruptive. Always confirm >= 25% SoC in ANT Fleet Manager before dispatching a new production mission. If you notice a unit behaving unusually and a low-battery indicator is present, treat it as context for what you're observing rather than an emergency requiring intervention beyond normal reporting."
     },
     {
       "sectionId": 7,

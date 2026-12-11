@@ -33,7 +33,7 @@
         "Understand the building blocks of a programmed mission",
         "Recognize how waypoints and conditions combine into a complete mission"
       ],
-      "content": "A programmed mission is built from waypoints (specific locations on the map) connected by a defined sequence, optionally combined with conditional logic (covered conceptually in L2-M6) for more complex behavior. Programming a mission means defining this structure explicitly, rather than working with missions someone else has already built.",
+      "content": "A programmed mission is built from waypoints (specific locations on the map) connected by a defined sequence, optionally combined with conditional logic (covered conceptually in L2-M6) for more complex behavior. Programming a mission means defining this structure explicitly, rather than working with missions someone else has already built. In ANT Fleet Manager, structure repetitive actions (such as pickup, dock, or charge) as reusable modular sub-missions, and use clear STATION_ACTION_STATE naming conventions (for example, `CNC02_LOAD_RAW`) so operators and programmers can identify station, direction, and payload state at a glance.",
       "keyTerms": [
         {
           "term": "waypoint",
@@ -74,7 +74,7 @@
         "Understand how waypoints are combined into a sequenced mission",
         "Recognize the difference between a simple linear sequence and a more complex structure"
       ],
-      "content": "The simplest mission structure is linear - visit waypoints in a fixed order. More complex missions may involve conditional branching (introduced conceptually in L2-M6) or repeating loops. Programming starts with getting the linear case right and reliable before introducing additional complexity.",
+      "content": "The simplest mission structure is linear - visit waypoints in a fixed order. More complex missions may involve conditional branching (introduced conceptually in L2-M6) or repeating loops. Programming starts with getting the linear case right and reliable before introducing additional complexity. Every production mission must also include graceful fallback logic—such as bounded retries, alternate staging, or safe hold-and-alert timeouts—to handle blocked aisles or unavailable stations without stalling the fleet.",
       "keyTerms": [
         {
           "term": "Conditional branching",
@@ -90,7 +90,7 @@
         "Know that a newly programmed mission is tested and refined iteratively before routine use",
         "Understand what additional scrutiny a newly programmed mission needs compared to a pre-existing one"
       ],
-      "content": "Testing a newly programmed mission carries more uncertainty than testing a minor modification to an existing one, since nothing about the mission's behavior has been validated yet. Programmers should expect to iterate - testing, identifying issues, adjusting waypoints or sequencing, and retesting - before a new mission is considered reliable enough for routine operational use."
+      "content": "Testing a newly programmed mission carries more uncertainty than testing a minor modification to an existing one, since nothing about the mission's behavior has been validated yet. Programmers should expect to iterate - testing, identifying issues, adjusting waypoints or sequencing, and retesting - before a new mission is considered reliable enough for routine operational use. Follow the standard 3-stage validation order before live fleet deployment: (1) simulation or unloaded dry run, (2) supervised single-unit live validation, and (3) controlled rollout to the production fleet."
     },
     {
       "sectionId": 6,
@@ -172,14 +172,14 @@
     ],
     "steps": [
       "Choose three waypoints. For each, check reachability (can MoRo navigate there and stop precisely?) and clearance (is there enough space for the operation intended at that point?).",
-      "Create the waypoints. Exact ANT steps to be confirmed against the live system.",
+      "Create the waypoints and modular sub-missions in ANT Fleet Manager using clear STATION_ACTION_STATE naming (e.g., CNC02_LOAD_RAW), including timeout/blocked-station fallback logic.",
       "Connect them in a fixed order to make a linear mission.",
       "Test the mission. Identify problems, adjust waypoints or sequencing, and retest until it is reliable.",
       "Only then add one conditional branch. Test again.",
       "Write the intent of the mission so a later editor does not break it."
     ],
     "passFailRubric": [
-      "L3B practical rubric (Assessment Framework 6.3): criterion 2 mission programming, criterion 6 safe conduct (MUST-PASS)."
+      "L3B Practical Scorecard: criterion 2 mission programming & fallback logic, criterion 6 safe conduct (MUST-PASS)."
     ],
     "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }

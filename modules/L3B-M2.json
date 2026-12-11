@@ -52,7 +52,7 @@
         "Know that mapping guides MoRo through the space methodically, covering every area, at a deliberate pace",
         "Recognize pacing and coverage considerations"
       ],
-      "content": "During mapping, MoRo is guided through the space methodically, ensuring full coverage of areas it will need to navigate operationally. Moving at a deliberate pace, rather than rushing, allows LiDAR to build an accurate picture as it goes. Follow DiFacto's ANT Server mapping guide for the step-by-step guided-mapping workflow. ANT SLAM Mapping SOP: Clear temporary pallets/forklifts so only permanent walls and pillars enter the static map; drive MoRo at reduced speed (<= 0.6 m/s) closing every corridor loop to eliminate odometry drift; clean ghost points in ANT Map Editor, lock ±1 cm docking datums, and version-control the map before fleet rollout.",
+      "content": "During mapping, MoRo is guided through the space methodically, ensuring full coverage of areas it will need to navigate operationally. Moving at a deliberate pace, rather than rushing, allows LiDAR to build an accurate picture as it goes. Follow DiFacto's ANT Server mapping guide for the step-by-step guided-mapping workflow. ANT SLAM Mapping SOP: Clear temporary pallets/forklifts so only permanent walls and pillars enter the static map; drive MoRo at reduced speed (<= 0.6 m/s) closing every corridor loop to eliminate odometry drift; clean ghost points in ANT Map Editor, lock ±1 cm docking datums, and version-control the map before fleet rollout. When mapping large multi-aisle bays, always perform loop closure—driving back through previously mapped corridor junctions so SLAM reconciles landmarks and eliminates cumulative wheel-odometry drift.",
       "keyTerms": [
         {
           "term": "ANT Server",
@@ -72,7 +72,7 @@
         "Understand what reviewing a completed map involves",
         "Know what issues to look for before considering a map finalized"
       ],
-      "content": "After a mapping pass, the resulting map should be reviewed before being put into operational use - checking for gaps in coverage, unexpected artifacts, or areas that look inconsistent with the actual space. Catching mapping issues at this stage is far easier than discovering them later through operational problems once missions are already running against a flawed map.",
+      "content": "After a mapping pass, the resulting map should be reviewed before being put into operational use - checking for gaps in coverage, unexpected artifacts, or areas that look inconsistent with the actual space. Catching mapping issues at this stage is far easier than discovering them later through operational problems once missions are already running against a flawed map. Before placing production waypoints, perform raw map post-processing to clean transient noise and ghost obstacles. Watch specifically for shiny or reflective surfaces (such as stainless-steel machine guards) that can bounce LiDAR beams and cause false pauses—mitigate them with Keep-Out masking, matte target strips, or adjusted routing.",
       "keyTerms": [
         {
           "term": "Map artifact",

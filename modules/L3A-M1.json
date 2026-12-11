@@ -86,7 +86,7 @@
         "Understand how safety procedures during maintenance differ from operational safety",
         "Recognize lockout/tagout as a foundational maintenance safety practice"
       ],
-      "content": "Maintenance work often requires MoRo to be powered down or placed in a state where it won't move unexpectedly while being worked on - lockout/tagout (LOTO) procedures exist specifically for this. Unlike operational safety (staying clear of an active unit), maintenance safety is about confirming a unit is genuinely de-energized and locked out before physical work begins. Follow your site's DiFacto LOTO safety SOP for the exact lockout/tagout sequence required before servicing MoRo. MoRo OSHA 1910.147 LOTO Sequence: (1) Remove unit from Fleet Manager dispatch queue and park in marked maintenance bay with wheel chocks; (2) Lower CERT Lifter deck to zero-potential mechanical rest; (3) Switch main DC power breaker OFF and apply personal LOTO padlock & tag; (4) Verify 0 V at service terminals with calibrated meter before opening chassis covers or servicing drive/BMS harnesses [exact breaker location: TBD DiFacto Input].",
+      "content": "Maintenance work often requires MoRo to be powered down or placed in a state where it won't move unexpectedly while being worked on - lockout/tagout (LOTO) procedures exist specifically for this. Unlike operational safety (staying clear of an active unit), maintenance safety is about confirming a unit is genuinely de-energized and locked out before physical work begins. Follow your site's DiFacto LOTO safety SOP for the exact lockout/tagout sequence required before servicing MoRo. MoRo OSHA 1910.147 LOTO Sequence: (1) Remove unit from Fleet Manager dispatch queue and park in marked maintenance bay with wheel chocks; (2) Lower CERT Lifter deck to zero-potential mechanical rest; (3) Switch main DC power breaker OFF and apply personal LOTO padlock & tag; (4) Verify 0 V at service terminals with calibrated meter before opening chassis covers or servicing drive/BMS harnesses (confirm main DC isolator location on the unit's chassis decal and OEM electrical schematic).",
       "keyTerms": [
         {
           "term": "LOTO (lockout/tagout)",
@@ -187,11 +187,11 @@
     "steps": [
       "Sort twelve maintenance events into preventive, predictive and corrective. Discuss why a mature program relies primarily on preventive and predictive work.",
       "Review a sample maintenance record: what was done, when, and why. Discuss how patterns across a unit's history reveal what one event cannot.",
-      "Walk through the principle of lockout/tagout: confirming the unit is de-energized and physically secured before physical maintenance work. The MoRo procedure is not yet confirmed.",
+      "Execute the 4-step MoRo OSHA 1910.147 LOTO sequence before physical work: (1) remove unit from Fleet Manager dispatch and chock wheels, (2) lower CERT Lifter deck to zero-potential mechanical rest, (3) switch main DC isolator OFF and apply personal padlock & tag, and (4) verify 0 V at service terminals with a calibrated meter.",
       "Discuss operational safety (stay clear of an active unit) versus maintenance safety (confirm de-energized and locked out first)."
     ],
     "passFailRubric": [
-      "L3A practical rubric (Assessment Framework 6.2): criterion 1 safe working (MUST-PASS), criterion 5 records."
+      "L3A Practical Scorecard: criterion 1 safe working & OSHA 1910.147 LOTO (MUST-PASS), criterion 5 maintenance records."
     ],
     "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }

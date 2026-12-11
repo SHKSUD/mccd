@@ -197,7 +197,7 @@
       "Write the rationale so the engineer who maintains this later can follow it."
     ],
     "passFailRubric": [
-      "L4A practical rubric (Assessment Framework 6.4): criterion 1 architecture, criterion 2 coupling and failure modes."
+      "L4A Practical Rubric: Architecture layering accuracy (4-layer separation) and loose-coupling / predictable failure-mode analysis."
     ],
     "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }

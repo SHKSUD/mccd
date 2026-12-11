@@ -33,7 +33,7 @@
         "Understand a basic structured approach to noticing and describing a problem at operator level",
         "Know what information to gather before escalating"
       ],
-      "content": "When something goes wrong, a simple structured approach helps: what was MoRo doing right before the issue appeared, what does its current status show, and has anything changed in the environment (new obstruction, relocated equipment)? Gathering these details before escalating makes the technician's diagnosis faster once it's handed off. Operator vs. Technician Fault Boundary (MoRo Top-12 Triage): L2 Operators are authorized to clear only non-hardware floor interrupts after visual verification — Obstacle Timeout (clear debris outside 2.0 m), Latched E-Stop (confirm hazard clear + authorized twist-release + reset), Dock Target Blocked, and Minor Localization Drift (ANT relocalize). Any repeating protective-stop in a clear aisle, BMS thermal/cell alarm, drive overcurrent, or PLC handshake fault must be logged with timestamp + exact Fleet Manager alarm code [OEM code table: TBD DiFacto Input] and escalated to L3A.",
+      "content": "When something goes wrong, a simple structured approach helps: what was MoRo doing right before the issue appeared, what does its current status show, and has anything changed in the environment (new obstruction, relocated equipment)? Gathering these details before escalating makes the technician's diagnosis faster once it's handed off. Operator vs. Technician Fault Boundary (MoRo Top-12 Triage): L2 Operators are authorized to clear only non-hardware floor interrupts after visual verification — Obstacle Timeout (clear debris outside 2.0 m), Latched E-Stop (confirm hazard clear + authorized twist-release + reset), Dock Target Blocked, and Minor Localization Drift (ANT relocalize). Any repeating protective-stop in a clear aisle, BMS thermal/cell alarm, drive overcurrent, or PLC handshake fault must be logged with timestamp + exact Fleet Manager alarm text (per your site's DiFacto alarm code table) and escalated to L3A.",
       "video": {
         "id": "V010",
         "src": "videos/V010.mp4",
@@ -101,7 +101,8 @@
           "Note what it was doing, what its status shows and what has changed nearby, then escalate"
         ],
         "correctAnswer": 2,
-        "feedback": "Correct. At L2 you recognize and respond. Deep diagnosis belongs to L3A."
+        "feedback": "Correct. At L2 you recognize and respond. Deep diagnosis belongs to L3A.",
+        "safetyCritical": true
       },
       {
         "id": 2,
@@ -123,7 +124,8 @@
           "Whether a retry gets it through"
         ],
         "correctAnswer": 1,
-        "feedback": "Correct. Check for obvious causes first, such as something physically blocking a sensor. Do not clean or adjust a sensor yourself; escalate instead."
+        "feedback": "Correct. Check for obvious causes first, such as something physically blocking a sensor. Do not clean or adjust a sensor yourself; escalate instead.",
+        "safetyCritical": true
       },
       {
         "id": 4,
@@ -168,7 +170,7 @@
       "Verify MoRo E-Stop accessibility, LiDAR window cleanliness, and Ready status before mission dispatch."
     ],
     "steps": [
-      "The facilitator sets one fault from the approved list. Faults and how to induce them safely: decision D8 in the Assessment Framework.",
+      "The facilitator triggers one approved safe floor fault (e.g., aisle obstacle timeout, latched E-stop, or blocked dock target).",
       "The learner recognizes the problem and says what they see.",
       "The learner notes three things: what MoRo was doing just before, what its status shows now, and whether anything has changed around it.",
       "The learner checks for an obvious cause, such as something physically blocking a sensor, but does not clean or adjust a sensor.",
