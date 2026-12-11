@@ -159,7 +159,8 @@
       "options": [
         "Dual-channel redundancy with cross-fault detection so a single hardware fault does not cause loss of the safety function",
         "A single normally-open pushbutton wired into a standard non-safety PLC input",
-        "A software pop-up button on an operator tablet"
+        "A software pop-up button on an operator tablet",
+        "Use a single-channel non-safety relay wired through the plant Wi-Fi server to cut traction power"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Category 3 / PL d requires redundant channels and diagnostic coverage so single faults are detected safely.",
@@ -172,7 +173,8 @@
       "options": [
         "Through a safety-rated PLC validating position/presence sensors and stopping hazardous cell motion whenever personnel can access the opening",
         "By permanently jumpering the cell light curtain",
-        "By relying solely on a verbal callout from the floor operator"
+        "By relying solely on a verbal callout from the floor operator",
+        "Disable the LiDAR protective field permanently whenever the robot approaches a guarded cell"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Controlled muting/interlocking under EN ISO 13849-1 & ISO 10218-2 prevents human entry into active robot hazards.",
@@ -197,7 +199,8 @@
       "options": [
         "For custom safety PLC logic, light-curtain muting, collaborative zone sharing, or any modification to certified safety functions",
         "Only when changing wall paint color in the warehouse",
-        "Never, if the standard PLC compiles without syntax errors"
+        "Never, if the standard PLC compiles without syntax errors",
+        "Self-approve novel high-risk cell safety logic internally without formal risk assessment documentation"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Formal safety validation and independent review are essential whenever safety-related control functions are engineered.",

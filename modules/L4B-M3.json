@@ -59,7 +59,10 @@
         "Recognize the relationship between configuration limits and load-specific requirements"
       ],
       "content": "Configuration parameters for CERT top modules typically include Lifter stroke height limits, speed and acceleration caps when raised, and MMT latch-confirmation timeouts, all calibrated to the specific load being handled. Follow DiFacto's payload technical documentation for the exact configuration workflow and safe operating ranges for each CERT module. Commissioning Checklist: (1) Set CERT Lifter upper/lower stroke limits and verify dual home/raised limit switches; (2) Enforce raised-mast speed (`<= 0.5 m/s`) and reduced acceleration caps; (3) Configure CERT MMT docking tolerance (`±1 cm`) and latch-engagement sensor timeout; (4) Update MoRo's configured safety-zone footprint to include the full loaded overhang before live transfer.",
-      "keyTerms": []
+      "keyTerms": [],
+      "widget": {
+        "type": "cert-envelope-sim"
+      }
     },
     {
       "sectionId": 4,

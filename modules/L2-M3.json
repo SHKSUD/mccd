@@ -62,7 +62,11 @@
         "Understand general principles for maintaining battery health over time",
         "Recognize operator-level habits that support battery longevity"
       ],
-      "content": "Like most industrial battery systems, MoRo's battery life benefits from consistent, moderate charging habits rather than repeatedly running to full depletion before charging. Taking advantage of opportunistic charging windows during a shift, rather than waiting until a unit is critically low, supports longer battery health over the unit's operational life."
+      "content": "Like most industrial battery systems, MoRo's battery life benefits from consistent, moderate charging habits rather than repeatedly running to full depletion before charging. Taking advantage of opportunistic charging windows during a shift, rather than waiting until a unit is critically low, supports longer battery health over the unit's operational life.",
+      "widget": {
+        "type": "boot-redock-sim",
+        "mode": "redock"
+      }
     },
     {
       "sectionId": 5,

@@ -99,7 +99,8 @@
       "options": [
         "Verify physical part/actuator state, clear safety fault, re-home/re-sync PLC and MoRo states, then resume under operator confirmation",
         "Automatically resume actuator motion the instant the E-Stop button is twisted out",
-        "Force PLC output coils manually while MoRo is undocking"
+        "Force PLC output coils manually while MoRo is undocking",
+        "Force the PLC output bit high from the engineering laptop to resume mid-cycle without clearing the cell"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Controlled re-synchronization prevents double-loading, crashes, or unexpected restart hazards (EN ISO 13849-1).",
@@ -148,7 +149,8 @@
       "options": [
         "Lift deck at travel height/locked state, load seated within limits, and no overhanging payload breaching safety scanner planes",
         "Only that the lift motor ran for 3 seconds",
-        "That the battery is above 95%"
+        "That the battery is above 95%",
+        "Proceed immediately after a fixed 2-second delay regardless of limit-switch confirmation"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Unseated loads or overhanging carts can shift during braking or trigger false safety-scanner stops.",
@@ -173,7 +175,8 @@
       "options": [
         "Apply OSHA 1910.147 LOTO, lower lift mechanism to zero-potential mechanical rest, and disconnect power/signal harnesses",
         "Leave the Lifter raised to maximum height so bolts are easier to reach",
-        "Swap harnesses hot so Fleet Manager stays online"
+        "Swap harnesses hot so Fleet Manager stays online",
+        "Leave traction power enabled so the top module can be jogged while technicians unbolt the mount"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Both electrical and gravitational (raised deck) energy must be isolated before mechanical servicing.",
@@ -186,7 +189,8 @@
       "options": [
         "So collision avoidance, turning clearance, and protective stop distances protect the full loaded envelope—not just the bare chassis",
         "So the UI renders a nicer icon",
-        "To disable warning fields when carrying a rack"
+        "To disable warning fields when carrying a rack",
+        "Keep the unloaded base footprint so the robot can navigate tighter aisles faster"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Dynamic footprint/zone switching ensures a loaded cart never clips racks or personnel on corners.",

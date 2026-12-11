@@ -123,7 +123,8 @@
       "options": [
         "Learners remain outside the guarded FANUC envelope and marked MoRo interface zone; E-Stops for both systems are briefed and accessible",
         "Learners may stand inside the cell boundary to film close-up videos",
-        "Only the MoRo E-Stop needs to be active"
+        "Only the MoRo E-Stop needs to be active",
+        "Allow learners inside the cell perimeter as long as the robot speed is reduced below 50%"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Dual-system cells carry combined hazards under ISO 3691-4 and ISO 10218-2 and require strict boundary control.",
@@ -196,7 +197,8 @@
       "options": [
         "Personal LOTO locks/tags, zero-energy verification checklist, insulated PPE, and clearly marked safe-service staging area",
         "Only a standard screwdriver",
-        "A live production unit still assigned to active factory missions"
+        "A live production unit still assigned to active factory missions",
+        "Demonstrate LOTO verbally on slides only without physical locks, tags, or zero-energy verification"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Authentic OSHA 1910.147 tooling and isolated training hardware reinforce real workplace habits.",

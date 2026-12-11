@@ -48,6 +48,10 @@
         "duration": "0:30",
         "transcript": "A mission, in 30 seconds. A mission is one defined task. It has an origin, a destination and a finish condition. Before assigning, check MoRo is ready. And that the path is clear. Then supervise: steady and on time is normal. A stall or pause is your signal. Run any new mission once, under supervision. If it fails: note, assess, escalate if unclear.",
         "placeholder": true
+      },
+      "widget": {
+        "type": "boot-redock-sim",
+        "mode": "boot"
       }
     },
     {
@@ -168,7 +172,7 @@
       "At completion, record the result and timing in the lab log. Swap roles."
     ],
     "passFailRubric": [
-      "L2 practical rubric (Assessment Framework 6.1): criterion 1 pre-checks (MUST-PASS), criterion 2 monitoring, criterion 5 safe conduct (MUST-PASS)."
+      "L2 Practical Rubric: criterion 1 pre-checks (MUST-PASS), criterion 2 monitoring, criterion 5 safe conduct (MUST-PASS)."
     ],
     "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }

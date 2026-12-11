@@ -3373,7 +3373,9 @@ function offlineItems() {
         'canonical-specs.json', 'modules-index.json', 'glossary.json', 'module-cards.json', 'videos-index.json',
         'images/moro-a250-lifter.png', 'images/moro-a250-mmt.png',
         'cards/e-stop-and-unexpected-behaviour.pdf', 'cards/handshake-signals.pdf',
-        'cards/startup-sequence.pdf', 'cards/working-alongside-moro.pdf'
+        'cards/startup-sequence.pdf', 'cards/working-alongside-moro.pdf',
+        'cards/l1-floor-walk-checksheet.pdf', 'cards/l5-observed-delivery-rubric.pdf',
+        'cards/l5-cohort-closeout-log.pdf'
     ];
     Object.keys(MODULE_TITLES).forEach(l => (MODULE_TITLES[l] || []).forEach((t, i) => { if (t !== null) items.push(`modules/${l}-M${i + 1}.json`); }));
     Object.keys(EXAM_META).forEach(l => items.push(`exams/${l}.json`));
@@ -3415,7 +3417,7 @@ async function saveAllOffline() {
     btn.disabled = true; bar.hidden = false; bar.value = 0; st.textContent = `Saving 0 of ${items.length}\u2026`;
     let done = 0, failed = 0;
     try {
-        const cache = await caches.open('moro-content-1');
+        const cache = await caches.open('moro-content-moro-2026-12-11-v121-bucket-a-complete');
         for (const u of items) {
             try { const r = await fetch('./' + u, { cache: 'reload' }); if (!r.ok) throw new Error('bad'); await cache.put('./' + u, r); } catch (e) { failed++; }
             done++; bar.value = done; st.textContent = `Saving ${done} of ${items.length}\u2026`;
@@ -3933,6 +3935,10 @@ function moroProductWidgetHTML(moduleId, secIdx, secObj) {
     }
     if (wType === 'fault-tree-sim') return renderFaultTreeWidget((secObj && secObj.widget && secObj.widget.mode) || 'operator');
     if (wType === 'interlock-gate-sim') return renderInterlockGateWidget((secObj && secObj.widget && secObj.widget.mode) || 'loto-battery');
+    if (wType === 'boot-redock-sim') return renderBootRedockWidget((secObj && secObj.widget && secObj.widget.mode) || 'boot');
+    if (wType === 'slam-merge-sim') return renderSlamMergeWidget();
+    if (wType === 'plc-freeze-sim') return renderPlcFreezeWidget();
+    if (wType === 'cert-envelope-sim') return renderCertEnvelopeWidget();
     if (wType === 'concept-diagram') return renderConceptDiagramWidget((secObj && secObj.widget && secObj.widget.mode) || 'system-arch');
     if (wType === 'cnc-tending-sim') return renderCncTendingWidget();
     return '';
@@ -4084,6 +4090,75 @@ function updateCncSim() {
     const w = document.getElementById('moroCncSim'); if (!w) return;
     const tot = w.querySelectorAll('input[type="checkbox"]').length, dn = w.querySelectorAll('input[type="checkbox"]:checked').length, st = document.getElementById('moroCncStatus');
     if (st) { st.classList.toggle('ready', dn === tot); st.textContent = dn === tot ? 'EXCHANGE AUTHORIZED — Safe to execute MoRo + FANUC CNC part transfer.' : `HOLD — ${dn} of ${tot} CNC interlocks verified.`; }
+}
+
+/* --- Bucket A Simulators (A2-A5): Boot/Re-Dock, SLAM Merge, PLC Freeze, CERT Envelope --- */
+const MORO_BOOT_SCENARIOS = {
+    nominal: { label: 'Nominal Pre-Shift Boot', soc: '78% SoC (>= 25% OK)', dock: 'Aligned (±0.4 cm)', slam: 'Locked (Green)', action: 'Complete 360° walkaround, power ON (45–60 s boot), press physical Safety Reset, confirm >= 25% SoC + SLAM Lock in ANT Fleet Manager, then dispatch mission.', safe: true },
+    low_soc: { label: 'Low Battery (19% SoC)', soc: '19% SoC (< 25% BLOCK)', dock: 'Docked on Charger', slam: 'Locked (Green)', action: 'HOLD DISPATCH. Keep unit on charger until SoC >= 25% before assigning loaded shifts; verify charger contact pins are clean and seated.', safe: false },
+    redock: { label: 'Dock Offset (> ±1 cm)', soc: '64% SoC (>= 25% OK)', dock: 'Misaligned (+3.2 cm)', slam: 'Locked (Green)', action: 'Switch to Manual / Pendant mode (<= 0.25 m/s), back out to >= 1.5 m clear floor, verify no debris on station fiducials, re-approach cleanly to <= ±1 cm, then resume Auto.', safe: false },
+    slam_lost: { label: 'SLAM Localization Lost', soc: '55% SoC (>= 25% OK)', dock: 'Mid-Aisle Stopped', slam: 'LOST (Amber/Red)', action: 'Do NOT push MoRo manually. Confirm LiDAR windows are clean, clear aisle >= 2.0 m, drive in Manual mode (<= 0.25 m/s) to a mapped landmark, and execute ANT Relocalize.', safe: false }
+};
+function renderBootRedockWidget(mode) {
+    const initKey = mode === 'redock' ? 'redock' : 'nominal', sc = MORO_BOOT_SCENARIOS[initKey];
+    return `<div class="moro-widget" id="moroBootRedockSim" data-key="${initKey}"><div class="moro-w-head"><div class="moro-w-title">&#128267; Pre-Shift Boot &amp; &plusmn;1 cm Re-Dock Recovery Simulator</div><span class="moro-w-tag">L2 Operator Sim</span></div><div class="moro-w-body"><div class="moro-tabs">${Object.keys(MORO_BOOT_SCENARIOS).map(k => `<button type="button" class="moro-tab${k === initKey ? ' active' : ''}" data-k="${k}" onclick="setBootRedockScenario('${k}')">${escapeHtml(MORO_BOOT_SCENARIOS[k].label)}</button>`).join('')}</div><div class="moro-triage-panel" id="moroBootPanel" style="border-left-color:${sc.safe ? '#16A34A' : '#D97706'}"><div style="font-size:12px;color:var(--muted);margin-bottom:6px;"><strong>Battery:</strong> ${escapeHtml(sc.soc)} &nbsp;|&nbsp; <strong>Dock:</strong> ${escapeHtml(sc.dock)} &nbsp;|&nbsp; <strong>SLAM:</strong> ${escapeHtml(sc.slam)}</div><div><strong>Required Operator Action:</strong> ${escapeHtml(sc.action)}</div></div></div></div>`;
+}
+function setBootRedockScenario(key) {
+    const w = document.getElementById('moroBootRedockSim'); if (!w) return;
+    const sc = MORO_BOOT_SCENARIOS[key] || MORO_BOOT_SCENARIOS.nominal;
+    w.dataset.key = key; w.querySelectorAll('.moro-tab').forEach(b => b.classList.toggle('active', b.dataset.k === key));
+    const p = document.getElementById('moroBootPanel');
+    if (p) { p.style.borderLeftColor = sc.safe ? '#16A34A' : '#D97706'; p.innerHTML = `<div style="font-size:12px;color:var(--muted);margin-bottom:6px;"><strong>Battery:</strong> ${escapeHtml(sc.soc)} &nbsp;|&nbsp; <strong>Dock:</strong> ${escapeHtml(sc.dock)} &nbsp;|&nbsp; <strong>SLAM:</strong> ${escapeHtml(sc.slam)}</div><div><strong>Required Operator Action:</strong> ${escapeHtml(sc.action)}</div>`; }
+}
+
+function renderSlamMergeWidget() {
+    return `<div class="moro-widget" id="moroSlamMergeSim"><div class="moro-w-head"><div class="moro-w-title">&#128506; SLAM Partial-Map Merge Decision Lab</div><span class="moro-w-tag">L3B Commissioning Sim</span></div><div class="moro-w-body"><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:10px;"><label style="font-size:13px;">Floor Layout Changed: <strong id="slamDeltaVal">15%</strong><br><input type="range" id="slamDeltaRange" min="5" max="45" step="5" value="15" oninput="evalSlamMerge()"></label><label class="moro-chk-item" style="margin:0;padding:6px 10px;"><input type="checkbox" id="slamReflective" onchange="evalSlamMerge()"><span>Reflective Stainless Guards</span></label><label class="moro-chk-item" style="margin:0;padding:6px 10px;"><input type="checkbox" id="slamDrift" onchange="evalSlamMerge()"><span>Loop-Closure Drift Detected</span></label></div><div class="moro-triage-panel" id="moroSlamPanel" style="border-left-color:#16A34A"><div style="font-weight:700;color:#16A34A;margin-bottom:4px;">PARTIAL-MAP MERGE APPROVED (&lt;= 20% Delta)</div><div>Layout delta is within the &lt;= 20% threshold — anchor the partial scan to unchanged structural columns and verify overlap.</div></div></div></div>`;
+}
+function evalSlamMerge() {
+    const rng = document.getElementById('slamDeltaRange'); if (!rng) return;
+    const pct = parseInt(rng.value, 10), refl = !!(document.getElementById('slamReflective') && document.getElementById('slamReflective').checked), drift = !!(document.getElementById('slamDrift') && document.getElementById('slamDrift').checked);
+    const lbl = document.getElementById('slamDeltaVal'); if (lbl) lbl.textContent = pct + '%';
+    const fullRemap = pct > 20 || drift, verdict = fullRemap ? 'FULL REMAP REQUIRED (<= 0.6 m/s Guided Pass)' : 'PARTIAL-MAP MERGE APPROVED (<= 20% Delta)', color = fullRemap ? '#DC2626' : '#16A34A';
+    const notes = [pct > 20 ? 'Layout delta exceeds the 20% partial-merge ceiling — run a full closed-loop ANT Server mapping pass at <= 0.6 m/s.' : 'Layout delta is within the <= 20% threshold — anchor the partial scan to unchanged structural columns and verify overlap.'];
+    if (drift) notes.push('Loop-closure odometry drift invalidates partial stitching — return to start origin and execute a full loop-closed remap.');
+    if (refl) notes.push('Reflective stainless-steel guards cause ghost LiDAR returns — mask specular artifacts during raw map post-processing and apply matte reference tape where permitted.');
+    const p = document.getElementById('moroSlamPanel'); if (p) { p.style.borderLeftColor = color; p.innerHTML = `<div style="font-weight:700;color:${color};margin-bottom:4px;">${escapeHtml(verdict)}</div><div>${notes.map(escapeHtml).join(' ')}</div>`; }
+}
+
+const MORO_PLC_FAULTS = {
+    di1_open: { label: '24V DI1 Cell_Ready Open', io: 'DI1 LED: OFF (0V DC) | Link: UP', regs: 'ANT: WAIT_CELL_READY | PLC DB_MoRo_Handshake: GUARD_OPEN', wd: 'Heartbeat Watchdog: ALIVE (1 Hz toggle)', fix: 'Step 1 isolates a physical 24V interlock drop on the CNC guard door. Do NOT jumper DI1; close/verify guard switch, confirm DI1 LED = 24V ON, then re-sync from IDLE.' },
+    wd_timeout: { label: 'Heartbeat Watchdog Timeout', io: '24V I/O: ON | EtherNet/IP: LINK FLAP', regs: 'ANT: COMMS_HOLD | PLC DB_MoRo_Handshake: WD_FAULT', wd: 'Heartbeat Watchdog: FROZEN (> 2.0 s timeout)', fix: 'Step 3 confirms comms watchdog loss. Assert Safe Hold (spindle 0 RPM, MoRo braked), inspect OT VLAN switch/cable, restore toggling heartbeat, clear cell, and restart from IDLE.' },
+    state_mismatch: { label: 'ANT / PLC State Mismatch', io: '24V I/O: ON | EtherNet/IP: UP', regs: 'ANT: TRANSFER_COMPLETE | PLC DB_MoRo_Handshake: TRANSFER_EXEC', wd: 'Heartbeat Watchdog: ALIVE (1 Hz toggle)', fix: 'Step 2 freeze reveals desynchronized state machines after a mid-cycle power blip. Never force single bits; command Safe Hold, verify physical part location, and reset BOTH state machines to IDLE.' }
+};
+function renderPlcFreezeWidget() {
+    const f = MORO_PLC_FAULTS.di1_open;
+    return `<div class="moro-widget" id="moroPlcFreezeSim" data-fault="di1_open"><div class="moro-w-head"><div class="moro-w-title">&#128268; MoRo &harr; PLC 4-Step State-Freeze Debugger</div><span class="moro-w-tag">L4B Cell Sim</span></div><div class="moro-w-body"><div class="moro-tabs">${Object.keys(MORO_PLC_FAULTS).map(k => `<button type="button" class="moro-tab${k === 'di1_open' ? ' active' : ''}" data-k="${k}" onclick="setPlcFault('${k}')">${escapeHtml(MORO_PLC_FAULTS[k].label)}</button>`).join('')}</div><div class="moro-triage-panel" id="moroPlcPanel" style="border-left-color:#DC2626"><div style="font-size:12px;color:var(--muted);margin-bottom:4px;"><strong>1. Physical I/O:</strong> ${escapeHtml(f.io)}</div><div style="font-size:12px;color:var(--muted);margin-bottom:4px;"><strong>2. Frozen Registers:</strong> ${escapeHtml(f.regs)}</div><div style="font-size:12px;color:var(--muted);margin-bottom:6px;"><strong>3. Watchdog:</strong> ${escapeHtml(f.wd)}</div><div><strong>4. Recovery &amp; Isolation:</strong> ${escapeHtml(f.fix)}</div></div></div></div>`;
+}
+function setPlcFault(key) {
+    const w = document.getElementById('moroPlcFreezeSim'); if (!w) return;
+    const f = MORO_PLC_FAULTS[key] || MORO_PLC_FAULTS.di1_open;
+    w.dataset.fault = key; w.querySelectorAll('.moro-tab').forEach(b => b.classList.toggle('active', b.dataset.k === key));
+    const p = document.getElementById('moroPlcPanel');
+    if (p) { p.innerHTML = `<div style="font-size:12px;color:var(--muted);margin-bottom:4px;"><strong>1. Physical I/O:</strong> ${escapeHtml(f.io)}</div><div style="font-size:12px;color:var(--muted);margin-bottom:4px;"><strong>2. Frozen Registers:</strong> ${escapeHtml(f.regs)}</div><div style="font-size:12px;color:var(--muted);margin-bottom:6px;"><strong>3. Watchdog:</strong> ${escapeHtml(f.wd)}</div><div><strong>4. Recovery &amp; Isolation:</strong> ${escapeHtml(f.fix)}</div>`; }
+}
+
+function renderCertEnvelopeWidget() {
+    return `<div class="moro-widget" id="moroCertEnvSim"><div class="moro-w-head"><div class="moro-w-title">&#9878; CERT Lifter &amp; MMT Envelope / CoG Checker</div><span class="moro-w-tag">L4B Payload Sim</span></div><div class="moro-w-body"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px;font-size:13px;"><label>Variant: <select id="certVar" onchange="evalCertEnvelope()"><option value="250">A-250 (250 kg)</option><option value="500" selected>A-500 (500 kg)</option><option value="1000">A-1000 (1,000 kg)</option></select></label><label>Top Module: <select id="certTop" onchange="evalCertEnvelope()"><option value="MMT">CERT MMT</option><option value="Lifter">CERT Lifter</option></select></label><label>Load: <strong id="certMassVal">420 kg</strong> <input type="range" id="certMass" min="50" max="1100" step="10" value="420" oninput="evalCertEnvelope()"></label><label class="moro-chk-item" style="margin:0;padding:5px 9px;"><input type="checkbox" id="certRaised" onchange="evalCertEnvelope()"><span>Mast Raised / Active</span></label><label class="moro-chk-item" style="margin:0;padding:5px 9px;"><input type="checkbox" id="certOverhang" onchange="evalCertEnvelope()"><span>Fixture Overhang (&gt; Base)</span></label></div><div class="moro-triage-panel" id="moroCertPanel" style="border-left-color:#16A34A"><div style="font-weight:700;color:#16A34A;margin-bottom:4px;">ENVELOPE VALID — Sensor-Gated Handshake Ready</div><div>Travel profile: standard variant speed cap with confirmed latch/home limit switch. CERT MMT: confirm &plusmn;1 cm dock alignment and mechanical latch sensor TRUE before Transfer_Complete.</div></div></div></div>`;
+}
+function evalCertEnvelope() {
+    const varEl = document.getElementById('certVar'); if (!varEl) return;
+    const cap = parseInt(varEl.value, 10), top = document.getElementById('certTop').value, mass = parseInt(document.getElementById('certMass').value, 10), raised = document.getElementById('certRaised').checked, overhang = document.getElementById('certOverhang').checked;
+    const mv = document.getElementById('certMassVal'); if (mv) mv.textContent = mass + ' kg';
+    const invalidCombo = (cap === 1000 && top === 'MMT'), overload = mass > cap, blocked = invalidCombo || overload;
+    const color = blocked ? '#DC2626' : (raised || overhang ? '#D97706' : '#16A34A');
+    const title = invalidCombo ? 'BLOCKED — A-1000 supports CERT Lifter only (not CERT MMT)' : (overload ? `BLOCKED — Payload (${mass} kg) exceeds ${cap} kg rated limit` : 'ENVELOPE VALID — Sensor-Gated Handshake Ready');
+    const rules = [];
+    if (!blocked) {
+        rules.push(raised ? 'Mast raised: enforce <= 0.5 m/s speed cap and reduced acceleration profile.' : 'Travel profile: standard variant speed cap with confirmed latch/home limit switch.');
+        if (overhang) rules.push('Overhang active: expand configured safety-zone footprint in ANT Server and verify LiDAR is not occluded.');
+        rules.push(top === 'MMT' ? 'CERT MMT: confirm ±1 cm dock alignment and mechanical latch sensor TRUE before Transfer_Complete.' : 'CERT Lifter: confirm dual upper/lower limit switches TRUE (never fixed blind timers) before motion.');
+    }
+    const p = document.getElementById('moroCertPanel'); if (p) { p.style.borderLeftColor = color; p.innerHTML = `<div style="font-weight:700;color:${color};margin-bottom:4px;">${escapeHtml(title)}</div><div>${escapeHtml(rules.join(' '))}</div>`; }
 }
 
 // ── 10-Field Module Specification Card (Tier 3) ──
@@ -4915,7 +4990,7 @@ function renderExamIntro() {
 
 function startExam() {
     const ex = currentExam, total = ex.questions.length;
-    examRun = { items: shuffled(ex.questions).map(q => ({ q, order: shuffled([0, 1, 2]) })) };
+    examRun = { items: shuffled(ex.questions).map(q => ({ q, order: shuffled(q.options.map((_, i) => i)) })) };
     const qs = examRun.items.map((it, i) => `
         <fieldset class="question-block exam-q">
             <legend><span class="question-num">Question ${String(i + 1).padStart(2, '0')} of ${String(total).padStart(2, '0')}</span><span class="question-text">${escapeHtml(it.q.question)}</span></legend>

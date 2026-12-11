@@ -195,7 +195,8 @@
       "options": [
         "Process I/O coordinates sequence timing; safety-rated dual-channel interlocks (EN ISO 13849-1) enforce physical E-Stop/hazard protection",
         "Standard Wi-Fi REST calls replace all hardwired E-Stops",
-        "There is no difference as long as both use 24 V DC"
+        "There is no difference as long as both use 24 V DC",
+        "Replace the physical 24V interlock with a fixed 3-second blind timer so transfers run faster"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Non-safety handshake I/O must never be relied upon as the sole protection against hazardous motion.",

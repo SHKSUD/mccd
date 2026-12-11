@@ -62,7 +62,10 @@
           "term": "LiDAR",
           "note": "A sensor that measures distance by timing reflected laser light, used by MoRo to see its surroundings."
         }
-      ]
+      ],
+      "widget": {
+        "type": "slam-merge-sim"
+      }
     },
     {
       "sectionId": 4,

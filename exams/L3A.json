@@ -15,7 +15,8 @@
       "options": [
         "Apply Lockout/Tagout (LOTO) and verify a zero-energy state",
         "Pause the current mission in Fleet Manager and keep the main breaker on",
-        "Place a traffic cone beside the unit while leaving the battery connected"
+        "Place a traffic cone beside the unit while leaving the battery connected",
+        "Rely on a software pause command in ANT Fleet Manager without physical lock/tag isolation"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. OSHA 1910.147 requires physical isolation, LOTO application, and zero-energy verification before servicing.",
@@ -184,7 +185,8 @@
       "options": [
         "Do not charge or reconnect; isolate the area, follow site hazardous-battery protocol, and escalate immediately",
         "Place it on a slow charge overnight to rebalance the cells",
-        "Store it inside a closed metal tool cabinet until the next shift"
+        "Store it inside a closed metal tool cabinet until the next shift",
+        "Bypass the BMS warning and force a high-current fast-charge cycle to clear the fault"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Thermal runaway risks demand immediate isolation and site emergency/hazmat battery handling procedures.",
@@ -341,7 +343,8 @@
       "options": [
         "Bypassing a safety interlock or working on energized hardware without OSHA 1910.147 LOTO",
         "Consulting the approved troubleshooting decision tree during diagnosis",
-        "Taking two extra minutes to verify torque and connector latching"
+        "Taking two extra minutes to verify torque and connector latching",
+        "Return the unit directly to high-speed autonomous aisles without supervisor sign-off"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Any safety or LOTO violation is an immediate fail; referencing approved documentation is encouraged.",

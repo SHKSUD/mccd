@@ -137,14 +137,14 @@ def check_exams_and_specs():
             err(f"exams/{lv}.json has only {len(qs)} questions")
         for i, q in enumerate(qs):
             opts = q.get("options") or []
-            if len(opts) != 3:
-                err(f"exams/{lv}.json Q{i+1} has {len(opts)} options (startExam requires exactly 3)")
+            if len(opts) not in (3, 4):
+                err(f"exams/{lv}.json Q{i+1} has {len(opts)} options (startExam requires 3 or 4)")
         if lv == "L2":
             prac = (ex.get("practical") or "").lower()
             if "dock" not in prac or "charg" not in prac:
                 err("exams/L2.json practical prompt must cover docking and charging")
     if not any("exams/" in e for e in ERRORS):
-        ok("All 7/7 Level Exams (L1, L2, L3A, L3B, L4A, L4B, L5) valid with 3-option MCQs")
+        ok("All 7/7 Level Exams (L1, L2, L3A, L3B, L4A, L4B, L5) valid with 3/4-option MCQs")
 
 
 def check_assets_and_scrub():
