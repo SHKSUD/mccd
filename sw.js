@@ -2,7 +2,7 @@
    - The page (index.html) is fetched fresh when online, and served from the saved copy when offline or slow.
    - Modules, exams, the glossary and the module index are served instantly from the device and refreshed in the background.
    - Anything from another website (fonts) is left entirely to the browser. */
-const BUILD = 'moro-2026-12-11-v121-bucket-a-complete';
+const BUILD = 'moro-2026-12-12-v121-ui-parity';
 const SHELL_CACHE = 'moro-shell-' + BUILD;
 const CONTENT_CACHE = 'moro-content-' + BUILD;          // synced with BUILD so stale JSON manifests invalidate cleanly
 const SHELL = ['./', 'index.html', 'canonical-specs.json', 'modules-index.json', 'glossary.json', 'module-cards.json', 'videos-index.json', 'images/moro-a250-lifter.png', 'images/moro-a250-mmt.png', 'manifest.webmanifest', 'difacto-logo.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
