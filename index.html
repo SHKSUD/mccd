@@ -1874,7 +1874,7 @@
         @media (min-width: 901px) { body:not(.home-mode):not(.ob-mode) #readBtn { display: inline-flex; } }
         @media (min-width: 901px) and (max-width: 1060px) { body:not(.home-mode):not(.ob-mode) .progress-label { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; } body:not(.home-mode):not(.ob-mode) .course-name { white-space: nowrap; } }
         @media (min-width: 901px) and (max-width: 1000px) { body:not(.home-mode):not(.ob-mode) .header { padding-left: 18px; padding-right: 18px; } body:not(.home-mode):not(.ob-mode) .header-right { gap: 10px !important; } body:not(.home-mode):not(.ob-mode) .header-left { gap: 12px; } body:not(.home-mode):not(.ob-mode) .progress-bar { width: 96px; } body:not(.home-mode):not(.ob-mode) #nameChipText { max-width: 12ch; } }
-        #readBtnBar { display: inline-flex; margin-left: 10px; min-height: 36px; padding: 6px 12px; }
+        #readBtnBar { display: inline-flex; margin-left: 10px; min-height: 44px; padding: 8px 14px; }
         .back-right { display: inline-flex; align-items: center; margin-left: auto; }
         .read-panel { position: fixed; top: calc(var(--header-h, 62px) + 8px); right: 16px; z-index: 130; width: min(320px, calc(100vw - 24px)); padding: 18px; background: var(--white); border: 1px solid var(--divider); border-radius: 8px; box-shadow: 0 14px 44px rgba(10, 29, 68, 0.2); }
         .read-panel { max-height: calc(100vh - var(--header-h, 62px) - 24px); max-height: calc(100dvh - var(--header-h, 62px) - 24px); overflow-y: auto; overscroll-behavior: contain; }
@@ -1920,7 +1920,7 @@
         body:not(.home-mode):not(.ob-mode).focus-mode .read-panel { top: 66px; }
         @media (pointer: coarse) { .nav-collapse, .sidebar-expand, .focus-btn { min-height: 44px; min-width: 44px; } }
         @media (prefers-reduced-motion: reduce) { .focus-progress span { transition: none; } }
-        @media (pointer: fine) and (min-width: 901px) { body:not(.home-mode):not(.ob-mode) #readBtn { min-height: 36px; } }
+        @media (pointer: fine) and (min-width: 901px) { body:not(.home-mode):not(.ob-mode) #readBtn { min-height: 44px; } }
 
         /* Dark reading theme: the same pages in dark colours. Screens only, so printing and certificates stay light. */
         @media screen {
@@ -2047,7 +2047,9 @@ body.inner-y:not(.home-mode):not(.ob-mode) .home-btn { color: var(--y-blue-d); b
 body.inner-y:not(.home-mode):not(.ob-mode) .home-btn:hover { background: var(--y-tint); color: var(--y-blue-d); border-color: var(--y-blue); }
 body.inner-y:not(.home-mode):not(.ob-mode) .nav-home { color: var(--y-blue-d); border: 1px solid #D2D2D7; border-radius: 999px; font-weight: 600; }
 body.inner-y:not(.home-mode):not(.ob-mode) .nav-home:hover { background: var(--y-tint); color: var(--y-blue-d); border-color: var(--y-blue); }
-body.inner-y:not(.home-mode):not(.ob-mode) .read-btn, body.inner-y:not(.home-mode):not(.ob-mode) .menu-btn, body.inner-y:not(.home-mode):not(.ob-mode) #homeBtn { min-height: 36px; padding: 8px 16px; font-size: 13px; letter-spacing: 0; line-height: 1.2; }
+body.inner-y:not(.home-mode):not(.ob-mode) .read-btn, body.inner-y:not(.home-mode):not(.ob-mode) .menu-btn, body.inner-y:not(.home-mode):not(.ob-mode) #homeBtn { min-height: 44px; padding: 8px 16px; font-size: 13px; letter-spacing: 0; line-height: 1.2; }
+.safety-crit-pill { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.02em; background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; vertical-align: middle; }
+body.read-dark .safety-crit-pill { background: rgba(239, 68, 68, 0.16); color: #FCA5A5; border-color: rgba(248, 113, 113, 0.4); }
         body.inner-y:not(.home-mode):not(.ob-mode) .btn:focus-visible, body.inner-y:not(.home-mode):not(.ob-mode) .option-label:focus-within, body.inner-y:not(.home-mode):not(.ob-mode) .nav-item:focus-visible { outline: 3px solid var(--y-blue); outline-offset: 2px; }
 body.inner-y:not(.home-mode):not(.ob-mode) .section-footer { border-top-color: var(--y-line); color: var(--y-mute); }
 body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-color: var(--y-blue); color: var(--y-blue-d); }
@@ -3417,7 +3419,7 @@ async function saveAllOffline() {
     btn.disabled = true; bar.hidden = false; bar.value = 0; st.textContent = `Saving 0 of ${items.length}\u2026`;
     let done = 0, failed = 0;
     try {
-        const cache = await caches.open('moro-content-moro-2026-12-12-v121-ui-parity');
+        const cache = await caches.open('moro-content-moro-2026-12-12-v121-ux-polish');
         for (const u of items) {
             try { const r = await fetch('./' + u, { cache: 'reload' }); if (!r.ok) throw new Error('bad'); await cache.put('./' + u, r); } catch (e) { failed++; }
             done++; bar.value = done; st.textContent = `Saving ${done} of ${items.length}\u2026`;
@@ -4257,6 +4259,7 @@ function renderQuiz() {
     const total = quiz.questions.length;
     const pass = quiz.passingScore || 80;
     const needed = Math.ceil(total * pass / 100);
+    const hasSafety = quiz.questions.some(q => q.safetyCritical);
 
     const questionsHTML = quiz.questions.map((q, i) => {
         const optionsHTML = q.options.map((opt, oi) => `
@@ -4266,9 +4269,10 @@ function renderQuiz() {
                     <span class="option-text">${opt}</span>
                 </label>
             </li>`).join('');
+        const safetyBadge = q.safetyCritical ? `<span class="safety-crit-pill">Safety-critical &middot; Must-pass</span>` : '';
         return `
             <div class="question-block">
-                <div class="question-num">Question ${String(i + 1).padStart(2, '0')} of ${String(total).padStart(2, '0')}</div>
+                <div class="question-num">Question ${String(i + 1).padStart(2, '0')} of ${String(total).padStart(2, '0')}${safetyBadge}</div>
                 <div class="question-text">${q.question}</div>
                 <ul class="options-list">${optionsHTML}</ul>
                 <div class="feedback" id="f${i}"></div>
@@ -4279,11 +4283,11 @@ function renderQuiz() {
         <div class="view active">
             <div class="eyebrow-row"><div class="section-eyebrow">Knowledge check</div>${focusBtnHtml()}</div>
             <div class="section-title" role="heading" aria-level="1">Knowledge Check</div>
-            <div class="section-meta">${total} questions &nbsp;·&nbsp; Pass mark: ${pass}% &nbsp;·&nbsp; Retakes: unlimited</div>
+            <div class="section-meta">${total} questions &nbsp;·&nbsp; Pass mark: ${pass}%${hasSafety ? ' + all safety-critical' : ''} &nbsp;·&nbsp; Retakes: unlimited</div>
 
             <div class="assessment-intro">
                 <p class="body-text" style="margin-bottom:0;">
-                    Answer all questions carefully. You need <strong>${needed} out of ${total} correct</strong> to complete this module.
+                    Answer all questions carefully. You need <strong>${needed} out of ${total} correct (${pass}%)</strong>${hasSafety ? ' <strong>and every Safety-critical item correct</strong>' : ''} to complete this module.
                 </p>
             </div>
 
