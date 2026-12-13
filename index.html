@@ -10,6 +10,10 @@
         var forced = q.get('welcome') || q.get('onboarding') === '1' || ss.getItem('moroObForce') === '1';
         var fresh = !ls.getItem('moroOnboarded') && !ls.getItem('moroRole') && !ls.getItem('moroLearnerName') && q.get('onboarding') !== '0' && ss.getItem('moroObForce') !== '0';
         if (!deep && v === 'B' && (forced || fresh) && ls.getItem('moroLanding') !== 'light') d.classList.add('pre-ob');
+        var savedTheme = ls.getItem('moroTheme') || 'light';
+        var isDark = savedTheme === 'dark' || (savedTheme === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (isDark) d.classList.add('pre-dark');
+        if (ls.getItem('moroHighContrast') === '1') d.classList.add('hc-mode');
     } catch (e) { /* storage unavailable: no early paint */ }
     setTimeout(function () { d.classList.remove('pre-ob'); var h = document.getElementById('homeView'); if (h) h.removeAttribute('data-pending'); }, 4000);   // safety: never stay hidden
 })();
@@ -42,20 +46,37 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
+            /* Semantic CSS Token System */
+            --bg-canvas: #F8FAFC;
+            --bg-surface: #FFFFFF;
+            --bg-elevated: #F1F5F9;
+            --text-primary: #0F172A;
+            --text-secondary: #334155;
+            --text-muted: #52606D;
+            --border-subtle: #E2E8F0;
+            --border-strong: #94A3B8;
+            --accent-primary: #2563EB;
+            --status-pass: #15803D;
+            --status-practical: #B45309;
+            --status-safety: #B91C1C;
+
+            /* Brand & legacy aliases mapped to semantic tokens */
             --navy: #0A1D44;
             --orange: #D4651A;
-            --white: #FFFFFF;
-            --cream: #FAFAF8;
-            --dark: #1A1A1A;
-            --text: #3F3F3F;
-            --muted: #6B6B6B;
-            --divider: #E8E4DE;
+            --white: var(--bg-surface);
+            --cream: var(--bg-canvas);
+            --dark: var(--text-primary);
+            --text: var(--text-secondary);
+            --muted: var(--text-muted);
+            --divider: var(--border-subtle);
             --hover: rgba(212,101,26,0.05);
             --orange-ink: #B4540E;   /* AA-safe orange for text and buttons */
             --transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
         }
 
-        #homeView, .header, .drawer, .pw-panel { --muted: #5F5F5F; }
+        html.pre-dark { background: #0F172A; color-scheme: dark; }
+
+        #homeView, .header, .drawer, .pw-panel { --muted: var(--text-muted); }
 
         body {
             font-family: 'Inter', sans-serif;
@@ -1270,18 +1291,19 @@
         /* ── MOBILE SECTION BAR (hidden on desktop) ── */
         .sidebar-toggle { display: none; }
 
-        /* ── IN-PAGE CERTIFICATE ── */
-        #certOverlay { position: fixed; inset: 0; z-index: 2000; background: #E9E6DF; overflow-y: auto; padding: 20px 12px 40px; }
+        /* ── IN-PAGE CERTIFICATE (always print-ready Light palette regardless of active UI theme) ── */
+        #certOverlay { position: fixed; inset: 0; z-index: 2000; background: #E9E6DF; overflow-y: auto; padding: 20px 12px 40px; color-scheme: light; }
         .cert-toolbar { max-width: 820px; margin: 0 auto 12px; display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
-        .cert-sheet { background: #fff; max-width: 820px; margin: 0 auto; border: 10px solid #0A1D44; padding: 48px 32px; text-align: center; font-family: Georgia, serif; }
+        .cert-sheet { background: #FFFFFF !important; color: #1E293B !important; max-width: 820px; margin: 0 auto; border: 10px solid #0A1D44 !important; padding: 48px 32px; text-align: center; font-family: Georgia, serif; color-scheme: light; }
+        .cert-sheet p, .cert-sheet span, .cert-sheet div { color: inherit; }
         .cert-logos { display: flex; align-items: center; justify-content: center; gap: 32px; margin-bottom: 20px; flex-wrap: wrap; }
-        .cert-logos img { height: 50px; width: auto; object-fit: contain; }
+        .cert-logos img { height: 50px; width: auto; object-fit: contain; filter: none !important; background: transparent !important; }
         .cert-logo-divider { width: 1px; height: 40px; background: #DCD8D0; }
-        .cert-eyebrow { color: #B4540E; font-weight: bold; letter-spacing: 2px; font-size: 14px; }
-        .cert-sheet h1 { color: #0A1D44; font-size: 32px; margin: 20px 0; font-family: Georgia, serif; }
-        .cert-name { font-size: 28px; color: #1A1A1A; margin: 30px 0; border-bottom: 2px solid #D4651A; display: inline-block; padding-bottom: 8px; max-width: 100%; overflow-wrap: anywhere; }
-        .cert-module { font-size: 20px; color: #0A1D44; margin: 20px 0; }
-        .cert-meta { color: #5B6472; font-size: 13px; margin-top: 50px; }
+        .cert-eyebrow { color: #B4540E !important; font-weight: bold; letter-spacing: 2px; font-size: 14px; }
+        .cert-sheet h1 { color: #0A1D44 !important; font-size: 32px; margin: 20px 0; font-family: Georgia, serif; }
+        .cert-name { font-size: 28px; color: #1A1A1A !important; margin: 30px 0; border-bottom: 2px solid #D4651A; display: inline-block; padding-bottom: 8px; max-width: 100%; overflow-wrap: anywhere; }
+        .cert-module { font-size: 20px; color: #0A1D44 !important; margin: 20px 0; }
+        .cert-meta { color: #5B6472 !important; font-size: 13px; margin-top: 50px; }
         body.cert-open { overflow: hidden; }
         @media print {
             body.cert-open > *:not(#certOverlay) { display: none !important; }
@@ -1922,10 +1944,17 @@
         @media (prefers-reduced-motion: reduce) { .focus-progress span { transition: none; } }
         @media (pointer: fine) and (min-width: 901px) { body:not(.home-mode):not(.ob-mode) #readBtn { min-height: 44px; } }
 
-        /* Dark reading theme: the same pages in dark colours. Screens only, so printing and certificates stay light. */
+        /* Dark & High-Contrast reading themes: semantic token overrides. Screens only, so printing and certificates stay light. */
         @media screen {
-            body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) { --cream: #0F1115; --white: #171A20; --navy: #EEF0F4; --text: #D6D9DF; --muted: #A0A7B4; --divider: #2B303A; --hover: rgba(255, 165, 102, 0.09); --orange: #F29A5A; --orange-ink: #FFA566; color-scheme: dark; }
-            body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) .header, body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) .drawer, body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) .read-panel { --muted: #A0A7B4; }
+            body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) {
+                --bg-canvas: #0F172A; --bg-surface: #1E293B; --bg-elevated: #273449;
+                --text-primary: #F8FAFC; --text-secondary: #E2E8F0; --text-muted: #94A3B8;
+                --border-subtle: #334155; --border-strong: #64748B;
+                --accent-primary: #60A5FA; --status-pass: #4ADE80; --status-practical: #FBBF24; --status-safety: #F87171;
+                --cream: var(--bg-canvas); --white: var(--bg-surface); --navy: var(--text-primary); --text: var(--text-secondary); --muted: var(--text-muted); --divider: var(--border-subtle);
+                --hover: rgba(96, 165, 250, 0.12); --orange: #F29A5A; --orange-ink: #FFA566; color-scheme: dark;
+            }
+            body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) .header, body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) .drawer, body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) .read-panel { --muted: var(--text-muted); }
         /* DiFacto logo: always in its own red and navy, never greyed or dimmed. Dark reading mode sets it on a light plate (the navy would vanish on dark). */
         body.home-b.home-mode:not(.ob-mode) .header img { filter: none; }
         body.inner-y:not(.home-mode):not(.ob-mode) .header img { filter: none; }
@@ -1934,48 +1963,77 @@
             body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) .btn-primary { background: #B4540E; border-color: #B4540E; color: #fff; }
             body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) .btn-primary:hover { background: #9A4609; border-color: #9A4609; color: #fff; }
             body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) #continueBtn:hover { background: #B4540E; border-color: #B4540E; color: #fff; }
-            body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) .skip-link { background: #EEF0F4; color: #0F1115; }
-            body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) th { background: #222733; color: #EEF0F4; }
-            body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) .video-embed { background: #222733; }
-            body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) .name-chip { background: var(--white); color: var(--text); }
-            body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) .feedback.correct, body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) .level-done { background: rgba(76, 175, 80, 0.16); color: #9BE0A1; }
-            body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) .feedback.incorrect { background: rgba(255, 99, 90, 0.16); color: #FFA39B; }
-            body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) .score-badge.pass { background: rgba(76, 175, 80, 0.16); color: #9BE0A1; }
-            body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) .score-badge.fail { background: rgba(255, 99, 90, 0.16); color: #FFA39B; }
+            body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) .skip-link { background: var(--text-primary); color: var(--bg-canvas); }
+            body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) th { background: var(--bg-elevated); color: var(--text-primary); }
+            body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) .video-embed { background: var(--bg-elevated); }
+            body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) .name-chip { background: var(--bg-surface); color: var(--text-secondary); }
+            body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) .feedback.correct, body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) .level-done { background: rgba(74, 222, 128, 0.14); color: var(--status-pass); }
+            body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) .feedback.incorrect { background: rgba(248, 113, 113, 0.14); color: var(--status-safety); }
+            body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) .score-badge.pass { background: rgba(74, 222, 128, 0.14); color: var(--status-pass); }
+            body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) .score-badge.fail { background: rgba(248, 113, 113, 0.14); color: var(--status-safety); }
             body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) .option:has(input:checked) { background: rgba(255, 165, 102, 0.12); }
-            body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) .rp-seg input:checked + span { background: #EEF0F4; color: #0F1115; }
+            body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) .rp-seg input:checked + span { background: var(--text-primary); color: var(--bg-canvas); }
             body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) .read-panel { box-shadow: 0 14px 44px rgba(0, 0, 0, 0.55); }
 
-            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) { --cream: #0F1115; --white: #171A20; --navy: #EEF0F4; --text: #D6D9DF; --muted: #A0A7B4; --divider: #2B303A; --hover: rgba(141, 186, 242, 0.09); --orange: #F29A5A; --orange-ink: #FFA566;
-                  --y-ink: #EEF0F4; --y-mute: #A0A7B4; --y-line: #2B303A; --y-blue: #5B9BE6; --y-blue-d: #8DBAF2; --y-tint: rgba(141, 186, 242, 0.14); background: #0F1115; color-scheme: dark; }
-            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .header, body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .drawer, body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .read-panel { --muted: #A0A7B4; }
-            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .header { background: rgba(23, 26, 32, 0.88); }
-            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .menu-btn, body.read-dark.inner-y:not(.home-mode):not(.ob-mode) #homeBtn, body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .home-btn, body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .read-btn { background: #1F232B; border-color: #2B303A; color: var(--y-ink); }
+            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) {
+                --bg-canvas: #0F172A; --bg-surface: #1E293B; --bg-elevated: #273449;
+                --text-primary: #F8FAFC; --text-secondary: #E2E8F0; --text-muted: #94A3B8;
+                --border-subtle: #334155; --border-strong: #64748B;
+                --accent-primary: #60A5FA; --status-pass: #4ADE80; --status-practical: #FBBF24; --status-safety: #F87171;
+                --cream: var(--bg-canvas); --white: var(--bg-surface); --navy: var(--text-primary); --text: var(--text-secondary); --muted: var(--text-muted); --divider: var(--border-subtle);
+                --hover: rgba(96, 165, 250, 0.12); --orange: #F29A5A; --orange-ink: #FFA566;
+                --y-ink: var(--text-primary); --y-mute: var(--text-muted); --y-line: var(--border-subtle); --y-blue: var(--accent-primary); --y-blue-d: #93C5FD; --y-tint: rgba(96, 165, 250, 0.16);
+                background: var(--bg-canvas); color-scheme: dark;
+            }
+            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .header, body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .drawer, body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .read-panel { --muted: var(--text-muted); }
+            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .header { background: rgba(15, 23, 42, 0.90); }
+            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .menu-btn, body.read-dark.inner-y:not(.home-mode):not(.ob-mode) #homeBtn, body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .home-btn, body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .read-btn { background: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary); }
             body.read-dark.inner-y:not(.home-mode):not(.ob-mode) #homeBtn, body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .home-btn { color: var(--y-blue-d); }
-            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .back-bar { background: rgba(23, 26, 32, 0.92); }
-            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .nav-item:hover { background: #1F232B; }
-            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .nav-home { background: #1F232B; border-color: #2B303A; color: var(--y-blue-d); }
-            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) th { background: #1F232B; color: var(--y-ink); }
-            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .assessment-intro, body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .question-block, body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .option { background: #171A20; }
-            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .option:hover { background: #1F232B; }
-            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .option:has(input:checked) { background: var(--y-tint); border-color: var(--y-blue); }
-            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .btn-secondary { background: #1F232B; border-color: #2B303A; color: var(--y-ink); }
-            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .btn-secondary:hover { border-color: var(--y-blue); color: var(--y-blue-d); }
-            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .btn-primary { background: #2E6DB4; border-color: #2E6DB4; color: #fff; }
-            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .btn-primary:hover { background: #245A96; border-color: #245A96; color: #fff; }
-            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) #continueBtn { background: #1F232B; border-color: var(--y-blue); color: var(--y-blue-d); }
-            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) #continueBtn:hover { background: #2E6DB4; border-color: #2E6DB4; color: #fff; }
-            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .feedback.correct, body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .level-done { background: rgba(76, 175, 80, 0.16); color: #9BE0A1; }
-            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .feedback.incorrect { background: rgba(255, 99, 90, 0.16); color: #FFA39B; }
-            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .score-badge.pass { background: rgba(76, 175, 80, 0.16); color: #9BE0A1; }
-            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .score-badge.fail { background: rgba(255, 99, 90, 0.16); color: #FFA39B; }
-            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .sticky-actions { background: rgba(23, 26, 32, 0.94); }
-            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .skip-link { background: #EEF0F4; color: #0F1115; }
-            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .name-chip { background: #1F232B; color: var(--y-ink); }
-            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .rp-seg input:checked + span { background: #2E6DB4; color: #fff; }
-            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .focus-btn, body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .nav-collapse, body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .sidebar-expand { background: #1F232B; border-color: #2B303A; color: var(--y-ink); }
-            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .focus-progress span { background: var(--y-blue); }
+            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .back-bar { background: rgba(15, 23, 42, 0.94); }
+            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .nav-item:hover { background: var(--bg-elevated); }
+            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .nav-home { background: var(--bg-elevated); border-color: var(--border-subtle); color: var(--y-blue-d); }
+            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) th { background: var(--bg-elevated); color: var(--text-primary); }
+            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .assessment-intro, body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .question-block, body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .option { background: var(--bg-surface); border-color: var(--border-subtle); }
+            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .option:hover { background: var(--bg-elevated); }
+            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .option:has(input:checked) { background: var(--y-tint); border-color: var(--accent-primary); }
+            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .btn-secondary { background: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary); }
+            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .btn-secondary:hover { border-color: var(--accent-primary); color: var(--y-blue-d); }
+            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .btn-primary { background: #2563EB; border-color: #2563EB; color: #fff; }
+            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .btn-primary:hover { background: #1D4ED8; border-color: #1D4ED8; color: #fff; }
+            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) #continueBtn { background: var(--bg-elevated); border-color: var(--accent-primary); color: var(--y-blue-d); }
+            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) #continueBtn:hover { background: #2563EB; border-color: #2563EB; color: #fff; }
+            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .feedback.correct, body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .level-done { background: rgba(74, 222, 128, 0.14); color: var(--status-pass); }
+            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .feedback.incorrect { background: rgba(248, 113, 113, 0.14); color: var(--status-safety); }
+            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .score-badge.pass { background: rgba(74, 222, 128, 0.14); color: var(--status-pass); }
+            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .score-badge.fail { background: rgba(248, 113, 113, 0.14); color: var(--status-safety); }
+            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .sticky-actions { background: rgba(15, 23, 42, 0.94); }
+            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .skip-link { background: var(--text-primary); color: var(--bg-canvas); }
+            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .name-chip { background: var(--bg-elevated); color: var(--text-primary); }
+            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .rp-seg input:checked + span { background: #2563EB; color: #fff; }
+            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .focus-btn, body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .nav-collapse, body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .sidebar-expand { background: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary); }
+            body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .focus-progress span { background: var(--accent-primary); }
             body.read-dark.inner-y:not(.home-mode):not(.ob-mode) .read-panel { box-shadow: 0 14px 44px rgba(0, 0, 0, 0.55); }
+
+            /* High-Contrast Mode (safety-glass readability — works in both Light and Dark) */
+            html.hc-mode {
+                --bg-canvas: #FFFFFF; --bg-surface: #FFFFFF; --bg-elevated: #F1F5F9;
+                --text-primary: #000000; --text-secondary: #000000; --text-muted: #1E293B;
+                --border-subtle: #0F172A; --border-strong: #000000;
+                --accent-primary: #0038A8; --status-pass: #0B5D1E; --status-practical: #854D0E; --status-safety: #991B1B;
+                --y-ink: #000000; --y-mute: #1E293B; --y-line: #0F172A; --y-blue: #0038A8; --y-blue-d: #00267A;
+            }
+            html.hc-mode body.read-dark:not(.ob-mode) {
+                --bg-canvas: #000000; --bg-surface: #0A0E17; --bg-elevated: #141B2D;
+                --text-primary: #FFFFFF; --text-secondary: #FFFFFF; --text-muted: #E2E8F0;
+                --border-subtle: #FFFFFF; --border-strong: #FFFFFF;
+                --accent-primary: #93C5FD; --status-pass: #86EFAC; --status-practical: #FDE047; --status-safety: #FCA5A5;
+                --y-ink: #FFFFFF; --y-mute: #E2E8F0; --y-line: #FFFFFF; --y-blue: #93C5FD; --y-blue-d: #BFDBFE;
+                background: #000000;
+            }
+            html.hc-mode .btn, html.hc-mode .option, html.hc-mode .question-block, html.hc-mode .assessment-intro, html.hc-mode .read-panel, html.hc-mode .rp-seg, html.hc-mode .rp-step, html.hc-mode .menu-btn, html.hc-mode #homeBtn, html.hc-mode .read-btn {
+                border-width: 2px !important;
+                border-color: var(--border-strong) !important;
+            }
         }
 
         /* ── OPTION Y: inside pages in the MoRo look (the default; ?inner=0 brings back the earlier look) ── */
@@ -2296,14 +2354,14 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
             </div>
             <div class="c-hero-art">
                 <svg viewBox="0 0 560 300" role="img" aria-label="Line drawing of a MoRo robot on a dotted route">
-                    <ellipse cx="280" cy="248" rx="210" ry="13" fill="#E4E4E9"/>
-                    <path class="c-route" d="M14 286 Q 280 238 546 286" fill="none" stroke="#2E6DB4" stroke-width="3"/>
-                    <rect x="92" y="122" width="376" height="104" rx="28" fill="#fff" stroke="#1D1D1F" stroke-width="2"/>
-                    <path d="M92 156 H468" stroke="#D2D2D7" stroke-width="2"/>
-                    <rect x="136" y="184" width="288" height="5" rx="2.5" fill="#2E6DB4" opacity="0.28"/>
-                    <circle cx="434" cy="188" r="7" fill="#2E6DB4"/>
-                    <circle cx="170" cy="230" r="14" fill="#fff" stroke="#1D1D1F" stroke-width="2"/>
-                    <circle cx="390" cy="230" r="14" fill="#fff" stroke="#1D1D1F" stroke-width="2"/>
+                    <ellipse cx="280" cy="248" rx="210" ry="13" fill="var(--bg-elevated)"/>
+                    <path class="c-route" d="M14 286 Q 280 238 546 286" fill="none" stroke="var(--accent-primary)" stroke-width="3"/>
+                    <rect x="92" y="122" width="376" height="104" rx="28" fill="var(--bg-surface)" stroke="var(--text-primary)" stroke-width="2"/>
+                    <path d="M92 156 H468" stroke="var(--border-subtle)" stroke-width="2"/>
+                    <rect x="136" y="184" width="288" height="5" rx="2.5" fill="var(--accent-primary)" opacity="0.28"/>
+                    <circle cx="434" cy="188" r="7" fill="var(--accent-primary)"/>
+                    <circle cx="170" cy="230" r="14" fill="var(--bg-surface)" stroke="var(--text-primary)" stroke-width="2"/>
+                    <circle cx="390" cy="230" r="14" fill="var(--bg-surface)" stroke="var(--text-primary)" stroke-width="2"/>
                 </svg>
             </div>
         </section>
@@ -2693,6 +2751,7 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
             <button type="button" class="rp-reset" id="rpSizeReset" onclick="setTextSize(0)">Reset</button>
         </div>
     </div>
+    <label class="rp-switch"><input type="checkbox" id="rpContrast" onchange="setHighContrast(this.checked)"><span>High contrast <small>Thicker borders and boosted text contrast for safety-glass readability.</small></span></label>
     <label class="rp-switch rp-desk"><input type="checkbox" id="rpSidebar" onchange="setSidebarCollapsed(this.checked)"><span>Hide the module list</span></label>
     <label class="rp-switch"><input type="checkbox" id="rpFocus" onchange="setFocusMode(this.checked)"><span>Focus mode <small>Hides the top bar and the module list. Press Escape to bring them back.</small></span></label>
 </div>
@@ -2896,23 +2955,26 @@ let leavingForSite = false;
 function leaveForDifacto(e) { if (!okToLeaveExam()) { if (e && e.preventDefault) e.preventDefault(); return false; } leavingForSite = true; return true; }
 window.addEventListener('beforeunload', e => { if (!leavingForSite && examHasAnswers()) { e.preventDefault(); e.returnValue = ''; } });
 // ── Reading options: theme, hide the module list, focus mode (remembered on this device) ──
-let readTheme = 'light', sideCollapsed = false, focusMode = false, readReturn = null;
+let readTheme = 'light', highContrast = false, sideCollapsed = false, focusMode = false, readReturn = null;
 function readGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function readSet(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
 function inReading() { return document.getElementById('moduleView').style.display === 'block'; }
 function darkNow() { return readTheme === 'dark' || (readTheme === 'auto' && !!window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); }
-function loadReadPrefs() { const t = readGet('moroTheme'); readTheme = ['light', 'dark', 'auto'].includes(t) ? t : 'light'; sideCollapsed = readGet('moroSidebar') === '1'; focusMode = readGet('moroFocus') === '1'; slidesOn = readGet('moroSlides') === '1'; loadTextSize(); }
+function loadReadPrefs() { const t = readGet('moroTheme'); readTheme = ['light', 'dark', 'auto'].includes(t) ? t : 'light'; highContrast = readGet('moroHighContrast') === '1'; sideCollapsed = readGet('moroSidebar') === '1'; focusMode = readGet('moroFocus') === '1'; slidesOn = readGet('moroSlides') === '1'; loadTextSize(); }
 function applyReadPrefs() {
-    const b = document.body, dark = darkNow();
+    const b = document.body, d = document.documentElement, dark = darkNow();
+    d.classList.remove('pre-dark');
+    d.classList.toggle('hc-mode', highContrast);
     b.classList.toggle('read-dark', dark); b.classList.toggle('sidebar-collapsed', sideCollapsed); b.classList.toggle('focus-mode', focusMode); b.classList.toggle('slides-on', slidesOn); applyTextSize();
-    const m = document.querySelector('meta[name="theme-color"]'); if (m) { if (!m.dataset.base) m.dataset.base = m.getAttribute('content'); m.setAttribute('content', dark && inReading() ? '#12151A' : m.dataset.base); }
+    const m = document.querySelector('meta[name="theme-color"]'); if (m) { if (!m.dataset.base) m.dataset.base = m.getAttribute('content'); m.setAttribute('content', dark && inReading() ? '#0F172A' : m.dataset.base); }
     document.querySelectorAll('input[name="rpTheme"]').forEach(r => { r.checked = r.value === readTheme; });
     document.querySelectorAll('input[name="rpStyle"]').forEach(r => { r.checked = (r.value === 'slides') === slidesOn; });
     updateRibbon();
-    const sb = document.getElementById('rpSidebar'), fm = document.getElementById('rpFocus'); if (sb) sb.checked = sideCollapsed; if (fm) fm.checked = focusMode;
+    const hc = document.getElementById('rpContrast'), sb = document.getElementById('rpSidebar'), fm = document.getElementById('rpFocus'); if (hc) hc.checked = highContrast; if (sb) sb.checked = sideCollapsed; if (fm) fm.checked = focusMode;
 }
 function readSay(t) { const s = document.getElementById('readStatus'); if (s) { s.textContent = ''; setTimeout(() => { s.textContent = t; }, 30); } }
 function setTheme(v) { readTheme = ['light', 'dark', 'auto'].includes(v) ? v : 'light'; readSet('moroTheme', readTheme === 'light' ? null : readTheme); applyReadPrefs(); readSay((readTheme === 'dark' ? 'Dark' : readTheme === 'auto' ? 'Automatic' : 'Light') + ' theme on.'); }
+function setHighContrast(on) { highContrast = !!on; readSet('moroHighContrast', highContrast ? '1' : null); applyReadPrefs(); readSay(highContrast ? 'High contrast mode on.' : 'High contrast mode off.'); }
 function setSidebarCollapsed(on) {
     sideCollapsed = !!on; readSet('moroSidebar', on ? '1' : null); applyReadPrefs(); readSay(on ? 'Module list hidden.' : 'Module list shown.');
     const t = document.getElementById(on ? 'sidebarExpand' : 'navCollapse'); if (t && !document.getElementById('readPanel').contains(document.activeElement)) { try { t.focus({ preventScroll: true }); } catch (e) {} }
@@ -3419,7 +3481,7 @@ async function saveAllOffline() {
     btn.disabled = true; bar.hidden = false; bar.value = 0; st.textContent = `Saving 0 of ${items.length}\u2026`;
     let done = 0, failed = 0;
     try {
-        const cache = await caches.open('moro-content-moro-2026-12-13-v121-css-polish');
+        const cache = await caches.open('moro-content-moro-2026-12-13-v121-theme-tokens');
         for (const u of items) {
             try { const r = await fetch('./' + u, { cache: 'reload' }); if (!r.ok) throw new Error('bad'); await cache.put('./' + u, r); } catch (e) { failed++; }
             done++; bar.value = done; st.textContent = `Saving ${done} of ${items.length}\u2026`;
@@ -3961,14 +4023,14 @@ function renderMoroZoneSvg(modeKey, dist) {
     const m = MORO_ZONE_MODES[modeKey] || MORO_ZONE_MODES.nominal, d = parseFloat(dist), ox = 95, scale = 120;
     const warnW = Math.round(m.warn * scale), stopW = Math.round(m.stop * scale), obsX = Math.min(470, Math.round(ox + d * scale)), ev = evalMoroZone(modeKey, d);
     return `<svg viewBox="0 0 500 180" role="img" aria-label="MoRo chassis E-stop callouts and ISO 3691-4 safety scanner fields">
-        <rect x="20" y="54" width="74" height="72" rx="10" fill="#0A1D44"/><text x="57" y="92" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">MoRo</text>
-        <circle cx="24" cy="58" r="5" fill="#DC2626" stroke="#fff" stroke-width="1.5"/><circle cx="90" cy="58" r="5" fill="#DC2626" stroke="#fff" stroke-width="1.5"/>
-        <text x="57" y="46" text-anchor="middle" fill="#DC2626" font-size="9" font-weight="700">E-Stop Corners [TBD]</text>
-        <rect x="${ox}" y="38" width="${warnW}" height="104" rx="8" fill="rgba(217,119,6,0.16)" stroke="#D97706" stroke-dasharray="4 3"/>
-        <rect x="${ox}" y="52" width="${stopW}" height="76" rx="6" fill="rgba(220,38,38,0.22)" stroke="#DC2626"/>
-        <text x="${ox + stopW / 2}" y="94" text-anchor="middle" fill="#991B1B" font-size="10" font-weight="700">Stop ${m.stop}m</text>
-        <text x="${ox + warnW - 44}" y="52" text-anchor="middle" fill="#92400E" font-size="10" font-weight="700">Warn ${m.warn}m</text>
-        <circle cx="${obsX}" cy="90" r="11" fill="${ev.color}" stroke="#fff" stroke-width="2"/><text x="${obsX}" y="122" text-anchor="middle" fill="${ev.color}" font-size="10" font-weight="700">${d.toFixed(1)}m</text>
+        <rect x="20" y="54" width="74" height="72" rx="10" fill="var(--navy)"/><text x="57" y="92" text-anchor="middle" fill="var(--bg-surface)" font-size="11" font-weight="700">MoRo</text>
+        <circle cx="24" cy="58" r="5" fill="var(--status-safety)" stroke="var(--bg-surface)" stroke-width="1.5"/><circle cx="90" cy="58" r="5" fill="var(--status-safety)" stroke="var(--bg-surface)" stroke-width="1.5"/>
+        <text x="57" y="46" text-anchor="middle" fill="var(--status-safety)" font-size="9" font-weight="700">E-Stop Corners</text>
+        <rect x="${ox}" y="38" width="${warnW}" height="104" rx="8" fill="rgba(217,119,6,0.16)" stroke="var(--status-practical)" stroke-dasharray="4 3"/>
+        <rect x="${ox}" y="52" width="${stopW}" height="76" rx="6" fill="rgba(220,38,38,0.20)" stroke="var(--status-safety)"/>
+        <text x="${ox + stopW / 2}" y="94" text-anchor="middle" fill="var(--status-safety)" font-size="10" font-weight="700">Stop ${m.stop}m</text>
+        <text x="${ox + warnW - 44}" y="52" text-anchor="middle" fill="var(--status-practical)" font-size="10" font-weight="700">Warn ${m.warn}m</text>
+        <circle cx="${obsX}" cy="90" r="11" fill="${ev.color}" stroke="var(--bg-surface)" stroke-width="2"/><text x="${obsX}" y="122" text-anchor="middle" fill="${ev.color}" font-size="10" font-weight="700">${d.toFixed(1)}m</text>
     </svg>`;
 }
 function renderMoroZonePanel(modeKey, dist) {
