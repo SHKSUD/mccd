@@ -3937,7 +3937,7 @@ async function saveAllOffline() {
     btn.disabled = true; bar.hidden = false; bar.value = 0; st.textContent = `Saving 0 of ${items.length}\u2026`;
     let done = 0, failed = 0;
     try {
-        const cache = await caches.open('moro-content-moro-2026-12-13-v121-drawer-fix');
+        const cache = await caches.open('moro-content-moro-2026-12-13-v121-sop-lists');
         for (const u of items) {
             try { const r = await fetch('./' + u, { cache: 'reload' }); if (!r.ok) throw new Error('bad'); await cache.put('./' + u, r); } catch (e) { failed++; }
             done++; bar.value = done; st.textContent = `Saving ${done} of ${items.length}\u2026`;
@@ -4418,9 +4418,7 @@ function renderSection(index) {
         : '';
     const productWidgetHTML = moroProductWidgetHTML(data.moduleId, index, sec);
 
-    const coreBodyHTML = data.moduleId === 'L2-M1'
-        ? formatCoreConceptHTML(sec.content)
-        : `<p class="body-text core-concept-body">${sec.content}</p>`;
+    const coreBodyHTML = formatCoreConceptHTML(sec.content);
     const coreConceptCardHTML = `
         <section class="core-concept-card" id="coreConceptCard" aria-label="Core Concept">
             <div class="core-concept-head">
