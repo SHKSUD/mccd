@@ -1628,14 +1628,15 @@
         .eyebrow-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
         .eyebrow-row .section-eyebrow { margin-bottom: 0; }
         .section-rule { margin: 20px 0 32px; border-bottom: 1px solid var(--divider); }
-        .focus-inline { display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex-shrink: 0; min-height: 44px; min-width: 44px; padding: 8px 14px; font-family: inherit; font-size: 12.5px; font-weight: 600; color: var(--ink-primary, var(--muted)); background: var(--surface-control, transparent); border: 1px solid var(--border-hairline, var(--divider)); border-radius: 999px; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+        .focus-inline { display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex-shrink: 0; min-height: 32px; min-width: 32px; padding: 4px 10px; font-family: inherit; font-size: 12.5px; font-weight: 600; color: var(--ink-secondary, var(--muted)); background: transparent; border: 1px solid transparent; border-radius: 999px; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
         .focus-inline svg { width: 14px; height: 14px; }
-        .focus-inline:hover { color: var(--ink-primary, var(--navy)); background: var(--surface-control-hover, transparent); border-color: var(--border-hairline, var(--navy)); }
+        .focus-inline:hover { color: var(--ink-primary, var(--navy)); background: var(--surface-control, transparent); border-color: var(--border-hairline, var(--divider)); }
         .focus-inline:focus-visible { outline: 2.5px solid var(--accent-primary, var(--orange-ink)); outline-offset: 2px; }
+        @media (pointer: coarse) { .focus-inline { min-height: 44px; min-width: 44px; padding: 8px 14px; } }
         body.focus-mode .focus-inline { display: none; }
         body.focus-mode .gl-search { top: 8px; }
-        body.inner-y:not(.home-mode):not(.ob-mode) .focus-inline { color: var(--ink-primary, var(--y-mute)); background: var(--surface-control, transparent); border-color: var(--border-hairline, var(--y-line)); }
-        body.inner-y:not(.home-mode):not(.ob-mode) .focus-inline:hover { color: var(--ink-primary, var(--y-blue-d)); background: var(--surface-control-hover, transparent); border-color: var(--border-hairline, var(--y-blue)); }
+        body.inner-y:not(.home-mode):not(.ob-mode) .focus-inline { color: var(--ink-secondary, var(--y-mute)); background: transparent; border-color: transparent; }
+        body.inner-y:not(.home-mode):not(.ob-mode) .focus-inline:hover { color: var(--ink-primary, var(--y-blue-d)); background: var(--surface-control, transparent); border-color: var(--border-hairline, var(--y-line)); }
         body.inner-y:not(.home-mode):not(.ob-mode) .focus-inline:focus-visible { outline-color: var(--accent-primary, var(--y-blue)); }
         body.inner-y:not(.home-mode):not(.ob-mode) .section-rule { border-bottom-color: var(--y-line); }
         body.inner-y .drawer-home.is-here { font-weight: 700; color: var(--b-blue-d); background: var(--b-tint); border-color: var(--b-blue); }
@@ -1745,8 +1746,8 @@
         .ob-ln.p, .ob-ln.n { cursor: pointer; }
         .ob-ln.p:hover, .ob-ln.n:hover { color: var(--ob-ink); }
         @media (prefers-reduced-motion: reduce) { .ob-hint { transition: none; } }
-        /* ── LESSON PROGRESS RAIL: one dot per section, a preview card on hover or focus ── */
-        .sec-rail { position: fixed; right: 24px; top: 50%; z-index: 40; width: 32px; transform: translateY(-50%); }
+        /* ── LESSON PROGRESS RAIL: hidden to keep the right margin calm (sidebar + bottom nav already cover sections) ── */
+        .sec-rail { display: none !important; position: fixed; right: 24px; top: 50%; z-index: 40; width: 32px; transform: translateY(-50%); }
         .sec-rail[hidden] { display: none; }
         body.home-mode .sec-rail, body.ob-mode .sec-rail, body:not(.inner-y) .sec-rail { display: none; }
         @media (max-width: 1099px), (pointer: coarse) { .sec-rail { display: none !important; } }
@@ -2396,23 +2397,28 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
             align-items: center;
             justify-content: center;
             gap: 6px;
-            min-height: 44px;
-            min-width: 44px;
-            padding: 0 14px;
+            min-height: 32px;
+            min-width: 32px;
+            padding: 4px 10px;
             font-family: inherit;
             font-size: 12.5px;
             font-weight: 600;
             letter-spacing: -0.01em;
-            color: var(--ink-primary);
-            background: var(--surface-control);
-            border: 1px solid var(--border-hairline);
+            color: var(--ink-secondary);
+            background: transparent;
+            border: 1px solid transparent;
             border-radius: 999px;
             cursor: pointer;
             transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
             white-space: nowrap;
         }
+        @media (pointer: coarse) {
+            .audio-btn { min-height: 44px; min-width: 44px; padding: 0 12px; }
+        }
         .audio-btn:hover {
-            background: var(--surface-control-hover);
+            color: var(--ink-primary);
+            background: var(--surface-control);
+            border-color: var(--border-hairline);
         }
         .audio-btn:active {
             transform: scale(0.98);
