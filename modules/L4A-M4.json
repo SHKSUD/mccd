@@ -53,7 +53,7 @@
         "Understand the general concept of performance level under EN ISO 13849",
         "Recognize that safety design requirements scale with assessed risk"
       ],
-      "content": "EN ISO 13849 defines performance levels (PL a–e) that quantify how reliably a safety function must perform based on severity, frequency, and avoidance of the hazard. For MoRo-integrated industrial cells, safety functions typically target PL d / Category 3 architecture: dual-channel OSSD safety LiDARs + dual-channel E-Stop loop with External Device Monitoring (EDM) feedback wired into the cell Safety PLC, driving Safe Torque Off (STO) / Safe Stop 1 (SS1) on MoRo's traction drives. Refer to DiFacto's engineering and compliance documentation for your cell's validated PL calculation.",
+      "content": "EN ISO 13849-1 defines performance levels (PL a-e) that quantify how reliably a safety function must perform based on severity, frequency, and avoidance of the hazard. For MoRo-integrated industrial cells, safety functions target PL d / Category 3 architecture: dual-channel OSSD safety LiDARs (2.0 m warning / 0.8 m stop) and a dual-channel E-Stop loop feed cross-monitored Safety PLC inputs, driving redundant contactors K1/K2 with External Device Monitoring (EDM) feedback into Safe Torque Off (STO) / Safe Stop 1 (SS1) on MoRo's traction drives. Worked Fault Case: if contactor K1 welds closed after an E-Stop event, the EDM feedback circuit stays FALSE during reset—preventing Safety Reset until the welded contactor is replaced. Refer to DiFacto's engineering compliance dossier for your cell's validated PL calculation.",
       "keyTerms": [
         {
           "term": "performance level",
@@ -64,14 +64,9 @@
           "note": "A structured review of a hazard's likelihood and severity, used to decide how much protection a safety function needs."
         }
       ],
-      "video": {
-        "id": "V036",
-        "src": "videos/V036.mp4",
-        "poster": "videos/V036.jpg",
-        "title": "Performance levels in 30 seconds",
-        "duration": "0:30",
-        "transcript": "Performance levels, in 30 seconds. EN ISO 13849 defines performance levels. They set how reliably a safety function must perform. The level comes from a risk assessment of the hazard. Higher risk needs a higher performance level. That means more robust, often redundant, design. Consult DiFacto's engineering documentation for your cell's required performance level.",
-        "placeholder": true
+      "widget": {
+        "type": "concept-diagram",
+        "mode": "iso13849-pld-cat3"
       }
     },
     {

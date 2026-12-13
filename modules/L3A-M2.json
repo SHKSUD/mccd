@@ -37,16 +37,7 @@
           "term": "Operating hours",
           "note": "The total time a unit has actually been running, used to schedule maintenance by usage rather than by calendar."
         }
-      ],
-      "video": {
-        "id": "V029",
-        "src": "videos/V029.mp4",
-        "poster": "videos/V029.jpg",
-        "title": "Time and usage in 30 seconds",
-        "duration": "0:30",
-        "transcript": "Setting maintenance intervals, in 30 seconds. Intervals are set from time elapsed and actual usage. Usage means operating hours and cycles completed. A heavily used unit may need attention sooner. Both count together, not either one alone. Refer to your DiFacto Maintenance Manual for specific component intervals.",
-        "placeholder": true
-      }
+      ]
     },
     {
       "sectionId": 3,

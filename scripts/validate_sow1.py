@@ -103,6 +103,12 @@ def check_modules():
         for sec in data.get("sections") or []:
             if sec.get("widget"):
                 widget_count += 1
+            vid = sec.get("video")
+            if isinstance(vid, dict) and vid.get("src"):
+                if not (ROOT / vid["src"]).exists():
+                    err(f"{mid}: missing video asset {vid['src']}")
+                if vid.get("poster") and not (ROOT / vid["poster"]).exists():
+                    err(f"{mid}: missing video poster {vid['poster']}")
 
     if sc_modules < 10:
         err(f"Expected >= 10 modules with safetyCritical quiz flags, found {sc_modules}")
@@ -126,25 +132,31 @@ def check_exams_and_specs():
         ok("canonical-specs.json modulePassMark == 80")
 
     expected_levels = ["L1", "L2", "L3A", "L3B", "L4A", "L4B", "L5"]
+    exam_pass_marks = specs.get("assessments", {}).get("examPassMarks", {})
     for lv in expected_levels:
         p = ROOT / "exams" / f"{lv}.json"
         if not p.exists():
             err(f"Missing exam file: exams/{lv}.json")
             continue
         ex = json.loads(p.read_text(encoding="utf-8"))
+        if ex.get("passMark") != exam_pass_marks.get(lv):
+            err(f"exams/{lv}.json passMark is {ex.get('passMark')}, expected {exam_pass_marks.get(lv)}")
         qs = ex.get("questions") or []
         if len(qs) < 5:
             err(f"exams/{lv}.json has only {len(qs)} questions")
         for i, q in enumerate(qs):
             opts = q.get("options") or []
-            if len(opts) not in (3, 4):
-                err(f"exams/{lv}.json Q{i+1} has {len(opts)} options (startExam requires 3 or 4)")
+            if len(opts) != 4:
+                err(f"exams/{lv}.json Q{i+1} has {len(opts)} options (expected 4)")
+            ca = q.get("correctAnswer")
+            if not isinstance(ca, int) or not (0 <= ca < len(opts)):
+                err(f"exams/{lv}.json Q{i+1} invalid correctAnswer {ca}")
         if lv == "L2":
             prac = (ex.get("practical") or "").lower()
             if "dock" not in prac or "charg" not in prac:
                 err("exams/L2.json practical prompt must cover docking and charging")
     if not any("exams/" in e for e in ERRORS):
-        ok("All 7/7 Level Exams (L1, L2, L3A, L3B, L4A, L4B, L5) valid with 3/4-option MCQs")
+        ok("All 7/7 Level Exams (L1, L2, L3A, L3B, L4A, L4B, L5) valid with 4-option MCQs & canonical passMarks")
 
 
 def check_assets_and_scrub():

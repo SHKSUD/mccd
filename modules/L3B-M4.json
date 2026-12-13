@@ -63,7 +63,11 @@
           "term": "I/O mapping",
           "note": "Matching each handshake signal to the correct input or output point on each side."
         }
-      ]
+      ],
+      "widget": {
+        "type": "concept-diagram",
+        "mode": "fanuc-io-timing"
+      }
     },
     {
       "sectionId": 4,
@@ -96,7 +100,7 @@
         "Apply troubleshooting methodology (familiar from the Technician track) to handshake issues",
         "Understand common categories of handshake failure"
       ],
-      "content": "When a handshake stalls, troubleshooting generally starts by identifying which side of the exchange failed to signal - is MoRo not sending its request, is FANUC not responding with ready, or is the complete signal not registering. Isolating which stage failed narrows the investigation significantly before looking deeper into wiring, configuration, or timing causes. If `FANUC_Cell_Ready` (DI1) drops mid-transfer or fails to assert within the configured timeout window, MoRo must immediately halt/abort the transfer in a safe state and raise an operator alarm rather than forcing motion."
+      "content": "When a 24V DC handshake stalls, isolate which side failed to assert or hold its signal before touching wiring or timers. Worked Stall Trace A (MoRo-Side Hold): MoRo reaches the CNC bay at +2.4 cm dock offset, so DO1 (`MoRo_In_Position`) stays FALSE because the ±1 cm datum window is not satisfied—switch to Manual mode (<= 0.25 m/s), back out 1.5 m, and re-dock cleanly. Worked Stall Trace B (Cell-Side Drop): `FANUC_Cell_Ready` (DI1) drops mid-transfer after a guard-door switch bounce; MoRo immediately halts in a safe state and raises an operator alarm rather than forcing motion—never jumper DI1 to bypass the cell state."
     },
     {
       "sectionId": 6,

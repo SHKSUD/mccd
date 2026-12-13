@@ -15,7 +15,8 @@
       "options": [
         "That another unit has finished its own mission and the whole fleet is idle",
         "That MoRo is in a ready state and its intended path is genuinely clear",
-        "That a supervisor has signed the mission off in writing"
+        "That a supervisor has signed the mission off in writing",
+        "That all other units on the floor are parked on their chargers"
       ],
       "correctAnswer": 1,
       "feedback": "Correct. Readiness and a clear path are the standard pre-checks before assigning any mission."
@@ -27,7 +28,8 @@
       "options": [
         "Checking in, since a stall or non-updating status is a signal to look closer",
         "Ignoring it, since missions always resolve on their own",
-        "Cancelling the mission immediately and powering the unit off"
+        "Cancelling the mission immediately and powering the unit off",
+        "Push the unit toward the destination station to help it finish"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Knowing what normal looks like is what lets you notice this kind of deviation."
@@ -39,7 +41,8 @@
       "options": [
         "It can go straight into routine use because the change was small",
         "It should be run once under direct supervision first",
-        "It should be validated only after it has failed once in service"
+        "It should be validated only after it has failed once in service",
+        "Run it at maximum 1.2 m/s speed through blind corners right away"
       ],
       "correctAnswer": 1,
       "feedback": "Correct. Any new or modified mission should be validated under supervision first."
@@ -51,7 +54,8 @@
       "options": [
         "A continuous process that runs all shift with no completion condition",
         "A set of joystick commands recorded by an operator",
-        "A defined start, a defined objective, and a defined end state"
+        "A defined start, a defined objective, and a defined end state",
+        "An unscheduled manual override run with all safety zones bypassed"
       ],
       "correctAnswer": 2,
       "feedback": "Correct. Every mission has a clear start, objective, and end state."
@@ -63,7 +67,8 @@
       "options": [
         "Run a full technical diagnosis before telling anyone else about the failure",
         "Note what happened, assess whether it is safe, and escalate if unclear",
-        "Reassign the mission repeatedly until it succeeds, without checking anything"
+        "Reassign the mission repeatedly until it succeeds, without checking anything",
+        "Clear the fault log immediately without recording what happened"
       ],
       "correctAnswer": 1,
       "feedback": "Correct. Diagnosis is not required at the operator level; note, assess, and escalate."
@@ -75,7 +80,8 @@
       "options": [
         "Hydraulic crane arm",
         "Pneumatic sorting chute",
-        "CERT Lifter / MMT top module"
+        "CERT Lifter / MMT top module",
+        "Overhead gantry crane hook"
       ],
       "correctAnswer": 2,
       "feedback": "Correct. Confirmed payload configurations include CERT top modules (MMT and Lifter) and conveyor attachments."
@@ -87,7 +93,8 @@
       "options": [
         "A map update",
         "A mission validation",
-        "A handshake"
+        "A handshake",
+        "A dead-reckoning pass"
       ],
       "correctAnswer": 2,
       "feedback": "Correct. A handshake makes sure neither system acts before the other is genuinely ready."
@@ -99,7 +106,8 @@
       "options": [
         "That MoRo's battery has charged to full before it leaves the station",
         "That the payload attachment has been removed",
-        "That both systems show a ready or completing state"
+        "That both systems show a ready or completing state",
+        "That the CNC spindle is running at full RPM before MoRo docks"
       ],
       "correctAnswer": 2,
       "feedback": "Correct. Confirm the exchange actually succeeded rather than assuming it did."
@@ -111,7 +119,8 @@
       "options": [
         "A loaded unit always travels faster than an empty one, which needs more room to react",
         "The load shifts its center of gravity, which affects stopping behavior and stability",
-        "The load switches off its interactive zone"
+        "The load switches off its interactive zone",
+        "Loaded units automatically disable their rear LiDAR warning zone"
       ],
       "correctAnswer": 1,
       "feedback": "Correct. Weight distribution changes how the unit stops and how stable it is."
@@ -123,7 +132,8 @@
       "options": [
         "Press it firmly into position and continue the mission",
         "Cancel the mission and re-run it without the attachment",
-        "Not force it into place; note the issue and escalate"
+        "Not force it into place; note the issue and escalate",
+        "Bypass the alignment check in Fleet Manager and dispatch anyway"
       ],
       "correctAnswer": 2,
       "feedback": "Correct. Forcing a misaligned attachment risks damage; escalation is the right response."
@@ -135,7 +145,8 @@
       "options": [
         "LFP (Lithium Iron Phosphate)",
         "Lead-acid, as used in older industrial trucks",
-        "Nickel-cadmium"
+        "Nickel-cadmium",
+        "Nickel-metal hydride (NiMH)"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. LFP is confirmed across the A-250, A-500, and A-1000."
@@ -147,7 +158,8 @@
       "options": [
         "4 hours of runtime, with cable charging overnight",
         "12 hours of runtime, with charging in about 20 minutes from a standard dock",
-        "8 hours of runtime, with wireless charging in under 1 hour"
+        "8 hours of runtime, with wireless charging in under 1 hour",
+        "24 hours of runtime, with manual battery swaps every shift"
       ],
       "correctAnswer": 2,
       "feedback": "Correct. Runtime is 8 hours and wireless charging takes under 1 hour."
@@ -159,7 +171,8 @@
       "options": [
         "Assume it is charging and leave it until the end of the shift",
         "Flag it instead of assuming charging is underway",
-        "Replace the battery yourself before the next mission"
+        "Replace the battery yourself before the next mission",
+        "Push the robot harder onto the charging pins while powered on"
       ],
       "correctAnswer": 1,
       "feedback": "Correct. A docked unit that is not visibly charging is worth flagging."
@@ -171,7 +184,8 @@
       "options": [
         "Letting every unit run completely flat before it is sent back to charge",
         "Charging only once a day, overnight, so the pack is always full at the start",
-        "Opportunistic charging windows during the shift, not full depletion"
+        "Opportunistic charging windows during the shift, not full depletion",
+        "Leaving the unit idle at 0% SoC over the weekend before charging"
       ],
       "correctAnswer": 2,
       "feedback": "Correct. Consistent, moderate charging supports longer battery health."
@@ -183,7 +197,8 @@
       "options": [
         "Awareness and reporting; detailed diagnosis belongs to L3A technicians",
         "Performing cell-level diagnostics yourself whenever a battery seems to be weak",
-        "Replacing batteries whenever they seem weak"
+        "Replacing batteries whenever they seem weak",
+        "Opening the battery enclosure to balance individual LFP cells"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Detailed battery diagnostics belong to the technician-level curriculum."
@@ -195,7 +210,8 @@
       "options": [
         "The color of each unit and the time of day",
         "Proximity, availability, and current load",
-        "The order in which the units were purchased"
+        "The order in which the units were purchased",
+        "Random round-robin selection regardless of battery SoC"
       ],
       "correctAnswer": 1,
       "feedback": "Correct. Task assignment is largely automatic, based on proximity, availability, and load."
@@ -207,7 +223,8 @@
       "options": [
         "Fleet Manager, automatically",
         "The operator, unit by unit",
-        "Each unit independently, with no awareness of the others"
+        "Each unit independently, with no awareness of the others",
+        "Each CNC machine's spindle controller"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Units are aware of each other's positions and Fleet Manager coordinates their paths."
@@ -219,7 +236,8 @@
       "options": [
         "Two or more units each waiting for the other to move, with neither able to proceed",
         "A unit stopping because its battery is low, so it has left the queue to head for the dock",
-        "A mission paused deliberately by an operator"
+        "A mission paused deliberately by an operator",
+        "A scheduled opportunity-charging pause between production runs"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. A deadlock is a mutual wait between units."
@@ -231,7 +249,8 @@
       "options": [
         "A shared path is for people to walk on and a reserved route is for MoRo units only",
         "A shared path is used only for charging and a reserved route is used only for maintenance",
-        "Shared paths serve many units; reserved routes prioritize specific traffic"
+        "Shared paths serve many units; reserved routes prioritize specific traffic",
+        "Shared paths bypass LiDAR checks while reserved routes keep them active"
       ],
       "correctAnswer": 2,
       "feedback": "Correct. Zone structure keeps throughput efficient as the fleet grows."
@@ -243,7 +262,8 @@
       "options": [
         "Wait indefinitely, because deadlocks between units always clear by themselves",
         "Flag it rather than assuming it will always resolve itself",
-        "Push one unit out of the way by hand"
+        "Push one unit out of the way by hand",
+        "Disable Fleet Manager traffic control so both units can pass"
       ],
       "correctAnswer": 1,
       "feedback": "Correct. Fleet Manager usually resolves deadlocks, but a prolonged stall is worth flagging."
@@ -255,7 +275,8 @@
       "options": [
         "Clean and recalibrate the LiDAR yourself straight away to restore its full accuracy",
         "Look for something physically blocking a sensor, without adjusting it yourself",
-        "Disable the interactive zone for that area until the cause is found"
+        "Disable the interactive zone for that area until the cause is found",
+        "Tape over the front safety LiDAR window to clear the warning"
       ],
       "correctAnswer": 1,
       "feedback": "Correct. Check for obvious causes, but leave sensor work to those trained and authorized."
@@ -267,7 +288,8 @@
       "options": [
         "That its battery chemistry has failed",
         "A connectivity problem rather than necessarily a hardware fault",
-        "That its map has been deleted"
+        "That its map has been deleted",
+        "That its drive wheels have seized mechanically"
       ],
       "correctAnswer": 1,
       "feedback": "Correct. Dashboard unresponsiveness often points to connectivity."
@@ -279,7 +301,8 @@
       "options": [
         "What MoRo was doing, what its status shows, and any change in the environment",
         "Only the unit's serial number and the date it was last serviced",
-        "Only the time the shift started and the name of the operator who was on duty at the time"
+        "Only the time the shift started and the name of the operator who was on duty at the time",
+        "Only the battery manufacturer's warranty code"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. This context speeds up the technician's eventual diagnosis."
@@ -291,7 +314,8 @@
       "options": [
         "Which operator assigned the mission and at what time of the shift it was assigned",
         "How many missions ran earlier that day and how long each of them took",
-        "Where in the mission it failed (start, mid-route, destination)"
+        "Where in the mission it failed (start, mid-route, destination)",
+        "The ambient humidity inside the maintenance crib"
       ],
       "correctAnswer": 2,
       "feedback": "Correct. Where in the mission it failed significantly narrows the likely causes."
@@ -303,7 +327,8 @@
       "options": [
         "No escalation is needed",
         "Escalate immediately as a critical fault",
-        "Shut the unit down for the rest of the shift"
+        "Shut the unit down for the rest of the shift",
+        "Lock out the unit under OSHA 1910.147 for the rest of the week"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Issues that resolve within a normal operational pattern do not need escalation."
@@ -315,7 +340,8 @@
       "options": [
         "The mission runs the same steps regardless of conditions",
         "The next action depends on whether a specified condition is met",
-        "The mission repeats forever with no end state"
+        "The mission repeats forever with no end state",
+        "The mission deletes its waypoints after completing once"
       ],
       "correctAnswer": 1,
       "feedback": "Correct. Conditional logic lets a mission branch based on conditions."
@@ -327,7 +353,8 @@
       "options": [
         "How long a mission takes from start to finish",
         "How much material is moved over the course of a month",
-        "How long a battery takes to charge"
+        "How long a battery takes to charge",
+        "How many operators are logged into ANT Fleet Manager"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Cycle time is mission duration; throughput is how much gets moved over a period."
@@ -339,7 +366,8 @@
       "options": [
         "Ignore it, because it still completes",
         "Rewrite the route yourself",
-        "Mention it, since it can signal something worth investigating"
+        "Mention it, since it can signal something worth investigating",
+        "Disable all Reduced-Speed Zones along that route to speed it up"
       ],
       "correctAnswer": 2,
       "feedback": "Correct. A slowdown is useful information even when the mission succeeds."
@@ -351,7 +379,8 @@
       "options": [
         "It may reflect constraints, such as safety zones or other unit traffic, that you cannot see",
         "It is almost certainly a mistake and should be changed right away by the operator on shift",
-        "Routes are chosen at random"
+        "Routes are chosen at random",
+        "All routes are fixed by floor magnets and cannot reflect traffic"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Routes and speeds are chosen deliberately; detailed optimization belongs to L3B."
@@ -363,7 +392,8 @@
       "options": [
         "No, it logs mission timing and completion status automatically",
         "Yes, the operator must record every mission by hand after it completes",
-        "Only when a mission fails"
+        "Only when a mission fails",
+        "Only when the battery drops below 25% SoC"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Logging happens automatically during operation."

@@ -29,7 +29,8 @@
       "options": [
         "Technicians perform root-cause hardware diagnostics, preventive maintenance, and component replacement",
         "Technicians only dispatch missions and escalate all faults without inspection",
-        "Technicians rewrite safety PLC firmware without engineering sign-off"
+        "Technicians rewrite safety PLC firmware without engineering sign-off",
+        "Technicians only clean floor lane tape and charge docks"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. L3A owns structured diagnostics, preventive/predictive maintenance, and authorized mechanical/electrical servicing."
@@ -41,7 +42,8 @@
       "options": [
         "To build asset reliability history, spot recurring failure modes, and maintain ISO 3691-4 audit traceability",
         "Only to satisfy payroll tracking for shift supervisors",
-        "Because MoRo automatically deletes fault logs after 60 seconds"
+        "Because MoRo automatically deletes fault logs after 60 seconds",
+        "To automatically reset the BMS cycle counter every midnight"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Accurate maintenance logs enable trend analysis, warranty support, and safety compliance audits."
@@ -53,7 +55,8 @@
       "options": [
         "Verify safety scanner fields, E-Stop function, and a controlled low-speed test run",
         "Immediately dispatch the unit on a full-speed production mission",
-        "Disable warning fields temporarily so the unit runs faster"
+        "Disable warning fields temporarily so the unit runs faster",
+        "Turn off Fleet Manager logging for the first 24 hours"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Post-maintenance functional verification confirms safety systems and drive behavior before production release."
@@ -65,7 +68,8 @@
       "options": [
         "Prevent unplanned downtime and safety degradation by servicing wear items before failure",
         "Wait until a drive wheel or sensor fails completely before replacing it",
-        "Reduce the frequency of daily operator visual checks"
+        "Reduce the frequency of daily operator visual checks",
+        "Eliminate all operator pre-shift visual inspections"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Scheduled PM keeps sensors, wheels, brakes, and connectors within operating tolerances before faults occur."
@@ -77,7 +81,8 @@
       "options": [
         "Use a clean lint-free microfiber cloth and approved optical cleaner without abrasive pressure",
         "Use a dry shop rag and solvent degreaser",
-        "Scrape stubborn dust with a plastic putty knife"
+        "Scrape stubborn dust with a plastic putty knife",
+        "Blast the optical window with high-pressure shop air and oil"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Scratching or hazing the LiDAR optics degrades obstacle detection and causes false protective stops."
@@ -89,7 +94,8 @@
       "options": [
         "Replace drive wheels per maintenance spec and check alignment/encoder feedback",
         "Ignore it until the motor draws an overcurrent alarm",
-        "Lower the unit's payload rating manually on a sticky note"
+        "Lower the unit's payload rating manually on a sticky note",
+        "Inflate the solid polyurethane wheel with compressed air"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Uneven drive wheel wear degrades odometry, SLAM localization accuracy, and braking distance."
@@ -101,7 +107,8 @@
       "options": [
         "Operating hours, distance traveled, and floor environment shorten calendar intervals",
         "Calendar months alone, regardless of runtime or dust exposure",
-        "Only the number of operators trained on the floor"
+        "Only the number of operators trained on the floor",
+        "Only the paint color of the plant's safety barriers"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. PM cadence scales with runtime hours, mileage, payload cycles, and floor contamination."
@@ -113,7 +120,8 @@
       "options": [
         "PdM monitors condition trends—such as motor current, temperature, and battery impedance—to intervene before breakdown",
         "PdM eliminates the need for any physical safety inspections",
-        "PdM replaces components randomly on a weekly cycle"
+        "PdM replaces components randomly on a weekly cycle",
+        "PdM replaces physical LOTO with software-only pause commands"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Condition monitoring catches incipient wear (bearings, cells, drift) before it causes an unplanned stop."
@@ -125,7 +133,8 @@
       "options": [
         "Developing mechanical drag, wheel/bearing wear, or floor debris entanglement that requires inspection",
         "Normal SLAM map optimization",
-        "An improved battery state of health"
+        "An improved battery state of health",
+        "A normal Wi-Fi roaming handoff between access points"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Rising baseline current on a constant route is a classic PdM indicator of mechanical resistance."
@@ -137,7 +146,8 @@
       "options": [
         "Numeric readings allow trend tracking against degradation thresholds over time",
         "Checklists require more handwriting to look thorough",
-        "Binary pass/fail checks are forbidden by OSHA"
+        "Binary pass/fail checks are forbidden by OSHA",
+        "Numeric readings allow Fleet Manager to skip E-Stop checks"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Quantified readings (voltage, wear, temperatures) reveal drift long before a hard limit is breached."
@@ -149,7 +159,8 @@
       "options": [
         "A cracked safety scanner lens or intermittently sticking E-Stop mushroom button",
         "Minor cosmetic scuffing on a side bumper panel",
-        "A slightly faded asset sticker on the chassis"
+        "A slightly faded asset sticker on the chassis",
+        "Dust on the rear charging dock floor decal"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Any safety-system defect (LiDAR optics, E-Stop, brakes) is an immediate lock-out condition under ISO 3691-4."
@@ -161,7 +172,8 @@
       "options": [
         "Battery pack degradation requiring planned replacement and root-cause charging review",
         "The docking station floor reflectors are misaligned",
-        "The Wi-Fi access point needs a firmware update"
+        "The Wi-Fi access point needs a firmware update",
+        "The CERT top-module limit switch needs grease"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Falling SoH and cell imbalance signal aging or stressed cells that reduce runtime and raise thermal risk."
@@ -173,7 +185,8 @@
       "options": [
         "Apply LOTO, confirm zero-voltage isolation, wear insulated PPE, and check pack temperature/swelling",
         "Unplug the pack while the unit is docked on the charger to keep memory alive",
-        "Short the terminals briefly to discharge static electricity"
+        "Short the terminals briefly to discharge static electricity",
+        "Charge the pack to 100% immediately before pulling the main breaker"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. High-energy industrial packs require LOTO isolation, visual thermal/swelling checks, and appropriate PPE."
@@ -199,7 +212,8 @@
       "options": [
         "High contact resistance causes localized heating, voltage drop, and incomplete charge cycles",
         "Oxidized contacts improve electrical grip during docking",
-        "Charging contacts only carry low-voltage Wi-Fi signals"
+        "Charging contacts only carry low-voltage Wi-Fi signals",
+        "Pitted contacts automatically switch MoRo into Manual jog mode"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. High-current charging requires clean, flush contacts to prevent overheating and premature charger faults."
@@ -211,7 +225,8 @@
       "options": [
         "Capture the exact fault codes, LED state, and Fleet Manager logs before clearing or rebooting",
         "Power-cycle the robot three times to see if the error disappears",
-        "Swap two major hardware modules simultaneously"
+        "Swap two major hardware modules simultaneously",
+        "Replace the drive motor before reading any fault history"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Preserving volatile fault context before resetting prevents losing root-cause evidence."
@@ -223,7 +238,8 @@
       "options": [
         "To confirm the true root cause and avoid introducing secondary faults",
         "Because diagnostic tools only allow one log entry per hour",
-        "To extend the repair window intentionally"
+        "To extend the repair window intentionally",
+        "Because Fleet Manager locks out all other menus for 30 minutes"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Single-variable testing isolates the actual failed component cleanly and reliably."
@@ -235,7 +251,8 @@
       "options": [
         "Environment changes in that aisle (moved racks, reflective shrink-wrap, blocked features) plus LiDAR scan quality",
         "Replacing the main traction battery",
-        "Re-flashing the E-Stop relay"
+        "Re-flashing the E-Stop relay",
+        "Adjusting the charger's AC mains breaker"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Location-specific SLAM drops usually stem from altered floor landmarks, specular reflections, or dirty optics."
@@ -247,7 +264,8 @@
       "options": [
         "A strained harness connector, loose sensor mount, or wheel encoder/cable flex issue",
         "An expired user login password",
-        "A normal Fleet Manager software update"
+        "A normal Fleet Manager software update",
+        "An empty pallet staging buffer at the shipping dock"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Motion-correlated faults frequently trace to cable strain, loose connectors, or mechanical backlash."
@@ -259,7 +277,8 @@
       "options": [
         "It guides technicians from highest-probability, lowest-risk checks to root cause consistently across shifts",
         "It replaces the need for safety lockouts",
-        "It guarantees every fault can be fixed without spare parts"
+        "It guarantees every fault can be fixed without spare parts",
+        "It allows technicians to bypass E-Stop testing after repairs"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Decision trees standardize triage, reduce mean time to repair (MTTR), and prevent unnecessary part swaps."
@@ -271,7 +290,8 @@
       "options": [
         "LiDAR lens contamination, low-lying debris/shrink-wrap in the scan plane, and safety-zone diagnostics",
         "Replace the onboard computer immediately",
-        "Bypass the safety scanner in software to finish the shift"
+        "Bypass the safety scanner in software to finish the shift",
+        "Increase transit speed to 1.2 m/s to clear the false trip"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Contaminated optics, debris, or stray reflective wrap in the laser plane are the top causes of false protective stops."
@@ -283,7 +303,8 @@
       "options": [
         "Tag the unit out of service, attach full diagnostic logs, and escalate to L4/DiFacto engineering support",
         "Override the safety relay to keep production moving",
-        "Delete the fault log and return the unit to the queue"
+        "Delete the fault log and return the unit to the queue",
+        "Clear all fault memory and dispatch an unloaded test mission"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Knowing the escalation boundary protects plant safety and ensures engineering receives complete diagnostic data."
@@ -295,7 +316,8 @@
       "options": [
         "Submit newly discovered root causes, symptoms, and verified fixes through the maintenance review process",
         "Keep personal workarounds unwritten so only one shift knows them",
-        "Edit safety limits in the tree without supervisor review"
+        "Edit safety limits in the tree without supervisor review",
+        "Remove all safety-critical escalation branches to shorten the tree"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Feeding verified field resolutions back into controlled decision trees strengthens the entire team."
@@ -307,7 +329,8 @@
       "options": [
         "Root cause verified, repair completed, safety interlocks tested, test mission passed, and CMMS/log documented",
         "The red warning light turns off after pressing reset once",
-        "The operator agrees to watch the robot closely"
+        "The operator agrees to watch the robot closely",
+        "The operator signs off without running a functional test"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Complete close-out requires verified root cause, safety re-test, functional run, and documentation."
@@ -319,7 +342,8 @@
       "options": [
         "Ensure safe state/E-Stop and clear physical/safety hazards before restoring power and communications",
         "Reconfigure the plant Wi-Fi router first while the robot sits in an active aisle",
-        "Clear all alarms in Fleet Manager simultaneously"
+        "Clear all alarms in Fleet Manager simultaneously",
+        "Reset the E-Stop button first without inspecting the blocked LiDAR"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Safety stabilization always precedes power recovery and network troubleshooting."
@@ -331,7 +355,8 @@
       "options": [
         "So operations knows what failed, what was replaced, and any watch-items during the first production cycles",
         "Only to sign out spare keys",
-        "Because Fleet Manager cannot accept missions without a verbal password"
+        "Because Fleet Manager cannot accept missions without a verbal password",
+        "So the supervisor can disable reduced-speed zones for that shift"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Clear maintenance-to-operations handover prevents repeat misuse and flags early recurrence."

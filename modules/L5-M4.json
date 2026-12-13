@@ -42,16 +42,7 @@
           "term": "VLAN (Virtual Local Area Network)",
           "note": "A method of segmenting network traffic, relevant to L3A+ training that covers network configuration."
         }
-      ],
-      "video": {
-        "id": "V045",
-        "src": "videos/V045.mp4",
-        "poster": "videos/V045.jpg",
-        "title": "Minimum lab requirements in 30 seconds",
-        "duration": "0:30",
-        "transcript": "Minimum lab requirements, in 30 seconds. For L2 and above: use the A-250-MMT lab unit. Fleet Manager, ANT Server, and Wi-Fi for fleet communication. Clear floor space and a payload fixture. Safety barriers or pedestrian markings. L3A and above add tools, spares, VLAN switching and FANUC access.",
-        "placeholder": true
-      }
+      ]
     },
     {
       "sectionId": 3,

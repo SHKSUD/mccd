@@ -39,16 +39,7 @@
           "term": "center of gravity",
           "note": "The point where a load's weight is balanced; it shifts during Lifter elevation and CERT MMT payload transfers."
         }
-      ],
-      "video": {
-        "id": "V039",
-        "src": "videos/V039.mp4",
-        "poster": "videos/V039.jpg",
-        "title": "CERT top module stability in 30 seconds",
-        "duration": "0:30",
-        "transcript": "CERT top module stability, in 30 seconds. Active top modules like MMT and Lifter change how weight sits on the robot. As a Lifter raises or an MMT latches a payload module, the center of gravity shifts. Account for load height, latch state, and deceleration limits together.",
-        "placeholder": true
-      }
+      ]
     },
     {
       "sectionId": 3,

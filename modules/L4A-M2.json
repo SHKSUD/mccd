@@ -79,7 +79,11 @@
           "term": "data mapping",
           "note": "Defining how fields in one system correspond to fields in another, so the same information means the same thing on both sides."
         }
-      ]
+      ],
+      "widget": {
+        "type": "concept-diagram",
+        "mode": "mes-idempotency-flow"
+      }
     },
     {
       "sectionId": 5,
@@ -89,7 +93,7 @@
         "Understand why integration failure handling needs explicit design",
         "Recognize the risk of an integration that fails silently"
       ],
-      "content": "What happens if the MES is temporarily unreachable when MoRo tries to report status? A well-designed integration handles this explicitly - queuing the update for retry, alerting someone, or falling back to a safe default - rather than silently losing the data or, worse, blocking MoRo's physical operation because a reporting call failed.",
+      "content": "Production systems and shop-floor networks experience temporary outages, so integration logic must fail gracefully without creating ghost missions or stranding active robots. Worked Outage Scenario: suppose the plant MES suffers a 90-second HTTP 503 outage while an A-500 is mid-transfer to CNC-02. Because every dispatch POST carries a unique `idempotency_key`, MES retries after recovery never spawn duplicate missions, while ANT buffers `IN_PROGRESS` and `COMPLETED` status webhooks locally in chronological order and replays them once HTTP 200 resumes—allowing physical robot motion to finish safely without operator intervention.",
       "keyTerms": []
     },
     {

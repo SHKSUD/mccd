@@ -15,7 +15,8 @@
       "options": [
         "It builds a LiDAR map and locates itself against it using SLAM",
         "It follows a wire buried beneath the factory floor along each route",
-        "An operator steers it remotely through every move from a control desk"
+        "An operator steers it remotely through every move from a control desk",
+        "It tracks painted optical barcodes along every aisle intersection"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. LiDAR plus SLAM replaces the fixed infrastructure that older AGV systems relied on."
@@ -27,7 +28,8 @@
       "options": [
         "A-250",
         "A-500",
-        "A-1000"
+        "A-1000",
+        "A-250-Lite"
       ],
       "correctAnswer": 1,
       "feedback": "Correct. The A-500 carries 500 kg and is typically used for machine tending and part transfer."
@@ -39,7 +41,8 @@
       "options": [
         "Handle a genuinely unplanned situation without human input",
         "Avoid an obstacle that appears in its path, using its sensors",
-        "Return to charge itself when needed"
+        "Return to charge itself when needed",
+        "Navigate around a stationary pallet placed cleanly in a wide aisle"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. MoRo follows programmed logic; unplanned situations still need human judgment."
@@ -51,7 +54,8 @@
       "options": [
         "Operators are no longer needed on the floor",
         "Work shifts from performing manual transport toward supervising it",
-        "Operators must steer each individual move manually"
+        "Operators must steer each individual move manually",
+        "Operators must reprogram the SLAM map before every single shift"
       ],
       "correctAnswer": 1,
       "feedback": "Correct. The operator's role moves toward supervision, watching for exceptions and confirming handoffs."
@@ -63,7 +67,8 @@
       "options": [
         "The temperature of nearby objects, read through the sensor window",
         "The sound of nearby machinery, picked up by the sensor head",
-        "The time laser light takes to reflect back"
+        "The time laser light takes to reflect back",
+        "The magnetic field strength of floor-mounted steel rails"
       ],
       "correctAnswer": 2,
       "feedback": "Correct. LiDAR calculates distance from the return time of reflected laser light."
@@ -75,7 +80,8 @@
       "options": [
         "A concrete pillar",
         "A glass panel",
-        "A steel machine housing"
+        "A steel machine housing",
+        "A matte painted concrete wall"
       ],
       "correctAnswer": 1,
       "feedback": "Correct. Transparent materials like glass do not reflect the laser predictably."
@@ -87,7 +93,8 @@
       "options": [
         "Nothing, because the map is permanent once built",
         "MoRo should keep using the old map and ignore the change",
-        "It should be updated to reflect the new layout"
+        "It should be updated to reflect the new layout",
+        "Only clear the mission queue without updating the facility map"
       ],
       "correctAnswer": 2,
       "feedback": "Correct. Maps are not permanent and need updating when the layout changes."
@@ -99,7 +106,8 @@
       "options": [
         "±1 cm",
         "±10 cm",
-        "±50 cm"
+        "±50 cm",
+        "±25 cm"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. MoRo is rated at ±1 cm positioning accuracy."
@@ -111,7 +119,8 @@
       "options": [
         "SLAM",
         "ANT",
-        "LiDAR"
+        "LiDAR",
+        "PLC"
       ],
       "correctAnswer": 1,
       "feedback": "Correct. ANT is the HMI used for fleet monitoring and mission control."
@@ -123,7 +132,8 @@
       "options": [
         "Approval from the maintenance team that the unit has been serviced this week",
         "A ready state, confirmed after MoRo's internal diagnostic completes",
-        "A message from the DiFacto office"
+        "A message from the DiFacto office",
+        "A manual calibration pass using a handheld tape measure"
       ],
       "correctAnswer": 1,
       "feedback": "Correct. Assigning work before diagnostics complete is a common, avoidable cause of interrupted starts."
@@ -135,7 +145,8 @@
       "options": [
         "They stay active; override does not disable them",
         "They are switched off until the override has ended",
-        "Only the interactive zone is disabled during override"
+        "Only the interactive zone is disabled during override",
+        "They switch to manual-only horn alerts with LiDAR braking turned off"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Manual override never bypasses safety systems."
@@ -147,7 +158,8 @@
       "options": [
         "Pausing holds position and resumes from the same point; cancelling does not",
         "There is no difference between them",
-        "Pausing sends MoRo straight back to its charger"
+        "Pausing sends MoRo straight back to its charger",
+        "Cancelling resumes from the exact breakpoint while pausing restarts from home"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. A paused mission keeps its state and resumes where it stopped."
@@ -159,7 +171,8 @@
       "options": [
         "ISO 9001 and ANSI Z10, the quality and safety management standards",
         "IEC 61131 and ISO 14001",
-        "ISO 3691-4 and ANSI B56.5"
+        "ISO 3691-4 and ANSI B56.5",
+        "ISO 27001 and NFPA 70E"
       ],
       "correctAnswer": 2,
       "feedback": "Correct. ISO 3691-4 covers industrial trucks; ANSI B56.5 covers guided industrial vehicles."
@@ -171,7 +184,8 @@
       "options": [
         "5 meters",
         "2 meters",
-        "10 meters"
+        "10 meters",
+        "0.5 meters"
       ],
       "correctAnswer": 1,
       "feedback": "Correct. DiFacto's baseline interactive zone is 2 meters (verify any site-specific thresholds in your facility's safety plan)."
@@ -183,7 +197,8 @@
       "options": [
         "A genuine safety concern needing immediate action",
         "To pause a mission for a short break during a shift",
-        "At the end of every shift, to shut the unit down safely"
+        "At the end of every shift, to shut the unit down safely",
+        "Whenever you want to check the battery percentage on the dashboard"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. E-stop is reserved for genuine safety concerns, not routine pausing."
@@ -195,7 +210,8 @@
       "options": [
         "It has finished and will stay put",
         "It has failed, so it is safe to push by hand",
-        "It may only be paused and could move again"
+        "It may only be paused and could move again",
+        "Its safety sensors are off so you can step across its front bumper"
       ],
       "correctAnswer": 2,
       "feedback": "Correct. A stationary MoRo may simply be paused, so situational awareness still applies."
@@ -207,7 +223,8 @@
       "options": [
         "It is signalling a malfunction",
         "It is waiting for the person to give it a clear hand signal first",
-        "Its sensors read the unpredictable movement and respond to it"
+        "Its sensors read the unpredictable movement and respond to it",
+        "Its battery has dropped below 5% and it is powering down"
       ],
       "correctAnswer": 2,
       "feedback": "Correct. MoRo responds to what its sensors detect, not to what a person intends."
@@ -219,7 +236,8 @@
       "options": [
         "MoRo, because it is autonomous",
         "The nearest MoRo unit in the fleet, through Fleet Manager",
-        "A human, because MoRo only executes programmed logic"
+        "A human, because MoRo only executes programmed logic",
+        "The charging station controller, automatically"
       ],
       "correctAnswer": 2,
       "feedback": "Correct. Judgment calls remain a human responsibility."
@@ -231,7 +249,8 @@
       "options": [
         "Raise it early with your supervisor or designated contact",
         "Wait to see whether it happens again",
-        "Diagnose and fix it yourself first"
+        "Diagnose and fix it yourself first",
+        "Press E-Stop on every passing unit until the end of the shift"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Early escalation, even of minor observations, is standard practice."
@@ -243,7 +262,8 @@
       "options": [
         "Give it room to complete its path",
         "Squeeze past it in tight spaces to save time",
-        "Rest a small item on it briefly"
+        "Rest a small item on it briefly",
+        "Step directly across its front LiDAR scan plane to save a few steps"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Treat MoRo with the same predictable attention as any moving industrial equipment."

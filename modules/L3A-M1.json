@@ -86,13 +86,17 @@
         "Understand how safety procedures during maintenance differ from operational safety",
         "Recognize lockout/tagout as a foundational maintenance safety practice"
       ],
-      "content": "Maintenance work often requires MoRo to be powered down or placed in a state where it won't move unexpectedly while being worked on - lockout/tagout (LOTO) procedures exist specifically for this. Unlike operational safety (staying clear of an active unit), maintenance safety is about confirming a unit is genuinely de-energized and locked out before physical work begins. Follow your site's DiFacto LOTO safety SOP for the exact lockout/tagout sequence required before servicing MoRo. MoRo OSHA 1910.147 LOTO Sequence: (1) Remove unit from Fleet Manager dispatch queue and park in marked maintenance bay with wheel chocks; (2) Lower CERT Lifter deck to zero-potential mechanical rest; (3) Switch main DC power breaker OFF and apply personal LOTO padlock & tag; (4) Verify 0 V at service terminals with calibrated meter before opening chassis covers or servicing drive/BMS harnesses (confirm main DC isolator location on the unit's chassis decal and OEM electrical schematic).",
+      "content": "Maintenance work requires MoRo to be de-energized and locked out before physical servicing begins—operational safety keeps people clear of a live unit, whereas maintenance safety guarantees zero hazardous energy. Execute the 4-Point MoRo OSHA 1910.147 LOTO Sequence: (1) Remove MoRo from the ANT Fleet Manager dispatch queue, park in the marked maintenance bay, and chock drive wheels; (2) Lower any CERT Lifter / MMT deck to its zero-potential mechanical rest; (3) Switch the main DC power breaker OFF and apply a personal LOTO padlock and tag; (4) Verify 0 V DC across service terminals with a calibrated meter before opening chassis covers. Worked Case: after switching the main DC isolator OFF, wait for traction-drive bus capacitors to bleed down and confirm 0 V DC at the test points before disconnecting BMS or motor harnesses.",
       "keyTerms": [
         {
           "term": "LOTO (lockout/tagout)",
           "note": "A safety procedure confirming equipment is de-energized and physically secured before maintenance work begins."
         }
-      ]
+      ],
+      "widget": {
+        "type": "concept-diagram",
+        "mode": "loto-energy-map"
+      }
     },
     {
       "sectionId": 6,

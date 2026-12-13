@@ -15,7 +15,8 @@
       "options": [
         "Modular sub-missions simplify updates, reduce logic duplication, and make exception handling consistent",
         "Because MoRo can only execute one waypoint per mission",
-        "Sub-missions automatically disable obstacle avoidance"
+        "Sub-missions automatically disable obstacle avoidance",
+        "Sub-missions allow MoRo to exceed its rated payload limit"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Modular sub-missions keep mission libraries maintainable and easier to test across stations."
@@ -27,7 +28,8 @@
       "options": [
         "Defined timeout, retry, and safe-park/escalation branches",
         "An infinite retry loop with zero operator alerts",
-        "Automatic disabling of the 2.0 m interactive zone"
+        "Automatic disabling of the 2.0 m interactive zone",
+        "Automatic E-Stop latch bypass after 10 seconds"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Bounded retries and clear fallback/alert paths prevent silent deadlocks on the factory floor."
@@ -39,7 +41,8 @@
       "options": [
         "Dry-run logic review, reduced-speed empty test run, then loaded verification with E-Stop supervision",
         "Deploy directly to all units at full speed during peak shift",
-        "Test only the final docking step and skip transit waypoints"
+        "Test only the final docking step and skip transit waypoints",
+        "Skip dry-run logic review and test directly with a 1,000 kg load"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Staged commissioning (dry run → empty low-speed → loaded) catches waypoint and timing bugs safely."
@@ -51,7 +54,8 @@
       "options": [
         "Operators and logs can immediately identify mission intent during monitoring and fault triage",
         "Fleet Manager rejects names shorter than 15 characters",
-        "It increases LiDAR scanning frequency"
+        "It increases LiDAR scanning frequency",
+        "It automatically configures the FANUC 24V DC I/O pins"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Descriptive, consistent naming reduces operator dispatch errors and speeds up log analysis."
@@ -63,7 +67,8 @@
       "options": [
         "Temporary clutter gets baked into the static map, degrading future localization when those items move",
         "SLAM cannot detect wooden pallets",
-        "Cleared aisles allow mapping at maximum top speed"
+        "Cleared aisles allow mapping at maximum top speed",
+        "Pallets absorb Wi-Fi signals permanently during mapping"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Clean static landmarks (walls, pillars, fixed machines) produce stable long-term SLAM localization."
@@ -75,7 +80,8 @@
       "options": [
         "Returning to previously mapped landmarks lets SLAM correct accumulated odometry drift across the map",
         "It locks all doors automatically during mapping",
-        "It deletes older charging stations from the map"
+        "It deletes older charging stations from the map",
+        "It increases the robot's maximum speed to 2.0 m/s"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Loop closure aligns start and end geometry so corridors and docking stations remain dimensionally accurate."
@@ -87,7 +93,8 @@
       "options": [
         "Clean transient noise/ghost points, verify scale/landmarks, and validate docking alignment tolerances",
         "Erase all permanent building pillars from the map",
-        "Turn off localization confidence alarms"
+        "Turn off localization confidence alarms",
+        "Disable all Keep-Out zones along the perimeter walls"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Removing transient noise while keeping fixed walls/pillars ensures high localization confidence."
@@ -99,7 +106,8 @@
       "options": [
         "Version-control the map, re-map/update the changed zone, verify localization, and roll out cleanly to the fleet",
         "Let each robot run a different map version indefinitely",
-        "Keep the old map and tell operators to ignore localization warnings"
+        "Keep the old map and tell operators to ignore localization warnings",
+        "Delete the production mission library and start from scratch without backups"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Controlled map versioning keeps all fleet units synchronized with the physical layout."
@@ -111,7 +119,8 @@
       "options": [
         "Blind corners, pedestrian crossings, narrow corridors, and cell entry approaches",
         "Only inside the battery charging bay",
-        "Nowhere, because LiDAR stops are always sufficient at full speed"
+        "Nowhere, because LiDAR stops are always sufficient at full speed",
+        "Only on straight, wide, empty main corridors"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Speed zones enforce ISO 3691-4 / OSHA 1910.176 safe stopping margins in congested or low-visibility areas."
@@ -123,7 +132,8 @@
       "options": [
         "One-way lane directionality or a mutually exclusive single-occupancy traffic zone with entry waiting nodes",
         "Setting both robots to maximum speed so one arrives first",
-        "Removing the corridor from the map"
+        "Removing the corridor from the map",
+        "Disabling onboard LiDAR protective stops inside corridors"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Directional lanes and single-occupancy locks prevent nose-to-nose deadlocks in narrow passages."
@@ -135,7 +145,8 @@
       "options": [
         "Prevent MoRo from planning or entering hazardous areas such as drop-offs, forklift docks, or guarded robot envelopes",
         "Mark areas where MoRo should increase speed",
-        "Indicate where operators should store empty pallets"
+        "Indicate where operators should store empty pallets",
+        "Mark charging stations where units should dwell longest"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Forbidden zones keep autonomous path planning out of physical hazards and restricted workcells."
@@ -147,7 +158,8 @@
       "options": [
         "To permit controlled close approach to the fixture while still enforcing a protective stop at close range (`0.3 m`)",
         "To disable E-Stop buttons during docking",
-        "To allow MoRo to push misaligned carts into place"
+        "To allow MoRo to push misaligned carts into place",
+        "To let MoRo exceed 0.6 m/s while entering a CNC cell"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Reduced speed allows shorter safe stopping distances required for accurate ±1 cm station docking."
@@ -159,7 +171,8 @@
       "options": [
         "MoRo Docked/Request → Cell Ready/Safe → Transfer Execute → Transfer Complete → Clear & Undock",
         "Undock immediately after arriving, then check if the FANUC arm moved",
-        "Send Transfer Complete before docking to save cycle time"
+        "Send Transfer Complete before docking to save cycle time",
+        "Transfer Execute → Undock → Cell Ready → Dock at ±1 cm"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Interlocked Request → Ready → Complete handshakes ensure neither machine moves while the other is in the interface."
@@ -171,7 +184,8 @@
       "options": [
         "MoRo holds position in a safe state, aborts/pauses the transfer, and raises an operator/PLC alarm",
         "MoRo forces the top module actuator anyway and departs",
-        "MoRo disables its E-Stop circuit"
+        "MoRo disables its E-Stop circuit",
+        "MoRo clears the fault automatically and retries at full speed"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Fail-safe handshake logic halts motion on signal loss or timeout to prevent collisions or dropped loads."
@@ -183,7 +197,8 @@
       "options": [
         "To prove fail-safe behavior under wire-break, timeout, and unexpected-state conditions before live parts run",
         "To wear in the relay contacts faster",
-        "Because normal signals cannot be read on a PLC"
+        "Because normal signals cannot be read on a PLC",
+        "To bypass hardwired EN ISO 13849-1 safety relays in production"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Fault-injection testing verifies that abnormal I/O states always fail safe per EN ISO 13849-1 / ISO 10218-2."
@@ -209,7 +224,8 @@
       "options": [
         "Use idempotent request keys and status polling so a retry does not dispatch duplicate robots to the same station",
         "Fire three identical requests every second until a robot arrives",
-        "Disable API authentication to reduce latency"
+        "Disable API authentication to reduce latency",
+        "Open a new TCP socket per retry without any timeout"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Idempotency and state checks prevent double-dispatches and station congestion during transient Wi-Fi glitches."
@@ -221,7 +237,8 @@
       "options": [
         "Authenticated tokens/credentials on an isolated OT VLAN with least-privilege endpoints",
         "Open unauthenticated HTTP endpoints accessible from the guest Wi-Fi",
-        "Hardcoding administrator passwords inside shared floor PDFs"
+        "Hardcoding administrator passwords inside shared floor PDFs",
+        "Storing plaintext API keys inside public client-side HTML comments"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Industrial OT integrations require network segmentation, authentication, and least-privilege access."
@@ -233,7 +250,8 @@
       "options": [
         "To avoid starving low-battery units and to alert MES promptly if no healthy robot can fulfill the order",
         "Because APIs cannot read JSON payloads otherwise",
-        "To bypass charging thresholds automatically"
+        "To bypass charging thresholds automatically",
+        "To allow REST calls to override an active hardware E-Stop"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. State-aware dispatching maintains fleet availability and gives MES accurate cycle-time visibility."
@@ -245,7 +263,8 @@
       "options": [
         "In a versioned Interface Control Document (ICD) shared between controls, IT/OT, and DiFacto engineering",
         "Only inside comments in a temporary test script",
-        "Nowhere, since JSON is self-explanatory"
+        "Nowhere, since JSON is self-explanatory",
+        "Memorized verbally by the commissioning engineer"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. A controlled ICD ensures predictable behavior across firmware updates and shift handovers."
@@ -257,7 +276,8 @@
       "options": [
         "Physical site readiness audit (floor flatness, aisle widths, Wi-Fi coverage, charging power, and safety markings)",
         "Running a 24-hour endurance test before mapping",
-        "Training L5 instructors before installing the charger"
+        "Training L5 instructors before installing the charger",
+        "Deploying production MES orders before building the SLAM map"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Verifying physical, network, and safety prerequisites prevents cascading commissioning delays."
@@ -269,7 +289,8 @@
       "options": [
         "All missions, throughput targets, safety zones, E-Stops, and station handshakes meet agreed acceptance criteria",
         "Only that the robot powers on and connects to Wi-Fi",
-        "That operators no longer need L1/L2 training"
+        "That operators no longer need L1/L2 training",
+        "That a single empty test mission ran once without faults"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Formal SAT sign-off verifies both operational throughput and safety compliance under real conditions."
@@ -281,7 +302,8 @@
       "options": [
         "Signed-off SLAM map, mission library, traffic/zone config, I/O mapping table, and SAT report",
         "Only a photo of the charging station",
-        "Temporary debug logs with no configuration backup"
+        "Temporary debug logs with no configuration backup",
+        "Unversioned draft notes with no map or I/O baseline"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Complete configuration backups enable fast recovery after hardware swaps or layout changes."
@@ -293,7 +315,8 @@
       "options": [
         "Apply matte anti-reflective tape or adjust approach geometry/map zones and re-verify safety clearance",
         "Disable the front safety LiDAR in that aisle",
-        "Increase transit speed so it passes the guard faster"
+        "Increase transit speed so it passes the guard faster",
+        "Remove the Keep-Out zone and turn off obstacle detection near the cell"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Mitigating specular reflection physically or geometrically preserves full ISO 3691-4 safety protection."

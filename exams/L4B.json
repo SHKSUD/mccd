@@ -15,7 +15,8 @@
       "options": [
         "CNC cycle complete, spindle stopped, cell door/robot in safe home position, and Cell Ready interlock asserted",
         "Only that the CNC machine power indicator is green",
-        "That the operator waved from across the aisle"
+        "That the operator waved from across the aisle",
+        "That the CNC coolant pump is running at high pressure with the door open"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Full machine-state and safe-home confirmation prevents collisions with active spindles, doors, or tending arms."
@@ -27,7 +28,8 @@
       "options": [
         "Fixed FANUC arms or indexing conveyors rely on predictable tray datum coordinates to pick parts without crashing or faulting",
         "Because LiDAR cannot operate within 1 meter of metal",
-        "To let MoRo skip handshake signals"
+        "To let MoRo skip handshake signals",
+        "To allow MoRo to skip pre-shift SLAM localization checks"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Tight mechanical/sensor docking repeatability ensures clean part pickup and eliminates fixture jams."
@@ -39,7 +41,8 @@
       "options": [
         "Route the tray or part via a dedicated quarantine/rework destination tag rather than feeding downstream assembly",
         "Mix scrap parts into finished-goods totes and sort at shipping",
-        "Halt the entire plant fleet indefinitely"
+        "Halt the entire plant fleet indefinitely",
+        "Re-insert the rejected scrap part into the next CNC cycle automatically"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Explicit quality-status routing preserves traceability and keeps suspect parts out of downstream stations."
@@ -51,7 +54,8 @@
       "options": [
         "The CNC holds in a safe 'Waiting for Tender' state with interlocked door closed until MoRo docks and handshakes",
         "The CNC opens its guard door and ejects the part onto the floor",
-        "MoRo exceeds its speed zone limit to catch up"
+        "MoRo exceeds its speed zone limit to catch up",
+        "The CNC disables its safety door interlock until MoRo arrives"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Asynchronous waiting states keep cycle coordination safe without violating speed or guarding limits."
@@ -63,7 +67,8 @@
       "options": [
         "Coolant mist/chips on floor traction surfaces or docking fiducials, requiring drip pans, wiper maintenance, and slip-checked speed profiles",
         "Excessive Wi-Fi bandwidth from coolant pumps",
-        "Battery overcharging from spindle vibration"
+        "Battery overcharging from spindle vibration",
+        "Coolant mist causes LFP batteries to charge above 100% SoC"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Floor fluids and chips affect braking friction and optical/docking targets if not controlled."
@@ -75,7 +80,8 @@
       "options": [
         "State machines transition only on verified sensor/handshake conditions and recover deterministically from pauses or E-Stops",
         "Timers cannot run longer than 5 seconds in a PLC",
-        "State machines eliminate the need for input sensors"
+        "State machines eliminate the need for input sensors",
+        "Timers cannot be used inside Siemens or Rockwell Safety PLCs"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Sensor-confirmed state transitions prevent blind motion when a cycle pauses or runs slower than nominal."
@@ -87,7 +93,8 @@
       "options": [
         "Detect frozen PLC logic or dropped communication links within a bounded timeout and drive the interface to a safe hold",
         "Synchronize wall clocks across the office",
-        "Increase top-module lift speed"
+        "Increase top-module lift speed",
+        "Automatically reset latched E-Stop faults every 5 seconds"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. A toggling heartbeat immediately catches silent comms freezes that static DC signals would miss."
@@ -113,7 +120,8 @@
       "options": [
         "To confirm physical payload transfer succeeded and distinguish clean completion from an aborted cycle",
         "To use up spare PLC card terminals",
-        "Because Fleet Manager requires exactly 64 bits per station"
+        "Because Fleet Manager requires exactly 64 bits per station",
+        "To bypass the hardwired dual-channel Safety_Zone_Clear loop"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Physical presence confirmation prevents ghost-part cycles and enables clean exception routing."
@@ -125,7 +133,8 @@
       "options": [
         "All outputs default to a fail-safe off/hold state and MoRo does not initiate uncommanded undocking or transfer",
         "MoRo immediately drives away at full speed",
-        "The PLC automatically clears all fault history"
+        "The PLC automatically clears all fault history",
+        "MoRo disables its brakes and enters freewheel mode automatically"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Power-loss/restart fail-safe testing proves predictable behavior during real plant power blips."
@@ -137,7 +146,8 @@
       "options": [
         "CERT MMT (Material Movement Top for tray/cell handover) and CERT Lifter (Lift Only vertical deck for under-ride rack/cart pickup)",
         "Material Movement Trolley and Lift & Rotate turntable",
-        "Forklift mast and overhead crane gantry"
+        "Forklift mast and overhead crane gantry",
+        "Manual Pallet Jack and Overhead Gantry Crane"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Standard DiFacto CERT top modules are MMT (Material Movement Top) and Lifter (Lift Only)."
@@ -163,7 +173,8 @@
       "options": [
         "Include both top-module dead weight and maximum live payload within the variant's rated capacity and stability envelope",
         "Count only the live part weight and ignore the top-module weight",
-        "Exceed the 250 kg rating by 20% if speed is reduced"
+        "Exceed the 250 kg rating by 20% if speed is reduced",
+        "Assume the CERT top module adds zero weight to the chassis"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Total carried mass (top module + fixture + payload) and CoG height govern braking stability under ISO 3691-4."
@@ -203,7 +214,8 @@
       "options": [
         "Station dwell/handshake wait times, intersection queuing, and deadhead ratios using Fleet Manager analytics",
         "Raising robot transit speed above site safety limits",
-        "Shortening safety scanner protective zones"
+        "Shortening safety scanner protective zones",
+        "Disabling Fleet Manager traffic locks at 4-way intersections"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Reducing wait times, routing congestion, and empty deadhead trips boosts throughput without compromising safety."
@@ -215,7 +227,8 @@
       "options": [
         "Short, staggered top-ups during natural idle gaps keep batteries in a healthy SoC band and avoid simultaneous fleet charging troughs",
         "It eliminates the need for battery health monitoring",
-        "It allows robots to run down to 0% SoC safely"
+        "It allows robots to run down to 0% SoC safely",
+        "It lets all robots charge simultaneously at a single 1-bay dock"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Staggered opportunity charging flattens charger demand, extends cycle life, and keeps active robot count steady."
@@ -227,7 +240,8 @@
       "options": [
         "Priority-weighted queuing with aging so urgent starvation orders preempt routine tasks without starving low-priority jobs forever",
         "Strict FIFO with zero priority tiers",
-        "Random robot assignment regardless of distance"
+        "Random robot assignment regardless of distance",
+        "Always dispatch the lowest-SoC unit to the longest route"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Priority queues with aging protect critical production lines while ensuring routine moves still complete."
@@ -239,7 +253,8 @@
       "options": [
         "Compare before/after cycle-time distributions, deadhead percentage, congestion stops, and safety-stop counts over a full shift",
         "Observe one single mission run cleanly",
-        "Ask one operator if the floor feels faster"
+        "Ask one operator if the floor feels faster",
+        "Increase transit speed until a fault occurs and back off 5%"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Controlled before/after shift telemetry verifies genuine gains and catches unintended queuing shifts."
@@ -251,7 +266,8 @@
       "options": [
         "Overlapping bidirectional traffic locks without clear approach staging or directional bypass loops",
         "Too many spare batteries in the maintenance crib",
-        "Having glossary terms enabled in the training portal"
+        "Having glossary terms enabled in the training portal",
+        "Using clean matte floor markings in wide aisles"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Clean directional loops and properly sized lock zones eliminate intersection thrashing."
@@ -263,7 +279,8 @@
       "options": [
         "System/cell architecture, I/O & safety interlock matrix, mission logic, test/fault-injection evidence, and commissioning runbook",
         "Only a 2-slide marketing overview",
-        "Raw undocumented PLC code with no safety sign-off"
+        "Raw undocumented PLC code with no safety sign-off",
+        "Only an unannotated screenshot of the Fleet Manager home page"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. A job-ready capstone demonstrates complete engineering rigor from safety matrix to verified commissioning."
@@ -275,7 +292,8 @@
       "options": [
         "Relying on a non-safety Wi-Fi message instead of a safety-rated interlock to stop a CNC/FANUC hazard during docking",
         "Using camelCase instead of snake_case in a mission name",
-        "Including an optional digital-twin backup video"
+        "Including an optional digital-twin backup video",
+        "Adding a 2-second debounce filter on a physical limit switch"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Any safety-architecture violation is a hard blocker until corrected to EN ISO 13849-1 / ISO 10218-2."
@@ -287,7 +305,8 @@
       "options": [
         "Happy-path testing alone hides unsafe recovery states and deadlock loops that occur in real production",
         "To prove the robot can ignore E-Stops",
-        "Because normal missions never finish on time"
+        "Because normal missions never finish on time",
+        "Because fault-injection replaces the need for physical E-Stop buttons"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Proving clean recovery under abnormal conditions separates lab demos from production-grade automation."
@@ -299,7 +318,8 @@
       "options": [
         "Provide concise SOPs, fault-code escalation tables, PM checklists, and a live walkthrough of recovery procedures",
         "Keep all troubleshooting procedures restricted to the original programmer",
-        "Skip operator briefings since the cell is automated"
+        "Skip operator briefings since the cell is automated",
+        "Remove all fault-code tables from the operator quick-reference card"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Sustainable automation requires clear Day-2 operational and maintenance documentation."
@@ -311,7 +331,8 @@
       "options": [
         "Feed verified cycle-time, layout, and I/O lessons back into DiFacto's reusable cell templates and training curriculum",
         "Archive the file unread immediately",
-        "Delete test records to save disk space"
+        "Delete test records to save disk space",
+        "Lock the commissioning notes behind an unshared personal account"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Capturing field lessons improves future cell deployments and keeps academy training grounded in reality."

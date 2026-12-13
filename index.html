@@ -81,7 +81,7 @@
 
         html[data-theme="silver"] { background: #F5F5F7; }
         html[data-theme="titanium"] { background: #E8E6E1; }
-        html[data-theme="obsidian"], html.pre-dark { background: #0B0C0E; color-scheme: dark; }
+        html[data-theme="obsidian"], html.pre-dark { background: #181A1F; color-scheme: dark; }
 
         #homeView, .header, .drawer, .pw-panel { --muted: var(--text-muted); }
 
@@ -637,30 +637,31 @@
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            font-size: 13px;
+            min-height: 44px;
+            font-size: 12.5px;
             font-weight: 600;
-            color: var(--y-blue-d, var(--navy));
-            background: rgba(46, 109, 180, 0.06);
-            border: 1px solid rgba(46, 109, 180, 0.22);
-            padding: 8px 15px;
+            color: var(--ink-secondary, var(--muted));
+            background: var(--surface-control, rgba(46, 109, 180, 0.06));
+            border: 1px solid var(--border-hairline, rgba(46, 109, 180, 0.22));
+            padding: 8px 16px;
             border-radius: 999px;
             cursor: pointer;
-            margin-top: 14px;
+            margin-top: 8px;
             text-decoration: none;
             transition: var(--transition);
         }
         .btn-feedback:hover {
-            color: #FFFFFF;
-            border-color: transparent;
-            background: linear-gradient(90deg, #2F66E6, #6A4DF0);
-            box-shadow: 0 6px 18px rgba(47, 102, 230, 0.25);
+            color: var(--ink-primary, var(--navy));
+            border-color: var(--border-hairline, rgba(46, 109, 180, 0.35));
+            background: var(--surface-control-hover, rgba(46, 109, 180, 0.12));
+            box-shadow: none;
         }
         .btn-feedback svg {
             flex-shrink: 0;
             color: currentColor;
         }
         .btn-feedback:focus-visible {
-            outline: 2px solid var(--y-blue, var(--orange-ink));
+            outline: 2.5px solid var(--accent-primary, var(--orange-ink));
             outline-offset: 2px;
         }
         .fb-btn-send:disabled { opacity: 0.65; cursor: wait; transform: none; }
@@ -1626,16 +1627,15 @@
         .eyebrow-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
         .eyebrow-row .section-eyebrow { margin-bottom: 0; }
         .section-rule { margin: 20px 0 32px; border-bottom: 1px solid var(--divider); }
-        .focus-inline { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; min-height: 36px; padding: 6px 12px; font-family: inherit; font-size: 12.5px; font-weight: 600; color: var(--muted); background: transparent; border: 1px solid var(--divider); border-radius: 999px; cursor: pointer; }
+        .focus-inline { display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex-shrink: 0; min-height: 44px; min-width: 44px; padding: 8px 14px; font-family: inherit; font-size: 12.5px; font-weight: 600; color: var(--ink-primary, var(--muted)); background: var(--surface-control, transparent); border: 1px solid var(--border-hairline, var(--divider)); border-radius: 999px; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
         .focus-inline svg { width: 14px; height: 14px; }
-        .focus-inline:hover { color: var(--navy); border-color: var(--navy); }
-        .focus-inline:focus-visible { outline: 3px solid var(--orange-ink); outline-offset: 2px; }
-        @media (pointer: coarse) { .focus-inline { min-height: 44px; padding: 8px 14px; } }
+        .focus-inline:hover { color: var(--ink-primary, var(--navy)); background: var(--surface-control-hover, transparent); border-color: var(--border-hairline, var(--navy)); }
+        .focus-inline:focus-visible { outline: 2.5px solid var(--accent-primary, var(--orange-ink)); outline-offset: 2px; }
         body.focus-mode .focus-inline { display: none; }
         body.focus-mode .gl-search { top: 8px; }
-        body.inner-y:not(.home-mode):not(.ob-mode) .focus-inline { color: var(--y-mute); border-color: var(--y-line); }
-        body.inner-y:not(.home-mode):not(.ob-mode) .focus-inline:hover { color: var(--y-blue-d); border-color: var(--y-blue); }
-        body.inner-y:not(.home-mode):not(.ob-mode) .focus-inline:focus-visible { outline-color: var(--y-blue); }
+        body.inner-y:not(.home-mode):not(.ob-mode) .focus-inline { color: var(--ink-primary, var(--y-mute)); background: var(--surface-control, transparent); border-color: var(--border-hairline, var(--y-line)); }
+        body.inner-y:not(.home-mode):not(.ob-mode) .focus-inline:hover { color: var(--ink-primary, var(--y-blue-d)); background: var(--surface-control-hover, transparent); border-color: var(--border-hairline, var(--y-blue)); }
+        body.inner-y:not(.home-mode):not(.ob-mode) .focus-inline:focus-visible { outline-color: var(--accent-primary, var(--y-blue)); }
         body.inner-y:not(.home-mode):not(.ob-mode) .section-rule { border-bottom-color: var(--y-line); }
         body.inner-y .drawer-home.is-here { font-weight: 700; color: var(--b-blue-d); background: var(--b-tint); border-color: var(--b-blue); }
         body.inner-y .drawer-home.is-here svg { color: var(--b-blue-d); }
@@ -2298,6 +2298,165 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
             body.printing-lab .moro-lab-print-btn { display: none !important; }
             body.printing-lab .moro-lab-signoff { display: block !important; }
         }
+        /* ── READER-FIRST LESSON PANE: Elevated Core Concept Card, Offline Audio Reader & Two-Tier Separation ── */
+        .core-concept-card {
+            background: var(--surface-card);
+            border: 1px solid var(--border-hairline);
+            border-radius: 18px;
+            padding: clamp(24px, 3.5vw, 32px);
+            margin: 0 0 24px;
+            color: var(--ink-primary);
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .core-concept-card.is-speaking {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-primary) 22%, transparent), 0 10px 28px rgba(0, 0, 0, 0.06);
+        }
+        .core-concept-card.is-paused {
+            border-color: color-mix(in srgb, var(--accent-primary) 55%, var(--border-hairline));
+        }
+        html[data-contrast="high"] .core-concept-card,
+        html[data-contrast="high"] .practice-ref-tier,
+        html[data-contrast="high"] .audio-btn {
+            border-width: 2px !important;
+            border-color: var(--border-strong) !important;
+        }
+        .core-concept-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .core-concept-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--ink-secondary);
+        }
+        .core-concept-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            opacity: 0.55;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        .core-concept-card.is-speaking .core-concept-dot {
+            opacity: 1;
+            animation: moroAudioPulse 1.4s ease-in-out infinite;
+        }
+        @keyframes moroAudioPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.35); opacity: 0.55; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .core-concept-card.is-speaking .core-concept-dot { animation: none; }
+        }
+        .core-concept-card .core-concept-body {
+            max-width: 65ch;
+            line-height: 1.65;
+            margin: 0;
+            color: var(--ink-primary);
+        }
+        .audio-reader-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .audio-reader-controls[hidden], .audio-btn[hidden] {
+            display: none !important;
+        }
+        .audio-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 44px;
+            min-width: 44px;
+            padding: 0 14px;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--ink-primary);
+            background: var(--surface-control);
+            border: 1px solid var(--border-hairline);
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+            white-space: nowrap;
+        }
+        .audio-btn:hover {
+            background: var(--surface-control-hover);
+        }
+        .audio-btn:active {
+            transform: scale(0.98);
+        }
+        .audio-btn:focus-visible {
+            outline: 2.5px solid var(--accent-primary);
+            outline-offset: 2px;
+        }
+        .audio-btn[aria-pressed="true"] {
+            background: var(--accent-primary);
+            color: var(--accent-ink);
+            border-color: var(--accent-primary);
+        }
+        .audio-btn svg {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+        .audio-rate-btn {
+            padding: 0 12px;
+            font-variant-numeric: tabular-nums;
+            color: var(--ink-secondary);
+        }
+        .audio-rate-btn:hover {
+            color: var(--ink-primary);
+        }
+        .practice-ref-tier {
+            margin-top: 28px;
+            margin-bottom: 24px;
+            padding: clamp(18px, 2.6vw, 24px);
+            background: var(--surface-control);
+            border: 1px solid var(--border-hairline);
+            border-radius: 18px;
+        }
+        .practice-ref-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-hairline);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--ink-secondary);
+        }
+        .practice-ref-tier > :last-child {
+            margin-bottom: 0;
+        }
+        body:not(.home-mode):not(.ob-mode).focus-mode .practice-ref-tier.video-only {
+            display: none !important;
+        }
+        .lesson-feedback-row {
+            margin-top: 12px;
+            display: flex;
+            justify-content: flex-start;
+        }
+        @media print {
+            .audio-reader-controls { display: none !important; }
+        }
         /* ── FINAL CASCADE: v1.5 Industrial 3-Finish System (Silver · Titanium · Obsidian + Auto + High Contrast) ── */
         :root, html[data-theme="silver"] {
             --surface-page: #F5F5F7;
@@ -2343,16 +2502,16 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
         }
         html[data-theme="obsidian"] {
             color-scheme: dark;
-            --surface-page: #0B0C0E;
-            --surface-card: #16171A;
-            --surface-elevated: #1E2024;
+            --surface-page: #181A1F;
+            --surface-card: #232730;
+            --surface-elevated: #2C313C;
             --surface-control: rgba(255, 255, 255, 0.10);
             --surface-control-hover: rgba(255, 255, 255, 0.16);
-            --ink-primary: #F5F5F7;
-            --ink-secondary: #8E8E93;
-            --accent-primary: #2997FF;
-            --accent-hover: #47A7FF;
-            --accent-ink: #000000;
+            --ink-primary: #E5E7EB;
+            --ink-secondary: #9CA3AF;
+            --accent-primary: #60A5FA;
+            --accent-hover: #93C5FD;
+            --accent-ink: #0F172A;
             --border-hairline: rgba(255, 255, 255, 0.10);
             --bg-canvas: var(--surface-page);
             --bg-surface: var(--surface-card);
@@ -2411,7 +2570,8 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
         .b-id { justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px; }
         .drawer-finish-seg { width: 100%; justify-content: space-between; margin-bottom: 10px; }
         .drawer-finish-seg .finish-btn { flex: 1; justify-content: center; padding: 6px 8px; }
-        .rp-seg-4 span { padding: 12px 4px; font-size: 12px; }
+        .rp-seg-4 span { display: inline-flex; align-items: center; justify-content: center; gap: 5px; width: 100%; padding: 12px 4px; font-size: 12px; }
+        .rp-swatch { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(128, 128, 128, 0.4); }
 
         @media screen {
             html body,
@@ -2949,10 +3109,10 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
     <fieldset class="rp-theme">
         <legend>Finish &amp; Theme</legend>
         <div class="rp-seg rp-seg-4">
-            <label><input type="radio" name="rpTheme" value="silver" onchange="setTheme(this.value)" checked><span>Silver</span></label>
-            <label><input type="radio" name="rpTheme" value="titanium" onchange="setTheme(this.value)"><span>Titanium</span></label>
-            <label><input type="radio" name="rpTheme" value="obsidian" onchange="setTheme(this.value)"><span>Obsidian</span></label>
-            <label><input type="radio" name="rpTheme" value="auto" onchange="setTheme(this.value)"><span>Auto</span></label>
+            <label><input type="radio" name="rpTheme" value="silver" onchange="setTheme(this.value)" checked><span><i class="rp-swatch" style="background:linear-gradient(135deg,#FFFFFF 0%,#E5E7EB 60%,#0071E3 100%)" aria-hidden="true"></i>Silver</span></label>
+            <label><input type="radio" name="rpTheme" value="titanium" onchange="setTheme(this.value)"><span><i class="rp-swatch" style="background:linear-gradient(135deg,#F4F3EF 0%,#D6D2C9 60%,#2C2C2E 100%)" aria-hidden="true"></i>Titanium</span></label>
+            <label><input type="radio" name="rpTheme" value="obsidian" onchange="setTheme(this.value)"><span><i class="rp-swatch" style="background:linear-gradient(135deg,#232730 0%,#181A1F 60%,#60A5FA 100%)" aria-hidden="true"></i>Obsidian</span></label>
+            <label><input type="radio" name="rpTheme" value="auto" onchange="setTheme(this.value)"><span><i class="rp-swatch" style="background:linear-gradient(135deg,#F5F5F7 50%,#181A1F 50%)" aria-hidden="true"></i>Auto</span></label>
         </div>
         <label class="rp-switch" style="margin-top:6px;"><input type="checkbox" id="rpContrast" onchange="setHighContrast(this.checked)"><span>High contrast <small>Thicker borders and boosted text contrast for safety-glass readability.</small></span></label>
     </fieldset>
@@ -3177,9 +3337,9 @@ function leaveForDifacto(e) { if (!okToLeaveExam()) { if (e && e.preventDefault)
 window.addEventListener('beforeunload', e => { if (!leavingForSite && examHasAnswers()) { e.preventDefault(); e.returnValue = ''; } });
 // ── Reading options: Silver / Titanium / Obsidian / Auto + High Contrast (remembered on this device) ──
 const FINISH_OPTIONS = [
-    { id: 'silver', label: 'Silver', swatch: '#E8E8ED' },
-    { id: 'titanium', label: 'Titanium', swatch: '#D6D2C9' },
-    { id: 'obsidian', label: 'Obsidian', swatch: '#16171A' }
+    { id: 'silver', label: 'Silver', swatch: 'linear-gradient(135deg, #FFFFFF 0%, #E5E7EB 60%, #0071E3 100%)' },
+    { id: 'titanium', label: 'Titanium', swatch: 'linear-gradient(135deg, #F4F3EF 0%, #D6D2C9 60%, #2C2C2E 100%)' },
+    { id: 'obsidian', label: 'Obsidian', swatch: 'linear-gradient(135deg, #232730 0%, #181A1F 60%, #60A5FA 100%)' }
 ];
 let readTheme = 'silver', highContrast = false, sideCollapsed = false, focusMode = false, readReturn = null;
 function readGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -3224,7 +3384,7 @@ function applyReadPrefs() {
     d.setAttribute('data-theme', resolved);
     if (highContrast) d.setAttribute('data-contrast', 'high'); else d.removeAttribute('data-contrast');
     b.classList.toggle('read-dark', dark); b.classList.toggle('sidebar-collapsed', sideCollapsed); b.classList.toggle('focus-mode', focusMode); b.classList.toggle('slides-on', slidesOn); applyTextSize();
-    const m = document.querySelector('meta[name="theme-color"]'); if (m) { if (!m.dataset.base) m.dataset.base = m.getAttribute('content'); m.setAttribute('content', dark ? '#0B0C0E' : resolved === 'titanium' ? '#E8E6E1' : m.dataset.base); }
+    const m = document.querySelector('meta[name="theme-color"]'); if (m) { if (!m.dataset.base) m.dataset.base = m.getAttribute('content'); m.setAttribute('content', dark ? '#181A1F' : resolved === 'titanium' ? '#E8E6E1' : m.dataset.base); }
     document.querySelectorAll('input[name="rpTheme"]').forEach(r => { r.checked = r.value === readTheme; });
     document.querySelectorAll('input[name="rpStyle"]').forEach(r => { r.checked = (r.value === 'slides') === slidesOn; });
     renderFinishPills();
@@ -3248,6 +3408,7 @@ function setSidebarCollapsed(on) {
     const t = document.getElementById(on ? 'sidebarExpand' : 'navCollapse'); if (t && !document.getElementById('readPanel').contains(document.activeElement)) { try { t.focus({ preventScroll: true }); } catch (e) {} }
 }
 function setFocusMode(on) {
+    stopAudioReader();
     if (on) document.querySelectorAll('.vid-card video').forEach(v => { try { v.pause(); } catch (e) { /* ignore */ } });   // text only: stop any playing video
     focusMode = !!on; readSet('moroFocus', on ? '1' : null); closeReadPanel(); if (typeof closeCourseMenu === 'function') closeCourseMenu(); applyReadPrefs();
     readSay(on ? 'Focus mode on. Press Escape to show the menus again.' : 'Focus mode off.');
@@ -3266,6 +3427,7 @@ function closeReadPanel(returnFocus) {
 function toggleReadPanel(ev) {
     const p = document.getElementById('readPanel'); if (!p) return;
     if (!p.hidden) { closeReadPanel(true); return; }
+    stopAudioReader();
     readReturn = (ev && ev.currentTarget) || document.getElementById('readBtn'); applyReadPrefs(); p.hidden = false;
     document.querySelectorAll('[aria-controls="readPanel"]').forEach(b => b.setAttribute('aria-expanded', 'true'));
     const first = p.querySelector('input[name="rpTheme"]:checked'); if (first) first.focus();
@@ -3300,6 +3462,7 @@ let slidesOn = false, slideBusy = false, skipVT = false;
 const MID = /^L\d[AB]?-M\d+$/;
 function slidesActive() { return slidesOn && inReading() && !!currentModule; }
 function setSlides(on) {
+    stopAudioReader();
     slidesOn = !!on; readSet('moroSlides', on ? '1' : null); applyReadPrefs();
     readSay(on ? 'Slides on. Swipe left and right to move between sections.' : 'Slides off. Scrolling as usual.');
 }
@@ -3338,7 +3501,7 @@ function updateModEdge() {
 function updateRibbon() {
     updateRail(); updateModEdge();
     const fab = document.getElementById('fbFab');
-    if (fab) fab.hidden = !(currentModule && inReading());
+    if (fab) fab.hidden = true;
     const r = document.getElementById('slideRibbon'); if (!r) return;
     if (!currentModule) { r.hidden = true; r.innerHTML = ''; return; }
     const n = currentModule.sections.length, idx = currentSectionIndex === 'quiz' ? n : currentSectionIndex, visited = (getModuleProgress(currentModule.moduleId).visited || []);
@@ -3370,6 +3533,7 @@ function slideHint(text) {
 }
 async function slideRun(dir, plan) {
     const el = document.getElementById('mainContent'); if (!el || slideBusy) return false; slideBusy = true;
+    stopAudioReader();
     const W = el.offsetWidth || 600, calm = calmMotion(), anim = (kf, o) => (el.animate ? el.animate(kf, o).finished : Promise.resolve());
     try {
         if (!plan.nav) { if (!calm) await anim([{ transform: el.style.transform || 'none' }, { transform: `translateX(${-dir * 26}px)` }, { transform: 'none' }], { duration: 320, easing: 'ease-out' }); slideHint(plan.hint); return false; }
@@ -3388,7 +3552,7 @@ function initSlides() {
     el.addEventListener('pointerdown', e => {
         if (!slidesActive() || slideBusy || (e.pointerType !== 'touch' && e.pointerType !== 'pen')) return;
         if (e.clientX < 28) return;   // the iPad's own swipe-back from the screen edge keeps working
-        if (e.target.closest && e.target.closest('input, textarea, select, button, a, label, summary, .table-wrap, .video-embed, .vid-card')) return;
+        if (e.target.closest && e.target.closest('input, textarea, select, button, a, label, summary, .table-wrap, .video-embed, .vid-card, .audio-reader-controls')) return;
         st = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId, lock: null, dx: 0, fwd: slidePlan(1), back: slidePlan(-1) };
     });
     el.addEventListener('pointermove', e => {
@@ -3425,6 +3589,7 @@ function ensureGlossary() {
 function moduleTitleOf(id) { const m = /^(L\d[AB]?)-M(\d+)$/.exec(id); const t = m && (MODULE_TITLES[m[1]] || [])[+m[2] - 1]; return t || id; }
 async function loadGlossary(focusKey) {
     if (!okToLeaveExam()) return;
+    stopAudioReader();
     closePathway(true);
     pushRoute(focusKey ? `?glossary=${encodeURIComponent(focusKey)}` : '?glossary=1');
     setPageTitle('Glossary');
@@ -3489,6 +3654,7 @@ function ensureVideos() {
 function openLessonAt(moduleId, section) { Promise.resolve(loadModule(moduleId)).then(() => { if (section > 0) goSection(section); }); }
 async function loadVideos() {
     if (!okToLeaveExam()) return;
+    stopAudioReader();
     closePathway(true);
     pushRoute('?videos=1');
     setPageTitle('Videos');
@@ -3543,6 +3709,7 @@ let activeFbSection = '';
 let activeFbRating = 'Clear & Accurate';
 function openFeedbackModal(secTitle) {
     if (!currentModule) return;
+    stopAudioReader();
     const m = currentModule;
     activeFbSection = secTitle || (currentSectionIndex === 'quiz' ? 'Knowledge Check' : (m.sections && m.sections[currentSectionIndex] ? ('Section ' + (currentSectionIndex + 1) + ': ' + m.sections[currentSectionIndex].title) : ''));
     activeFbRating = 'Clear & Accurate';
@@ -3677,7 +3844,7 @@ function submitInAppFeedback() {
 }
 function moduleFeedbackBtn(secTitle) {
     const safeTitle = (secTitle || '').replace(/'/g, "\\'");
-    return `<div style="margin-top:16px; display:flex; justify-content:flex-start;">
+    return `<div class="lesson-feedback-row">
         <button type="button" class="btn-feedback" onclick="openFeedbackModal('${safeTitle}')">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             Feedback on this ${secTitle === 'Knowledge Check' ? 'assessment' : 'lesson'}
@@ -3733,6 +3900,7 @@ function renderInstallPanel() {
 }
 function openInstallPanel(ev) {
     const p = document.getElementById('installPanel'); if (!p) return;
+    stopAudioReader();
     installReturn = (ev && ev.currentTarget) || null; renderInstallPanel(); p.hidden = false;
     const f = p.querySelector('#ipSave'); if (f) f.focus();
 }
@@ -3749,7 +3917,7 @@ async function saveAllOffline() {
     btn.disabled = true; bar.hidden = false; bar.value = 0; st.textContent = `Saving 0 of ${items.length}\u2026`;
     let done = 0, failed = 0;
     try {
-        const cache = await caches.open('moro-content-moro-2026-12-13-v121-finishes');
+        const cache = await caches.open('moro-content-moro-2026-12-13-v121-sow1-depth-4opt');
         for (const u of items) {
             try { const r = await fetch('./' + u, { cache: 'reload' }); if (!r.ok) throw new Error('bad'); await cache.put('./' + u, r); } catch (e) { failed++; }
             done++; bar.value = done; st.textContent = `Saving ${done} of ${items.length}\u2026`;
@@ -3847,6 +4015,7 @@ function pushRoute(url) {
 function setPageTitle(t) { document.title = t ? `${t} \u00B7 MoRo Academy` : BASE_TITLE; }
 
 function showHome() {
+    stopAudioReader();
     pushRoute(window.location.pathname);
     const fromHistory = navFromHistory;
     return swapView(() => {
@@ -3905,6 +4074,7 @@ function isModuleUnlocked(moduleId) {
 
 async function loadModule(moduleId) {
     if (!okToLeaveExam()) return;
+    stopAudioReader();
     closePathway(true);
     pushRoute(`?module=${moduleId}`);
     setPageTitle(moduleId);
@@ -4019,7 +4189,112 @@ function renderModule(data, resumeIndex, visitedSections) {
 // ═══════════════════════════════════════════════════
 // SECTION RENDERER
 // ═══════════════════════════════════════════════════
+// ── Offline-Ready Audio Reader (Web Speech API, zero network calls) ──
+let audioReaderState = 'idle', audioUtterance = null;
+let audioRate = (function () { try { return parseFloat(localStorage.getItem('moroAudioRate')) === 1.25 ? 1.25 : 1; } catch (e) { return 1; } })();
+function speechSupported() {
+    return typeof window !== 'undefined' && 'speechSynthesis' in window && !!window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function';
+}
+function audioSpeakerSvg() {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+}
+function audioPauseSvg() {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
+}
+function audioStopSvg() {
+    return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
+}
+function audioReaderControlsHTML() {
+    const sup = speechSupported();
+    const rateTxt = audioRate === 1.25 ? '1.25x' : '1x';
+    return `<div class="audio-reader-controls" id="audioReaderControls"${sup ? '' : ' hidden'}>
+        <button type="button" class="audio-btn" id="audioListenBtn" onclick="toggleAudioReader()" aria-pressed="false" aria-label="Listen to core concept">${audioSpeakerSvg()}<span id="audioListenLbl">Listen</span></button>
+        <button type="button" class="audio-btn" id="audioStopBtn" onclick="stopAudioReader()" aria-label="Stop audio reader" hidden>${audioStopSvg()}<span>Stop</span></button>
+        <button type="button" class="audio-btn audio-rate-btn" id="audioRateBtn" onclick="cycleAudioRate()" aria-label="Playback speed ${rateTxt}">${rateTxt}</button>
+    </div>`;
+}
+function syncAudioReaderUI() {
+    const card = document.getElementById('coreConceptCard');
+    const btn = document.getElementById('audioListenBtn');
+    const stopBtn = document.getElementById('audioStopBtn');
+    const rateBtn = document.getElementById('audioRateBtn');
+    const playing = audioReaderState === 'playing', paused = audioReaderState === 'paused';
+    if (card) {
+        card.classList.toggle('is-speaking', playing);
+        card.classList.toggle('is-paused', paused);
+    }
+    if (btn) {
+        btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+        btn.setAttribute('aria-label', playing ? 'Pause audio reader' : (paused ? 'Resume audio reader' : 'Listen to core concept'));
+        btn.innerHTML = (playing ? audioPauseSvg() : audioSpeakerSvg()) + `<span id="audioListenLbl">${playing ? 'Pause' : (paused ? 'Resume' : 'Listen')}</span>`;
+    }
+    if (stopBtn) stopBtn.hidden = audioReaderState === 'idle';
+    if (rateBtn) {
+        const rateTxt = audioRate === 1.25 ? '1.25x' : '1x';
+        rateBtn.textContent = rateTxt;
+        rateBtn.setAttribute('aria-label', `Playback speed ${rateTxt}`);
+    }
+}
+function stopAudioReader() {
+    audioUtterance = null;
+    audioReaderState = 'idle';
+    if (speechSupported()) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+    syncAudioReaderUI();
+}
+function currentSectionSpeechText() {
+    if (!currentModule || typeof currentSectionIndex !== 'number') return '';
+    const sec = currentModule.sections && currentModule.sections[currentSectionIndex];
+    if (!sec || !sec.content) return '';
+    return String(sec.content).replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function startAudioUtterance() {
+    if (!speechSupported()) return false;
+    const text = currentSectionSpeechText();
+    if (!text) return false;
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+    const utt = new window.SpeechSynthesisUtterance(text);
+    utt.rate = audioRate;
+    utt.onend = () => { if (audioUtterance === utt) { audioUtterance = null; audioReaderState = 'idle'; syncAudioReaderUI(); } };
+    utt.onerror = () => { if (audioUtterance === utt) { audioUtterance = null; audioReaderState = 'idle'; syncAudioReaderUI(); } };
+    audioUtterance = utt;
+    audioReaderState = 'playing';
+    syncAudioReaderUI();
+    try { window.speechSynthesis.speak(utt); } catch (e) { stopAudioReader(); return false; }
+    return true;
+}
+function toggleAudioReader() {
+    if (!speechSupported()) return false;
+    if (audioReaderState === 'playing') {
+        try { window.speechSynthesis.pause(); } catch (e) {}
+        audioReaderState = 'paused';
+        syncAudioReaderUI();
+        return true;
+    }
+    if (audioReaderState === 'paused') {
+        try { window.speechSynthesis.resume(); } catch (e) {}
+        audioReaderState = 'playing';
+        syncAudioReaderUI();
+        return true;
+    }
+    return startAudioUtterance();
+}
+function cycleAudioRate() {
+    audioRate = audioRate === 1.25 ? 1 : 1.25;
+    readSet('moroAudioRate', audioRate === 1.25 ? '1.25' : null);
+    if (audioReaderState === 'playing' || audioReaderState === 'paused') {
+        startAudioUtterance();
+    } else {
+        syncAudioReaderUI();
+    }
+    readSay('Audio speed ' + (audioRate === 1.25 ? '1.25x' : '1x') + '.');
+    return audioRate;
+}
+try { window.addEventListener('pagehide', stopAudioReader); window.addEventListener('beforeunload', stopAudioReader); } catch (e) {}
+
 function goSection(index) {
+    stopAudioReader();
     currentSectionIndex = index;
     if (index === 'quiz') {
         renderQuiz();
@@ -4054,6 +4329,7 @@ function readMinutes(sec) {   // about 200 words a minute, at least 1
     return Math.max(1, Math.round(((t.match(/\S+/g) || []).length) / 200));
 }
 function renderSection(index) {
+    stopAudioReader();
     const data = currentModule;
     const sec = data.sections[index];
     const isFirst = index === 0;
@@ -4103,19 +4379,34 @@ function renderSection(index) {
         : '';
     const productWidgetHTML = moroProductWidgetHTML(data.moduleId, index, sec);
 
+    const coreConceptCardHTML = `
+        <section class="core-concept-card" id="coreConceptCard" aria-label="Core Concept">
+            <div class="core-concept-head">
+                <div class="core-concept-label"><span class="core-concept-dot" aria-hidden="true"></span>Core Concept</div>
+                ${audioReaderControlsHTML()}
+            </div>
+            <p class="body-text core-concept-body">${sec.content}</p>
+        </section>`;
+
+    const secondaryParts = [videoHTML, productWidgetHTML, practicalLabHTML, specCardHTML].filter(Boolean);
+    const onlyVideo = secondaryParts.length === 1 && !!videoHTML;
+    const secondaryTierHTML = secondaryParts.length
+        ? `<section class="practice-ref-tier${onlyVideo ? ' video-only' : ''}" aria-label="Interactive Practice and Reference">
+            <div class="practice-ref-head">Interactive Practice &amp; Reference</div>
+            ${secondaryParts.join('')}
+        </section>`
+        : '';
+
     document.getElementById('mainContent').innerHTML = `
         <div class="view active">
             <div class="eyebrow-row"><div class="section-eyebrow">Section ${index + 1} of ${data.sections.length}<span class="sec-time"> \u00B7 about ${readMinutes(sec)} min read</span></div>${focusBtnHtml()}</div>
             <div class="section-title" role="heading" aria-level="1">${sec.title}</div>
             <div class="section-rule"></div>
+            ${coreConceptCardHTML}
             ${complianceBarHTML}
-            ${specCardHTML}
             ${objectivesHTML}
-            ${videoHTML}
-            <p class="body-text">${sec.content}</p>
-            ${productWidgetHTML}
-            ${practicalLabHTML}
             ${keyTermsHTML}
+            ${secondaryTierHTML}
             <div class="btn-row sticky-actions">
                 ${prevBtn}
                 ${nextBtn}
@@ -4402,7 +4693,97 @@ function toggleInterlockGate(cb) {
 
 const MORO_CONCEPT_DIAGRAMS = {
     'system-arch': { title: 'MoRo 4-Layer Plant Architecture & Safety Stack', tag: 'L4A Diagram', layers: [{ label: 'MES/WMS (REST)', color: '#1A5276', detail: 'Production order dispatch & inventory milestones; decoupled from real-time safety.' }, { label: 'SCADA (OPC-UA)', color: '#7D6608', detail: 'TLS-authenticated read-only fleet KPIs and alarm severities.' }, { label: 'ANT Fleet Manager', color: '#0A1D44', detail: 'Traffic locks, mission queuing, and staggered opportunity charging on OT VLAN.' }, { label: 'Safety Layer (PL d)', color: '#DC2626', detail: 'Onboard ISO 3691-4 LiDAR + hardwired EN ISO 13849-1 Cat 3 / PL d Safety PLC.' }], svg: `<svg viewBox="0 0 520 155" role="img" aria-label="MoRo 4-layer architecture"><rect x="20" y="8" width="225" height="30" rx="6" fill="#1A5276"/><text x="132" y="27" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">MES / WMS (REST API)</text><rect x="275" y="8" width="225" height="30" rx="6" fill="#7D6608"/><text x="387" y="27" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">SCADA (OPC-UA)</text><rect x="70" y="54" width="380" height="34" rx="7" fill="#0A1D44"/><text x="260" y="75" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">ANT Fleet Manager (OT VLAN · Traffic &amp; Charging)</text><rect x="20" y="104" width="225" height="38" rx="7" fill="#DC2626"/><text x="132" y="127" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">ISO 3691-4 Onboard LiDAR</text><rect x="275" y="104" width="225" height="38" rx="7" fill="#991B1B"/><text x="387" y="127" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">EN ISO 13849-1 Safety PLC</text></svg>` },
-    'zone-layout': { title: 'Factory Floor Speed & Safety Zone Map', tag: 'L3B Diagram', layers: [{ label: 'Nominal (1.2 m/s)', color: '#16A34A', detail: '2.0 m warning / 0.8 m protective stop in wide aisles.' }, { label: 'Reduced (0.6 m/s)', color: '#D97706', detail: '1.4 m warning / 0.5 m protective stop at blind corners & crossings.' }, { label: 'Docking (0.25 m/s)', color: '#2E6DB4', detail: '0.8 m warning / 0.3 m protective stop for ±1 cm station alignment.' }], svg: `<svg viewBox="0 0 520 140" role="img" aria-label="Floor zone layout"><rect x="16" y="14" width="150" height="110" rx="7" fill="rgba(22,163,74,0.18)" stroke="#16A34A"/><text x="91" y="73" text-anchor="middle" fill="#166534" font-size="11" font-weight="700">Nominal 1.2 m/s</text><rect x="182" y="14" width="150" height="110" rx="7" fill="rgba(217,119,6,0.18)" stroke="#D97706"/><text x="257" y="73" text-anchor="middle" fill="#92400E" font-size="11" font-weight="700">Reduced 0.6 m/s</text><rect x="348" y="14" width="156" height="110" rx="7" fill="rgba(46,109,180,0.18)" stroke="#2E6DB4"/><text x="426" y="73" text-anchor="middle" fill="#1E3A8A" font-size="11" font-weight="700">Dock 0.25 m/s</text></svg>` }
+    'zone-layout': { title: 'Factory Floor Speed & Safety Zone Map', tag: 'L3B Diagram', layers: [{ label: 'Nominal (1.2 m/s)', color: '#16A34A', detail: '2.0 m warning / 0.8 m protective stop in wide aisles.' }, { label: 'Reduced (0.6 m/s)', color: '#D97706', detail: '1.4 m warning / 0.5 m protective stop at blind corners & crossings.' }, { label: 'Docking (0.25 m/s)', color: '#2E6DB4', detail: '0.8 m warning / 0.3 m protective stop for ±1 cm station alignment.' }], svg: `<svg viewBox="0 0 520 140" role="img" aria-label="Floor zone layout"><rect x="16" y="14" width="150" height="110" rx="7" fill="rgba(22,163,74,0.18)" stroke="#16A34A"/><text x="91" y="73" text-anchor="middle" fill="#166534" font-size="11" font-weight="700">Nominal 1.2 m/s</text><rect x="182" y="14" width="150" height="110" rx="7" fill="rgba(217,119,6,0.18)" stroke="#D97706"/><text x="257" y="73" text-anchor="middle" fill="#92400E" font-size="11" font-weight="700">Reduced 0.6 m/s</text><rect x="348" y="14" width="156" height="110" rx="7" fill="rgba(46,109,180,0.18)" stroke="#2E6DB4"/><text x="426" y="73" text-anchor="middle" fill="#1E3A8A" font-size="11" font-weight="700">Dock 0.25 m/s</text></svg>` },
+    'loto-energy-map': {
+        title: 'OSHA 1910.147 4-Point Energy Isolation Schematic',
+        tag: 'L3A Schematic',
+        layers: [
+            { label: '1. Queue & Chock', color: '#2E6DB4', detail: 'Remove MoRo from ANT Fleet Manager dispatch queue, park in the marked maintenance bay, and chock drive wheels.' },
+            { label: '2. Zero-Potential Deck', color: '#D97706', detail: 'Lower the CERT Lifter / MMT deck to its mechanical zero-potential rest before removing any fasteners or guards.' },
+            { label: '3. DC Isolator LOTO', color: '#DC2626', detail: 'Switch the main DC power breaker OFF and apply a personal LOTO padlock + tag at the chassis isolator.' },
+            { label: '4. 0 V Meter Check (Case)', color: '#16A34A', detail: 'Verify 0 V DC across service terminals with a calibrated meter; wait for bus capacitors to bleed down before opening drive/BMS covers.' }
+        ],
+        svg: `<svg viewBox="0 0 520 148" role="img" aria-label="OSHA 1910.147 4-point energy isolation schematic">
+            <rect x="14" y="20" width="112" height="72" rx="10" fill="var(--surface-card)" stroke="var(--accent-primary)" stroke-width="1.8"/><text x="70" y="50" text-anchor="middle" fill="var(--ink-primary)" font-size="11" font-weight="700">1. De-Queue</text><text x="70" y="68" text-anchor="middle" fill="var(--ink-secondary)" font-size="10">Park + Chocks</text>
+            <path d="M126 56 H142" stroke="var(--ink-secondary)" stroke-width="2" stroke-linecap="round"/>
+            <rect x="142" y="20" width="112" height="72" rx="10" fill="var(--surface-card)" stroke="var(--status-practical, #D97706)" stroke-width="1.8"/><text x="198" y="50" text-anchor="middle" fill="var(--ink-primary)" font-size="11" font-weight="700">2. Zero-Pot.</text><text x="198" y="68" text-anchor="middle" fill="var(--ink-secondary)" font-size="10">Lower CERT Deck</text>
+            <path d="M254 56 H270" stroke="var(--ink-secondary)" stroke-width="2" stroke-linecap="round"/>
+            <rect x="270" y="20" width="112" height="72" rx="10" fill="var(--surface-card)" stroke="var(--status-safety, #DC2626)" stroke-width="1.8"/><text x="326" y="50" text-anchor="middle" fill="var(--ink-primary)" font-size="11" font-weight="700">3. DC Breaker</text><text x="326" y="68" text-anchor="middle" fill="var(--status-safety, #DC2626)" font-size="10" font-weight="600">OFF + Lock/Tag</text>
+            <path d="M382 56 H398" stroke="var(--ink-secondary)" stroke-width="2" stroke-linecap="round"/>
+            <rect x="398" y="20" width="108" height="72" rx="10" fill="var(--surface-card)" stroke="var(--status-pass, #16A34A)" stroke-width="1.8"/><text x="452" y="50" text-anchor="middle" fill="var(--ink-primary)" font-size="11" font-weight="700">4. Verify 0 V</text><text x="452" y="68" text-anchor="middle" fill="var(--status-pass, #16A34A)" font-size="10" font-weight="600">Meter + Bleed</text>
+            <text x="260" y="122" text-anchor="middle" fill="var(--ink-secondary)" font-size="10.5">Never open BMS or traction-drive covers before confirming 0 V DC at service terminals.</text>
+        </svg>`
+    },
+    'bms-triage-matrix': {
+        title: 'LFP Pack & BMS 3-Band Triage Matrix',
+        tag: 'L3A Thresholds',
+        layers: [
+            { label: 'Band 1: Nominal', color: '#16A34A', detail: 'Pack <= 45 °C, balanced cell voltage delta, steady runtime. Normal opportunity charging and full shift dispatch.' },
+            { label: 'Band 2: Degrading', color: '#D97706', detail: 'Sudden runtime drop, rising charge duration, or growing cell-voltage delta (mV). Log BMS SoH % and schedule PM pack test against OEM spec.' },
+            { label: 'Band 3: Quarantine (>45 °C)', color: '#DC2626', detail: 'Swollen casing, odor, or > 45 °C pack temperature: NEVER reconnect or charge. Isolate under OSHA 1910.147 LOTO and quarantine.' },
+            { label: 'Worked Case: 52 °C / 140 mV', color: '#2E6DB4', detail: 'A pack hitting 52 °C + 140 mV cell delta after opportunity charging indicates thermal/imbalance fault: lock out immediately and escalate for pack swap.' }
+        ],
+        svg: `<svg viewBox="0 0 520 144" role="img" aria-label="BMS 3-band thermal and cell-delta triage schematic">
+            <rect x="16" y="16" width="152" height="84" rx="10" fill="rgba(22,163,74,0.14)" stroke="var(--status-pass, #16A34A)" stroke-width="1.6"/><text x="92" y="44" text-anchor="middle" fill="var(--ink-primary)" font-size="11" font-weight="700">Nominal Band</text><text x="92" y="64" text-anchor="middle" fill="var(--ink-secondary)" font-size="10">&lt;= 45 °C · Balanced mV</text><text x="92" y="82" text-anchor="middle" fill="var(--status-pass, #16A34A)" font-size="10" font-weight="600">Normal Dispatch</text>
+            <rect x="184" y="16" width="152" height="84" rx="10" fill="rgba(217,119,6,0.14)" stroke="var(--status-practical, #D97706)" stroke-width="1.6"/><text x="260" y="44" text-anchor="middle" fill="var(--ink-primary)" font-size="11" font-weight="700">Degrading SoH %</text><text x="260" y="64" text-anchor="middle" fill="var(--ink-secondary)" font-size="10">High Delta-V / Slow Charge</text><text x="260" y="82" text-anchor="middle" fill="var(--status-practical, #D97706)" font-size="10" font-weight="600">Schedule OEM Check</text>
+            <rect x="352" y="16" width="152" height="84" rx="10" fill="rgba(220,38,38,0.15)" stroke="var(--status-safety, #DC2626)" stroke-width="1.6"/><text x="428" y="44" text-anchor="middle" fill="var(--ink-primary)" font-size="11" font-weight="700">Quarantine (&gt; 45 °C)</text><text x="428" y="64" text-anchor="middle" fill="var(--ink-secondary)" font-size="10">Swell / Odor / Over-Temp</text><text x="428" y="82" text-anchor="middle" fill="var(--status-safety, #DC2626)" font-size="10" font-weight="600">LOTO · No Charge</text>
+            <text x="260" y="126" text-anchor="middle" fill="var(--ink-secondary)" font-size="10.5">Verify exact SoH % &amp; mV replacement thresholds in the DiFacto Battery Service Spec.</text>
+        </svg>`
+    },
+    'fanuc-io-timing': {
+        title: '24V DC Process Handshake vs. Hardwired Safety Boundary',
+        tag: 'L3B Schematic',
+        layers: [
+            { label: 'DO1: In_Position', color: '#2E6DB4', detail: 'MoRo asserts DO1 only after ±1 cm station datum lock and brakes engaged.' },
+            { label: 'DI1 / DO2 / DI2', color: '#16A34A', detail: 'FANUC asserts DI1 Cell_Ready (arm clear), MoRo asserts DO2 Transfer_Request, FANUC grants DI2 Transfer_Permit.' },
+            { label: 'DI3: Cycle_Complete', color: '#D97706', detail: 'FANUC asserts DI3 Cycle_Complete once gripper clears MoRo envelope; MoRo drops request and undocks.' },
+            { label: 'Safety Boundary (PL d)', color: '#DC2626', detail: 'Hardwired dual-channel E-Stop & Safety_Zone_Clear run on EN ISO 13849-1 PL d / Cat 3 circuits—NEVER substitute 24V process I/O.' }
+        ],
+        svg: `<svg viewBox="0 0 520 160" role="img" aria-label="24V DC MoRo to FANUC handshake and hardwired safety boundary">
+            <rect x="16" y="14" width="130" height="84" rx="10" fill="var(--surface-card)" stroke="var(--accent-primary)" stroke-width="1.8"/><text x="81" y="48" text-anchor="middle" fill="var(--ink-primary)" font-size="12" font-weight="700">MoRo A-500</text><text x="81" y="66" text-anchor="middle" fill="var(--ink-secondary)" font-size="10">±1 cm Docked</text>
+            <rect x="374" y="14" width="130" height="84" rx="10" fill="var(--surface-card)" stroke="var(--accent-primary)" stroke-width="1.8"/><text x="439" y="48" text-anchor="middle" fill="var(--ink-primary)" font-size="12" font-weight="700">FANUC Cell</text><text x="439" y="66" text-anchor="middle" fill="var(--ink-secondary)" font-size="10">24V DC I/O</text>
+            <path d="M148 30 H370" stroke="var(--accent-primary)" stroke-width="2"/><text x="260" y="24" text-anchor="middle" fill="var(--ink-primary)" font-size="10" font-weight="600">DO1 In_Position &rarr; DO2 Request &rarr;</text>
+            <path d="M148 56 H370" stroke="var(--status-pass, #16A34A)" stroke-width="2"/><text x="260" y="50" text-anchor="middle" fill="var(--status-pass, #16A34A)" font-size="10" font-weight="600">&larr; DI1 Cell_Ready / DI2 Permit</text>
+            <path d="M148 82 H370" stroke="var(--status-practical, #D97706)" stroke-width="2"/><text x="260" y="76" text-anchor="middle" fill="var(--status-practical, #D97706)" font-size="10" font-weight="600">&larr; DI3 Cycle_Complete</text>
+            <rect x="16" y="110" width="488" height="36" rx="8" fill="rgba(220,38,38,0.14)" stroke="var(--status-safety, #DC2626)" stroke-dasharray="5 3" stroke-width="1.6"/><text x="260" y="132" text-anchor="middle" fill="var(--status-safety, #DC2626)" font-size="10.5" font-weight="700">HARDWIRED SAFETY BOUNDARY: Dual-Channel E-Stop &amp; Safety_Zone_Clear (EN ISO 13849 PL d / Cat 3)</text>
+        </svg>`
+    },
+    'mes-idempotency-flow': {
+        title: 'MES/WMS Idempotent Dispatch & Outage Buffer Contract',
+        tag: 'L4A Schematic',
+        layers: [
+            { label: 'Payload Contract', color: '#2E6DB4', detail: 'Map order_id <-> correlation_id, pickup/dropoff <-> ANT station_id, priority (1-5), and a unique idempotency_key per dispatch POST.' },
+            { label: 'Retry Deduplication', color: '#16A34A', detail: 'ANT rejects duplicate idempotency_key retries during network blips so one MES work order never spawns duplicate robots.' },
+            { label: 'Webhook States', color: '#D97706', detail: 'Report QUEUED | IN_PROGRESS | COMPLETED | FAILED with explicit fault codes back to MES/WMS.' },
+            { label: 'HTTP 4xx/5xx Buffer', color: '#DC2626', detail: 'If MES returns HTTP 503 during a 90 s outage, ANT buffers status webhooks locally and continues active floor motion safely.' }
+        ],
+        svg: `<svg viewBox="0 0 520 148" role="img" aria-label="MES/WMS idempotency key and local webhook outage buffer">
+            <rect x="16" y="18" width="140" height="78" rx="10" fill="var(--surface-card)" stroke="var(--accent-primary)" stroke-width="1.8"/><text x="86" y="46" text-anchor="middle" fill="var(--ink-primary)" font-size="11" font-weight="700">MES / WMS</text><text x="86" y="64" text-anchor="middle" fill="var(--ink-secondary)" font-size="9.5">order_id +</text><text x="86" y="78" text-anchor="middle" fill="var(--ink-secondary)" font-size="9.5">idempotency_key</text>
+            <path d="M158 46 H202" stroke="var(--accent-primary)" stroke-width="2"/><text x="180" y="38" text-anchor="middle" fill="var(--ink-secondary)" font-size="9">POST</text>
+            <rect x="204" y="18" width="144" height="78" rx="10" fill="var(--surface-card)" stroke="var(--status-pass, #16A34A)" stroke-width="1.8"/><text x="276" y="46" text-anchor="middle" fill="var(--ink-primary)" font-size="11" font-weight="700">ANT Dedup Gate</text><text x="276" y="64" text-anchor="middle" fill="var(--ink-secondary)" font-size="9.5">station_id · priority 1-5</text><text x="276" y="78" text-anchor="middle" fill="var(--status-pass, #16A34A)" font-size="9.5" font-weight="600">0 Duplicate Missions</text>
+            <path d="M350 46 H384" stroke="var(--status-practical, #D97706)" stroke-width="2"/>
+            <rect x="386" y="18" width="118" height="78" rx="10" fill="var(--surface-card)" stroke="var(--status-practical, #D97706)" stroke-width="1.8"/><text x="445" y="46" text-anchor="middle" fill="var(--ink-primary)" font-size="11" font-weight="700">Webhook Buffer</text><text x="445" y="64" text-anchor="middle" fill="var(--ink-secondary)" font-size="9.5">QUEUED..FAILED</text><text x="445" y="78" text-anchor="middle" fill="var(--status-practical, #D97706)" font-size="9.5" font-weight="600">Safe on HTTP 5xx</text>
+            <text x="260" y="124" text-anchor="middle" fill="var(--ink-secondary)" font-size="10.5">HTTP 4xx/5xx reporting failures buffer locally without blocking physical MoRo transit.</text>
+        </svg>`
+    },
+    'iso13849-pld-cat3': {
+        title: 'EN ISO 13849-1 PL d / Category 3 Dual-Channel Safety Loop',
+        tag: 'L4A Safety Arch',
+        layers: [
+            { label: 'Dual Inputs (Ch A/B)', color: '#2E6DB4', detail: 'Dual-channel OSSD safety LiDARs (2.0 m warn / 0.8 m stop) + dual-channel E-Stop loop feed cross-monitored PLC inputs.' },
+            { label: 'Safety PLC Logic', color: '#D97706', detail: 'Safety PLC detects single-channel discrepancies or shorts across Ch A/B and inhibits drive enable.' },
+            { label: 'Redundant K1/K2 + EDM', color: '#DC2626', detail: 'Outputs drive redundant contactors K1/K2 with External Device Monitoring (EDM) feedback into Safe Torque Off (STO) / SS1.' },
+            { label: 'Worked Case: Contactor Weld', color: '#16A34A', detail: 'If K1 welds closed, EDM feedback stays FALSE on reset—Safety PLC latches fault and blocks restart until K1 is replaced.' }
+        ],
+        svg: `<svg viewBox="0 0 520 152" role="img" aria-label="EN ISO 13849-1 PL d Category 3 dual-channel loop">
+            <rect x="14" y="16" width="122" height="80" rx="10" fill="var(--surface-card)" stroke="var(--accent-primary)" stroke-width="1.8"/><text x="75" y="44" text-anchor="middle" fill="var(--ink-primary)" font-size="11" font-weight="700">Ch A + Ch B</text><text x="75" y="62" text-anchor="middle" fill="var(--ink-secondary)" font-size="9.5">OSSD LiDAR (2.0/0.8m)</text><text x="75" y="78" text-anchor="middle" fill="var(--ink-secondary)" font-size="9.5">+ Dual E-Stop</text>
+            <path d="M138 42 H174 M138 68 H174" stroke="var(--accent-primary)" stroke-width="2"/>
+            <rect x="176" y="16" width="132" height="80" rx="10" fill="var(--surface-card)" stroke="var(--status-practical, #D97706)" stroke-width="1.8"/><text x="242" y="48" text-anchor="middle" fill="var(--ink-primary)" font-size="11" font-weight="700">Safety PLC</text><text x="242" y="66" text-anchor="middle" fill="var(--ink-secondary)" font-size="9.5">Cross-Monitored</text><text x="242" y="80" text-anchor="middle" fill="var(--status-practical, #D97706)" font-size="9.5" font-weight="600">PL d / Cat 3</text>
+            <path d="M310 42 H346 M310 68 H346" stroke="var(--status-safety, #DC2626)" stroke-width="2"/>
+            <rect x="348" y="16" width="156" height="80" rx="10" fill="rgba(220,38,38,0.12)" stroke="var(--status-safety, #DC2626)" stroke-width="1.8"/><text x="426" y="44" text-anchor="middle" fill="var(--ink-primary)" font-size="11" font-weight="700">K1 / K2 &rarr; STO / SS1</text><text x="426" y="62" text-anchor="middle" fill="var(--ink-secondary)" font-size="9.5">Traction Drive Cut</text><text x="426" y="78" text-anchor="middle" fill="var(--status-safety, #DC2626)" font-size="9.5" font-weight="600">EDM Feedback Loop</text>
+            <path d="M426 96 V116 H242 V98" fill="none" stroke="var(--status-pass, #16A34A)" stroke-width="1.6" stroke-dasharray="4 3"/><text x="334" y="132" text-anchor="middle" fill="var(--status-pass, #16A34A)" font-size="10" font-weight="600">EDM verifies K1/K2 drop out before Safety Reset</text>
+        </svg>`
+    }
 };
 function renderConceptDiagramWidget(mode) {
     const d = MORO_CONCEPT_DIAGRAMS[mode] || MORO_CONCEPT_DIAGRAMS['system-arch'], first = d.layers[0];
@@ -4530,7 +4911,13 @@ function hydrateModuleSpecCard(moduleId) {
 // ═══ WHICH VIDEOS THE VISITOR SEES ═══
 // 'demo' shows only DEMO_VIDEOS (for the client preview). Every video file stays in the repository and in the build.
 // To show all videos: set VIDEO_MODE to 'all', or open the site with ?vid=all (this browser tab only). ?vid=demo goes back.
-const VIDEO_MODE = 'demo', DEMO_VIDEOS = ['V002', 'V003', 'V005', 'V006', 'V007', 'V009', 'V010', 'V014', 'V015', 'V016', 'V017', 'V018', 'V019', 'V021', 'V023', 'V027', 'V048'];
+const VIDEO_MODE = 'demo', DEMO_VIDEOS = [
+    'V002', 'V003', 'V005', 'V006', 'V007', 'V009', 'V010', 'V011', 'V012', 'V013',
+    'V014', 'V015', 'V016', 'V017', 'V018', 'V019', 'V020', 'V021', 'V022', 'V023',
+    'V024', 'V025', 'V026', 'V027', 'V028', 'V030', 'V031', 'V032', 'V033', 'V034',
+    'V035', 'V037', 'V038', 'V040', 'V041', 'V042', 'V043', 'V044', 'V046', 'V047',
+    'V048'
+];
 (function () { try { const q = new URLSearchParams(location.search).get('vid'); if (q === 'all') sessionStorage.setItem('moroAllVideos', '1'); else if (q === 'demo') sessionStorage.removeItem('moroAllVideos'); } catch (e) {} })();
 function videosAll() { if (VIDEO_MODE === 'all') return true; try { return sessionStorage.getItem('moroAllVideos') === '1' || localStorage.getItem('moroAllVideos') === '1'; } catch (e) { return false; } }
 function videoVisible(id) { return videosAll() || DEMO_VIDEOS.includes(id); }
@@ -4584,6 +4971,7 @@ function playVideoCard(btn) {
 // QUIZ RENDERER
 // ═══════════════════════════════════════════════════
 function renderQuiz() {
+    stopAudioReader();
     const data = currentModule;
     const quiz = data.quiz;
     const total = quiz.questions.length;
@@ -5268,6 +5656,7 @@ function shuffled(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0
 
 async function loadExam(levelId) {
     if (!okToLeaveExam()) return;
+    stopAudioReader();
     closePathway(true);
     pushRoute(`?exam=${levelId}`);
     setPageTitle(`Level ${levelId.slice(1)} exam`);
@@ -5328,6 +5717,7 @@ function renderExamIntro() {
 }
 
 function startExam() {
+    stopAudioReader();
     const ex = currentExam, total = ex.questions.length;
     examRun = { items: shuffled(ex.questions).map(q => ({ q, order: shuffled(q.options.map((_, i) => i)) })) };
     const qs = examRun.items.map((it, i) => `
@@ -5667,6 +6057,7 @@ function initPathwayTab() {
 
 function openPathway(e) {
     if (e && e.preventDefault) e.preventDefault();
+    stopAudioReader();
     if (homeVariant() === 'B') { jumpTo('bRoute'); return; }
     const panel = document.getElementById('pathPanel');
     if (!panel) return;
@@ -5793,6 +6184,7 @@ function toggleDrawerLevel(e, summary) {
 }
 
 function openCourseMenu(focusLevel) {
+    stopAudioReader();
     closeReadPanel(); closeInstallPanel();   // one panel at a time
     { const b = document.body, here = b.classList.contains('home-mode') && !b.classList.contains('ob-mode') ? 'home' : (document.getElementById('glList') ? 'glossary' : (document.getElementById('vlList') ? 'videos' : ''));
       [['drawerHome', 'home'], ['drawerGlossary', 'glossary'], ['drawerVideos', 'videos']].forEach(([id, k]) => { const el = document.getElementById(id); if (!el) return; el.classList.toggle('is-here', here === k); if (here === k) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); }); }
@@ -5846,6 +6238,7 @@ function menuGoHome() {
 // Re-open the welcome screen at any time. Nothing is reset: progress and role stay as they are.
 function showWelcome() {
     if (!okToLeaveExam()) return;
+    stopAudioReader();
     try { sessionStorage.setItem('moroObForce', '1'); sessionStorage.setItem('moroWelcomeRevisit', '1'); } catch (e) {}
     showHome();
 }
@@ -6032,6 +6425,7 @@ function closeCertificate() {
 }
 // Makes a certificate behave like a proper dialog: focus moves in, Tab stays in, a tap outside closes, focus returns on close.
 function setupCertDialog(overlay) {
+    stopAudioReader();
     const opener = document.activeElement; certOpener = opener && opener !== document.body ? opener : null;
     overlay.setAttribute('aria-modal', 'true'); overlay.tabIndex = -1;
     overlay.addEventListener('click', e => { if (e.target === overlay) closeCertificate(); });

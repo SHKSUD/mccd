@@ -173,12 +173,90 @@ assert.ok(ctx.renderInterlockGateWidget('loto-battery').includes('OSHA 1910.147 
 assert.ok(ctx.renderInterlockGateWidget('fanuc-handshake').includes('FANUC'), 'FANUC handshake gate failed');
 assert.ok(ctx.renderInterlockGateWidget('safety-plc').includes('EN ISO 13849-1'), 'Safety PLC gate failed');
 assert.ok(ctx.renderConceptDiagramWidget('system-arch').includes('MES / WMS'), 'System arch diagram failed');
+for (const mode of ['loto-energy-map', 'bms-triage-matrix', 'fanuc-io-timing', 'mes-idempotency-flow', 'iso13849-pld-cat3']) {
+    const dHtml = ctx.renderConceptDiagramWidget(mode);
+    assert.ok(dHtml.includes('<svg') && dHtml.includes('moro-cd-tab'), `Engineering schematic ${mode} failed`);
+}
+const demoVids = Array.from(vm.runInContext('DEMO_VIDEOS', ctx));
+assert.strictEqual(demoVids.length, 41, 'Expected 41 clean DEMO_VIDEOS');
+for (const qid of ['V001', 'V004', 'V008', 'V029', 'V036', 'V039', 'V045']) {
+    assert.ok(!demoVids.includes(qid), `Quarantined video ${qid} must stay excluded from DEMO_VIDEOS`);
+}
 assert.ok(ctx.renderCncTendingWidget().includes('CNC Machine-Tending'), 'CNC tending drill failed');
 console.log('  [PASS] All declarative interactive widgets verified');
 
-// 5. All 7 Level Exams wired in EXAM_META
+// 5. All 7 Level Exams wired in EXAM_META + 4-option startExam() rendering
 const examKeys = Array.from(vm.runInContext('Object.keys(EXAM_META)', ctx));
 assert.deepStrictEqual(examKeys, ['L1', 'L2', 'L3A', 'L3B', 'L4A', 'L4B', 'L5'], 'EXAM_META must contain all 7 SOW 1 levels');
-console.log('  [PASS] All 7/7 SOW 1 level exams registered in EXAM_META');
+const l1Exam = JSON.parse(fs.readFileSync(path.join(ROOT, 'exams', 'L1.json'), 'utf8'));
+vm.runInContext(`currentExam = ${JSON.stringify(l1Exam)};`, ctx);
+ctx.startExam();
+const examHtml = getEl('mainContent').innerHTML;
+assert.ok(examHtml.includes('id="eq0o3"') && examHtml.includes('id="eq19o3"'), 'startExam must render 4 options (o0..o3) for all L1 questions');
+console.log('  [PASS] All 7/7 SOW 1 level exams registered in EXAM_META & 4-option startExam() verified');
+
+// 6. Reader-First Core Concept Card, Two-Tier Container & Offline Audio Reader
+const l2m1 = JSON.parse(fs.readFileSync(path.join(ROOT, 'modules', 'L2-M1.json'), 'utf8'));
+vm.runInContext(`currentModule = ${JSON.stringify(l2m1)}; currentSectionIndex = 1;`, ctx);
+ctx.renderSection(1);
+let mainHtml = getEl('mainContent').innerHTML;
+const idxTitle = mainHtml.indexOf('class="section-title"');
+const idxCore = mainHtml.indexOf('class="core-concept-card"');
+const idxTier = mainHtml.indexOf('class="practice-ref-tier');
+const idxVid = mainHtml.indexOf('class="vid-card"');
+const idxWidget = mainHtml.indexOf('class="moro-widget');
+assert.ok(idxTitle !== -1 && idxCore > idxTitle, 'Core Concept card must render below section title');
+assert.ok(idxTier > idxCore, 'Secondary practice-ref-tier must render after Core Concept card');
+assert.ok(idxVid > idxTier && idxWidget > idxTier, 'Demo video and interactive simulator must sit inside practice-ref-tier after Core Concept card');
+assert.ok(/id="audioReaderControls"\s+hidden/.test(mainHtml), 'Audio controls must hide gracefully when speechSynthesis is unsupported');
+assert.strictEqual(ctx.toggleAudioReader(), false, 'toggleAudioReader must safely no-op when unsupported');
+ctx.stopAudioReader();
+
+// Attach speechSynthesis & SpeechSynthesisUtterance mock to verify lifecycle & auto-cancel hooks
+let cancelCalls = 0, speakCalls = 0, pauseCalls = 0, resumeCalls = 0, lastRate = 0;
+sandbox.SpeechSynthesisUtterance = function (text) { this.text = text; this.rate = 1; };
+sandbox.speechSynthesis = {
+    cancel() { cancelCalls++; },
+    speak(u) { speakCalls++; lastRate = u.rate; },
+    pause() { pauseCalls++; },
+    resume() { resumeCalls++; }
+};
+ctx.renderSection(1);
+mainHtml = getEl('mainContent').innerHTML;
+assert.ok(!/id="audioReaderControls"\s+hidden/.test(mainHtml), 'Audio controls must be visible when speechSynthesis is supported');
+assert.ok(mainHtml.includes('id="audioListenBtn"') && mainHtml.includes('id="audioStopBtn"') && mainHtml.includes('id="audioRateBtn"'), 'Expected Listen, Stop, and Speed buttons');
+
+assert.strictEqual(ctx.toggleAudioReader(), true);
+assert.strictEqual(vm.runInContext('audioReaderState', ctx), 'playing');
+assert.strictEqual(speakCalls, 1);
+assert.strictEqual(lastRate, 1);
+
+assert.strictEqual(ctx.toggleAudioReader(), true);
+assert.strictEqual(vm.runInContext('audioReaderState', ctx), 'paused');
+assert.strictEqual(pauseCalls, 1);
+
+assert.strictEqual(ctx.toggleAudioReader(), true);
+assert.strictEqual(vm.runInContext('audioReaderState', ctx), 'playing');
+assert.strictEqual(resumeCalls, 1);
+
+assert.strictEqual(ctx.cycleAudioRate(), 1.25);
+assert.strictEqual(lastRate, 1.25, 'Changing speed while active must restart utterance at 1.25x');
+assert.strictEqual(vm.runInContext('audioReaderState', ctx), 'playing');
+
+const beforeNavCancels = cancelCalls;
+ctx.goSection(0);
+assert.ok(cancelCalls > beforeNavCancels, 'Section navigation must cancel active speech');
+assert.strictEqual(vm.runInContext('audioReaderState', ctx), 'idle');
+
+ctx.toggleAudioReader();
+assert.strictEqual(vm.runInContext('audioReaderState', ctx), 'playing');
+ctx.setSlides(true);
+assert.strictEqual(vm.runInContext('audioReaderState', ctx), 'idle', 'Scroll/Slide toggle must cancel active speech');
+
+ctx.toggleAudioReader();
+assert.strictEqual(vm.runInContext('audioReaderState', ctx), 'playing');
+ctx.openFeedbackModal('Section 1');
+assert.strictEqual(vm.runInContext('audioReaderState', ctx), 'idle', 'Opening feedback modal must cancel active speech');
+console.log('  [PASS] Reader-First Core Concept card, two-tier container & offline Audio Reader lifecycle verified');
 
 console.log('\nALL SOW 1 DOM & LOGIC TESTS PASSED.');
