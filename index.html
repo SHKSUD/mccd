@@ -2459,17 +2459,17 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
         }
         /* ── FINAL CASCADE: v1.5 Industrial 3-Finish System (Silver · Titanium · Obsidian + Auto + High Contrast) ── */
         :root, html[data-theme="silver"] {
-            --surface-page: #F5F5F7;
+            --surface-page: #FBFBFD;
             --surface-card: #FFFFFF;
             --surface-elevated: #FFFFFF;
-            --surface-control: rgba(118, 118, 128, 0.12);
-            --surface-control-hover: rgba(118, 118, 128, 0.18);
+            --surface-control: rgba(46, 109, 180, 0.08);
+            --surface-control-hover: rgba(46, 109, 180, 0.14);
             --ink-primary: #1D1D1F;
-            --ink-secondary: #6E6E73;
-            --accent-primary: #0071E3;
-            --accent-hover: #0077ED;
+            --ink-secondary: #5F5F5F;
+            --accent-primary: #2E6DB4;
+            --accent-hover: #245A96;
             --accent-ink: #FFFFFF;
-            --border-hairline: rgba(0, 0, 0, 0.08);
+            --border-hairline: #D2D2D7;
             --bg-canvas: var(--surface-page);
             --bg-surface: var(--surface-card);
             --bg-elevated: var(--surface-elevated);
@@ -2646,12 +2646,17 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
             html body .b-cont-bar, html body .pg-bar { background: var(--surface-control) !important; }
             html body .b-cont-bar span, html body .pg-bar span, html body .b-bar span { background: var(--accent-primary) !important; }
             html body .b-cont-label, html body .b-full, html body .b-link, html body .foot-link, html body .back-link { color: var(--accent-primary) !important; }
-            html body :is(.read-btn,.menu-btn,#homeBtn,.btn-secondary,.focus-btn,.nav-collapse,.sidebar-expand,.moro-ft-btn) {
+            html body :is(.read-btn,.menu-btn,#homeBtn,.btn-secondary,.focus-btn,.nav-collapse,.sidebar-expand,.moro-ft-btn,.drawer-home,.drawer-close) {
                 background: var(--surface-control) !important;
                 border-color: var(--border-hairline) !important;
                 color: var(--ink-primary) !important;
             }
-            html body :is(.read-btn,.menu-btn,#homeBtn,.btn-secondary,.focus-btn,.moro-ft-btn):hover { background: var(--surface-control-hover) !important; }
+            html body :is(.read-btn,.menu-btn,#homeBtn,.btn-secondary,.focus-btn,.moro-ft-btn,.drawer-home,.drawer-close):hover { background: var(--surface-control-hover) !important; }
+            html body .drawer-home svg { color: var(--accent-primary) !important; }
+            html body #courseDrawer .drawer-home.is-here { background: var(--accent-primary) !important; color: var(--accent-ink) !important; border-color: var(--accent-primary) !important; }
+            html body #courseDrawer .drawer-home.is-here svg { color: var(--accent-ink) !important; }
+            html body .drawer-footer { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 8px 16px !important; border-top-color: var(--border-hairline) !important; }
+            html body .drawer-footer .drawer-lock { margin-right: 0 !important; min-height: 36px; }
             html body .btn-primary { background: var(--accent-primary) !important; border-color: var(--accent-primary) !important; color: var(--accent-ink) !important; }
             html body .btn-primary:hover { background: var(--accent-hover) !important; border-color: var(--accent-hover) !important; }
             html body .rp-seg span { background: var(--surface-card); color: var(--ink-primary); }
@@ -3917,7 +3922,7 @@ async function saveAllOffline() {
     btn.disabled = true; bar.hidden = false; bar.value = 0; st.textContent = `Saving 0 of ${items.length}\u2026`;
     let done = 0, failed = 0;
     try {
-        const cache = await caches.open('moro-content-moro-2026-12-13-v121-sow1-depth-4opt');
+        const cache = await caches.open('moro-content-moro-2026-12-13-v121-drawer-fix');
         for (const u of items) {
             try { const r = await fetch('./' + u, { cache: 'reload' }); if (!r.ok) throw new Error('bad'); await cache.put('./' + u, r); } catch (e) { failed++; }
             done++; bar.value = done; st.textContent = `Saving ${done} of ${items.length}\u2026`;
