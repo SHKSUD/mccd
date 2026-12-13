@@ -1516,7 +1516,7 @@
         .rib-seg.visited i { background: var(--orange); opacity: 0.55; }
         .rib-seg[aria-current] i { background: var(--orange); opacity: 1; }
         .rib-seg:focus-visible { outline: 3px solid var(--orange-ink); outline-offset: 1px; border-radius: 4px; }
-        body.slides-on:not(.home-mode):not(.ob-mode) #mainContent { touch-action: pan-y pinch-zoom; }
+        body.slides-on:not(.home-mode):not(.ob-mode) #mainContent { touch-action: pan-y pinch-zoom; overscroll-behavior-x: contain; }
         body.slides-on:not(.home-mode):not(.ob-mode) .table-wrap { touch-action: pan-x pan-y pinch-zoom; }
         .slide-hint { position: fixed; left: 50%; bottom: 84px; z-index: 150; max-width: calc(100vw - 32px); padding: 10px 18px; font-size: 14px; font-weight: 600; color: #fff; background: rgba(29, 29, 31, 0.92); border-radius: 999px; opacity: 0; transform: translate(-50%, 8px); pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; }
         .slide-hint.show { opacity: 1; transform: translate(-50%, 0); }
@@ -2694,7 +2694,7 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
         </div>
     </div>
     <label class="rp-switch rp-desk"><input type="checkbox" id="rpSidebar" onchange="setSidebarCollapsed(this.checked)"><span>Hide the module list</span></label>
-    <label class="rp-switch"><input type="checkbox" id="rpFocus" onchange="setFocusMode(this.checked)"><span>Focus mode<small>Hides the top bar and the module list. Press Escape to bring them back.</small></span></label>
+    <label class="rp-switch"><input type="checkbox" id="rpFocus" onchange="setFocusMode(this.checked)"><span>Focus mode <small>Hides the top bar and the module list. Press Escape to bring them back.</small></span></label>
 </div>
 <div class="focus-bar" id="focusBar">
     <button class="focus-btn" id="focusRead" onclick="toggleReadPanel(event)" aria-haspopup="dialog" aria-expanded="false" aria-controls="readPanel" aria-label="Reading options" title="Reading options">Aa</button>
@@ -3419,7 +3419,7 @@ async function saveAllOffline() {
     btn.disabled = true; bar.hidden = false; bar.value = 0; st.textContent = `Saving 0 of ${items.length}\u2026`;
     let done = 0, failed = 0;
     try {
-        const cache = await caches.open('moro-content-moro-2026-12-12-v121-ux-polish');
+        const cache = await caches.open('moro-content-moro-2026-12-13-v121-css-polish');
         for (const u of items) {
             try { const r = await fetch('./' + u, { cache: 'reload' }); if (!r.ok) throw new Error('bad'); await cache.put('./' + u, r); } catch (e) { failed++; }
             done++; bar.value = done; st.textContent = `Saving ${done} of ${items.length}\u2026`;
