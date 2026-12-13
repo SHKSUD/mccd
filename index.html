@@ -2365,6 +2365,21 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
             margin: 0;
             color: var(--ink-primary);
         }
+        .core-concept-steps {
+            max-width: 65ch;
+            margin: 14px 0 0;
+            padding-left: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            color: var(--ink-primary);
+            font-size: 17px;
+            line-height: 1.6;
+        }
+        .core-concept-steps li::marker {
+            color: var(--accent-primary);
+            font-weight: 700;
+        }
         .audio-reader-controls {
             display: inline-flex;
             align-items: center;
@@ -4333,6 +4348,25 @@ function readMinutes(sec) {   // about 200 words a minute, at least 1
     const t = [sec.title, ...(sec.learningObjectives || []), sec.content, ...(sec.keyTerms || []).map(k => k.term + ' ' + k.note)].join(' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ');
     return Math.max(1, Math.round(((t.match(/\S+/g) || []).length) / 200));
 }
+function formatCoreConceptHTML(text) {
+    const raw = String(text || '').trim();
+    const m = raw.match(/\(\s*1\s*\)\s+/);
+    if (m && /\(\s*2\s*\)\s+/.test(raw)) {
+        const intro = raw.slice(0, m.index).trim();
+        const rest = raw.slice(m.index);
+        const steps = rest.split(/\s*\(\s*\d+\s*\)\s+/).map(s => s.trim().replace(/;\s*$/, '')).filter(Boolean);
+        if (steps.length >= 2) {
+            return (intro ? `<p class="body-text core-concept-body">${intro}</p>` : '') +
+                `<ol class="core-concept-steps">${steps.map(s => `<li>${s}</li>`).join('')}</ol>`;
+        }
+    }
+    const paras = raw.split(/\n{2,}/).map(p => p.trim()).filter(Boolean);
+    if (paras.length > 1) {
+        return paras.map((p, i) => `<p class="body-text core-concept-body"${i ? ' style="margin-top:12px;"' : ''}>${p}</p>`).join('');
+    }
+    return `<p class="body-text core-concept-body">${raw}</p>`;
+}
+
 function renderSection(index) {
     stopAudioReader();
     const data = currentModule;
@@ -4384,13 +4418,16 @@ function renderSection(index) {
         : '';
     const productWidgetHTML = moroProductWidgetHTML(data.moduleId, index, sec);
 
+    const coreBodyHTML = data.moduleId === 'L2-M1'
+        ? formatCoreConceptHTML(sec.content)
+        : `<p class="body-text core-concept-body">${sec.content}</p>`;
     const coreConceptCardHTML = `
         <section class="core-concept-card" id="coreConceptCard" aria-label="Core Concept">
             <div class="core-concept-head">
                 <div class="core-concept-label"><span class="core-concept-dot" aria-hidden="true"></span>Core Concept</div>
                 ${audioReaderControlsHTML()}
             </div>
-            <p class="body-text core-concept-body">${sec.content}</p>
+            ${coreBodyHTML}
         </section>`;
 
     const secondaryParts = [videoHTML, productWidgetHTML, practicalLabHTML, specCardHTML].filter(Boolean);
