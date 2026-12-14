@@ -27,7 +27,7 @@
         "Understand the general concept of battery capacity degradation",
         "Recognize this as a normal, expected process rather than a fault"
       ],
-      "content": "All rechargeable batteries, including MoRo's LFP batteries, lose some capacity over repeated charge cycles - this is normal degradation, not a defect. The practical question for a Technician isn't whether degradation is happening (it always is, gradually) but whether it's progressing at an expected rate or faster than normal, and at what point remaining capacity no longer meets operational needs.",
+      "content": "All rechargeable batteries, including MoRo's LFP packs, lose capacity gradually over repeated charge cycles. Normal aging is expected and is not a defect. As a technician, your job is to spot whether capacity is dropping faster than normal and when remaining runtime can no longer support a shift.",
       "keyTerms": [
         {
           "term": "LFP (Lithium Iron Phosphate)",
@@ -47,7 +47,7 @@
         "Understand general categories of battery-related diagnostic signals",
         "Distinguish normal aging from an abnormal issue"
       ],
-      "content": "Battery diagnostics track three primary indicators: charge duration, runtime per shift, and cell balance during opportunity charging. A gradual, uniform decline across months reflects normal LFP aging, whereas a sudden drop signals an active pack or charger fault. Use the 3-Band BMS Triage Rules: inspect BMS State of Health (SoH %), max cell-voltage delta (mV), pack temperature (°C), and cycle count against the DiFacto Battery Service Spec. Worked Case: if a pack logs > 45 °C (for example 52 °C) alongside a 140 mV cell delta right after opportunity charging, never reconnect or recharge it—isolate immediately under OSHA 1910.147 LOTO and move the pack to hazardous-battery quarantine.",
+      "content": "Battery diagnostics track three core indicators: charge duration, runtime per shift, and cell voltage balance. Gradual decline across months is normal aging, while a sudden drop points to a pack or charger fault. Inspect BMS State of Health (SoH %), max cell-voltage delta (mV), and temperature (°C) against the DiFacto Battery Service Spec. If a pack hits > 45 °C (such as 52 °C) with a 140 mV delta, apply OSHA 1910.147 LOTO and quarantine it immediately.",
       "widget": {
         "type": "concept-diagram",
         "mode": "bms-triage-matrix"
@@ -85,7 +85,7 @@
         "Understand the general criteria for recommending battery replacement",
         "Recognize this as a judgment call informed by data, not a fixed rule alone"
       ],
-      "content": "Replacement decisions generally weigh remaining capacity against operational need - a battery that's degraded but still comfortably covers a unit's actual daily runtime requirement may not need replacement yet, even if it's below its original rated capacity. While exact replacement thresholds are defined in DiFacto's battery service spec, the underlying principle is assessing fitness for actual use, not just comparing against original spec."
+      "content": "Battery replacement balances remaining capacity against daily shift demand. A pack below its original rating can stay in service if it still covers the route safely with margin. Always follow the exact SoH % and voltage-delta limits in DiFacto's Battery Service Spec."
     },
     {
       "sectionId": 6,
@@ -95,7 +95,7 @@
         "Understand general safety considerations specific to battery handling",
         "Recognize when battery work falls within Technician scope versus requiring escalation"
       ],
-      "content": "LFP batteries are generally considered safer than many other lithium chemistries, but battery handling still requires care - following proper lockout/tagout before any physical battery work, and recognizing signs (physical damage, unusual heat, swelling) that indicate a situation beyond routine replacement and requiring immediate escalation rather than continued handling.",
+      "content": "LFP chemistry is thermally stable, but battery packs still carry high energy. Always apply OSHA 1910.147 LOTO and verify 0 V DC before opening covers or disconnecting harnesses. Never charge or handle a swollen, leaking, odorous, or over-temperature (> 45 °C) pack—quarantine it and escalate immediately.",
       "keyTerms": [
         {
           "term": "Lockout/tagout (LOTO)",

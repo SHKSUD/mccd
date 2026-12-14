@@ -17,7 +17,7 @@
         "Understand why this skill matters beyond simply administering existing assessments",
         "Recognize that a Master Instructor judges whether assessments measure what they are meant to measure"
       ],
-      "content": "A Master Instructor doesn't just deliver existing assessments - they evaluate whether assessments are actually measuring what they're meant to measure, and may need to adapt or create assessment components for new content or new instructor candidates. This module builds that evaluative skill directly.",
+      "content": "A Master Instructor does more than deliver pre-built tests. You must verify that assessments measure true floor readiness and adapt checks for new equipment or trainer candidates. This module builds that assessment-design skill.",
       "keyTerms": []
     },
     {
@@ -28,7 +28,7 @@
         "Understand the concept of assessment validity",
         "Recognize common ways an assessment can fail to measure what it intends to"
       ],
-      "content": "A valid assessment actually measures the competency it claims to measure - a common failure mode is an assessment that tests recall of facts when the real goal is practical competency, or vice versa. This curriculum's own two-part structure (written plus practical, from L2 onward) exists specifically to address this: written alone can't validate hands-on skill, and practical alone doesn't confirm conceptual understanding. MoRo Academy Assessment Governance: From Level 2 upward, certification requires BOTH written exam mastery (`L1: 70%`, `L2/L3A/L3B: 80%`, `L4A/L4B/L5: 85%`) AND observed practical rubric sign-off. Any safety or LOTO violation during a practical is a non-compensatory automatic fail requiring coaching and formal re-test.",
+      "content": "A valid assessment tests the exact skill required on the job—written tests verify knowledge, while practical rubrics verify safe hands-on execution. Under MoRo Academy governance, Level 2+ certification requires BOTH passing the written exam (`L1: 70%`, `L2/L3A/L3B: 80%`, `L4A/L4B/L5: 85%`) AND passing the observed practical rubric. Any safety or LOTO breach is a non-compensatory automatic fail.",
       "keyTerms": [
         {
           "term": "assessment validity",
@@ -53,7 +53,7 @@
         "Understand the considerations behind setting a passing threshold",
         "Recognize this curriculum's own threshold as a worked example"
       ],
-      "content": "A passing threshold should reflect genuine minimum competency for the role, not be set arbitrarily high (creating unnecessary failure and frustration) or low (certifying people who aren't actually ready). The module checks in this curriculum enforce an 80% passing threshold with mandatory 100% accuracy on safety-critical items (alongside level exam gates of 70% at L1, 80% at L2/L3, and 85% at L4/L5) - a concrete example of aligning pass gates to real shop-floor risk.",
+      "content": "Pass thresholds must reflect real job risk—neither too strict for beginners nor too loose for safety-critical roles. Module checks enforce an 80% pass mark plus 100% accuracy on safety-critical items. Level exams scale with responsibility: 70% at L1, 80% at L2/L3, and 85% at L4/L5.",
       "keyTerms": [
         {
           "term": "passing threshold",
@@ -85,7 +85,7 @@
         "Understand principles for writing clear, fair assessment questions",
         "Recognize common pitfalls in question design"
       ],
-      "content": "Effective questions test one concept clearly, avoid ambiguous wording that could support multiple correct interpretations, and include plausible wrong answers rather than obviously incorrect ones that make the right answer trivial to guess. This mirrors the quiz design used throughout this curriculum - each question tied directly to something actually taught, with feedback explaining why the correct answer is correct.",
+      "content": "Strong exam questions test one clear concept with plain wording and plausible distractors. Avoid trick phrasing or throwaway options that make guessing trivial. Every question must tie directly to taught objectives and explain why the right answer is correct.",
       "keyTerms": []
     },
     {

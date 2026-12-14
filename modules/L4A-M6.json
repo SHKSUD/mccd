@@ -17,7 +17,7 @@
         "Understand the shift in thinking from single-cell to multi-plant deployment",
         "Know that this module covers the enterprise-scale thinking that completes the track"
       ],
-      "content": "Earlier L4A modules addressed designing and integrating a MoRo cell within one facility. This module addresses what changes when that thinking scales to multiple plants, larger fleets, and enterprise-level infrastructure decisions - the kind of conversation a Systems Engineer has with leadership when a single successful deployment becomes a multi-site rollout.",
+      "content": "Earlier L4A modules focused on integrating MoRo inside a single plant. This module covers what changes when a pilot scales across multiple factories. Systems Engineers must align fleet standards, network resilience, and governance for enterprise rollouts.",
       "keyTerms": []
     },
     {
@@ -28,7 +28,7 @@
         "Understand general architectural considerations that change at multi-plant scale",
         "Recognize the difference between a pattern that works for one cell and one that scales"
       ],
-      "content": "An architecture decision that works cleanly for a single cell - a specific network topology, a particular integration approach - doesn't automatically scale to ten plants. Multi-site architecture needs to account for consistency (so each site doesn't become a bespoke system requiring separate expertise), while still allowing for genuine site-specific variation where it's actually necessary. This module covers the thinking behind that balance, not a fixed template, since every enterprise rollout differs. Scaling MoRo Fleets (3 -> 30+ Units): Enforce standardized station handshake interfaces, zoned traffic locks, UPS-backed Fleet Manager HA with automated nightly map/config backups, and canary firmware rollouts (1-2 lab units verified before wave rollout).",
+      "content": "An architecture built for one cell rarely scales unchanged to ten plants. Multi-site deployments balance consistent standards with necessary local adaptations so every plant stays supportable. To scale from 3 to 30+ units, standardize station handshakes and zoned traffic locks, run UPS-backed Fleet Manager high availability with nightly backups, and validate firmware via 1–2 canary units before fleet-wide waves.",
       "keyTerms": []
     },
     {
@@ -84,7 +84,7 @@
         "Understand the basic components of an ROI case for multi-plant deployment",
         "Recognize how this connects to the throughput and payback projections made when a deployment is proposed"
       ],
-      "content": "Scaling decisions need an economic case, not just a technical one - factoring in deployment cost per site, expected throughput improvement, reduced labor dependency, and payback timeline. This connects to the projected throughput and payback figures quoted when a deployment is first proposed - as a Systems Engineer, you may be the person checking that those projections hold up against actual deployment data once a rollout is underway.",
+      "content": "Scaling decisions require both an engineering case and a business case. Account for hardware and integration cost per site, throughput gains, labor redeployment, and payback period. As Systems Engineer, you will verify those ROI projections against real post-launch fleet data.",
       "keyTerms": [
         {
           "term": "ROI modeling",

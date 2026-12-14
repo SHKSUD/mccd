@@ -33,7 +33,7 @@
         "Understand the general purpose of the diagnostic interface, distinct from the operator-level ANT dashboard",
         "Know what kind of information the diagnostic view exposes"
       ],
-      "content": "Where the operator-level ANT dashboard (covered in L1-M3) shows status and mission information, the diagnostic interface exposes deeper system state - sensor readings, subsystem health, and fault history - intended for technician-level troubleshooting rather than daily operation. Refer to DiFacto's technician manual for the exact screen layout and menu navigation of the diagnostic tool.",
+      "content": "While the L1/L2 ANT dashboard shows mission status, the technician diagnostic interface exposes live sensor data, subsystem health, and fault logs. Use it to inspect wheel odometry, LiDAR point clouds, and BMS telemetry during troubleshooting. Refer to DiFacto's technician manual for exact screen navigation.",
       "keyTerms": [
         {
           "term": "diagnostic interface",
@@ -49,7 +49,7 @@
         "Understand the general structure of a fault code hierarchy",
         "Know how to navigate from a general fault category to a specific cause"
       ],
-      "content": "Fault codes are organized hierarchically across four MoRo diagnostic domains: (1) NAV / SLAM (localization confidence drop, map mismatch, LiDAR scan timeout); (2) PWR / BMS (LFP pack over-temp, cell delta-V imbalance, wireless charger coil handshake timeout); (3) DRV / MECH (left/right drive motor overcurrent, encoder quadrature fault, brake-release interlock open); and (4) COM / CELL (ANT Server Wi-Fi dropout, PLC/FANUC handshake timeout, CERT top-module lock sensor open). Working a fault code tree means isolating the domain in the ANT diagnostic view (LiDAR point-cloud overlay, wheel odometry ticks, BMS telemetry, safety relay channel state) before swapping parts. Keep your site's DiFacto fault-code reference table on hand for exact OEM code numbers.",
+      "content": "MoRo fault codes group into four diagnostic domains. NAV / SLAM covers localization drops, map mismatches, and LiDAR timeouts. PWR / BMS covers LFP over-temperature, cell delta-V imbalance, and wireless charger timeouts. DRV / MECH covers drive overcurrent, encoder faults, and brake interlocks. COM / CELL covers Wi-Fi dropouts, PLC/FANUC handshake timeouts, and CERT lock sensors. Isolate the active domain in ANT before swapping parts.",
       "keyTerms": [
         {
           "term": "fault code tree",
@@ -65,7 +65,7 @@
         "Understand the difference between a symptom and a root cause",
         "Apply a structured approach to isolating root cause"
       ],
-      "content": "A symptom (MoRo stops repeatedly in one area) and a root cause (a specific sensor degrading, a map inconsistency, a mechanical issue) aren't the same thing - treating the symptom without identifying the cause means the issue recurs. Structured root cause work means ruling out categories systematically: confirm the symptom is reproducible, isolate which subsystem is implicated, then narrow within that subsystem using the fault code tree and diagnostic interface together. Follow three core bench isolation rules: (1) change only one variable at a time so you know which action resolved the fault; (2) when an intermittent fault appears only on sharp turns, inspect flexing drive/encoder harnesses and strain reliefs; and (3) when MoRo stops with a solid-red safety-field fault in a visually clear aisle, inspect the LiDAR optical window for smudges, debris, or mounting shift first.",
+      "content": "A symptom (stopping in one aisle) is not the root cause (a dirty lens or shifted rack). Confirm the fault repeats, isolate the domain, and follow three bench rules. First, change only one variable at a time so you know what fixed the issue. Second, if a fault hits only on sharp turns, check flexing drive and encoder harnesses. Third, if MoRo stops with a solid-red field fault in a clear aisle, inspect the LiDAR window first.",
       "keyTerms": [
         {
           "term": "root cause",
@@ -90,7 +90,7 @@
         "Understand why diagnostic documentation matters beyond the immediate fix",
         "Know what information a complete diagnostic record includes"
       ],
-      "content": "A diagnosis isn't complete until it's documented - the symptom observed, the diagnostic steps taken, the root cause identified, and the resolution applied. This record matters beyond the individual repair: it builds a pattern history that helps identify recurring issues across units, and it's what makes escalation to DiFacto's engineering team (when needed) efficient rather than starting from scratch."
+      "content": "A diagnosis is only complete when documented clearly. Record the observed symptom, the checks you ran, the verified root cause, and the fix applied. Good notes build fleet reliability history and let DiFacto engineering help without repeating your tests."
     },
     {
       "sectionId": 6,
@@ -100,7 +100,7 @@
         "Know the criteria for escalating beyond technician-level repair",
         "Understand that escalation is a normal part of the diagnostic process, not a failure"
       ],
-      "content": "Not every diagnosis resolves at the technician level. Escalation to DiFacto engineering is appropriate when a fault code indicates a hardware issue beyond field-serviceable scope, when a root cause can't be confidently isolated after structured diagnosis, or when a pattern suggests a design or manufacturing issue rather than a unit-specific fault. Escalating appropriately, with complete documentation, is a sign of good diagnostic judgment, not a gap in skill."
+      "content": "Not every fault is field-serviceable. Escalate to DiFacto engineering when a fault code points to internal firmware or safety-controller hardware, when structured isolation cannot pinpoint the cause, or when multiple units show the same defect. Escalating early with full logs shows sound diagnostic judgment."
     }
   ],
   "quiz": {

@@ -50,7 +50,7 @@
         "Identify the main categories of information on the dashboard",
         "Know where to find MoRo's current status versus its assigned tasks"
       ],
-      "content": "The ANT dashboard answers three things: where MoRo is and what state it is in (fleet status), what it is assigned to do right now (mission status), and what the configuration options are (system settings). While exact menu labels vary slightly by deployed ANT version, the operational logic described here applies across standard layouts.",
+      "content": "The ANT dashboard is your main window into what MoRo is doing. It shows the unit's current state (ready, running, paused, or faulted), active mission, and battery level. You do not need to learn every engineering menu at Level 1. Simply learn to read status, battery charge, and active alerts at a glance.",
       "keyTerms": [
         {
           "term": "fleet status",
@@ -70,7 +70,7 @@
         "List the startup sequence: visual check, power on, wait for the ready state, then assign a mission",
         "Understand why the ready state matters before assigning work"
       ],
-      "content": "Startup follows a defined sequence, not a single action. Before power-on, conduct a visual check to confirm the intended path is clear and sensors are unobstructed. On power-on, MoRo runs an internal diagnostic — verifying battery charge, navigation calibration, and safety system function — before reporting a ready state. Operators must wait until MoRo reports the ready state before assigning a mission; assigning work before diagnostics complete is a common, avoidable cause of interrupted starts. Standard MoRo A-250-MMT startup SOP: (1) Walk 360° around chassis confirming LiDAR windows are clean and the 2.0 m perimeter is clear; (2) Confirm all E-Stop mushrooms are released; (3) Switch main power ON and wait for ANT onboard self-test to complete; (4) Confirm Fleet Manager displays green Ready state and localization confidence before assigning any mission [exact switch/LED location: TBD DiFacto Input].",
+      "content": "After turning MoRo on, wait for its internal self-check to finish before starting a mission. Step 1: Visually inspect the chassis, wheels, E-stop buttons, and LiDAR windows to confirm nothing blocks the sensors. Step 2: Power the unit ON and wait 45–60 seconds for the computer and sensors to boot. Step 3: Press Safety Reset if required, then verify a steady Ready light, >= 25% battery charge, and valid map localization in ANT.",
       "keyTerms": [
         {
           "term": "internal diagnostic",
@@ -150,7 +150,7 @@
         "Recognize what MoRo's status indicators communicate at a glance",
         "Know the three general kinds of status signal: normal operation, waiting or paused, and attention-needed"
       ],
-      "content": "Beyond the dashboard, MoRo communicates status directly through chassis LED strips — useful for floor-level awareness without checking a screen. Day-1 LED Quick-Guide: (1) Steady Green / Blue = Ready or running a normal autonomous mission; (2) Flashing Amber / Yellow = Waiting, paused, or slowed inside the 2.0 m warning zone (do not step in front or touch); (3) Solid or Flashing Red = Protective stop, latched E-stop, or system fault (stay clear and alert the operator). Always confirm any site-customized blink patterns against your facility's DiFacto legend.",
+      "content": "Beyond the dashboard, MoRo shows its status through chassis LED strips for quick floor checks. Steady Green or Blue means MoRo is ready or running a normal mission. Flashing Amber or Yellow means it is waiting, paused, or slowed inside the 2-meter warning zone—do not step in front. Solid or Flashing Red means a protective stop, latched E-stop, or fault—stay clear and alert the operator. Confirm site-specific blink patterns against your DiFacto legend.",
       "keyTerms": [
         {
           "term": "status indicator",

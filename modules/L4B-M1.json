@@ -40,7 +40,7 @@
         "Understand the general cycle of a CNC machine tending operation",
         "Recognize where the handshake sits within this cycle"
       ],
-      "content": "A typical machine tending cycle works like this: MoRo delivers raw material to the CNC machine. The handshake sequence, covered in L3B-M4, confirms readiness. The CNC completes its machining operation. Then MoRo retrieves the finished part and delivers the next raw material. This cycle repeats continuously during production, which makes reliability at each handshake point operationally critical. MoRo + FANUC CNC Tending Interlock Matrix: Verify CNC cycle complete, spindle 0 RPM, guard door interlocked, FANUC arm at Safe Home, floor free of coolant/chips, and MoRo docked within ±1 cm with brakes engaged before asserting `Cell_Ready` -> `Transfer_Execute` -> `Transfer_Complete`.",
+      "content": "In a CNC tending cycle, MoRo delivers raw blanks, executes the L3B-M4 handshake, waits for machining, and retrieves finished parts. Because this loop runs continuously, every interlock check must be rock solid. Before asserting `Cell_Ready` -> `Transfer_Execute` -> `Transfer_Complete`, verify CNC cycle complete, spindle 0 RPM, guard door interlocked, FANUC arm at Safe Home, clean floor, and ±1 cm dock lock with brakes engaged.",
       "keyTerms": [
         {
           "term": "handshake",

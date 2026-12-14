@@ -62,7 +62,7 @@
         "Understand the general branch logic for navigation-related symptoms",
         "Recognize how this connects to sensor and mapping knowledge from earlier training"
       ],
-      "content": "Navigation-related troubleshooting typically branches on questions like: is the issue isolated to one area of the map or does it occur everywhere, has anything physically changed in that area, does the issue correlate with specific lighting or surface conditions. Consult DiFacto's navigation troubleshooting guide for the standard decision flow and branch criteria. Structured MoRo Fault Trees (Interactive Simulator Below): Technicians follow deterministic single-variable branches for (1) Solid Red Protective Stop in Clear Aisle (optics -> low debris -> scanner diagnostics -> safety relay), (2) SLAM Delocalization (moved racks/glare -> LiDAR plane -> wheel odometry), (3) BMS Over-Temp / Cell Imbalance (LOTO -> charger contacts -> pack quarantine), and (4) Drive Overcurrent on Turns (wheel drag -> encoder cable flex).",
+      "content": "Navigation trees branch on simple observations: is the fault isolated to one zone, did the layout change, or does glare affect the floor? Follow deterministic single-variable paths in the simulator below. Check Clear-Aisle Red Stops (optics -> low debris -> scanner -> safety relay), SLAM Delocalization (racks/glare -> LiDAR -> odometry), BMS Over-Temp (LOTO -> charger contacts -> quarantine), and Turn Overcurrent (wheel wrap -> encoder flex).",
       "widget": {
         "type": "fault-tree-sim",
         "mode": "technician"
@@ -76,7 +76,7 @@
         "Understand the general branch logic for mechanical and power-related symptoms",
         "Recognize how this connects to maintenance knowledge from earlier modules"
       ],
-      "content": "Mechanical and power troubleshooting branches on deterministic checks: (1) Drive Overcurrent / Pull-to-One-Side — inspect drive wheel for shrink-wrap/debris -> check caster bearing drag -> inspect encoder harness flex at pivot -> review motor controller current log; (2) Wireless Charge Failure / Rapid Depletion — verify ±1 cm dock alignment -> check charger pad coil LED -> inspect chassis receiver contacts -> review BMS cell delta-V and cycle count (apply LOTO per L3A-M4 before pack service). These decision trees draw directly on the preventive and predictive maintenance knowledge built in Modules 2-4.",
+      "content": "Mechanical and power trees follow two clear paths. For Drive Overcurrent or Pulling: check wheel wrap, then caster drag, then encoder harness flex, then motor current logs. For Wireless Charge Failure: verify ±1 cm dock alignment, check pad coil LED, inspect chassis receiver contacts, and review BMS cell delta-V. Always apply OSHA 1910.147 LOTO before servicing battery hardware.",
       "keyTerms": [
         {
           "term": "Intermittent",
@@ -92,7 +92,7 @@
         "Understand what to do when following a decision tree doesn't lead to a clear cause",
         "Recognize this as a signal for escalation, not a failure of the technician"
       ],
-      "content": "Decision trees cover common, well-understood fault patterns - they won't cover every possible issue. If following a tree to its end doesn't produce a confident root cause, that's the signal to escalate per the criteria covered in L3A-M5, rather than guessing beyond what the structured process supports.",
+      "content": "Decision trees cover known, repeatable fault patterns, not every edge case. If you reach the end of a branch without isolating a confident root cause, stop guessing. Tag the unit out of service, attach full diagnostic logs, and escalate per L3A-M5.",
       "keyTerms": [
         {
           "term": "Root cause",

@@ -17,7 +17,7 @@
         "Understand what an Intelligent Mobile Robot (IMR) is",
         "Understand the operational problem MoRo is designed to solve"
       ],
-      "content": "MoRo is an Intelligent Mobile Robot (IMR) — a wheeled robot that moves autonomously through a factory, without following a fixed path like a conveyor or a taped route like older automated systems. Before robots like MoRo, moving materials between stations meant either manual labor (slow, physically demanding, a production bottleneck) or fixed automation like conveyors and AGVs (inflexible, expensive to reconfigure, space-intensive). MoRo solves this differently: it navigates using the factory's existing layout, adapts routes without infrastructure changes, and scales by adding more units rather than rebuilding systems. The practical effect on your role: work shifts from manual transport toward supervision.",
+      "content": "MoRo is an Intelligent Mobile Robot (IMR) that moves materials across the factory floor on its own. Unlike conveyors or taped AGVs, it needs no fixed floor tracks or magnetic tape. Instead, it navigates using your factory's existing layout and scales easily by adding more units. For floor teams, work shifts from manual pushing and hauling to supervising safe, automated moves.",
       "keyTerms": [
         {
           "term": "IMR (Intelligent Mobile Robot)",
@@ -50,7 +50,7 @@
         "State MoRo's official definition and what each part of it means",
         "Identify what MoRo can and cannot do"
       ],
-      "content": "MoRo is an Autonomous Mobile Robot developed by DiFacto: it independently navigates a factory floor, picks up materials, transports them, and delivers them to their destination without human intervention. Three words define it precisely — autonomous (it makes its own routing decisions, without a human driver), mobile (it travels between locations, unlike a fixed robotic arm), and robot (it follows programmed instructions within defined rules — it does not reason the way a person does). MoRo can navigate independently, coordinate with machines, operate continuously, avoid obstacles, report faults, and charge itself. It cannot reason creatively beyond its programming, handle genuinely unplanned situations without human input, exceed its rated payload, or operate in extreme environmental conditions.",
+      "content": "MoRo is an Autonomous Mobile Robot built by DiFacto. It is autonomous because it plans routes without a driver, mobile because it travels between stations, and a robot because it follows programmed rules rather than human judgment. MoRo can navigate, avoid obstacles, coordinate with machines, report faults, and charge itself. It cannot improvise outside its programming, exceed rated payloads, or run in extreme hazards without human input.",
       "keyTerms": [
         {
           "term": "autonomous",
@@ -95,7 +95,7 @@
         "Understand how MoRo determines its position without floor markers",
         "Understand the basic mission execution process"
       ],
-      "content": "MoRo navigates using LiDAR — a sensor that emits laser light in all directions and measures distance to surrounding objects (walls, machines, pillars) to build a real-time map. As MoRo moves, it continuously compares new LiDAR readings against its stored map to determine its position — a process called SLAM (Simultaneous Localization and Mapping): determining where it is and what's around it, at the same time. When assigned a mission, MoRo calculates a route across its map, then executes it — recalculating automatically if an obstacle (a person, a relocated object) appears along the way.",
+      "content": "MoRo navigates using LiDAR, a laser sensor that measures distances to walls, pillars, and machines in real time. As it moves, it matches live LiDAR scans against its stored map to track its exact position. This process is called SLAM (Simultaneous Localization and Mapping). When assigned a mission, MoRo plans a route on its map and reroutes automatically if an obstacle blocks its path.",
       "keyTerms": [
         {
           "term": "LiDAR",
@@ -119,7 +119,7 @@
         "Know the interactive zone distance used in this course (currently 2 meters)",
         "Understand the basic safe-behavior rules around an active MoRo unit"
       ],
-      "content": "MoRo maintains a 2-meter interactive zone, monitored continuously by onboard sensors. Within this zone, MoRo's behavior adjusts automatically based on proximity — slowing or stopping as needed — without requiring human intervention. If you're in MoRo's path, it will detect you and stop; wait for it to clear or move aside, and never attempt to push, manually reposition, or step over a stopped unit. If MoRo stops unexpectedly, don't touch it — it may resume moving — instead, alert the operator or supervisor. If you hear an alarm, move clear and notify the operator. This 2-meter figure is DiFacto's baseline operational clearance; always verify facility-specific thresholds against your site's deployed safety plan.",
+      "content": "MoRo monitors a 2-meter interactive zone around itself using onboard sensors. When you enter this zone, MoRo slows down or stops automatically. Wait for it to clear or step aside—never push, pull, or step over a stopped unit. If MoRo halts unexpectedly or sounds an alarm, stay clear and notify the shift operator. Always verify site-specific clearances against your facility's safety plan.",
       "keyTerms": [
         {
           "term": "interactive zone",
@@ -145,7 +145,7 @@
         "Recognize how MoRo (mobile transport) pairs with fixed FANUC robotic cells",
         "State the safety rule when MoRo pauses at a FANUC cell"
       ],
-      "content": "In many DiFacto deployments, MoRo works alongside fixed FANUC robotic arms used for machine tending, assembly, or palletizing. In this pairing, MoRo handles mobile floor transport between stations, while the FANUC robot handles stationary part loading or processing inside its cell. When MoRo stops at a FANUC station, the two machines coordinate through signals and may be waiting on each other — treat the interface zone as active equipment and never step between MoRo and the robotic cell.",
+      "content": "In many DiFacto cells, MoRo works alongside fixed FANUC robotic arms for machine tending, assembly, or palletizing. MoRo handles floor transport between stations, while the FANUC arm loads or processes parts inside its cell. When MoRo docks at a cell, both machines exchange signals and may wait on each other. Treat the handoff area as active equipment and never step between MoRo and the cell.",
       "keyTerms": [
         {
           "term": "FANUC cell pairing",

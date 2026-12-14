@@ -17,7 +17,7 @@
         "Understand how safety design at L4A differs from operational safety covered at L1",
         "Recognize EN ISO 13849 as the governing standard for this work"
       ],
-      "content": "L1-M4 covered operational safety - understanding MoRo's interactive zone and E-stop behavior as a user. This module covers safety from the design side: how safety-related control functions are engineered into a MoRo-integrated cell in the first place, governed by EN ISO 13849, the standard for safety of machinery and control systems.",
+      "content": "Level 1 covered operational safety around MoRo's 2.0 m zone and E-stops. This module covers safety engineering at the cell design level. You will design safety-related control functions governed by EN ISO 13849-1 for MoRo-integrated cells.",
       "keyTerms": [
         {
           "term": "EN ISO 13849",
@@ -53,7 +53,7 @@
         "Understand the general concept of performance level under EN ISO 13849",
         "Recognize that safety design requirements scale with assessed risk"
       ],
-      "content": "EN ISO 13849-1 defines performance levels (PL a-e) that quantify how reliably a safety function must perform based on severity, frequency, and avoidance of the hazard. For MoRo-integrated industrial cells, safety functions target PL d / Category 3 architecture: dual-channel OSSD safety LiDARs (2.0 m warning / 0.8 m stop) and a dual-channel E-Stop loop feed cross-monitored Safety PLC inputs, driving redundant contactors K1/K2 with External Device Monitoring (EDM) feedback into Safe Torque Off (STO) / Safe Stop 1 (SS1) on MoRo's traction drives. Worked Fault Case: if contactor K1 welds closed after an E-Stop event, the EDM feedback circuit stays FALSE during reset—preventing Safety Reset until the welded contactor is replaced. Refer to DiFacto's engineering compliance dossier for your cell's validated PL calculation.",
+      "content": "EN ISO 13849-1 defines Performance Levels (PL a–e) based on hazard severity, exposure, and avoidance. MoRo industrial cells typically target PL d / Category 3. Dual-channel OSSD safety LiDARs (2.0 m warn / 0.8 m stop) and dual-channel E-stops feed a cross-monitored Safety PLC. The PLC drives redundant contactors K1/K2 with External Device Monitoring (EDM) into Safe Torque Off (STO). If K1 welds closed, EDM stays FALSE and blocks Safety Reset until K1 is replaced.",
       "keyTerms": [
         {
           "term": "performance level",
@@ -77,7 +77,7 @@
         "Understand the general approach to connecting MoRo's safety behavior with a cell's safety PLC",
         "Recognize why this integration needs careful design, not just functional connection"
       ],
-      "content": "When MoRo operates within a larger cell containing other equipment, its E-stop and interactive zone behavior often needs to interface with the cell's own safety PLC - for example, ensuring a cell-wide E-stop also halts MoRo, not just the fixed equipment. This integration must be designed deliberately, confirming the combined system genuinely meets its required performance level, not just that each component independently functions.",
+      "content": "Inside an automated cell, MoRo's E-stop and safety zones must link cleanly with the cell's Safety PLC. For example, pressing a cell E-stop must halt both fixed machinery and MoRo. Engineers must validate that the combined loop—not just each device alone—achieves the required Performance Level.",
       "keyTerms": [
         {
           "term": "safety PLC",
@@ -97,7 +97,7 @@
         "Understand what safety design documentation typically requires",
         "Recognize why this documentation matters for compliance and audit purposes"
       ],
-      "content": "Safety PLC design work requires documentation demonstrating the risk assessment performed, the performance level targeted, and how the design meets it - this isn't optional paperwork but the evidence base for compliance under EN ISO 13849. This documentation also matters practically: it's what a future engineer or auditor needs to verify the safety design remains valid if the cell is later modified.",
+      "content": "Safety PLC engineering requires formal compliance documentation under EN ISO 13849. Record the task-based risk assessment, target Performance Level, circuit architecture, and validation test results. This dossier gives auditors and future engineers proof that the cell stays safe after any modification.",
       "keyTerms": []
     },
     {
@@ -108,7 +108,7 @@
         "Understand the boundary of Systems Engineer competency in safety design",
         "Recognize when formal safety engineering expertise should be brought in"
       ],
-      "content": "This module builds working literacy in safety PLC design principles - enough to collaborate effectively and recognize what's required. For novel or high-risk cell configurations, involving a dedicated functional safety specialist for formal risk assessment and performance level verification is appropriate, rather than relying solely on this curriculum's coverage for genuinely complex safety-critical design.",
+      "content": "This module gives you working fluency in safety PLC integration so you can design and review cell safety loops. For novel or high-hazard cells, always bring in a certified functional safety specialist to sign off formal risk assessments and PL calculations.",
       "keyTerms": []
     }
   ],

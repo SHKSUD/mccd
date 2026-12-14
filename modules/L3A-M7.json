@@ -33,7 +33,7 @@
         "Understand the general format of the field drill",
         "Know what's being assessed beyond the final fix"
       ],
-      "content": "The drill presents a realistic fault scenario on an actual or simulated MoRo unit, with a defined time window to diagnose and resolve it. Assessment isn't limited to whether the fix is correct - the approach matters too: did you follow structured diagnostic methodology (from L3A-M5), did you document appropriately, did you make the correct call on whether the issue was within field-serviceable scope or required escalation. Drill scenarios and facility setup requirements are configured by your site's training lead in line with DiFacto's operations checklist. In multi-fault drills (for example, obstructed LiDAR + low battery + Wi-Fi drop), always triage strictly by risk: (1) life-safety and LiDAR/E-stop hazards first, (2) power/battery stability second, and (3) network/comms recovery third.",
+      "content": "This field drill tests realistic faults on a live or simulated MoRo under time pressure. Evaluators grade both your fix and your process: structured isolation, clean logging, and safe escalation calls. In multi-fault drills (such as blocked LiDAR + low battery + Wi-Fi drop), always triage by risk: safety and E-stop hazards first, battery stability second, and network comms third.",
       "keyTerms": [
         {
           "term": "Field-serviceable",
@@ -102,7 +102,7 @@
         "Understand how this module completes the L3A certification requirement",
         "Recognize what DiFacto Certified IMR Technician status represents"
       ],
-      "content": "Successfully completing this drill, alongside the written and practical components of Modules 1 through 6, prepares you for the L3A assessment toward DiFacto Certified IMR Technician status. This certification represents verified competency, not just completed coursework - the field drill exists specifically to make that distinction real. A repair is never closed until the technician completes a post-repair functional verification in a cleared 2.0 m zone and delivers a handover briefing to the floor supervisor confirming the root cause, fix, and safe return-to-service status."
+      "content": "Passing this drill alongside Modules 1–6 prepares you for DiFacto Certified IMR Technician assessment. Never close a repair until you run a functional test inside a cleared 2.0 m zone. Finally, brief the shift supervisor on the root cause, parts replaced, and safe return-to-service status."
     }
   ],
   "quiz": {

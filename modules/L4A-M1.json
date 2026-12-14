@@ -54,7 +54,7 @@
         "Understand the concept of system architecture in this context",
         "Recognize the components a MoRo-integrated architecture typically includes"
       ],
-      "content": "A system architecture describes how different components - MoRo units, fixed machinery, control systems, and data systems - connect and communicate as a whole. Rather than thinking about MoRo in isolation, Systems Engineers think about the complete picture: what data flows where, what triggers what, and how failure in one component affects the others. MoRo 4-Layer Reference Architecture: Layer 1 (Enterprise MES/WMS REST orders) -> Layer 2 (Plant SCADA OPC-UA telemetry) -> Layer 3 (ANT Fleet Manager traffic locks & charging on isolated OT VLAN) -> Layer 4 (Deterministic onboard ISO 3691-4 LiDAR + EN ISO 13849-1 PL d Safety PLC hardwired independently of IT networks).",
+      "content": "A system architecture defines how MoRo units, fixed machines, PLCs, and plant software connect as one system. Instead of designing for a single robot, Systems Engineers map data flows, triggers, and failure boundaries. MoRo uses a 4-layer stack: Enterprise MES/WMS (REST orders) -> Plant SCADA (OPC-UA telemetry) -> ANT Fleet Manager (traffic and charging on an isolated OT VLAN) -> Safety Layer (ISO 3691-4 LiDAR + hardwired EN ISO 13849-1 PL d Safety PLC).",
       "keyTerms": [
         {
           "term": "system architecture",
@@ -70,7 +70,7 @@
         "Understand the general layering of industrial automation systems",
         "Recognize where MoRo typically sits within this layering"
       ],
-      "content": "Industrial automation is often conceptually layered: the floor level (MoRo, PLCs, physical machines), the supervisory level (SCADA, monitoring the floor), and the enterprise level (MES, ERP, business systems). MoRo primarily interacts at the floor level directly, but its data and status often need to surface upward through these layers for full visibility - which is what later modules in this track (MES/WMS integration, OPC-UA connectivity) specifically address.",
+      "content": "Industrial automation runs in three layers: the floor layer (MoRo, PLCs, and CNCs), the supervisory layer (SCADA), and the enterprise layer (MES and ERP). MoRo executes work at the floor layer. However, its mission events and fault states must flow upward cleanly for plant-wide visibility, which later L4A modules implement.",
       "keyTerms": [
         {
           "term": "ERP (Enterprise Resource Planning)",
@@ -86,7 +86,7 @@
         "Understand general principles that support reliable system integration",
         "Recognize tight coupling as a common integration pitfall"
       ],
-      "content": "Reliable integration design favors clear failure modes (if one component fails, the rest of the system should degrade predictably, not catastrophically) and loose coupling where possible (components that depend on each other minimally are easier to maintain and troubleshoot independently). A tightly interconnected system where every component depends on every other is harder to diagnose when something goes wrong.",
+      "content": "Reliable architectures rely on predictable failure modes and loose coupling. If one upstream server drops offline, MoRo should degrade safely rather than halting the entire floor. Loosely coupled components with clear interfaces are also far easier to diagnose and upgrade independently.",
       "keyTerms": []
     },
     {
@@ -97,7 +97,7 @@
         "Understand what architecture documentation typically includes",
         "Recognize why this documentation matters for long-term maintainability"
       ],
-      "content": "A documented architecture includes a diagram or description of components and their connections, the data flows between them, and the rationale behind key design decisions. This matters because integrated systems often outlive the original engineer's direct involvement - good documentation is what lets someone else maintain or extend the system without having to reverse-engineer the original design intent.",
+      "content": "Always document the system architecture with a component diagram, interface contracts, and the reasoning behind key choices. Integrated cells often outlive the original commissioning team. Clear documentation lets future engineers maintain or expand the deployment without guessing original design intent.",
       "keyTerms": []
     },
     {
@@ -108,7 +108,7 @@
         "Understand the progression through the remaining L4A modules",
         "Recognize the certification this track leads to"
       ],
-      "content": "This module establishes the conceptual foundation; subsequent modules build specific integration competency - MES/WMS connectivity, OPC-UA communication, safety PLC design, and multi-robot cell design - culminating in the enterprise-scale thinking covered in the final module. Together they prepare you for the L4A assessment on the way to DiFacto Certified IMR Systems Engineer status.",
+      "content": "This module sets the architectural foundation for the Systems Engineer track. Next, you will connect MoRo to MES/WMS, SCADA via OPC-UA, cell Safety PLCs, and multi-robot cells, finishing with enterprise scaling. Together, these skills prepare you for DiFacto Certified IMR Systems Engineer assessment.",
       "keyTerms": []
     }
   ],

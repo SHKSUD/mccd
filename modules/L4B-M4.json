@@ -37,7 +37,7 @@
         "Know that logged mission data reveals where genuine inefficiency exists",
         "Recognize the role of data logging (from L2-M6) in this process"
       ],
-      "content": "Optimization starts with data - the logging introduced conceptually in L2-M6 becomes the actual working material here. Analyzing mission timing, route patterns, and congestion points across a fleet's operational history reveals where genuine inefficiency exists, rather than optimizing based on intuition about where problems might be. Fleet Throughput Optimization on MoRo: Reduce station dwell/handshake latency, eliminate bidirectional intersection thrashing with one-way loops, tune staggered opportunity charging SoC bands, and apply priority-with-aging dispatch queues — never shorten ISO 3691-4 safety fields or exceed speed zones.",
+      "content": "Fleet optimization starts with operational data logged in ANT (introduced in L2-M6), not guesswork. Analyze mission durations, dwell delays, and intersection queues to spot real bottlenecks. Cut station handshake latency, replace two-way bottlenecks with one-way loops, stagger opportunity charging, and use priority-with-aging queues—never shrink ISO 3691-4 safety fields or exceed speed zones.",
       "keyTerms": [
         {
           "term": "congestion point",
@@ -53,7 +53,7 @@
         "Understand general approaches to improving route efficiency",
         "Recognize trade-offs involved in route optimization decisions"
       ],
-      "content": "Route optimization might involve adjusting waypoint placement, reconsidering zone configuration (building on L3B-M3), or restructuring mission sequencing to reduce unnecessary travel. Changes here often involve trade-offs - a route optimized for one scenario may perform worse under different operational conditions, so optimization should be validated against realistic operational variation, not just the ideal case.",
+      "content": "Route tuning adjusts waypoints, speed zones (from L3B-M3), or mission order to trim wasted travel. Every change involves trade-offs: a shortcut for one route may slow down cross-traffic elsewhere. Always test route edits against realistic shift variation rather than one best-case run.",
       "keyTerms": []
     },
     {
@@ -80,7 +80,7 @@
         "Understand how to validate that an optimization change actually improved performance",
         "Recognize the risk of assuming improvement without measurement"
       ],
-      "content": "Any optimization change should be measured against the same metrics used to identify the original opportunity - confirming throughput or cycle time genuinely improved, not just assuming it did because the change seemed logical. Before-and-after comparison using consistent data is what separates genuine optimization from well-intentioned guessing. Core MoRo Fleet KPIs to compare before and after any tuning change: completed missions per hour, average station dwell/handshake latency (seconds), deadhead (unloaded) travel percentage, intersection queue wait time, and charger occupancy / opportunity-charge SoC stability.",
+      "content": "Measure every tuning change using the exact same KPIs you recorded before the edit. Never assume an optimization worked without full-shift data. Compare completed missions per hour, station dwell latency (seconds), deadhead travel percentage, intersection queue wait time, and opportunity-charge SoC stability.",
       "keyTerms": [],
       "video": {
         "id": "V040",

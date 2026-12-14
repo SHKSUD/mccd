@@ -58,7 +58,7 @@
         "Understand basic performance metrics relevant to mission execution",
         "Recognize why performance awareness matters at the operator level"
       ],
-      "content": "Performance in this context means cycle time (how long a mission takes) and throughput (how much gets moved over a given period). You're not expected to optimize these yourself at L2, but recognizing that a mission is taking noticeably longer than usual - even if it still completes successfully - is useful information worth mentioning, since it can signal something worth investigating.",
+      "content": "Performance tracks two simple numbers: cycle time (how long one mission takes) and throughput (how many loads move per shift). You do not tune these at Level 2. Still, if a routine mission suddenly takes much longer than usual, report it—slowdowns often signal congestion or early wear.",
       "keyTerms": [
         {
           "term": "cycle time",
@@ -78,7 +78,7 @@
         "Understand at a conceptual level how routing choices affect efficiency",
         "Recognize this as an area that deepens significantly at L3B"
       ],
-      "content": "Route planning and speed tuning affect how efficiently a fleet operates, but detailed optimization of these is L3B (Programmer) territory. At L2, the relevant awareness is simply that routes and speeds aren't arbitrary - they're chosen deliberately, and a route that looks inefficient to you may reflect constraints (safety zones, other unit traffic) not immediately visible."
+      "content": "Route layout and speed limits are tuned by L3B Mission Programmers. At Level 2, remember that paths and speeds are chosen deliberately for safety zones and shared fleet traffic. A route that looks longer on the floor is often avoiding a blind corner or busy intersection."
     },
     {
       "sectionId": 5,

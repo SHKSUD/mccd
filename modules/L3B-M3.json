@@ -37,7 +37,7 @@
         "Understand how to assess a facility for zone configuration needs",
         "Recognize factors that suggest a dedicated zone is needed"
       ],
-      "content": "Zone configuration starts with understanding the facility's actual traffic patterns - areas with high fleet density, narrow passages where simultaneous multi-unit traffic would be problematic, or routes tied to time-sensitive operations that benefit from priority. Not every facility needs extensive zone configuration; simpler layouts with light fleet traffic may work fine with minimal zoning.",
+      "content": "Zone design starts with real floor traffic patterns. Identify high-density intersections, narrow single-lane corridors, and time-critical production routes. Light-traffic floors need minimal zoning, while busy multi-robot cells rely on clear speed and priority rules.",
       "video": {
         "id": "V024",
         "src": "videos/V024.mp4",
@@ -56,7 +56,7 @@
         "Understand the general configuration approach for a shared path",
         "Recognize what makes a shared path configuration effective"
       ],
-      "content": "A shared path allows multiple units through with automatic coordination - the configuration work involves defining the path boundaries and confirming the coordination logic handles the facility's actual traffic volume without creating unexpected congestion. Refer to your site's ANT zone-configuration guide for the exact parameter settings on shared corridors. Standard MoRo ANT zone profiles include: Reduced-Speed Zones (<= 0.6 m/s) at pedestrian crossings and blind corners; Docking Approach Zones (<= 0.25 m/s) where the safety scanner profile is tightened for final ±1 cm dock engagement; and Keep-Out (Forbidden) Zones that physically block MoRo from entering restricted areas or reflective hazard zones.",
+      "content": "Shared paths coordinate multiple units automatically, so you must tune boundaries for peak traffic without causing bottlenecks. Use three standard ANT zone profiles. Reduced-Speed Zones (<= 0.6 m/s) protect blind corners and crosswalks. Docking Zones (<= 0.25 m/s) tighten scanner fields for ±1 cm alignment. Keep-Out Zones block MoRo from restricted hazards or reflective glare.",
       "keyTerms": [
         {
           "term": "Shared path",
@@ -88,7 +88,7 @@
         "Understand how to validate zone configuration before full operational reliance",
         "Know that congestion or deadlock tendencies may only appear once more units are active"
       ],
-      "content": "Zone configuration should be tested with realistic traffic volume before being relied upon for daily operation - a configuration that looks fine with one or two units may reveal congestion or deadlock tendencies (covered conceptually in L2-M4) only once more units are active. Testing under realistic load is what surfaces these issues before they become operational problems.",
+      "content": "Test zone configurations under realistic multi-unit traffic before releasing them to production. A layout that runs smoothly with one robot can deadlock when three units meet at a corridor. Load-testing exposes queuing bottlenecks early.",
       "keyTerms": [
         {
           "term": "Deadlock",

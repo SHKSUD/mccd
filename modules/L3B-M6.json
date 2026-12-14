@@ -86,7 +86,7 @@
         "Apply machine integration principles (from L3B-M4) in a commissioning context",
         "Know that each integration point is validated individually before go-live"
       ],
-      "content": "Where MoRo interfaces with existing equipment (per L3B-M4's FANUC I/O handshake coverage), each integration point needs individual validation before go-live - confirming the handshake sequence works reliably, not just once under ideal conditions, but repeatedly and under realistic operational variation.",
+      "content": "Before go-live, validate every fixed-machine handshake point (such as FANUC cells from L3B-M4) individually. Confirm the signal exchange completes reliably across repeated cycles and realistic shop-floor variations, not just one clean test.",
       "keyTerms": [
         {
           "term": "Go-live",
@@ -102,7 +102,7 @@
         "Understand the transition from commissioning to live operation",
         "Know that operators must understand the live configuration and that commissioning decisions must be documented"
       ],
-      "content": "Commissioning isn't complete at technical go-live - it includes ensuring the site's operators (L1-L2 certified) understand the specific mission set and configuration now live at their facility, and that documentation of the commissioning decisions (map version, mission logic, integration points) exists for future reference. A commissioning that works technically but leaves the operating team unprepared hasn't actually succeeded. Formal handover requires passing a Site Acceptance Test (SAT) proving sustained end-to-end reliability under real plant conditions, plus archiving a complete baseline backup package (validated SLAM map, mission configurations, zone rules, and I/O mapping table) before leaving the site."
+      "content": "Commissioning is not finished until site operators (L1–L2 certified) are trained on the live missions and recovery steps. Pass a formal Site Acceptance Test (SAT) under real production load to prove sustained reliability. Finally, archive a complete backup package—validated SLAM map, mission library, zone rules, and I/O table—before handover."
     }
   ],
   "quiz": {

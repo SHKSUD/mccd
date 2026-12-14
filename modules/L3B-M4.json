@@ -37,7 +37,7 @@
         "Understand the general structure of the FANUC I/O handshake",
         "Recognize the purpose of each signal in the sequence"
       ],
-      "content": "The FANUC I/O handshake follows a request/ready/complete signal sequence: MoRo signals a request (it has arrived and is ready to interact), the FANUC controller signals ready (confirming it can proceed), and a complete signal closes out the exchange once the interaction finishes. This sequence prevents either system from acting before the other is genuinely prepared. Refer to the DiFacto/FANUC cell integration specification for exact signal timing and debounce parameters.",
+      "content": "The MoRo-to-FANUC handshake follows a strict Request / Ready / Complete sequence. MoRo signals arrival and readiness, the FANUC controller confirms it is clear and ready, and a complete signal closes the cycle. Always verify exact timing and debounce values against your cell integration specification.",
       "keyTerms": [
         {
           "term": "request/ready/complete sequence",
@@ -53,7 +53,7 @@
         "Understand the general concept of digital I/O configuration for this integration",
         "Recognize why correct I/O mapping matters for reliable handshake behavior"
       ],
-      "content": "The handshake signals are carried over 24V DC digital I/O points (or fieldbus equivalents) mapped between MoRo's interface and the FANUC controller. Standard MoRo <-> FANUC Handshake Signal Table: DO1 `MoRo_In_Position` (docked at ±1 cm datum), DO2 `MoRo_Transfer_Request`, DI1 `FANUC_Cell_Ready` (robot clear of envelope), DI2 `FANUC_Transfer_Permit`, DI3 `FANUC_Cycle_Complete`, plus hardwired `Safety_Zone_Clear` / E-Stop interlock. Loss of `FANUC_Cell_Ready` or `Safety_Zone_Clear` must fail-safe halt transfer immediately. Follow your site's electrical schematic and DiFacto I/O mapping table when assigning points. Critical Safety Boundary: standard 24V DC process handshake I/O coordinates workflow timing only and is NEVER a substitute for hardwired safety interlocks (dual-channel E-stop, safety light curtains, or EN ISO 13849 PL d / Cat 3 circuits).",
+      "content": "Standard handshakes run over 24V DC digital I/O: DO1 MoRo_In_Position (±1 cm), DO2 MoRo_Transfer_Request, DI1 FANUC_Cell_Ready, DI2 FANUC_Transfer_Permit, and DI3 FANUC_Cycle_Complete. Losing DI1 or Safety_Zone_Clear must halt transfer immediately. Critical rule: 24V process I/O coordinates workflow timing only and NEVER replaces hardwired dual-channel E-stop or EN ISO 13849 PL d / Cat 3 safety circuits.",
       "keyTerms": [
         {
           "term": "Digital I/O point",
@@ -77,7 +77,7 @@
         "Understand the testing approach for a newly configured handshake",
         "Recognize the importance of testing under realistic, repeated conditions"
       ],
-      "content": "A handshake configuration should be tested through multiple complete cycles, not just once - a sequence that works correctly on a single test but fails intermittently on repetition indicates a timing or configuration issue that a single successful test would miss. This connects directly to the validation approach covered in the commissioning capstone (L3B-M6). During commissioning, also run forced/simulated fault-injection tests—intentionally dropping `DI1 FANUC_Cell_Ready` mid-transfer or simulating a timeout—to prove MoRo halts safely before live production begins.",
+      "content": "Test every handshake across multiple full cycles, because intermittent timing bugs rarely show up in a single pass. During commissioning, also run fault-injection tests—such as dropping DI1 FANUC_Cell_Ready mid-transfer or forcing a timeout—to prove MoRo halts safely before live production starts.",
       "video": {
         "id": "V028",
         "src": "videos/V028.mp4",
@@ -100,7 +100,7 @@
         "Apply troubleshooting methodology (familiar from the Technician track) to handshake issues",
         "Understand common categories of handshake failure"
       ],
-      "content": "When a 24V DC handshake stalls, isolate which side failed to assert or hold its signal before touching wiring or timers. Worked Stall Trace A (MoRo-Side Hold): MoRo reaches the CNC bay at +2.4 cm dock offset, so DO1 (`MoRo_In_Position`) stays FALSE because the ±1 cm datum window is not satisfied—switch to Manual mode (<= 0.25 m/s), back out 1.5 m, and re-dock cleanly. Worked Stall Trace B (Cell-Side Drop): `FANUC_Cell_Ready` (DI1) drops mid-transfer after a guard-door switch bounce; MoRo immediately halts in a safe state and raises an operator alarm rather than forcing motion—never jumper DI1 to bypass the cell state."
+      "content": "When a 24V handshake stalls, isolate which side dropped its signal before touching wiring. Case A (MoRo Hold): MoRo stops at +2.4 cm dock offset, so DO1 stays FALSE—back out 1.5 m in Manual mode (<= 0.25 m/s) and re-dock within ±1 cm. Case B (Cell Drop): DI1 FANUC_Cell_Ready drops on a guard bounce—MoRo halts safely; never jumper DI1 to bypass the cell."
     },
     {
       "sectionId": 6,

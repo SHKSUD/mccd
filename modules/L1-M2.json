@@ -17,7 +17,7 @@
         "Recall MoRo's core identity from Module 1",
         "Understand why navigation is the technology worth examining next"
       ],
-      "content": "Module 1 established what MoRo is: an autonomous mobile robot that navigates without fixed paths or floor markers. That claim raises an obvious question — how does it actually know where it is? This module answers that directly, covering the sensor technology and the localization process that together let MoRo move through a factory without floor tape or magnets, using a LiDAR map of the space.",
+      "content": "Module 1 introduced what MoRo does: it moves loads autonomously without floor tape or rails. Now we look at how MoRo actually knows where it is at every moment. This module explains the LiDAR sensor and the SLAM mapping process that keep MoRo accurately localized on the factory floor.",
       "keyTerms": [
         {
           "term": "AGV (Automated Guided Vehicle)",
@@ -42,7 +42,7 @@
         "Define LiDAR and explain its basic operating principle",
         "Understand what LiDAR can and cannot reliably detect"
       ],
-      "content": "LiDAR (Light Detection and Ranging) is a sensor that emits laser light and measures the time it takes to return after reflecting off a surface, calculating distance from that measurement. MoRo uses this continuously to detect walls, machines, pillars, and people around it. LiDAR has known physical limitations: it detects solid, reflective surfaces reliably, but struggles with transparent materials (glass) and highly reflective or mirror-like surfaces, since these don't reflect the laser predictably back to the sensor. Very fine or low-profile objects at floor level are also harder to detect reliably than larger obstacles. Refer to your site's MoRo hardware datasheet for the exact LiDAR range and detection specifications configured for your unit.",
+      "content": "LiDAR (Light Detection and Ranging) emits laser pulses and measures how long the light takes to bounce back from solid surfaces. MoRo uses these readings continuously to detect walls, pillars, machines, and people. However, LiDAR struggles with transparent glass, mirror-like metal, and very thin or low-profile items on the floor. Always check your site's MoRo datasheet for the exact LiDAR range and detection limits.",
       "keyTerms": [
         {
           "term": "LiDAR",
@@ -94,7 +94,7 @@
         "Understand the general process of building an initial map",
         "Know that maps need updating when the factory layout changes"
       ],
-      "content": "Before MoRo operates independently in a space, an initial mapping pass is required — the unit is guided through the area to build its baseline map using LiDAR and SLAM. Once established, this map isn't permanent: if the factory layout changes (a rack is moved or pallets are stacked in a clear aisle), tell your supervisor or MoRo operator because MoRo's stored map still expects the old layout until updated per your facility's DiFacto SOP."
+      "content": "Before MoRo runs autonomously, an engineer drives a mapping pass so LiDAR captures a baseline map of walls and fixed machines. MoRo relies on this stored map for every future mission. If machines or racks are permanently moved, the map must be updated to match the new layout. Outdated maps degrade navigation accuracy."
     },
     {
       "sectionId": 6,

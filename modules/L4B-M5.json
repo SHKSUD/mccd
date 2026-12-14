@@ -17,7 +17,7 @@
         "Understand why L4B's final assessment takes a capstone project format rather than a standard written/practical test",
         "Recognize how this differs from assessment structures earlier in the curriculum"
       ],
-      "content": "Earlier levels pair a written test with a practical assessment, apart from Level 1, which is a knowledge check. L4B's capstone is different by design, borrowed from engineering degree practice: a real, substantial project demonstrating integrated competency across everything the Advanced Programming track has covered, evaluated by peer review rather than a standard quiz. Competency is demonstrated through actual work, not exam answers.",
+      "content": "Earlier levels test competency through written exams and practical rubrics. Level 4B ends with an engineering capstone project evaluated by structured peer review instead of a traditional quiz. You prove mastery by designing, testing, and documenting a real integrated cell.",
       "keyTerms": [
         {
           "term": "capstone project",
@@ -42,7 +42,7 @@
         "Understand the general scope of a capstone project",
         "Recognize how it draws on the full L4B module sequence"
       ],
-      "content": "The capstone project synthesizes the preceding L4B modules - CNC machine tending integration, PLC integration, CERT top module integration (MMT and Lifter), and fleet optimization - into a single substantial project brief, rather than testing each skill in isolation. The specific project brief is assigned by the program lead in alignment with DiFacto's deployment standards, reflecting real integration scenarios the role actually encounters.",
+      "content": "The capstone combines every L4B skill—CNC tending, PLC state-machine logic, CERT MMT/Lifter integration, and fleet optimization—into one cohesive project. Your program lead assigns the brief to match DiFacto's real-world deployment standards.",
       "keyTerms": [
         {
           "term": "SME (Subject Matter Expert)",

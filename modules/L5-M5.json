@@ -33,7 +33,7 @@
         "Understand common early struggles for newly certified instructors",
         "Recognize how this differs from struggles a learner has with technical content"
       ],
-      "content": "New instructors often know the technical material well - they passed their own certification - but struggle with the instructional side: managing a room, adjusting pace in real time, or handling a question they didn't anticipate. These are confidence and experience gaps, not knowledge gaps, and they need a different kind of support than reteaching content. MoRo Instructor Mentorship Protocol: Progress new trainers through Observe -> Co-Deliver -> Lead with Observation. Step in immediately ONLY for imminent safety/LOTO violations; deliver constructive technical/pedagogical coaching privately post-session using calibrated rubric anchors.",
+      "content": "New instructors rarely struggle with technical facts—they struggle with room pacing, live questions, and confidence. Support them through a 3-stage mentorship ladder: Observe -> Co-Deliver -> Lead with Observation. Step in immediately ONLY for imminent safety or LOTO violations; save all coaching notes for a private post-session debrief.",
       "keyTerms": []
     },
     {
@@ -55,7 +55,7 @@
         "Understand the discipline of observing a mentee's session without interrupting",
         "Recognize when intervention during a live session is genuinely necessary"
       ],
-      "content": "When a mentor sits in on a new instructor's session, the instinct to jump in and fix a stumble can undermine the new instructor's confidence and the learners' sense of who's actually teaching. Mentors generally hold back unless something genuinely incorrect is being taught or a safety issue arises - saving feedback for afterward, applying the same specific, timely feedback principles from L5-M1.",
+      "content": "Jumping in to rescue a trainee instructor over a minor stumble undermines their authority in front of the class. Hold back unless a safety hazard or a clear technical error occurs. Capture observations quietly and debrief afterward using specific, constructive feedback.",
       "keyTerms": []
     },
     {

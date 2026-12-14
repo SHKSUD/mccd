@@ -17,7 +17,7 @@
         "Identify MoRo's battery chemistry",
         "Understand why this chemistry was chosen"
       ],
-      "content": "All MoRo variants use LFP (Lithium Iron Phosphate) batteries, confirmed across the A-250, A-500, and A-1000. LFP chemistry is chosen for industrial applications because it's thermally stable, has a long cycle life, and tolerates frequent partial charging well - all relevant for a robot that charges opportunistically throughout a shift rather than on a single overnight cycle.",
+      "content": "All MoRo variants (A-250, A-500, and A-1000) use LFP (Lithium Iron Phosphate) batteries. DiFacto uses LFP because it is thermally stable, long-lasting, and handles frequent partial charges well. That makes it ideal for short opportunity-charging windows throughout a shift instead of waiting for a full overnight charge.",
       "keyTerms": [
         {
           "term": "LFP (Lithium Iron Phosphate)",
@@ -52,7 +52,7 @@
         "Understand the general requirement for successful wireless charging",
         "Know that charging depends on MoRo aligning correctly with the dock, and that a failed or incomplete docking is worth noticing"
       ],
-      "content": "Wireless charging requires MoRo to align within ±1 cm of the wireless dock's receiver target as defined in your facility's DiFacto dock installation guide. Day-1 Docking & Charging Recovery SOP: (1) Confirm the dock pad is free of metal debris or strapping and alignment markers are clean; (2) Verify both Fleet Manager telemetry and the unit's charging LED show active charging; (3) If MoRo is docked but not charging, abort the dock mission, jog 1.5 m clear in <= 0.25 m/s Manual mode, and re-trigger Dock & Charge once; (4) If charging still fails or a BMS thermal alarm appears, log the alarm and escalate to L3A."
+      "content": "Wireless charging requires MoRo to align within ±1 cm of the dock pad. Follow this 4-step recovery SOP if charging fails. Step 1: Check that the dock pad is free of metal debris and alignment markers are clean. Step 2: Confirm both Fleet Manager and the unit LED show active charging. Step 3: If docked without charging, abort, jog 1.5 m clear in Manual mode (<= 0.25 m/s), and re-dock once. Step 4: If charging still fails or a BMS thermal alarm appears, escalate to L3A."
     },
     {
       "sectionId": 4,
@@ -76,7 +76,7 @@
         "Understand what battery health monitoring involves at the operator level",
         "Know the general signs worth flagging"
       ],
-      "content": "At this level, battery health monitoring is largely passive - watching for units that seem to deplete faster than expected, take longer than usual to charge, or show charging-related status indicators inconsistent with normal operation. Detailed diagnostic procedures for battery health belong to the technician-level curriculum (L3A); your role here is awareness and reporting."
+      "content": "At Level 2, battery monitoring is observational. Watch for units that drain faster than normal, charge slowly, or fail to show active charging on the dock. Detailed cell and BMS diagnostics belong to L3A technicians. Your job is to spot early warning signs and report them promptly."
     },
     {
       "sectionId": 6,
@@ -96,7 +96,7 @@
         "Perform pre-docking checks and assign a dock-and-charge mission in Fleet Manager",
         "Verify active wireless charging and safe undocking clearance before returning MoRo to service"
       ],
-      "content": "In the L2 practical assessment, operators demonstrate safe, repeatable docking and charging in four steps: (1) Pre-dock check — confirm the dock zone is clear of debris or pedestrians and alignment markers are unobstructed; (2) Assign dock mission — send MoRo to the charging dock via Fleet Manager and verify ±1 cm alignment on the wireless pad; (3) Verify active charging — confirm both Fleet Manager telemetry and the unit's status indicator show active charging (not stalled or faulted) per DiFacto's hardware guide; and (4) Safe undock — confirm a clear exit path before releasing the unit for its next mission.",
+      "content": "In the Level 2 practical assessment, operators demonstrate repeatable docking and charging in four steps. Step 1: Check that the dock zone is clear and markers are clean. Step 2: Dispatch a dock mission in Fleet Manager and verify ±1 cm pad alignment. Step 3: Confirm active charging on both Fleet Manager telemetry and the unit's status LED. Step 4: Verify a clear exit lane before releasing MoRo back to production.",
       "keyTerms": [
         {
           "term": "docking verification",

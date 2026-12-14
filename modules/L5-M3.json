@@ -17,7 +17,7 @@
         "Understand DiFacto's position as an integrator of both MoRo and FANUC systems",
         "Recognize why this makes a dual-system Master Instructor more valuable"
       ],
-      "content": "Many DiFacto deployments involve MoRo working alongside FANUC robotic systems. The I/O handshake integration introduced in the Programmer track (L3B-M4) reflects this reality. A Master Instructor who can train on both MoRo and the FANUC integration points it connects to is a significantly more valuable training resource than one who only knows MoRo in isolation - since real deployments rarely involve MoRo alone.",
+      "content": "Many DiFacto deployments pair MoRo with fixed FANUC robotic arms (using the 24V handshakes from L3B-M4). Instructors who understand both sides of that cell deliver far stronger training than those who only teach MoRo in isolation.",
       "keyTerms": [
         {
           "term": "FANUC",
@@ -37,7 +37,7 @@
         "Understand the general scope of FANUC-side knowledge relevant to MoRo instructors",
         "Recognize this is integration-focused training, not full FANUC certification"
       ],
-      "content": "This module isn't a substitute for standalone FANUC certification. It will cover the FANUC-side knowledge specifically relevant to training others on MoRo-FANUC integration points: the I/O handshake sequence from the FANUC controller's perspective, common FANUC-side configuration that affects integration behavior, and how to explain the combined system to a learner who may be new to one side or the other. Detailed curriculum content is being co-developed with FANUC-side training materials.",
+      "content": "This module does not replace standalone FANUC certification. Instead, it equips instructors to explain the FANUC-side handshake states, cell guarding, and recovery rules that interact directly with MoRo. Learners see how both controllers coordinate as one cell.",
       "keyTerms": []
     },
     {
@@ -48,7 +48,7 @@
         "Understand the pedagogical challenge of teaching a system with two distinct origins",
         "Recognize strategies for building a coherent mental model across both sides"
       ],
-      "content": "Teaching an integrated MoRo-FANUC workflow is harder than teaching either system alone. A learner needs a coherent mental model spanning both, not two separate, disconnected sets of knowledge. Effective instruction here means consistently connecting the two sides explicitly - what MoRo does, what the FANUC controller does in response, and why - rather than teaching them as parallel but unrelated topics.",
+      "content": "Teaching an integrated MoRo–FANUC cell is harder than teaching either robot alone. Learners need one connected mental model, not two disconnected checklists. Always explain what MoRo signals, how the FANUC controller responds, and why the interlock protects both.",
       "keyTerms": [
         {
           "term": "mental model",
@@ -84,7 +84,7 @@
         "Understand what co-delivery with a FANUC-side trainer might involve",
         "Recognize that co-delivery by two instructors may be more effective for advanced troubleshooting"
       ],
-      "content": "For more complex integration training, co-delivery alongside a FANUC-side trainer may be more effective than one instructor covering both sides alone - particularly for advanced troubleshooting scenarios. This module will cover how to plan and coordinate that kind of session. Co-delivery logistics and scheduling are coordinated between the DiFacto training lead and the partner FANUC instructor. Standard Co-Delivery Split: The DiFacto Instructor owns MoRo safety zones, ±1 cm docking, and ANT Server handshake tags; the FANUC Trainer owns teach-pendant jog, DCS/cell guarding, and robot-side I/O; both jointly brief dual E-Stop locations and run the `Cell_Ready` -> `Transfer_Execute` fault-injection drill.",
+      "content": "Complex cell workshops work best when co-delivered by a DiFacto instructor and a FANUC specialist. Use a clear split: the DiFacto trainer owns MoRo safety zones, ±1 cm docking, and ANT tags, while the FANUC trainer owns teach-pendant jog, cell guarding, and robot I/O. Both jointly brief E-stop locations and run the `Cell_Ready` -> `Transfer_Execute` fault drill.",
       "keyTerms": [
         {
           "term": "co-delivery",
@@ -100,7 +100,7 @@
         "Know what completing this module signals about a Master Instructor",
         "Recognize the value this adds to DiFacto's instructor network"
       ],
-      "content": "Completing this module as part of the broader L5 Master Instructor track signals an instructor capable of training on a common real-world deployment pattern - MoRo integrated with FANUC systems, rather than MoRo in isolation. This supports DiFacto's role as an integrator of both systems.",
+      "content": "Completing this module certifies that you can teach real-world MoRo + FANUC cell deployments rather than standalone mobile robots. That dual capability directly supports DiFacto's turnkey integration projects.",
       "keyTerms": []
     }
   ],

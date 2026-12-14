@@ -17,7 +17,7 @@
         "Understand what OPC-UA is and why it's widely used in industrial settings",
         "Recognize how this connects to the SCADA layer introduced in L4A-M1"
       ],
-      "content": "OPC-UA is a standardized communication protocol widely adopted across industrial automation specifically because it allows different vendors' equipment to exchange data in a consistent way - without OPC-UA, every integration between different brands of equipment would need a custom-built connection. This is what makes MoRo's data accessible to SCADA systems and other industrial software regardless of vendor.",
+      "content": "OPC-UA is a vendor-neutral industrial protocol that lets machines and SCADA platforms share data in a standard format. Without OPC-UA, every plant connection would require custom driver code. Using OPC-UA makes MoRo fleet telemetry immediately readable across standard SCADA systems.",
       "keyTerms": [
         {
           "term": "OPC-UA (Open Platform Communications Unified Architecture)",
@@ -37,7 +37,7 @@
         "Understand the general concept of data exposure via OPC-UA",
         "Recognize the kind of MoRo data typically made available this way"
       ],
-      "content": "OPC-UA exposes MoRo's data as a structured set of accessible points - status, location, mission state - that other systems can read without needing MoRo-specific integration knowledge. This is distinct from direct REST API integration (taught to Programmers in L3B-M5): OPC-UA is specifically the industry-standard path for SCADA and similar systems to pull data, while the REST API suits more custom, application-specific integration. MoRo OPC-UA & SCADA Telemetry Contract: Expose TLS-authenticated OPC-UA tags for fleet utilization, active/faulted unit counts, mission queue wait time, charger occupancy, and structured alarm severity (`Info`, `Warning`, `Critical/Safety`) (standard node convention: `MoRo/Fleet/Units/{id}/State`, `MoRo/Fleet/Missions/QueueDepth`, and `MoRo/Fleet/Alarms/Severity`, aligned to the Site Integration Specification). SCADA comms loss must never induce unsafe robot stops.",
+      "content": "OPC-UA exposes MoRo telemetry as structured, read-only nodes for plant SCADA—unlike the REST API in L3B-M5, which handles custom command workflows. Expose TLS-authenticated tags for utilization, active/faulted counts, queue wait time, charger occupancy, and alarm severity (`Info`, `Warning`, `Critical/Safety`). Follow standard node paths (`MoRo/Fleet/Units/{id}/State`, `QueueDepth`, `Alarms/Severity`). SCADA comms loss must never trigger unsafe robot stops.",
       "keyTerms": [
         {
           "term": "REST API",

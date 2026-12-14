@@ -28,7 +28,7 @@
         "Understand general factors influencing how many units a cell requires",
         "Recognize the trade-offs involved in fleet sizing decisions"
       ],
-      "content": "Fleet size for a cell depends on three things. Throughput requirements - how much material needs to move, and how quickly. Physical space - more units need more room to operate without excessive congestion. And redundancy needs - whether the cell can tolerate a unit being temporarily out of service. Oversizing wastes capital. Undersizing creates a throughput bottleneck. Getting this right requires modeling actual operational demand, not guessing. Multi-Robot Cell Clearance & Buffer Engineering: Size aisles, turning radii, and off-aisle staging pockets around the largest deployed MoRo variant + loaded envelope (`A-250` vs. `A-500` vs. `A-1000`) plus ISO 3691-4 / OSHA 1910.176 margins, and position chargers near peak-demand centroids to minimize deadhead travel.",
+      "content": "Cell fleet sizing depends on three inputs: hourly move demand, physical floor space, and redundancy for maintenance or charging. Oversizing wastes capital, while undersizing bottlenecks production. Model real shift demand instead of guessing. Size aisles, turning radii, and off-aisle staging pockets around the largest deployed variant (`A-250`, `A-500`, or `A-1000`) plus ISO 3691-4 margins, and place chargers near peak-demand hubs.",
       "keyTerms": [
         {
           "term": "throughput",

@@ -17,7 +17,7 @@
         "Understand the economic logic of preventive maintenance",
         "Recognize the relationship between scheduled maintenance and uptime"
       ],
-      "content": "Preventive maintenance exists because waiting for a failure to occur before acting is more expensive than preventing it - both in unplanned downtime and often in repair cost, since a caught-early issue is usually cheaper to fix than a failure that's cascaded. The goal isn't zero maintenance activity; it's predictable, scheduled activity that keeps unplanned downtime low."
+      "content": "Preventive maintenance (PM) prevents expensive unplanned downtime. Waiting for a part to fail costs more in lost production and secondary damage than servicing it early. The goal is steady, scheduled care that keeps the fleet predictable."
     },
     {
       "sectionId": 2,
@@ -27,7 +27,7 @@
         "Understand the general principle behind maintenance scheduling intervals",
         "Recognize that schedules are typically based on usage, not just calendar time"
       ],
-      "content": "Preventive maintenance intervals are generally set based on a combination of time elapsed and actual usage (operating hours, cycles completed) - a heavily used unit may need attention sooner than a lightly used one on the same calendar schedule. Refer to your unit's DiFacto Maintenance Manual for the recommended service intervals for each MoRo component.",
+      "content": "PM intervals combine calendar time with actual usage, such as operating hours and completed cycles. A unit running three shifts needs service sooner than a single-shift unit on the same calendar schedule. Always verify exact component intervals in your unit's DiFacto Maintenance Manual.",
       "keyTerms": [
         {
           "term": "Maintenance interval",
@@ -47,7 +47,7 @@
         "Understand the general categories of mechanical inspection",
         "Know which mechanical components are checked for wear"
       ],
-      "content": "Mechanical preventive checks generally cover wheel condition and wear, structural fasteners (confirming nothing has loosened from vibration over time), and drive component function. Consult DiFacto's technical maintenance specification for exact inspection steps and acceptable wear tolerances. Tiered MoRo PM Baseline (A-250 / A-500 / A-1000): Daily — inspect LiDAR windows (lint-free optical cloth only), E-stop mushrooms, drive wheel debris wrap; Weekly — verify ±1 cm docking repeatability, charging contact cleanliness, brake hold test; 500-hr / Quarterly — check drive wheel tread/odometry wear, caster bearings, CERT top-module fastener torque, and harness strain relief (verify exact fastener torque and hour limits against the unit's DiFacto Maintenance Manual)."
+      "content": "Mechanical PM checks cover wheel wear, structural fasteners, and drive health across all variants (A-250, A-500, A-1000). Daily: clean LiDAR windows with lint-free optical cloth, test E-stops, and clear wheel debris. Weekly: verify ±1 cm docking repeatability, clean charging contacts, and test holding brakes. Quarterly (500-hr): inspect wheel tread, caster bearings, CERT fastener torque, and harness strain reliefs per the Maintenance Manual."
     },
     {
       "sectionId": 4,
@@ -77,7 +77,7 @@
         "Understand the general workflow of a preventive maintenance visit",
         "Know that a completed visit should produce a documented record"
       ],
-      "content": "A preventive maintenance visit follows a checklist appropriate to the schedule point (e.g., an early-life check covers different items than a check at much higher operating hours), with each item confirmed and any deviation noted - not just checked off without genuine inspection. The visit concludes with a documented record, consistent with the documentation practice covered in Module 1.",
+      "content": "Each PM visit follows a checklist matched to the unit's operating-hour tier. Inspect every item physically and record actual measurements or deviations rather than ticking boxes blindly. Close every visit with a complete service log as covered in Module 1.",
       "keyTerms": [
         {
           "term": "Maintenance checklist",

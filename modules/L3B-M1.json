@@ -33,7 +33,7 @@
         "Understand the building blocks of a programmed mission",
         "Recognize how waypoints and conditions combine into a complete mission"
       ],
-      "content": "A programmed mission is built from waypoints (specific locations on the map) connected by a defined sequence, optionally combined with conditional logic (covered conceptually in L2-M6) for more complex behavior. Programming a mission means defining this structure explicitly, rather than working with missions someone else has already built. In ANT Fleet Manager, structure repetitive actions (such as pickup, dock, or charge) as reusable modular sub-missions, and use clear STATION_ACTION_STATE naming conventions (for example, `CNC02_LOAD_RAW`) so operators and programmers can identify station, direction, and payload state at a glance.",
+      "content": "Programmed missions connect map waypoints in a defined sequence, often using conditional logic from L2-M6. In ANT Fleet Manager, package repetitive moves like pickup, dock, or charge into reusable sub-missions. Use clear STATION_ACTION_STATE names (such as CNC02_LOAD_RAW) so operators and logs identify intent immediately.",
       "keyTerms": [
         {
           "term": "waypoint",

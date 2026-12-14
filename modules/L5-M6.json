@@ -33,7 +33,7 @@
         "Understand the general format of an observed delivery assessment",
         "Recognize what's being evaluated during the observation"
       ],
-      "content": "An observed delivery assessment means an experienced evaluator - senior faculty, working alongside DiFacto - watches the candidate actually teach a real or representative session. What's being evaluated isn't just technical accuracy, but the pedagogical skills built throughout L5: structuring the session, checking for understanding, giving effective feedback, and managing the training environment. Observed Delivery & Cohort Close-Out: Assessors verify 4 pillars (MoRo technical accuracy, unwavering lab safety discipline, adult explain-back engagement, and fair practical rubric scoring). Close every cohort with attendance roster, written exam scores, signed practical rubrics, and a structured post-cohort learner and lab-readiness feedback log.",
+      "content": "In Observed Delivery, a senior DiFacto assessor watches you teach a live or representative session. Evaluators score four pillars: MoRo technical accuracy, strict lab safety discipline, adult explain-back engagement, and fair practical rubric scoring. Close every cohort with an attendance roster, exam scores, signed rubrics, and a lab-readiness log.",
       "keyTerms": [],
       "video": {
         "id": "V047",
@@ -53,7 +53,7 @@
         "Understand how to prepare for this assessment format",
         "Recognize the value of practice delivery before the formal assessment"
       ],
-      "content": "Preparation benefits from practice delivery - teaching the planned session to colleagues or in a low-stakes setting before the formal observed assessment, applying the feedback principles from L5-M1 to one's own developing instructional technique. Treating the first live delivery as the observed assessment itself, with no prior practice, raises unnecessary risk.",
+      "content": "Prepare for your observed assessment by running a full practice delivery with peers first. Applying L5-M1 feedback habits to your own pacing removes rough edges before evaluation day. Never treat your first live run as your formal assessment.",
       "keyTerms": []
     },
     {
@@ -75,7 +75,7 @@
         "Understand the general process if an observed delivery doesn't meet the certification bar",
         "Recognize this as a developmental step, consistent with the re-sit policy used throughout the curriculum"
       ],
-      "content": "Consistent with the re-sit policy applied across other certification levels in this curriculum, an unsuccessful observed delivery isn't a final outcome - it's feedback, using the same principles from L5-M1, on specific areas to develop before a subsequent attempt. This mirrors the curriculum's broader philosophy that certification reflects genuine competency, worth the time to develop properly rather than rushing through.",
+      "content": "Under Academy policy, an unsuccessful observed delivery is actionable coaching feedback, not a permanent block. Review the assessor's rubric notes, practice the targeted skills, and schedule a formal re-observation. Certification always reflects verified readiness.",
       "keyTerms": [
         {
           "term": "re-sit",
@@ -91,7 +91,7 @@
         "Understand what DiFacto Master IMR Instructor certification enables",
         "Recognize the ongoing role within DiFacto's training ecosystem"
       ],
-      "content": "Successfully completing the curriculum exam and the observed delivery, alongside the preceding L5 modules, confers DiFacto Master IMR Instructor certification - jointly issued by DiFacto and senior faculty, keeping quality consistent across the instructor network. This certification enables training and certifying other MoRo users independently, making the certified instructor part of DiFacto's scaling mechanism for reaching customers and partners DiFacto's own team can't be present at every site to train directly.",
+      "content": "Passing the L5 exam and Observed Delivery earns DiFacto Master IMR Instructor certification. Certified instructors can train and certify MoRo operators, technicians, and engineers independently—scaling consistent, safe training across every DiFacto customer site.",
       "keyTerms": []
     }
   ],

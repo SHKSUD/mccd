@@ -17,7 +17,7 @@
         "Understand the scope of operator-level troubleshooting",
         "Recognize the boundary between operator response and technician diagnosis"
       ],
-      "content": "This module covers recognizing and responding to common issues, not fixing them. Deep diagnostic work belongs to L3A (Technician level) - your job at L2 is to recognize when something's wrong, categorize it well enough to communicate clearly, and know when to escalate rather than attempt a fix.",
+      "content": "This module teaches you how to recognize and report common floor issues—not repair hardware. Deep root-cause repairs belong to L3A technicians. At Level 2, your goal is to spot problems early, classify what happened clearly, and escalate safely.",
       "keyTerms": [
         {
           "term": "ANT",
@@ -33,7 +33,7 @@
         "Understand a basic structured approach to noticing and describing a problem at operator level",
         "Know what information to gather before escalating"
       ],
-      "content": "When something goes wrong, a simple structured approach helps: what was MoRo doing right before the issue appeared, what does its current status show, and has anything changed in the environment (new obstruction, relocated equipment)? Gathering these details before escalating makes the technician's diagnosis faster once it's handed off. Operator vs. Technician Fault Boundary (MoRo Top-12 Triage): L2 Operators are authorized to clear only non-hardware floor interrupts after visual verification — Obstacle Timeout (clear debris outside 2.0 m), Latched E-Stop (confirm hazard clear + authorized twist-release + reset), Dock Target Blocked, and Minor Localization Drift (ANT relocalize). Any repeating protective-stop in a clear aisle, BMS thermal/cell alarm, drive overcurrent, or PLC handshake fault must be logged with timestamp + exact Fleet Manager alarm text (per your site's DiFacto alarm code table) and escalated to L3A.",
+      "content": "When an issue occurs, note three facts before calling support: what MoRo was doing, what ANT displays, and what changed in the aisle. L2 Operators may clear only non-hardware floor interrupts: Obstacle Timeout (clear debris outside 2.0 m), Latched E-Stop (confirm hazard clear, twist-release, reset), Dock Target Blocked, and Minor Localization Drift (ANT relocalize). Any repeating clear-aisle protective stop, BMS thermal alarm, drive overcurrent, or PLC handshake fault must be logged with exact alarm text and escalated to L3A.",
       "video": {
         "id": "V010",
         "src": "videos/V010.mp4",
@@ -76,7 +76,7 @@
         "Recall the categories of mission failure introduced in L2-M1",
         "Apply the structured approach to mission failures specifically"
       ],
-      "content": "L2-M1 introduced the basic response to a failed mission: note, assess safety, escalate. Applying this module's structured approach, a mission failure diagnosis benefits from noting whether it failed at the start, mid-route, or at the destination - that detail alone significantly narrows down likely causes for whoever picks up the diagnosis."
+      "content": "Remember the L2-M1 rule: note, assess safety, and escalate. Whenever a mission fails, always record whether it stopped at the start, mid-route, or at the destination. That single detail helps the L3A technician narrow down the root cause much faster."
     },
     {
       "sectionId": 6,
@@ -86,7 +86,7 @@
         "Understand the general threshold for escalation versus self-resolution",
         "Know what information to include when escalating"
       ],
-      "content": "As a general rule: if an issue resolves on its own within a normal operational pattern (a brief pause that clears, a single retry that succeeds), no escalation is needed. Day-1 Fault-Clearing & Escalation SOP: (1) Secure — confirm 2.0 m clearance and check whether E-Stop or LiDAR Protective Stop is active; (2) Classify — check the ANT Fleet Manager alarm banner (Operator-clearable: Obstacle Timeout, Latched E-Stop after hazard check, Dock Target Blocked, Minor Localization Drift vs. L3A Escalation: repeating clear-aisle protective stop, BMS thermal/cell alarm, drive overcurrent, PLC handshake fault); (3) Clear & Verify Once — clear authorized floor interrupts, press Safety Reset, and observe one test cycle; (4) Log & Escalate — if the fault repeats or is on the L3A list, record unit ID, timestamp, exact Fleet Manager alarm text, and last mission step before escalating."
+      "content": "If a brief pause clears itself and a single retry succeeds, no escalation is needed. Otherwise, follow this 4-step SOP. Step 1 (Secure): Verify 2.0 m clearance and check E-Stop or LiDAR Protective Stop state. Step 2 (Classify): Check the ANT alarm banner to separate operator-clearable interrupts from L3A hardware/PLC faults. Step 3 (Clear Once): Clear authorized floor issues, press Safety Reset, and observe one test cycle. Step 4 (Log & Escalate): If the fault repeats, record unit ID, timestamp, alarm text, and last step for L3A."
     }
   ],
   "quiz": {

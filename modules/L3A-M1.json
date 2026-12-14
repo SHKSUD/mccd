@@ -33,7 +33,7 @@
         "Distinguish between preventive, predictive, and corrective maintenance",
         "Understand why a mix of approaches is used rather than one alone"
       ],
-      "content": "Maintenance work generally falls into three categories: preventive (scheduled work done regardless of current condition, to prevent failure), predictive (work triggered by signs of degradation before failure occurs), and corrective (fixing something after it's already failed). A mature maintenance program relies primarily on preventive and predictive work, with corrective maintenance treated as the exception rather than the norm.",
+      "content": "Maintenance work falls into three categories. Preventive maintenance runs on a fixed schedule regardless of condition. Predictive maintenance acts on early wear trends before a breakdown happens. Corrective maintenance fixes a part after it has failed. A strong program relies mostly on preventive and predictive work, keeping corrective repairs rare.",
       "keyTerms": [
         {
           "term": "preventive maintenance",
@@ -76,7 +76,7 @@
         "Understand the role of maintenance records in technician work",
         "Know what a complete maintenance record typically includes"
       ],
-      "content": "Every maintenance action - preventive, predictive, or corrective - should be documented: what was done, when, and why. This record is what makes future maintenance smarter over time, since patterns across a unit's history (or across the fleet) often reveal issues that a single maintenance event wouldn't show on its own."
+      "content": "Every maintenance action—preventive, predictive, or corrective—must be logged with what was done, when, and why. Consistent records turn single repairs into fleet-wide insight. Over time, those logs reveal recurring wear patterns that no isolated visit would show."
     },
     {
       "sectionId": 5,
@@ -86,7 +86,7 @@
         "Understand how safety procedures during maintenance differ from operational safety",
         "Recognize lockout/tagout as a foundational maintenance safety practice"
       ],
-      "content": "Maintenance work requires MoRo to be de-energized and locked out before physical servicing begins—operational safety keeps people clear of a live unit, whereas maintenance safety guarantees zero hazardous energy. Execute the 4-Point MoRo OSHA 1910.147 LOTO Sequence: (1) Remove MoRo from the ANT Fleet Manager dispatch queue, park in the marked maintenance bay, and chock drive wheels; (2) Lower any CERT Lifter / MMT deck to its zero-potential mechanical rest; (3) Switch the main DC power breaker OFF and apply a personal LOTO padlock and tag; (4) Verify 0 V DC across service terminals with a calibrated meter before opening chassis covers. Worked Case: after switching the main DC isolator OFF, wait for traction-drive bus capacitors to bleed down and confirm 0 V DC at the test points before disconnecting BMS or motor harnesses.",
+      "content": "Maintenance requires full energy isolation before physical work begins. Follow this 4-point OSHA 1910.147 LOTO sequence. Step 1: Remove MoRo from the ANT dispatch queue, park in the maintenance bay, and chock the wheels. Step 2: Lower any CERT Lifter or MMT deck to its zero-potential mechanical rest. Step 3: Turn the main DC breaker OFF and apply your personal padlock and tag. Step 4: Wait for bus capacitors to bleed down, then verify 0 V DC at service terminals before opening covers.",
       "keyTerms": [
         {
           "term": "LOTO (lockout/tagout)",

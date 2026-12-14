@@ -17,7 +17,7 @@
         "Understand why REST API access exists beyond the standard ANT interface",
         "Recognize which kinds of facilities and systems typically need custom integration"
       ],
-      "content": "Most MoRo deployments operate entirely through the ANT interface. But some facilities need MoRo's fleet behavior tied into systems ANT doesn't natively cover - a custom dashboard, a third-party WMS without a pre-built connector, or automated reporting into an existing facility system. MoRo's REST API exists for exactly this: programmatic access to fleet control and status beyond what the standard interface provides.",
+      "content": "Most sites run entirely through the standard ANT interface. However, some plants need MoRo tied to custom dashboards, third-party WMS platforms, or automated reporting tools. MoRo's REST API provides programmatic read and control access for those custom integrations.",
       "keyTerms": [
         {
           "term": "REST API",
@@ -37,7 +37,7 @@
         "Understand the general categories of functionality available via the API",
         "Recognize the distinction between read access and control access"
       ],
-      "content": "At a conceptual level, MoRo's API exposes two broad categories: read access (fleet status, mission history, unit health - pulling data out) and control access (assigning missions, triggering actions - pushing commands in). Refer to your site's DiFacto ANT API specification for exact endpoint schemas, authentication tokens, and rate limits. MoRo Fleet Manager REST API Pattern: Authenticate on dedicated OT VLAN using least-privilege tokens; use idempotent mission-order IDs (`POST /api/missions` (confirm exact REST endpoint paths and payload schemas in the site's DiFacto ANT API Reference)), poll/subscribe to robot state (`idle`, `charging`, `faulted`), and verify destination buffer readiness before dispatch. Using idempotent mission-order IDs ensures that if a network timeout triggers a retry, Fleet Manager recognizes the original request instead of dispatching duplicate robot missions.",
+      "content": "The Fleet Manager REST API offers read endpoints (fleet status, mission history, battery health) and control endpoints (assigning or canceling missions). Authenticate on the dedicated OT VLAN using least-privilege tokens per your site's ANT API Reference. Always attach unique idempotency keys to dispatch requests, poll robot state (`idle`, `charging`, `faulted`), and verify buffer readiness so network retries never spawn duplicate missions.",
       "keyTerms": [
         {
           "term": "Read access",
@@ -70,7 +70,7 @@
         "Understand the general principle of API authentication",
         "Recognize why access control matters for a system with physical-world control capability"
       ],
-      "content": "Because API control access means a request can move physical equipment, authentication and access control are not optional considerations - they're central to safe integration design. Authenticate over the dedicated OT VLAN using least-privilege scoped API tokens/credentials per the site's DiFacto ANT API Reference: only authorized systems should have control-level API access, and that access should be scoped as narrowly as the integration actually requires.",
+      "content": "Because control-level API calls move physical robots on the floor, security is mandatory. Authenticate over an isolated OT VLAN using scoped, least-privilege API tokens per your site's ANT API Reference. Grant control access only to authorized production servers.",
       "keyTerms": [
         {
           "term": "Authentication",
@@ -86,7 +86,7 @@
         "Understand typical use cases for custom API integration",
         "Recognize when API integration is the right tool versus when it's unnecessary complexity"
       ],
-      "content": "Common patterns include pulling fleet status into a facility-wide dashboard, triggering missions automatically from an external system event (an order placed, a production run completed), or logging MoRo data into an existing analytics platform. Not every facility needs this - if ANT and standard integrations (such as the FANUC I/O handshake in L3B-M4) already meet operational needs, custom API work adds complexity without corresponding value. This module is for situations where a genuine integration gap exists."
+      "content": "Typical API uses include feeding fleet KPIs to plant dashboards or triggering missions from external WMS events. Do not build custom APIs if standard ANT workflows or 24V FANUC handshakes already cover the job. Keep integration complexity only where a clear gap exists."
     },
     {
       "sectionId": 5,
@@ -96,7 +96,7 @@
         "Understand the principle of testing API-triggered actions before production use",
         "Recognize the elevated risk of control-access testing compared to read-access testing"
       ],
-      "content": "Testing an integration that only reads data carries little operational risk. Testing one with control access - the ability to trigger missions or actions - carries real risk if something behaves unexpectedly, since it can move physical equipment. Any control-access integration should be tested in a supervised, low-stakes setting first, the same principle covered for new missions generally in L2-M1, but with added caution given the integration layer sits further from direct human oversight."
+      "content": "Testing read-only API calls carries minimal risk, while testing control calls can move physical equipment. Always validate control-access integrations in a supervised, low-speed test window first. Follow the same caution taught in L2-M1, since external software sits further from direct floor visibility."
     },
     {
       "sectionId": 6,
@@ -106,7 +106,7 @@
         "Understand that an integration isn't a one-time build",
         "Recognize ongoing responsibilities once an integration is live"
       ],
-      "content": "Once live, a custom integration needs monitoring the same way any production system does - watching for failed requests, unexpected behavior, or changes on either side (MoRo's API or the external system) that break assumptions the integration was built on. Treat an integration as something you maintain, not something you build once and forget. Document all REST payload schemas, HTTP error codes, retry policies, and webhook endpoints in the Site Integration Spec so future engineers can maintain and audit the interface safely."
+      "content": "Custom integrations require ongoing monitoring for failed requests, schema changes, or network timeouts. Treat them as maintained production systems, not one-off scripts. Document every REST payload schema, HTTP error code, retry rule, and webhook endpoint in the Site Integration Spec."
     }
   ],
   "quiz": {

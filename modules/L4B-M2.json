@@ -33,7 +33,7 @@
         "Understand general PLC programming concepts relevant to this integration work",
         "Recognize the distinction between reading PLC status and understanding or writing PLC-side logic"
       ],
-      "content": "Advanced PLC integration coordinates MoRo and fixed automation through deterministic state machines rather than open-loop timers. Structure `DB_MoRo_Handshake` around explicit sensor-confirmed transitions (`IDLE` -> `DOCK_OK` when ±1 cm datum locks -> `TRANSFER_ACTIVE` while `FANUC_Cell_Ready` and `Transfer_Permit` remain TRUE -> `COMPLETE` -> `FAULT_HOLD` on any interlock drop). Monitor a toggling 1 Hz PLC <-> MoRo heartbeat watchdog: if the bit freezes beyond timeout, transition immediately to `FAULT_HOLD`, brake motion safely, and require manual operator re-synchronization from `IDLE` after clearing any mid-cycle E-Stop or power blip.",
+      "content": "Advanced PLC integration replaces blind timers with deterministic state machines. Build `DB_MoRo_Handshake` around sensor-confirmed states: `IDLE` -> `DOCK_OK` (±1 cm locked) -> `TRANSFER_ACTIVE` (`FANUC_Cell_Ready` and `Transfer_Permit` TRUE) -> `COMPLETE` -> `FAULT_HOLD` on any interlock drop. Monitor a toggling 1 Hz PLC-to-MoRo heartbeat watchdog; on timeout, enter `FAULT_HOLD` and require manual re-sync from `IDLE`.",
       "keyTerms": [
         {
           "term": "mission logic",
@@ -73,7 +73,7 @@
         "Understand the added complexity of debugging across two systems with independent logic",
         "Know the first step when debugging an issue that spans MoRo and PLC logic"
       ],
-      "content": "When an issue spans both MoRo's mission logic and PLC-side logic, isolate responsibility using the 4-Step MoRo <-> PLC Isolation Sequence: (1) Verify physical 24V I/O LEDs or EtherNet/IP / PROFINET link status; (2) Freeze the cycle and compare ANT `Station_Status` tags side-by-side against the PLC `DB_MoRo_Handshake` state register; (3) Confirm the toggling heartbeat watchdog is alive on both ends; (4) Command a safe hold, clear the physical cell, and re-synchronize both state machines from `IDLE` before resuming auto.",
+      "content": "When a fault spans MoRo and the cell PLC, use this 4-step isolation sequence. Step 1: Check physical 24V I/O LEDs or EtherNet/IP and PROFINET link status. Step 2: Freeze the cycle and compare ANT `Station_Status` tags against PLC `DB_MoRo_Handshake`. Step 3: Verify the 1 Hz heartbeat watchdog is toggling on both ends. Step 4: Assert Safe Hold, clear the cell, and re-sync both state machines from `IDLE`.",
       "keyTerms": [],
       "widget": {
         "type": "plc-freeze-sim"

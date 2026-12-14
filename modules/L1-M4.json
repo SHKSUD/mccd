@@ -120,7 +120,7 @@
         "Recognize that MoRo uses audible alarms to communicate specific states",
         "Understand that different alarm patterns carry different meanings"
       ],
-      "content": "In addition to chassis LEDs (covered in Module 3), MoRo uses audible cues for faster floor awareness without checking a screen. Day-1 Audible Cue Quick-Guide: (1) Soft steady motion chime = unit moving normally in aisle (give way outside 2.0 m); (2) Repeated warning pulse = obstacle detected inside interactive zone or turning/docking (step back and keep clear); (3) Urgent continuous/fast alarm = protective stop, E-stop, or fault (stay clear and notify the shift operator). Confirm any site-specific tones against your facility's DiFacto hardware manual.",
+      "content": "MoRo also uses audible tones so nearby workers notice changes without looking at a screen. A soft steady chime signals normal autonomous travel—give way outside 2.0 meters. A repeated warning pulse means MoRo detected an obstacle inside its warning zone or is turning or docking—step back. An urgent continuous alarm signals a protective stop, E-stop, or fault—stay clear and notify the operator. Confirm site-specific tones in your facility's hardware manual.",
       "keyTerms": [
         {
           "term": "audible alarm",
@@ -136,7 +136,7 @@
         "Identify workplace safety habits aligned with OSHA floor-safety principles",
         "Apply a simple 3-step risk check before entering a shared robot zone"
       ],
-      "content": "Alongside ISO 3691-4 and ANSI B56.5, everyday floor coexistence follows standard OSHA workplace safety practices: keep pedestrian walkways and robot travel lanes clearly separated, wear site-required PPE, stay clear of pinch points at docking or machine-handoff stations, and never touch a stopped unit. Before walking near an active MoRo lane, run a quick 3-step risk check: (1) Spot the hazard (blind corners, narrow passages, wet or reflective floors, overhanging loads), (2) Keep clear outside the 2-meter interactive zone, and (3) Report any obstruction or unsafe condition to the operator or supervisor before entering.",
+      "content": "Alongside ISO 3691-4 and ANSI B56.5, floor safety follows everyday OSHA practices: keep walkways separate from robot lanes, wear required PPE, and avoid pinch points. Before walking near an active MoRo lane, run a 3-step risk check. Step 1: Spot hazards like blind corners, wet floors, or overhanging loads. Step 2: Stay outside the 2-meter interactive zone. Step 3: Report any lane obstruction to the operator before entering.",
       "keyTerms": [
         {
           "term": "OSHA floor safety",
