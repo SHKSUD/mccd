@@ -17,7 +17,7 @@
         "Understand how the Technician role differs from the Operator role",
         "Recognize the scope of responsibility this track covers"
       ],
-      "content": "L1-L2 built operational competence - running MoRo day to day, recognizing issues, escalating appropriately. The Technician track goes further: you're now the person issues get escalated to. This track covers maintaining MoRo's physical and operational health over its working life, not just operating it reliably day to day.",
+      "content": "L1–L2 focused on operating MoRo and escalating faults. As an L3A Maintenance Technician, you own those escalations—isolating hardware root causes and keeping the fleet reliable over its service life.",
       "keyTerms": [
         {
           "term": "IMR (Intelligent Mobile Robot)",
@@ -33,7 +33,7 @@
         "Distinguish between preventive, predictive, and corrective maintenance",
         "Understand why a mix of approaches is used rather than one alone"
       ],
-      "content": "Maintenance work falls into three categories. Preventive maintenance runs on a fixed schedule regardless of condition. Predictive maintenance acts on early wear trends before a breakdown happens. Corrective maintenance fixes a part after it has failed. A strong program relies mostly on preventive and predictive work, keeping corrective repairs rare.",
+      "content": "Maintenance work falls into three distinct categories:\n- Preventive (PM): scheduled service based on calendar time and operating hours.\n- Predictive (PdM): early intervention triggered by wear trends before breakdown.\n- Corrective: repairing or replacing a component after it fails.\n\nA disciplined program leans on preventive and predictive care so corrective repairs stay rare.",
       "keyTerms": [
         {
           "term": "preventive maintenance",
@@ -66,7 +66,7 @@
         "Identify the general categories of components a Technician maintains",
         "Recognize that different component categories need different maintenance approaches"
       ],
-      "content": "MoRo's maintainable scope spans several categories: mechanical (wheels, drive components, physical structure), sensing (LiDAR and related sensors), power (battery and charging systems), and software/firmware (periodic updates). Each category has different failure patterns and different maintenance cadences - mechanical wear is gradual and often predictable, while software issues tend to be more binary (working or not)."
+      "content": "MoRo maintenance covers four primary subsystems, each with distinct wear behavior:\n- Mechanical: drive wheels, casters, fasteners, and CERT actuators (gradual physical wear).\n- Sensing: safety LiDAR windows and encoders (contamination or alignment drift).\n- Power: LFP battery packs and wireless charging contacts (thermal and cycle aging).\n- Software/firmware: periodic ANT and controller updates (binary pass/fail behavior)."
     },
     {
       "sectionId": 4,
@@ -86,7 +86,7 @@
         "Understand how safety procedures during maintenance differ from operational safety",
         "Recognize lockout/tagout as a foundational maintenance safety practice"
       ],
-      "content": "Maintenance requires full energy isolation before physical work begins. Follow this 4-point OSHA 1910.147 LOTO sequence. Step 1: Remove MoRo from the ANT dispatch queue, park in the maintenance bay, and chock the wheels. Step 2: Lower any CERT Lifter or MMT deck to its zero-potential mechanical rest. Step 3: Turn the main DC breaker OFF and apply your personal padlock and tag. Step 4: Wait for bus capacitors to bleed down, then verify 0 V DC at service terminals before opening covers.",
+      "content": "Isolate all hazardous energy before opening covers or servicing harnesses using the 4-point OSHA 1910.147 LOTO sequence:\n- De-queue & chock: remove MoRo from the ANT Fleet Manager dispatch queue, park in the maintenance bay, and chock the wheels.\n- Zero mechanical potential: lower any CERT Lifter or MMT deck to its mechanical rest position.\n- Lock & tag DC power: switch the main DC breaker OFF and attach your personal LOTO padlock and tag.\n- Verify 0 V DC: let drive bus capacitors bleed down and confirm 0 V DC with a calibrated meter at service terminals.",
       "keyTerms": [
         {
           "term": "LOTO (lockout/tagout)",
@@ -106,7 +106,7 @@
         "Understand the progression through the remaining L3A modules",
         "Recognize the certification this track leads to"
       ],
-      "content": "This module establishes the foundation; subsequent L3A modules build specific competency in preventive procedures, predictive inspection, battery diagnostics, diagnostic methodology, and troubleshooting - culminating in the field drill capstone. Together, these prepare you for the L3A assessment toward DiFacto Certified IMR Technician status."
+      "content": "Applying PM schedules, predictive trending, battery diagnostics, and fault trees prepares you for the L3A field drill and DiFacto Certified IMR Technician assessment."
     }
   ],
   "quiz": {

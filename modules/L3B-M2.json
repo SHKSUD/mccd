@@ -17,7 +17,7 @@
         "Recall SLAM fundamentals from L1-M2",
         "Understand the Programmer's active role in the mapping process"
       ],
-      "content": "L1-M2 explained SLAM conceptually - localization and mapping happening together. As a Programmer, you actively perform this process: guiding MoRo through a new space to build its initial map, a core task that comes together in the capstone commissioning module (L3B-M6). This module covers the principles behind it.",
+      "content": "As an L3B Mission Programmer, you capture and maintain the SLAM maps that keep the fleet localized. Driving a clean mapping pass and closing corridor loops ensures every downstream mission docks accurately.",
       "keyTerms": [
         {
           "term": "SLAM (Simultaneous Localization and Mapping)",
@@ -52,7 +52,7 @@
         "Know that mapping guides MoRo through the space methodically, covering every area, at a deliberate pace",
         "Recognize pacing and coverage considerations"
       ],
-      "content": "Follow this 3-step ANT SLAM mapping SOP. Step 1: Clear temporary pallets and forklifts so only permanent walls and pillars enter the map. Step 2: Drive MoRo at <= 0.6 m/s and close every corridor loop back to known landmarks to eliminate odometry drift. Step 3: Clean ghost points in ANT Map Editor, lock ±1 cm docking datums, and version-control the map.",
+      "content": "Build a clean facility baseline using this 3-step ANT SLAM mapping SOP:\n- Clear transient clutter: remove temporary pallets and forklifts so only permanent walls and pillars enter the map.\n- Drive <= 0.6 m/s & close loops: guide MoRo smoothly at <= 0.6 m/s and close every corridor loop back to known landmarks to eliminate odometry drift.\n- Post-process & lock: clean ghost points in ANT Map Editor, lock ±1 cm docking datums, and version-control the map.",
       "keyTerms": [
         {
           "term": "ANT Server",
@@ -101,7 +101,7 @@
         "Understand the general concept of managing multiple distinct map areas",
         "Recognize this as context for larger or more complex deployments"
       ],
-      "content": "Larger facilities may require separate maps for different floors or distinct operational zones, rather than one continuous map. This module introduces the concept; detailed multi-zone configuration becomes more relevant as deployments scale, connecting to the broader architecture considerations covered later in L4A."
+      "content": "Multi-floor buildings and isolated production wings require separate SLAM map files rather than one oversized map:\n- Separate map boundaries: define distinct maps per floor or air-locked zone and document exact elevator or transfer-gate handoff waypoints.\n- Fleet consistency: version-control each zone map so every unit loads the matching map revision before dispatch."
     }
   ],
   "quiz": {

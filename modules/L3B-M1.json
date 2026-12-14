@@ -74,7 +74,7 @@
         "Understand how waypoints are combined into a sequenced mission",
         "Recognize the difference between a simple linear sequence and a more complex structure"
       ],
-      "content": "The simplest mission structure is linear - visit waypoints in a fixed order. More complex missions may involve conditional branching (introduced conceptually in L2-M6) or repeating loops. Programming starts with getting the linear case right and reliable before introducing additional complexity. Every production mission must also include graceful fallback logic—such as bounded retries, alternate staging, or safe hold-and-alert timeouts—to handle blocked aisles or unavailable stations without stalling the fleet.",
+      "content": "Start with linear waypoint sequences before adding conditional branches or repeating loops from L2-M6. Every production mission must also define graceful fallback rules—bounded retries, alternate staging, or safe hold-and-alert timeouts—so a blocked aisle never stalls the fleet.",
       "keyTerms": [
         {
           "term": "Conditional branching",
@@ -90,7 +90,7 @@
         "Know that a newly programmed mission is tested and refined iteratively before routine use",
         "Understand what additional scrutiny a newly programmed mission needs compared to a pre-existing one"
       ],
-      "content": "Testing a newly programmed mission carries more uncertainty than testing a minor modification to an existing one, since nothing about the mission's behavior has been validated yet. Programmers should expect to iterate - testing, identifying issues, adjusting waypoints or sequencing, and retesting - before a new mission is considered reliable enough for routine operational use. Follow the standard 3-stage validation order before live fleet deployment: (1) simulation or unloaded dry run, (2) supervised single-unit live validation, and (3) controlled rollout to the production fleet."
+      "content": "Newly programmed missions require disciplined iteration—adjusting waypoints, timeouts, and sequences—before routine shift use; follow this 3-stage validation order:\n- Unloaded dry run: verify logic and waypoint reachability without a live load.\n- Supervised single-unit run: confirm smooth transit, ±1 cm docking, and obstacle behavior on the floor.\n- Controlled fleet rollout: release to production units only after repeatable clean passes."
     },
     {
       "sectionId": 6,

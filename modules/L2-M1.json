@@ -62,7 +62,7 @@
         "Know what to confirm before assigning a mission",
         "Know the pre-checks required before assignment"
       ],
-      "content": "Before starting a mission, confirm MoRo is ready and its path is clear. Follow this 5-step pre-shift SOP. Step 1: Walk around the unit to check wheels, unlatched E-stops, and clean LiDAR windows. Step 2: Power ON, wait 45–60 seconds for boot, and press Safety Reset if prompted. Step 3: Confirm Ready LED, >= 25% battery, and map lock in ANT. Step 4: Dispatch the named mission and use Pause or Cancel as needed. Step 5: To clear a faulted unit from an aisle, use Manual Jog (<= 0.25 m/s)—never push an energized unit."
+      "content": "Confirm MoRo is ready and its route is clear using this 5-step pre-shift dispatch SOP:\n- Walkaround: inspect drive wheels, confirm all corner E-stops are unlatched, and check that LiDAR windows are clean.\n- Boot & reset: switch power ON, wait 45–60 seconds for boot, and press Safety Reset if prompted.\n- Readiness check: confirm a steady Ready LED, >= 25% SoC, and valid SLAM map localization in ANT.\n- Dispatch: start the named mission in ANT, using Pause to hold position or Cancel to abort.\n- Aisle recovery: move a faulted unit only via Manual Jog (<= 0.25 m/s)—never push an energized robot."
     },
     {
       "sectionId": 4,
@@ -82,7 +82,7 @@
         "Understand why new or modified missions require validation before routine use",
         "Know the general principle of supervised first-run testing"
       ],
-      "content": "Any new or modified mission should be validated before being treated as routine - run it once under direct supervision, ideally during a lower-activity period, and confirm it behaves end-to-end as expected. This is standard practice for any new automated process, not something specific to MoRo."
+      "content": "Whenever a mission is newly created or edited, validate it before returning it to routine shift use. Run it once under direct supervision—ideally during a quiet window—and confirm it completes end-to-end safely."
     },
     {
       "sectionId": 6,
@@ -92,7 +92,7 @@
         "Recognize general categories of mission failure",
         "Know the appropriate first response"
       ],
-      "content": "Missions can fail due to a blocked aisle, unmet condition, or hardware fault. Before trying one safe retry, run a 3-point check. Confirm the path and destination are physically clear. Verify all E-stops are unlatched with no active hardware alarm in ANT. Check that the payload sits securely. If the cause is unclear or the retry fails, escalate to L3A."
+      "content": "Missions fail when an aisle is blocked, a condition is unmet, or hardware faults—run this 3-point check before trying one safe retry:\n- Confirm the path and destination bay are physically clear.\n- Verify all E-stops are unlatched with no active hardware alarm in ANT.\n- Check that the payload sits securely; if the cause stays unclear or the retry fails, escalate to L3A."
     }
   ],
   "quiz": {

@@ -149,7 +149,8 @@
         "They switch to manual-only horn alerts with LiDAR braking turned off"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Manual override never bypasses safety systems."
+      "feedback": "Correct. Manual override never bypasses safety systems.",
+      "safetyCritical": true
     },
     {
       "id": 12,
@@ -180,15 +181,16 @@
     {
       "id": 14,
       "sourceModule": "L1-M4",
-      "question": "What is MoRo's current interactive zone distance, per DiFacto's guidance?",
+      "question": "What is MoRo's nominal interactive warning zone distance, per DiFacto's guidance?",
       "options": [
         "5 meters",
         "2 meters",
         "10 meters",
-        "0.5 meters"
+        "15 meters"
       ],
       "correctAnswer": 1,
-      "feedback": "Correct. DiFacto's baseline interactive zone is 2 meters (verify any site-specific thresholds in your facility's safety plan)."
+      "feedback": "Correct. DiFacto's baseline interactive zone is 2 meters (verify any site-specific thresholds in your facility's safety plan).",
+      "safetyCritical": true
     },
     {
       "id": 15,
@@ -201,7 +203,8 @@
         "Whenever you want to check the battery percentage on the dashboard"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. E-stop is reserved for genuine safety concerns, not routine pausing."
+      "feedback": "Correct. E-stop is reserved for genuine safety concerns, not routine pausing.",
+      "safetyCritical": true
     },
     {
       "id": 16,
@@ -214,7 +217,8 @@
         "Its safety sensors are off so you can step across its front bumper"
       ],
       "correctAnswer": 2,
-      "feedback": "Correct. A stationary MoRo may simply be paused, so situational awareness still applies."
+      "feedback": "Correct. A stationary MoRo may simply be paused, so situational awareness still applies.",
+      "safetyCritical": true
     },
     {
       "id": 17,

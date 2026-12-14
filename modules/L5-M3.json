@@ -37,7 +37,7 @@
         "Understand the general scope of FANUC-side knowledge relevant to MoRo instructors",
         "Recognize this is integration-focused training, not full FANUC certification"
       ],
-      "content": "This module does not replace standalone FANUC certification. Instead, it equips instructors to explain the FANUC-side handshake states, cell guarding, and recovery rules that interact directly with MoRo. Learners see how both controllers coordinate as one cell.",
+      "content": "While this training does not replace standalone FANUC certification, it equips Master Instructors to teach FANUC-side handshake states, cell guarding, and recovery rules so learners treat MoRo and the arm as one integrated cell.",
       "keyTerms": []
     },
     {
@@ -84,7 +84,7 @@
         "Understand what co-delivery with a FANUC-side trainer might involve",
         "Recognize that co-delivery by two instructors may be more effective for advanced troubleshooting"
       ],
-      "content": "Complex cell workshops work best when co-delivered by a DiFacto instructor and a FANUC specialist. Use a clear split: the DiFacto trainer owns MoRo safety zones, ±1 cm docking, and ANT tags, while the FANUC trainer owns teach-pendant jog, cell guarding, and robot I/O. Both jointly brief E-stop locations and run the `Cell_Ready` -> `Transfer_Execute` fault drill.",
+      "content": "Co-deliver complex cell workshops with a FANUC specialist using clear, pre-agreed instructional boundaries:\n- DiFacto trainer: owns MoRo safety zones, ±1 cm docking, and ANT tags.\n- FANUC trainer: owns teach-pendant jog, cell guarding, and robot I/O.\n- Joint safety brief: both instructors brief E-stop locations together and run the `Cell_Ready` -> `Transfer_Execute` fault drill.",
       "keyTerms": [
         {
           "term": "co-delivery",
@@ -100,7 +100,7 @@
         "Know what completing this module signals about a Master Instructor",
         "Recognize the value this adds to DiFacto's instructor network"
       ],
-      "content": "Completing this module certifies that you can teach real-world MoRo + FANUC cell deployments rather than standalone mobile robots. That dual capability directly supports DiFacto's turnkey integration projects.",
+      "content": "Completing L5-M3 qualifies you to train teams on integrated MoRo + FANUC cells rather than standalone mobile units.",
       "keyTerms": []
     }
   ],

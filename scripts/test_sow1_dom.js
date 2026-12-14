@@ -193,7 +193,27 @@ vm.runInContext(`currentExam = ${JSON.stringify(l1Exam)};`, ctx);
 ctx.startExam();
 const examHtml = getEl('mainContent').innerHTML;
 assert.ok(examHtml.includes('id="eq0o3"') && examHtml.includes('id="eq19o3"'), 'startExam must render 4 options (o0..o3) for all L1 questions');
-console.log('  [PASS] All 7/7 SOW 1 level exams registered in EXAM_META & 4-option startExam() verified');
+assert.ok(examHtml.includes('Safety-critical &middot; Must-pass'), 'startExam must render safety-critical must-pass badge on L1');
+
+// Verify submitExam fails when score >= needed but a safetyCritical question is missed
+const origQS = sandbox.document.querySelector;
+const runItems = vm.runInContext('examRun.items', ctx);
+const scIdx = runItems.findIndex(it => it.q.safetyCritical);
+assert.ok(scIdx >= 0, 'Expected at least one safetyCritical question in L1 exam');
+sandbox.document.querySelector = sel => {
+    const m = /^input\[name="eq(\d+)"\]:checked$/.exec(sel);
+    if (!m) return stubEl();
+    const idx = parseInt(m[1], 10);
+    const it = runItems[idx];
+    const correctPos = it.order.indexOf(it.q.correctAnswer);
+    const pickPos = (idx === scIdx) ? ((correctPos + 1) % it.order.length) : correctPos;
+    return { value: String(pickPos) };
+};
+ctx.submitExam();
+sandbox.document.querySelector = origQS;
+const examResultHtml = getEl('mainContent').innerHTML;
+assert.ok(examResultHtml.includes('Not Yet') && examResultHtml.includes('safety-critical must-pass question'), 'submitExam must fail when a safetyCritical question is missed even if overall score >= 70%');
+console.log('  [PASS] All 7/7 SOW 1 level exams registered in EXAM_META, 4-option startExam() & safetyCritical gate verified');
 
 // 6. Reader-First Core Concept Card, Two-Tier Container & Offline Audio Reader
 const l2m1 = JSON.parse(fs.readFileSync(path.join(ROOT, 'modules', 'L2-M1.json'), 'utf8'));
@@ -257,6 +277,17 @@ ctx.toggleAudioReader();
 assert.strictEqual(vm.runInContext('audioReaderState', ctx), 'playing');
 ctx.openFeedbackModal('Section 1');
 assert.strictEqual(vm.runInContext('audioReaderState', ctx), 'idle', 'Opening feedback modal must cancel active speech');
-console.log('  [PASS] Reader-First Core Concept card, two-tier container & offline Audio Reader lifecycle verified');
+const bulletHtml = ctx.formatCoreConceptHTML('Lead-in point:\n- First item\n- Second item');
+assert.ok(
+    bulletHtml.includes('<p class="body-text core-concept-body">Lead-in point:</p><ul class="core-concept-bullets"><li>First item</li><li>Second item</li></ul>'),
+    'formatCoreConceptHTML must render lead-in <p> + sibling <ul class="core-concept-bullets">'
+);
+vm.runInContext(`currentModule = { moduleId: 'TEST', sections: [{ title: 'T', content: 'Lead-in:\\n- Alpha item\\n- Beta item' }] }; currentSectionIndex = 0;`, ctx);
+assert.strictEqual(
+    ctx.currentSectionSpeechText(),
+    'Lead-in. Alpha item. Beta item.',
+    'currentSectionSpeechText must strip bullet hyphens and pause cleanly at lead-in and items'
+);
+console.log('  [PASS] Reader-First Core Concept card, two-tier container, bullet TTS & offline Audio Reader lifecycle verified');
 
 console.log('\nALL SOW 1 DOM & LOGIC TESTS PASSED.');

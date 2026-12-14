@@ -17,7 +17,7 @@
         "Understand how this module builds on the root cause methodology from Module 5",
         "Recognize the purpose of a decision tree as a diagnostic aid"
       ],
-      "content": "L3A-M5 established the general methodology for root cause diagnosis. This module formalizes that into decision trees - structured, repeatable diagnostic paths for common fault categories. A decision tree doesn't replace judgment, but it ensures a consistent, efficient diagnostic sequence rather than reinventing the approach each time a similar issue appears.",
+      "content": "Decision trees turn diagnostic methodology into repeatable step-by-step branches for common fault categories, keeping root-cause isolation consistent across every technician and shift.",
       "keyTerms": [
         {
           "term": "decision tree",
@@ -62,7 +62,7 @@
         "Understand the general branch logic for navigation-related symptoms",
         "Recognize how this connects to sensor and mapping knowledge from earlier training"
       ],
-      "content": "Navigation trees branch on simple observations: is the fault isolated to one zone, did the layout change, or does glare affect the floor? Follow deterministic single-variable paths in the simulator below. Check Clear-Aisle Red Stops (optics -> low debris -> scanner -> safety relay), SLAM Delocalization (racks/glare -> LiDAR -> odometry), BMS Over-Temp (LOTO -> charger contacts -> quarantine), and Turn Overcurrent (wheel wrap -> encoder flex).",
+      "content": "Navigation decision trees isolate localization and safety-scanner stops using deterministic single-variable checks:\n- Clear-Aisle Red Stops: inspect LiDAR optics -> check for low-lying debris -> verify scanner field config -> check safety relay.\n- SLAM Delocalization: check for shifted racks or floor glare -> inspect LiDAR scan quality -> verify wheel odometry.",
       "widget": {
         "type": "fault-tree-sim",
         "mode": "technician"
@@ -76,7 +76,7 @@
         "Understand the general branch logic for mechanical and power-related symptoms",
         "Recognize how this connects to maintenance knowledge from earlier modules"
       ],
-      "content": "Mechanical and power trees follow two clear paths. For Drive Overcurrent or Pulling: check wheel wrap, then caster drag, then encoder harness flex, then motor current logs. For Wireless Charge Failure: verify ±1 cm dock alignment, check pad coil LED, inspect chassis receiver contacts, and review BMS cell delta-V. Always apply OSHA 1910.147 LOTO before servicing battery hardware.",
+      "content": "Mechanical and power decision trees isolate traction and charging faults cleanly:\n- Drive Overcurrent / Pulling: check wheel wrap -> inspect caster drag -> test encoder harness flex -> review motor current logs.\n- Wireless Charge Failure: verify ±1 cm dock alignment -> check pad coil LED -> inspect chassis receiver contacts -> review BMS cell delta-V (apply OSHA 1910.147 LOTO before battery work).",
       "keyTerms": [
         {
           "term": "Intermittent",

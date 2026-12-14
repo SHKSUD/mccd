@@ -17,7 +17,7 @@
         "Recall MoRo's core identity from Module 1",
         "Understand why navigation is the technology worth examining next"
       ],
-      "content": "Module 1 introduced what MoRo does: it moves loads autonomously without floor tape or rails. Now we look at how MoRo actually knows where it is at every moment. This module explains the LiDAR sensor and the SLAM mapping process that keep MoRo accurately localized on the factory floor.",
+      "content": "MoRo moves loads without floor tape or magnetic rails because it tracks its exact position continuously. Learn how onboard LiDAR sensors and SLAM mapping let MoRo navigate accurately around walls, pillars, and equipment.",
       "keyTerms": [
         {
           "term": "AGV (Automated Guided Vehicle)",
@@ -42,7 +42,7 @@
         "Define LiDAR and explain its basic operating principle",
         "Understand what LiDAR can and cannot reliably detect"
       ],
-      "content": "LiDAR (Light Detection and Ranging) emits laser pulses and measures how long the light takes to bounce back from solid surfaces. MoRo uses these readings continuously to detect walls, pillars, machines, and people. However, LiDAR struggles with transparent glass, mirror-like metal, and very thin or low-profile items on the floor. Always check your site's MoRo datasheet for the exact LiDAR range and detection limits.",
+      "content": "LiDAR (Light Detection and Ranging) emits laser pulses and measures how long the light takes to bounce back from solid surfaces:\n- Reliable targets: walls, concrete pillars, steel machine housings, and people.\n- Difficult targets: transparent glass, mirror-like metal, and very thin or low-profile items on the floor.\n\nAlways check your site's MoRo datasheet for exact LiDAR range and detection limits.",
       "keyTerms": [
         {
           "term": "LiDAR",

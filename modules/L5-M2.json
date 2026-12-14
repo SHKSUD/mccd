@@ -17,7 +17,7 @@
         "Understand why this skill matters beyond simply administering existing assessments",
         "Recognize that a Master Instructor judges whether assessments measure what they are meant to measure"
       ],
-      "content": "A Master Instructor does more than deliver pre-built tests. You must verify that assessments measure true floor readiness and adapt checks for new equipment or trainer candidates. This module builds that assessment-design skill.",
+      "content": "A Master Instructor does more than administer existing tests—you validate that written checks and practical rubrics measure genuine floor readiness.",
       "keyTerms": []
     },
     {
@@ -28,7 +28,7 @@
         "Understand the concept of assessment validity",
         "Recognize common ways an assessment can fail to measure what it intends to"
       ],
-      "content": "A valid assessment tests the exact skill required on the job—written tests verify knowledge, while practical rubrics verify safe hands-on execution. Under MoRo Academy governance, Level 2+ certification requires BOTH passing the written exam (`L1: 70%`, `L2/L3A/L3B: 80%`, `L4A/L4B/L5: 85%`) AND passing the observed practical rubric. Any safety or LOTO breach is a non-compensatory automatic fail.",
+      "content": "Valid assessments test the exact skill required on the job—written exams verify concepts, while practical rubrics verify safe floor execution:\n- Dual-gate policy: Level 2+ certification requires passing BOTH the written exam (`L1: 70%`, `L2/L3A/L3B: 80%`, `L4A/L4B/L5: 85%`) AND the observed practical rubric.\n- Safety veto: any safety or OSHA 1910.147 LOTO breach is a non-compensatory automatic fail.",
       "keyTerms": [
         {
           "term": "assessment validity",
@@ -53,7 +53,7 @@
         "Understand the considerations behind setting a passing threshold",
         "Recognize this curriculum's own threshold as a worked example"
       ],
-      "content": "Pass thresholds must reflect real job risk—neither too strict for beginners nor too loose for safety-critical roles. Module checks enforce an 80% pass mark plus 100% accuracy on safety-critical items. Level exams scale with responsibility: 70% at L1, 80% at L2/L3, and 85% at L4/L5.",
+      "content": "Pass thresholds scale directly with operational risk across the Academy:\n- Module checks: 80% pass mark plus 100% accuracy on all safety-critical items.\n- Level exams: 70% at L1 (Awareness), 80% at L2/L3 (Operator, Technician, Programmer), and 85% at L4/L5 (Systems, Cell, Master Instructor).",
       "keyTerms": [
         {
           "term": "passing threshold",

@@ -80,7 +80,7 @@
         "Understand common categories of OPC-UA connection issues",
         "Know the three common issue types: certificates, network or firewall, and permissions"
       ],
-      "content": "Common OPC-UA connectivity issues include certificate mismatches, network/firewall restrictions blocking the connection, or permission configuration preventing a client from reading certain data points. As with other diagnostic work in this curriculum, isolating which category applies - is it a connection-level or a permission-level failure - narrows the troubleshooting path significantly.",
+      "content": "When OPC-UA telemetry drops between ANT and SCADA, isolate the fault across two layers:\n- Connection layer: verify OT VLAN firewall rules, port reachability, and TLS certificate validity.\n- Permission layer: confirm client read/browse permissions and exact node paths (`MoRo/Fleet/Units/{id}/State`).",
       "keyTerms": [
         {
           "term": "firewall",

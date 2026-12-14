@@ -17,7 +17,7 @@
         "Understand how this module synthesizes the full L3B skill set",
         "Recognize commissioning as the real-world task L3B-certified programmers perform most often"
       ],
-      "content": "The modules in L3B built toward a single real-world capability: bringing a new MoRo deployment online at a facility that has never run it before. This module is that task in full - map building, mission programming, and machine integration, combined into one end-to-end process. It brings the track's skills together, which is why it serves as the track's capstone.",
+      "content": "The L3B capstone brings together your full commissioning workflow—site audit, SLAM mapping, mission programming, and FANUC I/O handshakes—to bring a new facility online from scratch.",
       "keyTerms": [
         {
           "term": "FANUC",
@@ -50,7 +50,7 @@
         "Understand what needs evaluating before beginning a commissioning process",
         "Recognize site-specific factors that affect commissioning approach"
       ],
-      "content": "Before mapping begins, a new site needs assessment: floor layout and clearances, existing machine positions, network infrastructure for ANT connectivity, and any site-specific safety considerations. This assessment shapes everything that follows - a facility with tight clearances or heavy machine density needs a different commissioning approach than an open floor plan."
+      "content": "Before driving a mapping pass, audit four site-readiness fundamentals:\n- Floor & clearances: verify flatness, aisle widths, and turning radii for the deployed variant.\n- Fixed equipment: confirm CNC/conveyor positions and charging dock power.\n- Network & safety: validate OT VLAN Wi-Fi roaming and pedestrian lane markings."
     },
     {
       "sectionId": 3,
@@ -60,7 +60,7 @@
         "Apply the map-building process (from L3B-M2) to a full new-site context",
         "Understand sequencing considerations for a complete facility map"
       ],
-      "content": "Map building at commissioning scale applies the same SLAM-based process covered earlier in the track, but across an entire operational area rather than a test zone. Sequencing matters: mapping during lower-activity periods reduces the chance of transient obstacles (parked equipment, temporary clutter) becoming permanently embedded in the baseline map.",
+      "content": "Build the site-wide SLAM baseline using the same <= 0.6 m/s closed-loop discipline at full facility scale. Schedule mapping during quiet shifts so parked forklifts and temporary pallets do not get baked into the permanent map.",
       "keyTerms": [
         {
           "term": "Baseline map",
@@ -102,7 +102,7 @@
         "Understand the transition from commissioning to live operation",
         "Know that operators must understand the live configuration and that commissioning decisions must be documented"
       ],
-      "content": "Commissioning is not finished until site operators (L1–L2 certified) are trained on the live missions and recovery steps. Pass a formal Site Acceptance Test (SAT) under real production load to prove sustained reliability. Finally, archive a complete backup package—validated SLAM map, mission library, zone rules, and I/O table—before handover."
+      "content": "Close out site commissioning cleanly before handing keys to plant operations:\n- Train floor teams: verify L1–L2 operators can dispatch, monitor, and clear authorized floor interrupts.\n- Pass SAT: complete a formal Site Acceptance Test under realistic production load.\n- Archive baseline: hand over the validated SLAM map, mission library, zone config, and I/O mapping table."
     }
   ],
   "quiz": {

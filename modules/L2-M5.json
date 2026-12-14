@@ -17,7 +17,7 @@
         "Understand the scope of operator-level troubleshooting",
         "Recognize the boundary between operator response and technician diagnosis"
       ],
-      "content": "This module teaches you how to recognize and report common floor issues—not repair hardware. Deep root-cause repairs belong to L3A technicians. At Level 2, your goal is to spot problems early, classify what happened clearly, and escalate safely.",
+      "content": "Level 2 troubleshooting focuses on recognizing and reporting common floor issues—not repairing hardware. Spot problems early, clear only authorized floor interrupts, and escalate hardware or PLC faults cleanly to L3A.",
       "keyTerms": [
         {
           "term": "ANT",
@@ -33,7 +33,7 @@
         "Understand a basic structured approach to noticing and describing a problem at operator level",
         "Know what information to gather before escalating"
       ],
-      "content": "When an issue occurs, note three facts before calling support: what MoRo was doing, what ANT displays, and what changed in the aisle. L2 Operators may clear only non-hardware floor interrupts: Obstacle Timeout (clear debris outside 2.0 m), Latched E-Stop (confirm hazard clear, twist-release, reset), Dock Target Blocked, and Minor Localization Drift (ANT relocalize). Any repeating clear-aisle protective stop, BMS thermal alarm, drive overcurrent, or PLC handshake fault must be logged with exact alarm text and escalated to L3A.",
+      "content": "When MoRo faults on shift, separate simple floor interrupts from technician-level hardware faults:\n- Record three facts first: what MoRo was doing, the exact ANT status/alarm text, and any change in the aisle.\n- Clearable by L2 Operators: Obstacle Timeout (clear debris outside 2.0 m), Latched E-Stop (verify safe, twist-release, Safety Reset), Dock Target Blocked, and Minor Localization Drift (ANT relocalize).\n- Escalate immediately to L3A: repeating clear-aisle protective stops, BMS thermal alarms, drive overcurrent, or PLC handshake faults.",
       "video": {
         "id": "V010",
         "src": "videos/V010.mp4",
@@ -76,7 +76,7 @@
         "Recall the categories of mission failure introduced in L2-M1",
         "Apply the structured approach to mission failures specifically"
       ],
-      "content": "Remember the L2-M1 rule: note, assess safety, and escalate. Whenever a mission fails, always record whether it stopped at the start, mid-route, or at the destination. That single detail helps the L3A technician narrow down the root cause much faster."
+      "content": "Whenever a mission fails, follow the L2 rule—note, assess safety, and escalate—and always capture where it stopped:\n- At the start: points to readiness, dock, or dispatch-condition issues.\n- Mid-route: points to aisle obstacles, traffic deadlocks, or SLAM drift.\n- At destination: points to station blockage, ±1 cm dock offset, or handshake timeout."
     },
     {
       "sectionId": 6,
@@ -86,7 +86,7 @@
         "Understand the general threshold for escalation versus self-resolution",
         "Know what information to include when escalating"
       ],
-      "content": "If a brief pause clears itself and a single retry succeeds, no escalation is needed. Otherwise, follow this 4-step SOP. Step 1 (Secure): Verify 2.0 m clearance and check E-Stop or LiDAR Protective Stop state. Step 2 (Classify): Check the ANT alarm banner to separate operator-clearable interrupts from L3A hardware/PLC faults. Step 3 (Clear Once): Clear authorized floor issues, press Safety Reset, and observe one test cycle. Step 4 (Log & Escalate): If the fault repeats, record unit ID, timestamp, alarm text, and last step for L3A."
+      "content": "If a brief pause clears itself and a single retry succeeds, no escalation is needed; otherwise follow this 4-step SOP:\n- Secure: verify 2.0 m clearance and check E-Stop or LiDAR Protective Stop state.\n- Classify: check the ANT alarm banner to separate operator-clearable interrupts from L3A hardware/PLC faults.\n- Clear once: clear authorized floor issues, press Safety Reset, and observe one test cycle.\n- Log & escalate: if the fault repeats, record unit ID, timestamp, alarm text, and last step for L3A."
     }
   ],
   "quiz": {

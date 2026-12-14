@@ -33,7 +33,7 @@
         "State MoRo's confirmed runtime and charging specifications",
         "Understand the wireless charging approach"
       ],
-      "content": "MoRo is rated for 8 hours of runtime and charges wirelessly in under 1 hour, consistent across all three variants. Wireless charging means MoRo docks at a charging station without a physical plug connection - it aligns with the dock and charging begins automatically. This supports opportunistic charging: a unit can top up during natural gaps in its schedule rather than requiring a dedicated, lengthy charging window.",
+      "content": "All three MoRo variants share the same wireless charging performance for flexible shift scheduling:\n- 8 hours of runtime per full charge.\n- Under 1 hour to recharge wirelessly at an aligned dock—no manual plug required.\n- Supports opportunity charging during natural idle gaps instead of long overnight waits.",
       "video": {
         "id": "V002",
         "src": "videos/V002.mp4",
@@ -52,7 +52,7 @@
         "Understand the general requirement for successful wireless charging",
         "Know that charging depends on MoRo aligning correctly with the dock, and that a failed or incomplete docking is worth noticing"
       ],
-      "content": "Wireless charging requires MoRo to align within ±1 cm of the dock pad. Follow this 4-step recovery SOP if charging fails. Step 1: Check that the dock pad is free of metal debris and alignment markers are clean. Step 2: Confirm both Fleet Manager and the unit LED show active charging. Step 3: If docked without charging, abort, jog 1.5 m clear in Manual mode (<= 0.25 m/s), and re-dock once. Step 4: If charging still fails or a BMS thermal alarm appears, escalate to L3A."
+      "content": "Wireless charging requires MoRo to align within ±1 cm of the dock pad; follow this 4-step recovery SOP if charging fails:\n- Inspect pad: check that the dock pad is free of metal debris and alignment markers are clean.\n- Confirm indicators: verify both Fleet Manager and the unit LED show active charging.\n- Re-dock once: if docked without charging, abort, jog 1.5 m clear in Manual mode (<= 0.25 m/s), and re-dock.\n- Escalate: if charging still fails or a BMS thermal alarm appears, escalate to L3A."
     },
     {
       "sectionId": 4,
@@ -96,7 +96,7 @@
         "Perform pre-docking checks and assign a dock-and-charge mission in Fleet Manager",
         "Verify active wireless charging and safe undocking clearance before returning MoRo to service"
       ],
-      "content": "In the Level 2 practical assessment, operators demonstrate repeatable docking and charging in four steps. Step 1: Check that the dock zone is clear and markers are clean. Step 2: Dispatch a dock mission in Fleet Manager and verify ±1 cm pad alignment. Step 3: Confirm active charging on both Fleet Manager telemetry and the unit's status LED. Step 4: Verify a clear exit lane before releasing MoRo back to production.",
+      "content": "In the Level 2 practical assessment, operators demonstrate repeatable docking and charging in four steps:\n- Check that the dock zone is clear and alignment markers are clean.\n- Dispatch a dock mission in Fleet Manager and verify ±1 cm pad alignment.\n- Confirm active charging on both Fleet Manager telemetry and the unit's status LED.\n- Verify a clear exit lane before releasing MoRo back to production.",
       "keyTerms": [
         {
           "term": "docking verification",

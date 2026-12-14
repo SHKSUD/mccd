@@ -17,7 +17,7 @@
         "Name the two safety standards MoRo's safety systems are engineered against",
         "Understand why standards-based compliance matters, not just built-in caution"
       ],
-      "content": "MoRo's safety systems are engineered against recognized industrial standards, not ad-hoc caution. Two apply directly at this level: ISO 3691-4, governing safety requirements for industrial trucks, and ANSI B56.5, the safety standard for guided industrial vehicles. You're not expected to memorize the standards themselves — what matters is that MoRo's behavior around people is engineered against requirements designed to prevent workplace incidents, not manufacturer promises.",
+      "content": "MoRo's safety behavior is engineered against recognized industrial standards rather than manufacturer guesswork:\n- ISO 3691-4: governs safety requirements for driverless industrial trucks.\n- ANSI B56.5: sets safety requirements for guided industrial vehicles.\n\nYou do not need to memorize clause numbers—just trust that MoRo's speed and stopping rules are built to protect people on the floor.",
       "keyTerms": [
         {
           "term": "ISO 3691-4",
@@ -65,7 +65,7 @@
         "Know what emergency stop does and when to use it",
         "Understand that E-stop is a last resort, not routine control"
       ],
-      "content": "Emergency stop (E-stop) halts MoRo immediately, overriding any current operation regardless of mode or mission. Physical Location & Press-Don't-Reset Rule: Red mushroom E-stop buttons with yellow surrounds are mounted on MoRo's accessible chassis corners (front and rear). Press firmly inward to latch immediately in any genuine safety emergency (person in danger, unexpected motion, equipment hazard). As a floor worker, never twist-release or reset a latched E-stop yourself — step clear and let an authorized L2 operator verify the hazard and reset safely. Reserve E-stop for genuine safety concerns, not routine pauses.",
+      "content": "Pressing an Emergency Stop (E-stop) cuts drive power and halts MoRo immediately in any mode:\n- Where to find it: red mushroom buttons with yellow collars sit on MoRo's front and rear chassis corners.\n- When to press: push firmly inward during any real safety emergency—a person in danger, unexpected motion, or a collision risk.\n- Never reset it yourself: step clear and wait for an authorized L2 operator to inspect the area and twist-release the button.\n- Emergency use only: never use E-stop for routine mission pauses or shift shutdowns.",
       "keyTerms": [
         {
           "term": "E-stop",
@@ -81,7 +81,7 @@
         "Identify personal behaviors that support safe coexistence with MoRo",
         "Understand that engineered safety systems complement, not replace, situational awareness"
       ],
-      "content": "MoRo's engineering handles the bulk of the safety burden, but floor safety is shared. Stay aware of MoRo's general path when active. A stationary MoRo may be paused, not finished — don't assume otherwise. Avoid interfering with sensors, even briefly. This is the same situational awareness applied around any moving industrial equipment, adapted to how MoRo specifically signals its state.",
+      "content": "MoRo's sensors carry the main safety load, but floor safety is shared by everyone in the aisle:\n- Stay alert around active lanes and watch MoRo's LEDs and chimes.\n- Never assume a stationary MoRo is finished—it may only be paused and ready to move.\n- Never cover, bump, or block onboard LiDAR windows.",
       "keyTerms": [
         {
           "term": "situational awareness",
@@ -97,7 +97,7 @@
         "Know the appropriate response to unexpected MoRo behavior",
         "Understand that reporting unusual behavior is standard practice, not overreaction"
       ],
-      "content": "If MoRo behaves unexpectedly — moving somewhere unanticipated, stopping without apparent cause, or deviating from learned patterns — use E-stop if there's any immediate concern, then report it. Diagnosis is not the operator's responsibility at this level. Early reporting, even for something that turns out to be minor, is the expected behavior this module builds toward.",
+      "content": "If MoRo moves unexpectedly, stops without a clear reason, or breaks its normal pattern, hit E-stop if anyone is at risk and report it right away. Floor workers do not diagnose faults at Level 1—flagging even minor surprises early keeps the floor safe.",
       "video": {
         "id": "V017",
         "src": "videos/V017.mp4",
@@ -120,7 +120,7 @@
         "Recognize that MoRo uses audible alarms to communicate specific states",
         "Understand that different alarm patterns carry different meanings"
       ],
-      "content": "MoRo also uses audible tones so nearby workers notice changes without looking at a screen. A soft steady chime signals normal autonomous travel—give way outside 2.0 meters. A repeated warning pulse means MoRo detected an obstacle inside its warning zone or is turning or docking—step back. An urgent continuous alarm signals a protective stop, E-stop, or fault—stay clear and notify the operator. Confirm site-specific tones in your facility's hardware manual.",
+      "content": "MoRo uses audible tones so nearby workers notice state changes without looking at a screen:\n- Soft steady chime: normal autonomous travel—give way outside 2.0 meters.\n- Repeated warning pulse: obstacle detected in the warning zone, turning, or docking—step back.\n- Urgent continuous alarm: protective stop, E-stop, or fault—stay clear and notify the operator.\n\nConfirm site-specific tones in your facility's hardware manual.",
       "keyTerms": [
         {
           "term": "audible alarm",
@@ -136,7 +136,7 @@
         "Identify workplace safety habits aligned with OSHA floor-safety principles",
         "Apply a simple 3-step risk check before entering a shared robot zone"
       ],
-      "content": "Alongside ISO 3691-4 and ANSI B56.5, floor safety follows everyday OSHA practices: keep walkways separate from robot lanes, wear required PPE, and avoid pinch points. Before walking near an active MoRo lane, run a 3-step risk check. Step 1: Spot hazards like blind corners, wet floors, or overhanging loads. Step 2: Stay outside the 2-meter interactive zone. Step 3: Report any lane obstruction to the operator before entering.",
+      "content": "Alongside ISO 3691-4 and ANSI B56.5, follow everyday OSHA floor habits—keep walkways separate, wear required PPE, and stay clear of pinch points—and run this 3-step check near active lanes:\n- Spot hazards: watch for blind corners, wet floors, or overhanging loads.\n- Keep clear: stay outside the 2-meter interactive zone.\n- Report early: notify the shift operator of any lane blockage before entering.",
       "keyTerms": [
         {
           "term": "OSHA floor safety",

@@ -17,7 +17,7 @@
         "Recall the zone concepts introduced in L2-M4",
         "Understand the Programmer's role in defining zone behavior"
       ],
-      "content": "L2-M4 introduced shared paths and reserved routes conceptually, as part of understanding fleet coordination. As a Programmer, you actively configure these zones - deciding where traffic should be prioritized, shared, or restricted, based on the facility's actual operational patterns.",
+      "content": "As a Programmer, you configure shared paths, speed limits, and restricted polygons directly on the ANT map based on real floor traffic patterns.",
       "keyTerms": [
         {
           "term": "ANT",
@@ -56,7 +56,7 @@
         "Understand the general configuration approach for a shared path",
         "Recognize what makes a shared path configuration effective"
       ],
-      "content": "Shared paths coordinate multiple units automatically, so you must tune boundaries for peak traffic without causing bottlenecks. Use three standard ANT zone profiles. Reduced-Speed Zones (<= 0.6 m/s) protect blind corners and crosswalks. Docking Zones (<= 0.25 m/s) tighten scanner fields for ±1 cm alignment. Keep-Out Zones block MoRo from restricted hazards or reflective glare.",
+      "content": "Shared paths coordinate multiple units automatically, so configure three standard ANT zone profiles to protect traffic flow:\n- Reduced-Speed Zones (<= 0.6 m/s): protect blind corners and pedestrian crosswalks.\n- Docking Zones (<= 0.25 m/s): tighten safety scanner fields for ±1 cm station alignment.\n- Keep-Out Zones: block MoRo from restricted hazards, drop-offs, or reflective glare.",
       "keyTerms": [
         {
           "term": "Shared path",
@@ -72,7 +72,7 @@
         "Understand the general configuration approach for a reserved route",
         "Recognize appropriate use cases for route reservation versus shared paths"
       ],
-      "content": "A reserved route prioritizes or dedicates a path for specific traffic - appropriate when a particular route is time-sensitive or when a bottleneck location genuinely needs single-unit-at-a-time access rather than coordinated sharing. Over-using reserved routes where shared paths would suffice can create unnecessary rigidity in fleet operations. In a single-lane corridor where two units cannot pass, configure a single-occupancy corridor mutex (one-way traffic token) so two MoRo units never enter head-to-head and deadlock.",
+      "content": "Use reserved routes sparingly for time-critical paths or narrow choke points where shared passing fails. Inside a single-lane corridor where two units cannot pass, configure a single-occupancy corridor mutex (one-way traffic token) so two MoRo units never enter head-to-head and deadlock.",
       "keyTerms": [
         {
           "term": "Reserved route",

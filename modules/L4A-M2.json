@@ -17,7 +17,7 @@
         "Understand why MES/WMS integration matters at the Systems Engineer level",
         "Recognize this as a specific, common integration case (general custom API work is taught to Programmers in L3B-M5)"
       ],
-      "content": "While L3B-M5 covers general REST API concepts, this module focuses on connecting MoRo to a plant MES (Manufacturing Execution System) or WMS (Warehouse Management System). These enterprise systems track work orders and inventory, and they need to dispatch MoRo missions and receive completion updates automatically.",
+      "content": "To automate work-order dispatch and inventory tracking, Systems Engineers connect ANT Fleet Manager directly to the plant MES (Manufacturing Execution System) or WMS (Warehouse Management System).",
       "keyTerms": [
         {
           "term": "MES (Manufacturing Execution System)",
@@ -73,7 +73,7 @@
         "Understand the concept of data mapping between MoRo and MES/WMS",
         "Recognize why consistent data mapping matters"
       ],
-      "content": "MoRo fields and MES/WMS fields rarely match out of the box, so data mapping prevents silent integration failures. Map `order_id` <-> `correlation_id`, `pickup_station` / `dropoff_station` <-> ANT `station_id`, and `priority` (1–5). Attach a unique `idempotency_key` to every dispatch POST so retries never spawn duplicate missions. Status webhooks return `QUEUED | IN_PROGRESS | COMPLETED | FAILED`, while HTTP `4xx/5xx` errors buffer locally without stopping robot motion.",
+      "content": "Standardize field mapping between MES/WMS and ANT Fleet Manager to prevent silent dispatch errors:\n- Order & station fields: map `order_id` <-> `correlation_id`, `pickup_station` / `dropoff_station` <-> ANT `station_id`, and `priority` (1–5).\n- Idempotency: attach a unique `idempotency_key` to every dispatch POST so retries never spawn duplicate missions.\n- Status & buffering: return `QUEUED | IN_PROGRESS | COMPLETED | FAILED` webhooks, buffering HTTP `4xx/5xx` failures locally without halting robot motion.",
       "keyTerms": [
         {
           "term": "data mapping",

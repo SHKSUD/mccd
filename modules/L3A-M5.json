@@ -17,7 +17,7 @@
         "Understand the shift in diagnostic responsibility from L2 to L3A",
         "Recognize this module's role in the Technician track"
       ],
-      "content": "L2 operators are trained to recognize an issue and escalate it, not diagnose it. As a Technician, that boundary moves - you're now the person issues get escalated to. This module covers the diagnostic tool interface, how fault information is structured, and the methodology for moving from a symptom to a root cause.",
+      "content": "L2 operators flag and escalate faults; L3A technicians run live telemetry checks, read fault-code trees, and isolate true root causes before replacing parts.",
       "keyTerms": [
         {
           "term": "ANT",
@@ -49,7 +49,7 @@
         "Understand the general structure of a fault code hierarchy",
         "Know how to navigate from a general fault category to a specific cause"
       ],
-      "content": "MoRo fault codes group into four diagnostic domains. NAV / SLAM covers localization drops, map mismatches, and LiDAR timeouts. PWR / BMS covers LFP over-temperature, cell delta-V imbalance, and wireless charger timeouts. DRV / MECH covers drive overcurrent, encoder faults, and brake interlocks. COM / CELL covers Wi-Fi dropouts, PLC/FANUC handshake timeouts, and CERT lock sensors. Isolate the active domain in ANT before swapping parts.",
+      "content": "MoRo fault codes group into four diagnostic domains so you isolate the right subsystem before swapping parts:\n- NAV / SLAM: localization drops, map mismatches, and LiDAR timeouts.\n- PWR / BMS: LFP over-temperature, cell delta-V imbalance, and wireless charger timeouts.\n- DRV / MECH: drive overcurrent, encoder faults, and brake interlocks.\n- COM / CELL: Wi-Fi dropouts, PLC/FANUC handshake timeouts, and CERT lock sensors.",
       "keyTerms": [
         {
           "term": "fault code tree",
@@ -65,7 +65,7 @@
         "Understand the difference between a symptom and a root cause",
         "Apply a structured approach to isolating root cause"
       ],
-      "content": "A symptom (stopping in one aisle) is not the root cause (a dirty lens or shifted rack). Confirm the fault repeats, isolate the domain, and follow three bench rules. First, change only one variable at a time so you know what fixed the issue. Second, if a fault hits only on sharp turns, check flexing drive and encoder harnesses. Third, if MoRo stops with a solid-red field fault in a clear aisle, inspect the LiDAR window first.",
+      "content": "A symptom (stopping in one aisle) is not the root cause (a dirty lens or shifted rack); confirm the fault repeats, isolate the domain, and follow three bench rules:\n- Change one variable at a time so you know what actually fixed the issue.\n- Flexing harness check: if a fault hits only on sharp turns, inspect drive and encoder harnesses.\n- Clear-aisle red stop: inspect the LiDAR optical window before touching internal boards.",
       "keyTerms": [
         {
           "term": "root cause",

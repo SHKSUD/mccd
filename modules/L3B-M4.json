@@ -53,7 +53,7 @@
         "Understand the general concept of digital I/O configuration for this integration",
         "Recognize why correct I/O mapping matters for reliable handshake behavior"
       ],
-      "content": "Standard handshakes run over 24V DC digital I/O: DO1 MoRo_In_Position (±1 cm), DO2 MoRo_Transfer_Request, DI1 FANUC_Cell_Ready, DI2 FANUC_Transfer_Permit, and DI3 FANUC_Cycle_Complete. Losing DI1 or Safety_Zone_Clear must halt transfer immediately. Critical rule: 24V process I/O coordinates workflow timing only and NEVER replaces hardwired dual-channel E-stop or EN ISO 13849 PL d / Cat 3 safety circuits.",
+      "content": "Map the MoRo-to-FANUC 24V DC handshake across five standard digital I/O signals:\n- DO1 `MoRo_In_Position` & DO2 `MoRo_Transfer_Request`: asserted by MoRo once docked within ±1 cm with brakes engaged.\n- DI1 `FANUC_Cell_Ready` & DI2 `FANUC_Transfer_Permit`: asserted by FANUC when the arm is clear and ready for exchange.\n- DI3 `FANUC_Cycle_Complete`: closes the transfer cycle; any mid-cycle drop on DI1 or `Safety_Zone_Clear` halts motion immediately.\n- Safety boundary: 24V process I/O coordinates timing only and never replaces hardwired dual-channel E-stop or EN ISO 13849-1 PL d / Cat 3 safety circuits.",
       "keyTerms": [
         {
           "term": "Digital I/O point",
@@ -100,7 +100,7 @@
         "Apply troubleshooting methodology (familiar from the Technician track) to handshake issues",
         "Understand common categories of handshake failure"
       ],
-      "content": "When a 24V handshake stalls, isolate which side dropped its signal before touching wiring. Case A (MoRo Hold): MoRo stops at +2.4 cm dock offset, so DO1 stays FALSE—back out 1.5 m in Manual mode (<= 0.25 m/s) and re-dock within ±1 cm. Case B (Cell Drop): DI1 FANUC_Cell_Ready drops on a guard bounce—MoRo halts safely; never jumper DI1 to bypass the cell."
+      "content": "When a 24V handshake stalls, isolate which side dropped its signal before touching wiring:\n- Case A (MoRo Hold): MoRo stops at +2.4 cm dock offset, so DO1 stays FALSE—back out 1.5 m in Manual mode (<= 0.25 m/s) and re-dock within ±1 cm.\n- Case B (Cell Drop): DI1 `FANUC_Cell_Ready` drops on a guard bounce—MoRo halts safely; never jumper DI1 to bypass the cell."
     },
     {
       "sectionId": 6,
@@ -110,7 +110,7 @@
         "Understand how FANUC integration fits into the broader commissioning workflow",
         "Recognize this as preparation for the L3B capstone"
       ],
-      "content": "FANUC I/O integration is typically one component of a broader site commissioning process, alongside map building (L3B-M2) and mission programming (L3B-M1). The capstone module (L3B-M6) brings these together into a complete end-to-end commissioning scenario, which is why solid handshake configuration skill matters specifically for sites where FANUC integration is part of the deployment."
+      "content": "FANUC 24V I/O configuration pairs directly with SLAM mapping (L3B-M2) and mission programming (L3B-M1) during site commissioning. Master all three together before running the L3B-M6 capstone deployment."
     }
   ],
   "quiz": {

@@ -2082,7 +2082,7 @@ body.inner-y:not(.home-mode):not(.ob-mode) .body-text, body.inner-y:not(.home-mo
 body.inner-y:not(.home-mode):not(.ob-mode) .content-list li { padding: 12px 0 12px 26px; border-bottom-color: var(--y-line); }
         body.inner-y:not(.home-mode):not(.ob-mode) .content-list li:before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--y-blue); top: 23px; left: 2px; font-size: 0; }
         body.inner-y:not(.home-mode):not(.ob-mode) .h2-icon { color: var(--y-blue); }
-body.inner-y:not(.home-mode):not(.ob-mode) .insight { background: var(--y-tint); border: none; border-radius: 14px; padding: 16px 20px; }
+body.inner-y:not(.home-mode):not(.ob-mode) .insight { background: var(--surface-control); border: 1px solid var(--border-hairline); border-radius: 14px; padding: 16px 20px; }
 body.inner-y:not(.home-mode):not(.ob-mode) .insight-label { text-transform: none; letter-spacing: 0; font-size: 12.5px; color: var(--y-blue-d); }
 body.inner-y:not(.home-mode):not(.ob-mode) .key-term-item { font-size: 14.5px; }
 body.inner-y:not(.home-mode):not(.ob-mode) th { background: #F5F5F7; color: var(--y-ink); }
@@ -2368,20 +2368,27 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
             margin: 0;
             color: var(--ink-primary);
         }
-        .core-concept-steps {
+        .core-concept-steps, .core-concept-bullets {
             max-width: 65ch;
-            margin: 14px 0 0;
+            margin: 12px 0 0;
             padding-left: 22px;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
             color: var(--ink-primary);
             font-size: 17px;
             line-height: 1.6;
         }
-        .core-concept-steps li::marker {
+        .core-concept-bullets { list-style: disc; }
+        .core-concept-steps li::marker, .core-concept-bullets li::marker {
             color: var(--accent-primary);
             font-weight: 700;
+        }
+        .core-concept-card .core-concept-body + .core-concept-body {
+            margin-top: 12px;
+        }
+        .core-concept-steps + .core-concept-body, .core-concept-bullets + .core-concept-body {
+            margin-top: 14px;
         }
         .audio-reader-controls {
             display: inline-flex;
@@ -3513,7 +3520,7 @@ function setSlides(on) {
     slidesOn = !!on; readSet('moroSlides', on ? '1' : null); applyReadPrefs();
     readSay(on ? 'Slides on. Swipe left and right to move between sections.' : 'Slides off. Scrolling as usual.');
 }
-function railExcerpt(s) { const t = String(s.content || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); const m = t.match(/^.{20,170}?[.!?](\s|$)/); return m ? m[0].trim() : t.slice(0, 120); }
+function railExcerpt(s) { const t = normalizeContentForSpeech(s.content || ''); const m = t.match(/^.{20,170}?[.!?](\s|$)/); return m ? m[0].trim() : t.slice(0, 120); }
 function updateRail() {
     const r = document.getElementById('secRail'); if (!r) return;
     if (!currentModule || !inReading()) { r.hidden = true; r.innerHTML = ''; return; }
@@ -3964,7 +3971,7 @@ async function saveAllOffline() {
     btn.disabled = true; bar.hidden = false; bar.value = 0; st.textContent = `Saving 0 of ${items.length}\u2026`;
     let done = 0, failed = 0;
     try {
-        const cache = await caches.open('moro-content-moro-2026-12-13-v121-sop-lists');
+        const cache = await caches.open('moro-content-moro-2026-12-14-v121-factual-sync');
         for (const u of items) {
             try { const r = await fetch('./' + u, { cache: 'reload' }); if (!r.ok) throw new Error('bad'); await cache.put('./' + u, r); } catch (e) { failed++; }
             done++; bar.value = done; st.textContent = `Saving ${done} of ${items.length}\u2026`;
@@ -4290,11 +4297,20 @@ function stopAudioReader() {
     }
     syncAudioReaderUI();
 }
+function normalizeContentForSpeech(raw) {
+    const lines = String(raw || '')
+        .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+        .replace(/<[^>]+>/g, ' ')
+        .split(/\r?\n+/)
+        .map(l => l.replace(/^\s*[-•]\s+/, '').trim())
+        .filter(Boolean);
+    return lines.map(l => (/[.!?]$/.test(l) ? l : l.replace(/[:;,]$/, '') + '.')).join(' ').replace(/\s+/g, ' ').trim();
+}
 function currentSectionSpeechText() {
     if (!currentModule || typeof currentSectionIndex !== 'number') return '';
     const sec = currentModule.sections && currentModule.sections[currentSectionIndex];
     if (!sec || !sec.content) return '';
-    return String(sec.content).replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    return normalizeContentForSpeech(sec.content);
 }
 function startAudioUtterance() {
     if (!speechSupported()) return false;
@@ -4387,9 +4403,32 @@ function formatCoreConceptHTML(text) {
                 `<ol class="core-concept-steps">${steps.map(s => `<li>${s}</li>`).join('')}</ol>`;
         }
     }
+    const lines = raw.split(/\r?\n/);
+    if (lines.some(l => /^\s*-\s+/.test(l))) {
+        const blocks = [];
+        let bullets = [], paraLines = [];
+        const flushPara = () => {
+            const p = paraLines.join(' ').trim();
+            if (p) blocks.push(`<p class="body-text core-concept-body">${p}</p>`);
+            paraLines = [];
+        };
+        const flushBullets = () => {
+            if (bullets.length) blocks.push(`<ul class="core-concept-bullets">${bullets.map(b => `<li>${b}</li>`).join('')}</ul>`);
+            bullets = [];
+        };
+        for (const ln of lines) {
+            const t = ln.trim();
+            if (!t) { flushBullets(); flushPara(); }
+            else if (/^-\s+/.test(t)) { flushPara(); bullets.push(t.replace(/^-\s+/, '').trim()); }
+            else { flushBullets(); paraLines.push(t); }
+        }
+        flushBullets();
+        flushPara();
+        if (blocks.length) return blocks.join('');
+    }
     const paras = raw.split(/\n{2,}/).map(p => p.trim()).filter(Boolean);
     if (paras.length > 1) {
-        return paras.map((p, i) => `<p class="body-text core-concept-body"${i ? ' style="margin-top:12px;"' : ''}>${p}</p>`).join('');
+        return paras.map(p => `<p class="body-text core-concept-body">${p}</p>`).join('');
     }
     return `<p class="body-text core-concept-body">${raw}</p>`;
 }
@@ -4493,11 +4532,11 @@ const MORO_LEDS = {
     green: { label: 'Solid Green', color: '#16A34A', meaning: 'Normal autonomous travel or mission ready.', action: 'Keep clear of the marked travel lane and allow MoRo to complete its route.', escalate: 'No escalation needed.' },
     amber: { label: 'Flashing Amber', color: '#D97706', meaning: 'Warning zone triggered, turning, or docking approach.', action: 'Step outside the safety scanner field and wait for MoRo to resume speed or dock.', escalate: 'Escalate to L2 Operator if unit remains paused with a clear aisle.' },
     red:   { label: 'Solid Red / E-Stop', color: '#DC2626', meaning: 'Protective stop, E-stop pressed, or active safety fault.', action: 'Verify the perimeter is safe. Do NOT push the robot manually. Twist-release E-stop only after confirming the area is clear.', escalate: 'Log fault and escalate to L3A Maintenance if reset fails.' },
-    blue:  { label: 'Pulsing Blue', color: '#2563EB', meaning: 'Docked at charging station and actively charging battery.', action: 'Do not disturb charging contacts or block the undocking exit lane.', escalate: 'Escalate to L2/L3A if battery % does not climb after 10 minutes.' }
+    blue:  { label: 'Pulsing Blue', color: '#2563EB', meaning: 'Docked at wireless charging station and actively charging battery.', action: 'Do not disturb the wireless dock pad or block the undocking exit lane.', escalate: 'Escalate to L2/L3A if battery % does not climb after 10 minutes.' }
 };
 const MORO_DOCK_STEPS = [
     'Confirm charging station floor zone is clean, dry, and clear of obstacles or pallet overhang.',
-    'Check A-250-MMT battery state of charge in Fleet Manager and verify charging contacts are free of debris.',
+    'Check A-250-MMT battery state of charge in Fleet Manager and verify the wireless dock pad is free of metal debris (FOD).',
     'Command the docking mission and observe smooth slow-down into the ±1 cm alignment envelope.',
     'Verify status LEDs transition from Flashing Amber (approach) to Pulsing Blue (active charging).',
     'Confirm positive charging current and rising battery % on the Fleet Manager dashboard.',
@@ -4563,7 +4602,7 @@ function moroProductWidgetHTML(moduleId, secIdx, secObj) {
                 <div class="moro-dual-grid">
                     <div class="moro-dual-card">
                         <div class="moro-img-frame dark" style="border:none;border-radius:0;"><img src="images/moro-a250-mmt.png" alt="MoRo A-250-MMT" loading="lazy"></div>
-                        <div class="moro-dual-meta"><strong>CERT MMT (A-250-MMT)</strong>Mobile Machine Tending platform combining the MoRo A-250 AMR base with an integrated MMT top module for cell-to-cell parts handover.</div>
+                        <div class="moro-dual-meta"><strong>CERT MMT (Material Movement Top)</strong>A-250 / A-500 platform combining the MoRo AMR base with an integrated Material Movement Top module for tray and cell-to-cell parts handover.</div>
                     </div>
                     <div class="moro-dual-card">
                         <div class="moro-img-frame light" style="border:none;border-radius:0;"><img src="images/moro-a250-lifter.png" alt="MoRo A-250 Lifter" loading="lazy"></div>
@@ -4875,7 +4914,7 @@ function updateCncSim() {
 /* --- Bucket A Simulators (A2-A5): Boot/Re-Dock, SLAM Merge, PLC Freeze, CERT Envelope --- */
 const MORO_BOOT_SCENARIOS = {
     nominal: { label: 'Nominal Pre-Shift Boot', soc: '78% SoC (>= 25% OK)', dock: 'Aligned (±0.4 cm)', slam: 'Locked (Green)', action: 'Complete 360° walkaround, power ON (45–60 s boot), press physical Safety Reset, confirm >= 25% SoC + SLAM Lock in ANT Fleet Manager, then dispatch mission.', safe: true },
-    low_soc: { label: 'Low Battery (19% SoC)', soc: '19% SoC (< 25% BLOCK)', dock: 'Docked on Charger', slam: 'Locked (Green)', action: 'HOLD DISPATCH. Keep unit on charger until SoC >= 25% before assigning loaded shifts; verify charger contact pins are clean and seated.', safe: false },
+    low_soc: { label: 'Low Battery (19% SoC)', soc: '19% SoC (< 25% BLOCK)', dock: 'Docked on Charger', slam: 'Locked (Green)', action: 'HOLD DISPATCH. Keep unit on wireless charger until SoC >= 25% before assigning loaded shifts; verify dock pad is clear of debris and aligned within ±1 cm.', safe: false },
     redock: { label: 'Dock Offset (> ±1 cm)', soc: '64% SoC (>= 25% OK)', dock: 'Misaligned (+3.2 cm)', slam: 'Locked (Green)', action: 'Switch to Manual / Pendant mode (<= 0.25 m/s), back out to >= 1.5 m clear floor, verify no debris on station fiducials, re-approach cleanly to <= ±1 cm, then resume Auto.', safe: false },
     slam_lost: { label: 'SLAM Localization Lost', soc: '55% SoC (>= 25% OK)', dock: 'Mid-Aisle Stopped', slam: 'LOST (Amber/Red)', action: 'Do NOT push MoRo manually. Confirm LiDAR windows are clean, clear aisle >= 2.0 m, drive in Manual mode (<= 0.25 m/s) to a mapped landmark, and execute ANT Relocalize.', safe: false }
 };
@@ -5789,7 +5828,7 @@ function startExam() {
     examRun = { items: shuffled(ex.questions).map(q => ({ q, order: shuffled(q.options.map((_, i) => i)) })) };
     const qs = examRun.items.map((it, i) => `
         <fieldset class="question-block exam-q">
-            <legend><span class="question-num">Question ${String(i + 1).padStart(2, '0')} of ${String(total).padStart(2, '0')}</span><span class="question-text">${escapeHtml(it.q.question)}</span></legend>
+            <legend><span class="question-num">Question ${String(i + 1).padStart(2, '0')} of ${String(total).padStart(2, '0')}${it.q.safetyCritical ? '<span class="safety-crit-pill">Safety-critical &middot; Must-pass</span>' : ''}</span><span class="question-text">${escapeHtml(it.q.question)}</span></legend>
             <ul class="options-list">${it.order.map((orig, pos) => `
                 <li class="option"><label class="option-label"><input type="radio" name="eq${i}" value="${pos}" id="eq${i}o${pos}" onchange="updateExamCount()"><span class="option-text">${escapeHtml(it.q.options[orig])}</span></label></li>`).join('')}</ul>
         </fieldset>`).join('');
@@ -5825,7 +5864,8 @@ function submitExam() {
     msg.textContent = '';
     let score = 0; const missed = [];
     run.items.forEach((it, i) => { if (it.order[picked[i]] === it.q.correctAnswer) score++; else missed.push(it); });
-    const passed = score >= needed, lv = ex.levelId;
+    const missedSafety = missed.filter(it => it.q.safetyCritical).length;
+    const passed = score >= needed && missedSafety === 0, lv = ex.levelId;
     saveExamAttempt(lv, score, total, passed);
     const s = examStatus(lv), name = loadLearnerName(), pre = name ? `${name}, ` : '';
     const back = `<button class="btn btn-secondary" onclick="goHome()">&#8592; Back to My learning</button>`;
@@ -5839,7 +5879,8 @@ function submitExam() {
     } else {
         const mods = [...new Set(missed.map(it => it.q.sourceModule))].sort();
         const left = EXAM_MAX_ATTEMPTS - s.st.attempts.length;
-        body = `<div class="score-card show"><div class="score-num">${score}</div><div class="score-sub">${escapeHtml(pre)}out of ${total} correct. You needed ${needed}.</div><div class="score-badge fail">${score} / ${total} \u2014 Not Yet</div></div>
+        const safetyReason = (score >= needed && missedSafety > 0) ? ` You missed ${missedSafety} safety-critical must-pass question${missedSafety === 1 ? '' : 's'}.` : '';
+        body = `<div class="score-card show"><div class="score-num">${score}</div><div class="score-sub">${escapeHtml(pre)}out of ${total} correct. You needed ${needed}.${safetyReason}</div><div class="score-badge fail">${score} / ${total} \u2014 Not Yet</div></div>
             <div class="assessment-intro"><p class="body-text" style="margin-bottom:8px;"><strong>Modules to revisit before you try again</strong></p><div class="btn-row">${mods.map(m => `<button class="btn btn-secondary" onclick="loadModule('${m}')">${escapeHtml(m)} &middot; ${escapeHtml(resolveModuleTitle(m))}</button>`).join('')}</div></div>
             <div class="btn-row">${left > 0 ? `<button class="btn btn-primary" onclick="renderExamIntro()">Re-sit the exam</button>` : ''}${back}</div>
             ${left > 0 ? '' : `<p class="body-text">You have used both attempts. Please speak to your instructor about next steps.</p>`}`;

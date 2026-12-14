@@ -17,7 +17,7 @@
         "Understand the shift in thinking from single-cell to multi-plant deployment",
         "Know that this module covers the enterprise-scale thinking that completes the track"
       ],
-      "content": "Earlier L4A modules focused on integrating MoRo inside a single plant. This module covers what changes when a pilot scales across multiple factories. Systems Engineers must align fleet standards, network resilience, and governance for enterprise rollouts.",
+      "content": "Scaling from one pilot cell to multiple factories requires standardized fleet architectures, resilient OT networks, and repeatable governance across sites.",
       "keyTerms": []
     },
     {
@@ -28,7 +28,7 @@
         "Understand general architectural considerations that change at multi-plant scale",
         "Recognize the difference between a pattern that works for one cell and one that scales"
       ],
-      "content": "An architecture built for one cell rarely scales unchanged to ten plants. Multi-site deployments balance consistent standards with necessary local adaptations so every plant stays supportable. To scale from 3 to 30+ units, standardize station handshakes and zoned traffic locks, run UPS-backed Fleet Manager high availability with nightly backups, and validate firmware via 1–2 canary units before fleet-wide waves.",
+      "content": "A single-cell setup rarely survives 10-plant rollout unchanged; scale cleanly from 3 to 30+ units with four architecture rules:\n- Standardized interfaces: enforce uniform station handshakes and zoned traffic locks across sites.\n- High availability: run UPS-backed Fleet Manager servers with automated nightly map and config backups.\n- Canary rollouts: validate firmware updates on 1–2 pilot units before fleet-wide deployment.",
       "keyTerms": []
     },
     {
@@ -39,7 +39,7 @@
         "Understand how network and infrastructure considerations change across multiple sites",
         "Recognize centralized versus distributed infrastructure trade-offs"
       ],
-      "content": "At multi-plant scale, questions arise that don't exist at single-site scale: should fleet data be centralized (one system monitoring all sites) or distributed (each site largely independent, with centralized reporting only)? Each approach has trade-offs in reliability, latency, and administrative overhead. Specific recommendations depend heavily on DiFacto's actual infrastructure and client context, which this module will reference once multi-plant case examples are available.",
+      "content": "Scaling across multiple factories requires separating real-time floor control from enterprise reporting:\n- Local site autonomy: run a dedicated ANT Fleet Manager on each plant's isolated OT VLAN so WAN outages or latency never stall live traffic or opportunity charging.\n- Centralized enterprise rollup: stream read-only utilization, MTBF/MTTR, and alarm summaries upward via TLS-secured APIs or OPC-UA gateways.\n- Site standard baseline: match network VLANs, Wi-Fi roaming (802.11r/k/v), and backup runbooks to DiFacto's Site Integration Specification.",
       "keyTerms": [
         {
           "term": "centralized infrastructure",
@@ -59,7 +59,7 @@
         "Understand the trade-off between standardized rollout and site-specific customization",
         "Recognize how this decision affects long-term maintainability"
       ],
-      "content": "A fully standardized rollout (identical configuration everywhere) is easier to maintain and train for, but may not fit every site's specific layout or workflow. Full customization fits each site better initially, but creates long-term maintenance burden as each site diverges. The Systems Engineer's role in a multi-plant rollout often involves finding where standardization genuinely serves the business versus where site-specific accommodation is worth the added complexity.",
+      "content": "Balance fleet standardization against local plant needs:\n- Standardize core safety zones, station handshakes, and naming rules so maintenance and training stay uniform.\n- Customize only where physical building layout or legacy MES interfaces leave no clean alternative.",
       "keyTerms": [
         {
           "term": "standardization",
@@ -104,7 +104,7 @@
         "Understand how this module completes the L4A curriculum",
         "Recognize the path forward into L4B or L5"
       ],
-      "content": "This module completes the L4A Systems Engineer curriculum, building on cell-level design and integration (earlier modules) with the enterprise-scale thinking needed for larger rollouts. From here, certified Systems Engineers may progress toward L4B (Advanced Programming) for deeper technical implementation work, or toward L5 (Master Instructor) if their path moves toward training other MoRo users.",
+      "content": "Completing L4A equips you to architect plant-wide and multi-site MoRo deployments. From here, you can advance into L4B (Advanced Cell Programming) or L5 (Master Instructor).",
       "keyTerms": []
     }
   ],

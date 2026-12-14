@@ -17,7 +17,7 @@
         "Understand how the Systems Engineer track differs from the Technician track",
         "Recognize the scope shift from maintaining units to designing integrated cells"
       ],
-      "content": "The Technician track (L3A) focused on keeping MoRo units healthy and operational. The Systems Engineer track addresses a different question: how MoRo fits into a larger automated cell alongside other equipment - PLCs, SCADA systems, MES platforms. This is a design and integration role, requiring both MoRo-specific knowledge and understanding of the broader industrial automation stack it operates within.",
+      "content": "While L3A maintains individual robots, L4A Systems Engineers architect how the entire MoRo fleet connects to plant PLCs, SCADA, and MES platforms.",
       "keyTerms": [
         {
           "term": "PLC (Programmable Logic Controller)",
@@ -54,7 +54,7 @@
         "Understand the concept of system architecture in this context",
         "Recognize the components a MoRo-integrated architecture typically includes"
       ],
-      "content": "A system architecture defines how MoRo units, fixed machines, PLCs, and plant software connect as one system. Instead of designing for a single robot, Systems Engineers map data flows, triggers, and failure boundaries. MoRo uses a 4-layer stack: Enterprise MES/WMS (REST orders) -> Plant SCADA (OPC-UA telemetry) -> ANT Fleet Manager (traffic and charging on an isolated OT VLAN) -> Safety Layer (ISO 3691-4 LiDAR + hardwired EN ISO 13849-1 PL d Safety PLC).",
+      "content": "A system architecture maps data flows, triggers, and failure boundaries across MoRo's 4-layer automation stack:\n- Enterprise layer: MES/WMS sends production orders via REST API.\n- Supervisory layer: Plant SCADA reads fleet KPIs and alarm severities via OPC-UA.\n- Fleet layer: ANT Fleet Manager handles traffic locks and opportunity charging on an isolated OT VLAN.\n- Safety layer: ISO 3691-4 onboard LiDAR pairs with a hardwired EN ISO 13849-1 PL d / Cat 3 Safety PLC.",
       "keyTerms": [
         {
           "term": "system architecture",
@@ -70,7 +70,7 @@
         "Understand the general layering of industrial automation systems",
         "Recognize where MoRo typically sits within this layering"
       ],
-      "content": "Industrial automation runs in three layers: the floor layer (MoRo, PLCs, and CNCs), the supervisory layer (SCADA), and the enterprise layer (MES and ERP). MoRo executes work at the floor layer. However, its mission events and fault states must flow upward cleanly for plant-wide visibility, which later L4A modules implement.",
+      "content": "Industrial automation separates floor control, plant supervision, and enterprise scheduling:\n- Floor layer: MoRo, PLCs, and CNCs execute real-time physical moves.\n- Supervisory layer: SCADA monitors live fleet health and alarms.\n- Enterprise layer: MES/ERP schedules orders and consumes mission completion events.",
       "keyTerms": [
         {
           "term": "ERP (Enterprise Resource Planning)",
@@ -108,7 +108,7 @@
         "Understand the progression through the remaining L4A modules",
         "Recognize the certification this track leads to"
       ],
-      "content": "This module sets the architectural foundation for the Systems Engineer track. Next, you will connect MoRo to MES/WMS, SCADA via OPC-UA, cell Safety PLCs, and multi-robot cells, finishing with enterprise scaling. Together, these skills prepare you for DiFacto Certified IMR Systems Engineer assessment.",
+      "content": "You will apply this 4-layer architecture across MES/WMS contracts, TLS-secured OPC-UA telemetry, EN ISO 13849-1 safety loops, multi-robot cells, and enterprise scaling toward DiFacto Certified IMR Systems Engineer status.",
       "keyTerms": []
     }
   ],

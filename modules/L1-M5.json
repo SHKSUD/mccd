@@ -17,7 +17,7 @@
         "Understand the basic ground rules of sharing floor space with MoRo",
         "Recognize that coexistence is a shared responsibility, not just MoRo's"
       ],
-      "content": "You now know what MoRo is, how it navigates, and how its safety systems work. This module focuses on everyday habits for sharing the floor smoothly. Give MoRo room to finish its path, never assume its route stays identical every day, and treat it with the same respect as any moving plant equipment.",
+      "content": "Sharing aisles with MoRo comes down to three everyday floor habits:\n- Give MoRo room to finish its path.\n- Never assume a unit takes the exact same route every shift.\n- Treat MoRo with the same respect you give forklifts and conveyors.",
       "video": {
         "id": "V018",
         "src": "videos/V018.mp4",
@@ -40,7 +40,7 @@
         "Understand MoRo as a reliable automated system, not a decision-maker in the human sense",
         "Avoid common misconceptions about MoRo's operation"
       ],
-      "content": "It's easy to anthropomorphize a robot moving independently through a factory — to describe MoRo as 'deciding' or 'noticing' the way a person would. Precision matters here: MoRo executes programmed logic based on sensor input. It doesn't exercise judgment the way a coworker would. Don't expect it to infer intent or make exceptions. Judgment calls remain a human responsibility — MoRo's value is consistent, reliable execution, not adaptive reasoning.",
+      "content": "Because MoRo moves on its own, people sometimes talk as if it \"thinks\" or \"notices\" like a coworker. In reality, MoRo only follows programmed rules based on sensor readings. It cannot guess what you plan to do or bend rules for an exception. MoRo handles repeatable transport; humans make every judgment call.",
       "keyTerms": [
         {
           "term": "programmed logic",
@@ -66,7 +66,7 @@
         "Identify simple workplace habits that support safe, efficient coexistence",
         "Recognize behaviors to avoid around active MoRo units"
       ],
-      "content": "Three simple floor habits prevent almost all daily friction. Never squeeze past MoRo through a tight gap as a shortcut. Never rest tools, clipboards, or parts on top of a unit, even for a moment. Never test a paused MoRo's sensors out of curiosity. Treat MoRo with the same discipline you show around forklifts and conveyors."
+      "content": "Three simple floor habits prevent almost all daily friction around MoRo:\n- Never squeeze past MoRo through a tight gap as a shortcut.\n- Never rest tools, clipboards, or parts on top of a unit, even briefly.\n- Never test a paused MoRo's sensors out of curiosity."
     },
     {
       "sectionId": 5,
@@ -76,7 +76,7 @@
         "Know what kinds of observations are worth reporting",
         "Understand that early escalation is standard practice, not overreaction"
       ],
-      "content": "If something about MoRo's behavior, path, or condition seems worth flagging — even something minor — raise it with your supervisor or designated point of contact for MoRo operations at your site. You're not expected to diagnose or resolve it yourself at this level. Surfacing small observations early, before they compound into larger issues, closes the loop on everything covered across L1: awareness, navigation, operation, safety, and coexistence.",
+      "content": "If something about MoRo's path, speed, or condition looks unusual—even if minor—flag it immediately to your supervisor or site MoRo contact. You are not expected to troubleshoot at Level 1; reporting small observations early prevents bigger incidents.",
       "keyTerms": [
         {
           "term": "escalation",
@@ -92,7 +92,7 @@
         "Describe the standard 15-minute live floor demonstration sequence",
         "State the ground rule keeping trainees behind floor markings during live operation"
       ],
-      "content": "Level 1 ends with a 15-minute live floor walkthrough using the A-250-MMT inside a taped 2-meter zone. Learners must pass a 5-point coexistence check. First, locate the corner E-stop buttons and state the press-don't-reset rule. Second, point out the 2.0 m zone and LiDAR windows. Third, observe a stop from behind the floor line without pushing the unit. Fourth, distinguish green/blue, amber, and red LEDs. Fifth, name who to alert if MoRo stalls.",
+      "content": "Level 1 finishes with a 15-minute live floor walkthrough using the A-250-MMT inside a taped 2-meter zone to verify five floor-coexistence reflexes:\n- Locate the corner E-stop buttons and explain the press-don't-reset rule.\n- Point out the 2.0 m zone and LiDAR windows.\n- Observe a protective stop from behind the floor line without touching or pushing the unit.\n- Distinguish green/blue, amber, and red chassis LEDs.\n- Name who to alert if MoRo stalls.",
       "keyTerms": [
         {
           "term": "live demo zone",

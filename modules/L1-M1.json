@@ -50,7 +50,7 @@
         "State MoRo's official definition and what each part of it means",
         "Identify what MoRo can and cannot do"
       ],
-      "content": "MoRo is an Autonomous Mobile Robot built by DiFacto. It is autonomous because it plans routes without a driver, mobile because it travels between stations, and a robot because it follows programmed rules rather than human judgment. MoRo can navigate, avoid obstacles, coordinate with machines, report faults, and charge itself. It cannot improvise outside its programming, exceed rated payloads, or run in extreme hazards without human input.",
+      "content": "MoRo is an Autonomous Mobile Robot (AMR) built by DiFacto for repeatable floor transport:\n- Autonomous: plans routes without a driver.\n- Mobile: travels independently between workstations.\n- Programmed rules: navigates, avoids obstacles, coordinates with machines, reports faults, and charges itself—but never improvises outside programmed safety limits.",
       "keyTerms": [
         {
           "term": "autonomous",
@@ -70,7 +70,7 @@
         "Identify the three MoRo variants and their typical applications",
         "Understand that operating principles are consistent across all three"
       ],
-      "content": "DiFacto produces three MoRo variants, differentiated by payload capacity and typical use case. The A-250 (250kg payload, faster movement) suits light assembly and small-item transport. The A-500 (500kg payload, the most commonly deployed variant) suits machine tending and general part transfer — for example, loading and unloading CNC machines. The A-1000 (1000kg payload, slower movement) suits heavy material transfer and forklift-replacement applications. Regardless of variant, the operating principles taught in this curriculum are the same — skills learned on one model transfer directly to the others.",
+      "content": "DiFacto builds three MoRo variants using the same navigation and safety principles:\n- A-250 (250 kg payload, faster travel): built for light assembly and small-part delivery.\n- A-500 (500 kg payload, most widely deployed): built for CNC machine tending and general part transfer.\n- A-1000 (1,000 kg payload, slower travel): built for heavy pallet transfer and forklift replacement.\n\nSafety zones, status lights, and floor habits work the same across all three models.",
       "keyTerms": [
         {
           "term": "variant",
@@ -135,7 +135,7 @@
         "Understand how MoRo changes the nature of floor work",
         "Recognize the shift from manual labor to supervision"
       ],
-      "content": "The practical shift MoRo introduces is straightforward: tasks that took several minutes of manual walking and handling now complete in a fraction of the time, consistently, without fatigue. Your role shifts from performing the transport itself to supervising it — watching for exceptions, confirming handoffs, and stepping in when something needs human judgment. This module covered what MoRo is and why it matters. The next module covers how it navigates in more depth; the modules after that cover operating it, safety, and working alongside it."
+      "content": "MoRo removes repetitive manual walking and load pushing so floor teams can focus on higher-value work. Your role shifts from moving carts by hand to supervising automated transfers, confirming handoffs, and flagging exceptions early. Next, you will learn how MoRo maps the floor, signals its status, and shares aisles safely."
     },
     {
       "sectionId": 7,

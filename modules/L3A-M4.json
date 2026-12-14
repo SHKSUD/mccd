@@ -17,7 +17,7 @@
         "Recall the battery fundamentals covered at L2",
         "Understand the deeper diagnostic responsibility at Technician level"
       ],
-      "content": "L2-M3 covered battery awareness - LFP chemistry, confirmed runtime and charging specs, and recognizing when something seems off. This module goes deeper: actually diagnosing battery health issues and determining when a battery needs replacement rather than continued monitoring."
+      "content": "Beyond operator-level battery awareness, L3A technicians diagnose LFP pack degradation, isolate BMS thermal or imbalance faults, and decide when a pack requires replacement."
     },
     {
       "sectionId": 2,
@@ -47,7 +47,7 @@
         "Understand general categories of battery-related diagnostic signals",
         "Distinguish normal aging from an abnormal issue"
       ],
-      "content": "Battery diagnostics track three core indicators: charge duration, runtime per shift, and cell voltage balance. Gradual decline across months is normal aging, while a sudden drop points to a pack or charger fault. Inspect BMS State of Health (SoH %), max cell-voltage delta (mV), and temperature (°C) against the DiFacto Battery Service Spec. If a pack hits > 45 °C (such as 52 °C) with a 140 mV delta, apply OSHA 1910.147 LOTO and quarantine it immediately.",
+      "content": "Battery diagnostics track three core indicators—charge duration, shift runtime, and cell voltage balance:\n- Normal aging vs. fault: gradual decline across months reflects normal LFP aging, whereas a sudden drop signals a pack or charger fault.\n- BMS telemetry: inspect State of Health (SoH %), max cell-voltage delta (mV), and pack temperature (°C) against the DiFacto Battery Service Spec.\n- Thermal quarantine (> 45 °C): if a pack hits 52 °C with a 140 mV cell delta, apply OSHA 1910.147 LOTO and quarantine it immediately.",
       "widget": {
         "type": "concept-diagram",
         "mode": "bms-triage-matrix"

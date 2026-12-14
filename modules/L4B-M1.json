@@ -17,7 +17,7 @@
         "Understand why CNC machine tending is emphasized in the Advanced Programming track",
         "Recognize the real-world prevalence of this use case"
       ],
-      "content": "By DiFacto's account, CNC machine tending is MoRo's most common use case: most installations involve MoRo loading and unloading CNC machines in some form. This module treats that reality directly, with deep, practical competency in CNC integration rather than treating it as just one example among many.",
+      "content": "CNC machine tending is MoRo's highest-frequency industrial deployment. You will engineer continuous tending cycles that keep spindles fed safely without manual intervention.",
       "keyTerms": [
         {
           "term": "CNC (Computer Numerical Control)",
@@ -40,7 +40,7 @@
         "Understand the general cycle of a CNC machine tending operation",
         "Recognize where the handshake sits within this cycle"
       ],
-      "content": "In a CNC tending cycle, MoRo delivers raw blanks, executes the L3B-M4 handshake, waits for machining, and retrieves finished parts. Because this loop runs continuously, every interlock check must be rock solid. Before asserting `Cell_Ready` -> `Transfer_Execute` -> `Transfer_Complete`, verify CNC cycle complete, spindle 0 RPM, guard door interlocked, FANUC arm at Safe Home, clean floor, and ±1 cm dock lock with brakes engaged.",
+      "content": "In a CNC tending cycle, MoRo delivers raw blanks, executes the L3B-M4 handshake, waits for machining, and retrieves finished parts; verify six interlocks before asserting `Cell_Ready` -> `Transfer_Execute` -> `Transfer_Complete`:\n- CNC state: machining cycle complete and spindle confirmed at 0 RPM.\n- Cell safety: guard door interlocked and FANUC tending arm at Safe Home.\n- Floor & dock: bay clear of coolant or chips, MoRo docked within ±1 cm with holding brakes engaged.",
       "keyTerms": [
         {
           "term": "handshake",

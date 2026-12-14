@@ -17,7 +17,7 @@
         "Understand how safety design at L4A differs from operational safety covered at L1",
         "Recognize EN ISO 13849 as the governing standard for this work"
       ],
-      "content": "Level 1 covered operational safety around MoRo's 2.0 m zone and E-stops. This module covers safety engineering at the cell design level. You will design safety-related control functions governed by EN ISO 13849-1 for MoRo-integrated cells.",
+      "content": "At the systems level, safety engineering shifts from floor rules to designing EN ISO 13849-1 safety-related control loops that protect MoRo-integrated cells.",
       "keyTerms": [
         {
           "term": "EN ISO 13849",
@@ -53,7 +53,7 @@
         "Understand the general concept of performance level under EN ISO 13849",
         "Recognize that safety design requirements scale with assessed risk"
       ],
-      "content": "EN ISO 13849-1 defines Performance Levels (PL a–e) based on hazard severity, exposure, and avoidance. MoRo industrial cells typically target PL d / Category 3. Dual-channel OSSD safety LiDARs (2.0 m warn / 0.8 m stop) and dual-channel E-stops feed a cross-monitored Safety PLC. The PLC drives redundant contactors K1/K2 with External Device Monitoring (EDM) into Safe Torque Off (STO). If K1 welds closed, EDM stays FALSE and blocks Safety Reset until K1 is replaced.",
+      "content": "EN ISO 13849-1 defines Performance Levels (PL a–e) from hazard severity, exposure, and avoidance; MoRo industrial cells typically target PL d / Category 3:\n- Dual-channel inputs: OSSD safety LiDARs (2.0 m warn / 0.8 m stop) and dual-channel E-stops feed a cross-monitored Safety PLC.\n- Redundant outputs: the Safety PLC drives redundant contactors K1/K2 with External Device Monitoring (EDM) into Safe Torque Off (STO).\n- Contactor-weld detection: if K1 welds closed, EDM stays FALSE and blocks Safety Reset until K1 is replaced.",
       "keyTerms": [
         {
           "term": "performance level",
@@ -108,7 +108,7 @@
         "Understand the boundary of Systems Engineer competency in safety design",
         "Recognize when formal safety engineering expertise should be brought in"
       ],
-      "content": "This module gives you working fluency in safety PLC integration so you can design and review cell safety loops. For novel or high-hazard cells, always bring in a certified functional safety specialist to sign off formal risk assessments and PL calculations.",
+      "content": "Use this safety-loop design fluency to architect and review cell interlocks; for novel or high-hazard cells, engage a certified functional safety specialist to wet-sign formal risk assessments and PL calculations.",
       "keyTerms": []
     }
   ],

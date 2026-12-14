@@ -17,7 +17,7 @@
         "Recall multi-robot fleet concepts from L2-M4",
         "Understand the Systems Engineer's role in designing, rather than just operating, multi-robot cells"
       ],
-      "content": "L2-M4 taught fleet coordination from an operator's perspective. You learned that collision avoidance, task assignment, and deadlock resolution happen automatically. This module addresses the design side instead: how a Systems Engineer architects a cell containing multiple MoRo units working alongside fixed equipment. The goal is making sure that automatic coordination actually has what it needs to work well.",
+      "content": "L2 operators supervise fleet traffic, whereas Systems Engineers design the physical aisles, staging pockets, and charger layout that keep multi-robot cells deadlock-free.",
       "keyTerms": []
     },
     {
@@ -28,7 +28,7 @@
         "Understand general factors influencing how many units a cell requires",
         "Recognize the trade-offs involved in fleet sizing decisions"
       ],
-      "content": "Cell fleet sizing depends on three inputs: hourly move demand, physical floor space, and redundancy for maintenance or charging. Oversizing wastes capital, while undersizing bottlenecks production. Model real shift demand instead of guessing. Size aisles, turning radii, and off-aisle staging pockets around the largest deployed variant (`A-250`, `A-500`, or `A-1000`) plus ISO 3691-4 margins, and place chargers near peak-demand hubs.",
+      "content": "Model cell fleet size from real shift demand instead of guessing, balancing three engineering inputs:\n- Hourly move demand: calculate peak cycles per hour and route travel plus dock dwell times.\n- Physical footprint: size aisles, turning radii, and off-aisle staging pockets around the largest deployed variant (`A-250`, `A-500`, or `A-1000`) plus ISO 3691-4 margins.\n- Redundancy & charging: place opportunity chargers near peak-demand hubs and size spare capacity for PM windows.",
       "keyTerms": [
         {
           "term": "throughput",

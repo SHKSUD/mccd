@@ -17,7 +17,7 @@
         "Understand what the ANT interface is, and that you do not need a technical background to use it",
         "Recognize the difference between monitoring MoRo and actively controlling it"
       ],
-      "content": "Every MoRo unit is managed through a Human-Machine Interface (HMI) — software that lets an operator see and direct what the machine is doing, rather than controlling it through physical switches alone. MoRo's HMI is called ANT. You don't need a technical background to use it. Most day-to-day interaction is supervisory: you observe operations, confirm actions, and intervene only when needed — not continuous hands-on control.",
+      "content": "Every MoRo unit runs through a Human-Machine Interface (HMI) called ANT, so you monitor and guide it via software rather than physical levers. At Level 1, you do not need a technical background or engineering menu access—your interaction is purely observational.",
       "keyTerms": [
         {
           "term": "HMI (Human-Machine Interface)",
@@ -50,7 +50,7 @@
         "Identify the main categories of information on the dashboard",
         "Know where to find MoRo's current status versus its assigned tasks"
       ],
-      "content": "The ANT dashboard is your main window into what MoRo is doing. It shows the unit's current state (ready, running, paused, or faulted), active mission, and battery level. You do not need to learn every engineering menu at Level 1. Simply learn to read status, battery charge, and active alerts at a glance.",
+      "content": "The ANT dashboard is your quick-glance window into what MoRo is doing:\n- Unit state: ready, running, paused, or faulted.\n- Active mission: where MoRo is heading.\n- Battery & alerts: current charge level and any active warnings.",
       "keyTerms": [
         {
           "term": "fleet status",
@@ -70,7 +70,7 @@
         "List the startup sequence: visual check, power on, wait for the ready state, then assign a mission",
         "Understand why the ready state matters before assigning work"
       ],
-      "content": "After turning MoRo on, wait for its internal self-check to finish before starting a mission. Step 1: Visually inspect the chassis, wheels, E-stop buttons, and LiDAR windows to confirm nothing blocks the sensors. Step 2: Power the unit ON and wait 45–60 seconds for the computer and sensors to boot. Step 3: Press Safety Reset if required, then verify a steady Ready light, >= 25% battery charge, and valid map localization in ANT.",
+      "content": "Before dispatching MoRo, a trained operator waits for its internal startup diagnostic to confirm a Ready state:\n- Walkaround check: the operator inspects the chassis, wheels, unlatched E-stop buttons, and clean LiDAR windows.\n- 45–60 second boot: onboard computers and LiDAR sensors initialize after power-on.\n- Ready confirmation: the operator presses Safety Reset if prompted and verifies a steady Ready light, >= 25% battery charge, and valid map localization in ANT.",
       "keyTerms": [
         {
           "term": "internal diagnostic",
@@ -140,7 +140,7 @@
         "Describe the basic mission lifecycle: load, start, monitor, pause, resume",
         "Understand what happens to a paused mission"
       ],
-      "content": "A mission moves through a defined lifecycle: it's loaded, started, monitored during execution, and can be paused or resumed as needed. Pausing a mission is not the same as cancelling it — MoRo holds position safely and resumes from the same point once cleared. Understanding this lifecycle is the operational foundation for everything covered in L2."
+      "content": "Every MoRo mission follows a clear lifecycle: loaded, started, monitored, and paused or resumed when needed. Pausing a mission holds MoRo safely in place so it resumes from the same point, whereas cancelling aborts the task."
     },
     {
       "sectionId": 6,
@@ -150,7 +150,7 @@
         "Recognize what MoRo's status indicators communicate at a glance",
         "Know the three general kinds of status signal: normal operation, waiting or paused, and attention-needed"
       ],
-      "content": "Beyond the dashboard, MoRo shows its status through chassis LED strips for quick floor checks. Steady Green or Blue means MoRo is ready or running a normal mission. Flashing Amber or Yellow means it is waiting, paused, or slowed inside the 2-meter warning zone—do not step in front. Solid or Flashing Red means a protective stop, latched E-stop, or fault—stay clear and alert the operator. Confirm site-specific blink patterns against your DiFacto legend.",
+      "content": "Beyond the ANT screen, MoRo shows its live state through chassis LED strips for quick floor checks:\n- Steady Green or Blue: ready or running a normal mission.\n- Flashing Amber or Yellow: waiting, paused, or slowed inside the 2-meter warning zone—do not step in front.\n- Solid or Flashing Red: protective stop, latched E-stop, or fault—stay clear and alert the operator.\n\nConfirm site-specific blink patterns against your DiFacto legend.",
       "keyTerms": [
         {
           "term": "status indicator",

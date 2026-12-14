@@ -208,15 +208,15 @@
     {
       "id": 16,
       "sourceModule": "L3A-M4",
-      "question": "Why should opportunity charging contacts on both MoRo and the charging dock be inspected for pitting or oxidation?",
+      "question": "Why should the wireless charging dock pad and MoRo under-chassis receiver surface be inspected for foreign metal debris (FOD) or misalignment?",
       "options": [
-        "High contact resistance causes localized heating, voltage drop, and incomplete charge cycles",
-        "Oxidized contacts improve electrical grip during docking",
-        "Charging contacts only carry low-voltage Wi-Fi signals",
-        "Pitted contacts automatically switch MoRo into Manual jog mode"
+        "Debris or air-gap offset causes eddy-current heating, power-transfer drop, and incomplete charge cycles",
+        "Metal shavings improve inductive coupling efficiency during docking",
+        "Wireless dock pads only carry low-voltage Wi-Fi signals",
+        "Debris automatically switches MoRo into Manual jog mode"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. High-current charging requires clean, flush contacts to prevent overheating and premature charger faults."
+      "feedback": "Correct. Clean, aligned (±1 cm) wireless dock surfaces prevent localized inductive heating and charging timeouts."
     },
     {
       "id": 17,
@@ -369,7 +369,7 @@
         "Bypassing a safety interlock or working on energized hardware without OSHA 1910.147 LOTO",
         "Consulting the approved troubleshooting decision tree during diagnosis",
         "Taking two extra minutes to verify torque and connector latching",
-        "Return the unit directly to high-speed autonomous aisles without supervisor sign-off"
+        "Verifying 0 V DC with a calibrated meter after locking out the main DC breaker"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Any safety or LOTO violation is an immediate fail; referencing approved documentation is encouraged.",

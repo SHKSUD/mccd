@@ -17,7 +17,7 @@
         "Recall what a PLC is",
         "Understand the deeper integration competency this module builds"
       ],
-      "content": "Earlier integration work, such as the handshake in L3B-M4, treats the PLC as a partner you exchange signals with. This module goes further: actually programming and configuring deeper PLC integration for workflows beyond the simpler handshake pattern and the CNC tending cycle in L4B-M1. Most factory floors DiFacto works in are fundamentally PLC-controlled environments, which is why this depth matters.",
+      "content": "Simple 24V handshakes handle single-station exchanges, but multi-machine factory cells require writing deterministic PLC state-machine logic that coordinates directly with MoRo.",
       "keyTerms": [
         {
           "term": "PLC (Programmable Logic Controller)",
@@ -33,7 +33,7 @@
         "Understand general PLC programming concepts relevant to this integration work",
         "Recognize the distinction between reading PLC status and understanding or writing PLC-side logic"
       ],
-      "content": "Advanced PLC integration replaces blind timers with deterministic state machines. Build `DB_MoRo_Handshake` around sensor-confirmed states: `IDLE` -> `DOCK_OK` (±1 cm locked) -> `TRANSFER_ACTIVE` (`FANUC_Cell_Ready` and `Transfer_Permit` TRUE) -> `COMPLETE` -> `FAULT_HOLD` on any interlock drop. Monitor a toggling 1 Hz PLC-to-MoRo heartbeat watchdog; on timeout, enter `FAULT_HOLD` and require manual re-sync from `IDLE`.",
+      "content": "Replace blind PLC timers with deterministic sensor-confirmed state machines:\n- State transitions: structure `DB_MoRo_Handshake` around `IDLE` -> `DOCK_OK` (±1 cm locked) -> `TRANSFER_ACTIVE` (`FANUC_Cell_Ready` and `Transfer_Permit` TRUE) -> `COMPLETE` -> `FAULT_HOLD` on any interlock drop.\n- Watchdog supervision: monitor a toggling 1 Hz PLC-to-MoRo heartbeat bit; on timeout, assert `FAULT_HOLD` and require manual re-sync from `IDLE`.",
       "keyTerms": [
         {
           "term": "mission logic",
@@ -53,7 +53,7 @@
         "Understand workflow patterns beyond simple point-to-point handoffs",
         "Recognize when advanced PLC integration becomes necessary"
       ],
-      "content": "Simple handoffs, covered in earlier integration modules, suffice for straightforward cases. More complex workflows don't - think multiple machines coordinated through shared PLC logic, or conditional routing based on part type or production schedule. These require Advanced Programmers to work directly within the PLC's own logic, not just at the interface boundary.",
+      "content": "Simple point-to-point handoffs cover single machines, but complex cells—such as routing by part type or coordinating multiple CNCs—require programming conditional logic inside the cell PLC alongside ANT missions.",
       "keyTerms": [],
       "video": {
         "id": "V038",
@@ -73,7 +73,7 @@
         "Understand the added complexity of debugging across two systems with independent logic",
         "Know the first step when debugging an issue that spans MoRo and PLC logic"
       ],
-      "content": "When a fault spans MoRo and the cell PLC, use this 4-step isolation sequence. Step 1: Check physical 24V I/O LEDs or EtherNet/IP and PROFINET link status. Step 2: Freeze the cycle and compare ANT `Station_Status` tags against PLC `DB_MoRo_Handshake`. Step 3: Verify the 1 Hz heartbeat watchdog is toggling on both ends. Step 4: Assert Safe Hold, clear the cell, and re-sync both state machines from `IDLE`.",
+      "content": "When a fault spans MoRo and the cell PLC, isolate responsibility using this 4-step sequence:\n- Physical I/O & link: check 24V I/O LEDs or EtherNet/IP and PROFINET link status.\n- Tag comparison: freeze the cycle and compare ANT `Station_Status` tags against PLC `DB_MoRo_Handshake`.\n- Watchdog check: verify the 1 Hz heartbeat watchdog is toggling on both ends.\n- Safe recovery: assert Safe Hold, clear the physical cell, and re-sync both state machines from `IDLE`.",
       "keyTerms": [],
       "widget": {
         "type": "plc-freeze-sim"

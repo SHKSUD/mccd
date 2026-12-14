@@ -53,7 +53,7 @@
         "Understand general principles for structuring an effective training session",
         "Recognize the balance between instruction and hands-on practice"
       ],
-      "content": "Effective technical training sessions generally balance explanation with hands-on practice. Learners retain procedural knowledge - how to actually do something - far better through guided practice than through explanation alone. Structuring sessions to include genuine hands-on time, not just a demonstration followed by passive observation, matters significantly for retention.",
+      "content": "Adult technical learners retain procedures through guided hands-on practice rather than passive lectures. Build every training block around short explanations followed immediately by supervised floor execution.",
       "keyTerms": [
         {
           "term": "procedural knowledge",
@@ -101,7 +101,7 @@
         "Understand the progression through the remaining L5 modules",
         "Recognize the certification this track leads to"
       ],
-      "content": "This module establishes pedagogical foundation. Subsequent L5 modules build assessment design skill, FANUC co-training capability, lab infrastructure knowledge, mentorship, and observed delivery practice. Together they culminate in DiFacto Master IMR Instructor certification, which enables training and certifying other MoRo users.",
+      "content": "Strong adult-learning delivery forms the base of Level 5. Next, you will master assessment design, FANUC cell co-training, lab staging, instructor mentorship, and observed delivery toward DiFacto Master IMR Instructor certification.",
       "keyTerms": []
     }
   ],

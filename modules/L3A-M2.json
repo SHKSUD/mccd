@@ -47,7 +47,7 @@
         "Understand the general categories of mechanical inspection",
         "Know which mechanical components are checked for wear"
       ],
-      "content": "Mechanical PM checks cover wheel wear, structural fasteners, and drive health across all variants (A-250, A-500, A-1000). Daily: clean LiDAR windows with lint-free optical cloth, test E-stops, and clear wheel debris. Weekly: verify ±1 cm docking repeatability, clean charging contacts, and test holding brakes. Quarterly (500-hr): inspect wheel tread, caster bearings, CERT fastener torque, and harness strain reliefs per the Maintenance Manual."
+      "content": "Mechanical PM checks protect traction, docking repeatability, and CERT hardware across A-250, A-500, and A-1000 units:\n- Daily: clean LiDAR windows with lint-free optical cloth, test E-stops, and clear wheel debris.\n- Weekly: verify ±1 cm docking repeatability, clean charging contacts, and test holding brakes.\n- Quarterly (500-hr): inspect wheel tread, caster bearings, CERT fastener torque, and harness strain reliefs per the Maintenance Manual."
     },
     {
       "sectionId": 4,
@@ -77,7 +77,7 @@
         "Understand the general workflow of a preventive maintenance visit",
         "Know that a completed visit should produce a documented record"
       ],
-      "content": "Each PM visit follows a checklist matched to the unit's operating-hour tier. Inspect every item physically and record actual measurements or deviations rather than ticking boxes blindly. Close every visit with a complete service log as covered in Module 1.",
+      "content": "Follow the PM checklist matched to the unit's operating-hour tier and inspect every item physically. Record actual numeric measurements rather than ticking boxes blindly, and close every visit with a complete service log.",
       "keyTerms": [
         {
           "term": "Maintenance checklist",
@@ -93,7 +93,7 @@
         "Understand how a preventive check can surface a predictive or corrective need",
         "Recognize the appropriate response when this happens"
       ],
-      "content": "Sometimes a routine preventive check reveals something beyond normal wear - early signs of a developing issue. When this happens, the response shifts from the preventive checklist to the predictive and diagnostic methodology covered in later modules. Catching this during scheduled preventive work, rather than waiting for a failure, is exactly the value preventive maintenance is meant to provide."
+      "content": "When a routine PM inspection uncovers abnormal wear—such as pitted charging contacts or rising wheel drag—switch immediately from the PM checklist to root-cause diagnostics. Catching faults during scheduled PM prevents mid-shift production stops."
     }
   ],
   "quiz": {

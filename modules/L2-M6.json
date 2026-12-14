@@ -33,7 +33,7 @@
         "Understand the concept of missions with conditional logic",
         "Understand how conditional logic and repeating patterns differ from simple point-to-point missions"
       ],
-      "content": "Beyond simple point-to-point tasks, missions can include conditional logic (if a condition is met, take one path; otherwise, another) and repeating patterns (a loop that continues until a defined end state). These patterns let a single mission definition handle situations that would otherwise require many separate simple missions. Follow your facility's ANT programming guide for configuring conditional logic and loop parameters.",
+      "content": "Beyond simple point-to-point moves, missions programmed by L3B engineers can use conditional branches (taking a path based on station readiness) and loops (repeating until a target count is met). As an L2 operator, monitor those branch states in ANT so you recognize why a unit takes an alternate pocket or waits at a loop condition.",
       "keyTerms": [
         {
           "term": "conditional logic",
@@ -98,7 +98,7 @@
         "Recognize the full scope of what L1-L2 has covered",
         "Understand the path forward into specialist tracks"
       ],
-      "content": "This module closes the L1-L2 curriculum. Together, these eleven modules have covered coexistence, interface operation, mission handling, payload coordination, battery management, fleet awareness, troubleshooting fundamentals, and now optimization awareness. From here, the curriculum branches into specialist tracks - L3A for technicians, L3B for programmers - each building on this operational foundation toward deeper, role-specific expertise."
+      "content": "You now have the full L1–L2 operational toolkit: floor coexistence, ANT supervision, payload checks, battery care, fleet awareness, and safe fault escalation. From here, specialists branch into L3A (Maintenance Technician) or L3B (Mission Programmer)."
     }
   ],
   "quiz": {

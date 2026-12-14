@@ -19,7 +19,8 @@
         "That all other units on the floor are parked on their chargers"
       ],
       "correctAnswer": 1,
-      "feedback": "Correct. Readiness and a clear path are the standard pre-checks before assigning any mission."
+      "feedback": "Correct. Readiness and a clear path are the standard pre-checks before assigning any mission.",
+      "safetyCritical": true
     },
     {
       "id": 2,
@@ -123,7 +124,8 @@
         "Loaded units automatically disable their rear LiDAR warning zone"
       ],
       "correctAnswer": 1,
-      "feedback": "Correct. Weight distribution changes how the unit stops and how stable it is."
+      "feedback": "Correct. Weight distribution changes how the unit stops and how stable it is.",
+      "safetyCritical": true
     },
     {
       "id": 10,
@@ -172,7 +174,7 @@
         "Assume it is charging and leave it until the end of the shift",
         "Flag it instead of assuming charging is underway",
         "Replace the battery yourself before the next mission",
-        "Push the robot harder onto the charging pins while powered on"
+        "Push the robot harder onto the wireless dock pad while powered on"
       ],
       "correctAnswer": 1,
       "feedback": "Correct. A docked unit that is not visibly charging is worth flagging."
@@ -219,7 +221,7 @@
     {
       "id": 17,
       "sourceModule": "L2-M4",
-      "question": "Who manages collision avoidance between several MoRo units sharing a floor?",
+      "question": "Who coordinates multi-unit route deconfliction and traffic avoidance between several MoRo units sharing a floor?",
       "options": [
         "Fleet Manager, automatically",
         "The operator, unit by unit",
@@ -266,7 +268,8 @@
         "Disable Fleet Manager traffic control so both units can pass"
       ],
       "correctAnswer": 1,
-      "feedback": "Correct. Fleet Manager usually resolves deadlocks, but a prolonged stall is worth flagging."
+      "feedback": "Correct. Fleet Manager usually resolves deadlocks, but a prolonged stall is worth flagging.",
+      "safetyCritical": true
     },
     {
       "id": 21,
@@ -279,7 +282,8 @@
         "Tape over the front safety LiDAR window to clear the warning"
       ],
       "correctAnswer": 1,
-      "feedback": "Correct. Check for obvious causes, but leave sensor work to those trained and authorized."
+      "feedback": "Correct. Check for obvious causes, but leave sensor work to those trained and authorized.",
+      "safetyCritical": true
     },
     {
       "id": 22,

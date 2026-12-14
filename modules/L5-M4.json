@@ -17,7 +17,7 @@
         "Understand why lab infrastructure knowledge is part of Master Instructor competency",
         "Recognize the distinction between delivering training and enabling the facility it happens in"
       ],
-      "content": "Great instruction relies on a safe, properly configured training lab. A Master Instructor who can stage and verify a lab from scratch helps DiFacto scale training to any customer plant. This module builds that lab-readiness skill.",
+      "content": "Reliable training depends on a safe, properly staged lab. Master Instructors must set up and verify training bays across customer plants.",
       "keyTerms": []
     },
     {
@@ -28,7 +28,7 @@
         "Understand the proposed minimum lab specification for L2 and above",
         "Recognize how lab requirements scale with the level being taught"
       ],
-      "content": "To deliver Level 2+, stage at least one A-250-MMT unit, an ANT Server workstation, a >= 10 x 8 m taped demo bay with >= 2.0 m learner standoff, verified E-stops, offline Academy cache, and printed A5 floor cards (`cards/*.pdf`). For Level 3A+, add calibrated maintenance tools, spare sensors, an OSHA 1910.147 LOTO lock kit, VLAN switching, and FANUC controller access.",
+      "content": "Stage lab infrastructure to match each cohort's certification level:\n- Level 2+ baseline: at least one A-250-MMT unit, ANT Server workstation, >= 10 x 8 m taped demo bay with >= 2.0 m learner standoff, verified E-stops, offline Academy cache, and printed A5 floor cards (`cards/*.pdf`).\n- Level 3A+ additions: calibrated maintenance tools, spare sensors, OSHA 1910.147 LOTO lock kit, VLAN switching, and FANUC controller access.",
       "keyTerms": [
         {
           "term": "ANT Server",
@@ -63,7 +63,7 @@
         "Understand why training lab equipment needs its own maintenance attention",
         "Recognize the connection to the preventive maintenance principles from L3A"
       ],
-      "content": "Training lab equipment, including the MoRo unit used for instruction, needs the same preventive maintenance attention covered in L3A - arguably more so. Lab equipment often sees heavier and more varied use than a typical production deployment, with multiple learners practicing the same procedures repeatedly.",
+      "content": "Training units experience heavier repeated docking, E-stop tests, and fault resets than typical production units. Apply the full L3A preventive maintenance schedule to every lab unit so wear never disrupts live cohorts.",
       "keyTerms": [
         {
           "term": "preventive maintenance",

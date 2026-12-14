@@ -46,7 +46,7 @@
         "Understand general categories of early warning signs",
         "Recognize that predictive indicators are often subtle, not dramatic"
       ],
-      "content": "Predictive warning signs appear gradually before a breakdown. Watch for a 15–20% rise in drive motor current on the same route, which points to bearing drag, flat-spotted wheels, or wrapped debris. Also watch for ±1 cm docking retries climbing above zero per shift, or slowly lengthening LFP charge times. Logged together, these trends tell you when to intervene early.",
+      "content": "Predictive maintenance spots gradual degradation before a shift-stopping failure occurs:\n- Drive motor current: a 15–20% rise on the same route points to bearing drag, flat-spotted wheels, or wrapped debris.\n- Docking retries: ±1 cm alignment retries climbing above zero per shift signal optical or wheel drift.\n- Charge duration: slowly lengthening LFP charge times indicate contact resistance or cell aging.",
       "keyTerms": [
         {
           "term": "Vibration",
@@ -82,7 +82,7 @@
         "Know that reading a trend across inspections is a skill that comes with experience",
         "Recognize the difference between normal variation and a meaningful trend"
       ],
-      "content": "A single reading rarely tells you much; a series of readings over several inspections can reveal whether something is stable (normal variation) or trending in a concerning direction. Technicians need to distinguish ordinary fluctuation from a genuine trend - this comes with experience and with having consistent, comparable data to work from, which is exactly why consistent checklist use matters."
+      "content": "A single inspection reading rarely proves a fault; compare trends across multiple PM cycles to separate normal variation from real degradation. Consistent numeric logging lets you spot true drift early."
     },
     {
       "sectionId": 5,
@@ -102,7 +102,7 @@
         "Understand how predictive observation connects to the diagnostic methodology in later modules",
         "Recognize this module's place in building toward full diagnostic competency"
       ],
-      "content": "Predictive maintenance and diagnostic troubleshooting (covered later in this track) share a common foundation: both depend on recognizing what's normal well enough to notice deviation. The difference is timing - predictive work catches issues before they become operational problems; diagnostics (Module 5) responds once something has already gone wrong. Both skills reinforce each other."
+      "content": "Predictive maintenance and diagnostic troubleshooting rely on the same baseline: knowing normal behavior well enough to spot drift. PdM catches issues before failure, while structured diagnostics isolate root causes after a fault triggers."
     }
   ],
   "quiz": {

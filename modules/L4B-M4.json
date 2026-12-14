@@ -17,7 +17,7 @@
         "Recall performance metrics introduced in L2-M6",
         "Understand this module's shift from awareness to active optimization work"
       ],
-      "content": "L2-M6 introduced cycle time and throughput as concepts worth being aware of. This module goes further: actively optimizing an existing, operational fleet's performance - tuning routes, timing, and task distribution to extract more throughput from the same physical fleet.",
+      "content": "Instead of just monitoring cycle times, Advanced Programmers actively tune ANT routes, traffic loops, and dispatch priorities to raise throughput on live fleets.",
       "keyTerms": [
         {
           "term": "cycle time",
@@ -37,7 +37,7 @@
         "Know that logged mission data reveals where genuine inefficiency exists",
         "Recognize the role of data logging (from L2-M6) in this process"
       ],
-      "content": "Fleet optimization starts with operational data logged in ANT (introduced in L2-M6), not guesswork. Analyze mission durations, dwell delays, and intersection queues to spot real bottlenecks. Cut station handshake latency, replace two-way bottlenecks with one-way loops, stagger opportunity charging, and use priority-with-aging queues—never shrink ISO 3691-4 safety fields or exceed speed zones.",
+      "content": "Base every fleet optimization on logged ANT telemetry rather than guesswork:\n- Target bottlenecks: cut station handshake latency, replace two-way pinch points with one-way loops, and stagger opportunity charging.\n- Smart queuing: apply priority-with-aging dispatch so urgent starvation orders preempt routine moves without starving low-priority jobs.\n- Hard safety boundary: never shrink ISO 3691-4 safety fields or exceed zone speed limits to chase cycle time.",
       "keyTerms": [
         {
           "term": "congestion point",
@@ -80,7 +80,7 @@
         "Understand how to validate that an optimization change actually improved performance",
         "Recognize the risk of assuming improvement without measurement"
       ],
-      "content": "Measure every tuning change using the exact same KPIs you recorded before the edit. Never assume an optimization worked without full-shift data. Compare completed missions per hour, station dwell latency (seconds), deadhead travel percentage, intersection queue wait time, and opportunity-charge SoC stability.",
+      "content": "Measure every tuning edit against the exact same full-shift KPIs recorded before the change:\n- Throughput & dwell: completed missions per hour and station dwell latency (seconds).\n- Traffic efficiency: deadhead travel percentage and intersection queue wait time.\n- Energy stability: opportunity-charge SoC band across the shift.",
       "keyTerms": [],
       "video": {
         "id": "V040",
@@ -100,7 +100,7 @@
         "Understand how this module's skills integrate with the L4B capstone project",
         "Recognize optimization as one component of the broader Advanced Programming competency"
       ],
-      "content": "This module completes the technical skill-building portion of L4B, alongside CNC integration, PLC work, and complex payload configuration. The capstone project (L4B-M5) draws on all of these together - optimization skill specifically supports demonstrating that a capstone solution doesn't just work, but performs well.",
+      "content": "Optimization completes your L4B engineering toolkit—combining CNC tending, PLC state machines, and CERT integration into the L4B-M5 capstone project.",
       "keyTerms": []
     }
   ],

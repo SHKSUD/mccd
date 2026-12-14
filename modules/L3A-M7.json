@@ -17,7 +17,7 @@
         "Understand the purpose of a timed field drill as a capstone assessment",
         "Recognize the difference between knowing procedures and performing them under pressure"
       ],
-      "content": "Modules 1 through 6 built the knowledge base - diagnostic methodology, maintenance procedures, battery health, root cause analysis. This module tests whether that knowledge holds up under realistic conditions: time pressure, an unfamiliar fault presentation, and the expectation of working independently. This is what distinguishes a certified Technician from someone who has only studied the material.",
+      "content": "The L3A field drill tests your full technician toolkit under realistic pressure:\n- Diagnose unfamiliar fault presentations without step-by-step prompts.\n- Work safely under time pressure while maintaining OSHA 1910.147 LOTO discipline.\n- Decide accurately when to repair in the field versus escalate to DiFacto engineering.",
       "keyTerms": [
         {
           "term": "IMR (Intelligent Mobile Robot)",
@@ -33,7 +33,7 @@
         "Understand the general format of the field drill",
         "Know what's being assessed beyond the final fix"
       ],
-      "content": "This field drill tests realistic faults on a live or simulated MoRo under time pressure. Evaluators grade both your fix and your process: structured isolation, clean logging, and safe escalation calls. In multi-fault drills (such as blocked LiDAR + low battery + Wi-Fi drop), always triage by risk: safety and E-stop hazards first, battery stability second, and network comms third.",
+      "content": "The field drill grades both your technical fix and your isolation process on a live or simulated MoRo:\n- Multi-fault triage order: resolve safety and E-stop hazards first, battery thermal/power stability second, and Wi-Fi or fleet comms third.\n- Verification: log root cause, test interlocks, and run a clean functional pass before handoff.",
       "keyTerms": [
         {
           "term": "Field-serviceable",
@@ -53,7 +53,7 @@
         "Understand how time pressure affects diagnostic work",
         "Know strategies for maintaining structured methodology under a deadline"
       ],
-      "content": "Time pressure tends to push people toward guessing rather than systematic diagnosis - jumping to a likely-looking cause instead of confirming the category first. The discipline this drill reinforces: even under a clock, start broad and narrow systematically. A fast wrong diagnosis costs more time than a methodical correct one, since a wrong fix often means starting over."
+      "content": "Time pressure tempts technicians to guess and swap parts blindly—resist that reflex and narrow systematically:\n- Start with the active fault domain before opening panels.\n- Confirm each branch condition; a fast wrong swap wastes far more time than a methodical check."
     },
     {
       "sectionId": 4,
@@ -63,7 +63,7 @@
         "Understand the shift from guided learning to independent performance",
         "Recognize when independent judgment calls for escalation versus continued attempt"
       ],
-      "content": "Unlike earlier modules, this drill is performed without step-by-step guidance - reflecting what actual field conditions require. Part of what's being assessed is judgment: knowing when to keep working a diagnosis versus recognizing it's outside field-serviceable scope and should be escalated, per the criteria covered in L3A-M5."
+      "content": "Unlike guided labs, you execute this drill without prompts:\n- Isolate field-serviceable faults independently.\n- Recognize safety-controller or internal firmware faults and escalate per L3A-M5 with full logs rather than guessing."
     },
     {
       "sectionId": 5,

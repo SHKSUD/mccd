@@ -145,7 +145,7 @@
       "question": "What are the two standard DiFacto CERT top modules covered in L4B integration, and how do they differ?",
       "options": [
         "CERT MMT (Material Movement Top for tray/cell handover) and CERT Lifter (Lift Only vertical deck for under-ride rack/cart pickup)",
-        "Material Movement Trolley and Lift & Rotate turntable",
+        "Fixed Gravity Roller Deck and Magnetic Tow Hitch",
         "Forklift mast and overhead crane gantry",
         "Manual Pallet Jack and Overhead Gantry Crane"
       ],

@@ -17,11 +17,11 @@
         "Understand why CERT top modules (MMT and Lifter) require dedicated integration engineering",
         "Recognize how this builds on payload fundamentals from L2-M2"
       ],
-      "content": "DiFacto's CERT top modules—MMT (Mobile Machine Tending) and Lifter—add powered mechanical actuation onto the mobile MoRo chassis. Integrating these active decks requires stricter speed, stability, and interlock rules than passive payloads. This module teaches the full commissioning workflow for CERT top modules.",
+      "content": "DiFacto's CERT top modules—MMT (Mobile Machine Tending) and Lifter—add powered mechanical actuation onto the mobile MoRo chassis, requiring stricter speed, stability, and interlock rules than passive payloads.",
       "keyTerms": [
         {
           "term": "CERT top module",
-          "note": "DiFacto's confirmed active payload interfaces, including MMT (Mobile Machine Tending) and Lifter modules."
+          "note": "DiFacto's confirmed active payload interfaces: MMT (Material Movement Top for A-250/A-500) and Lifter (Lift Only for A-250/A-500/A-1000)."
         }
       ]
     },
@@ -33,7 +33,7 @@
         "Understand the mechanical stability factors of MMT and Lifter actuation",
         "Recognize how load height and MMT load engagement alter center of gravity"
       ],
-      "content": "CERT Lifter and MMT configurations must manage load stability as vertical lift height changes or as heavy trolleys engage and disengage. This compounds the center-of-gravity considerations introduced in L2-M2's safety coverage. A unit's stability profile shifts whenever lift height changes or an MMT latch transfers load weight.",
+      "content": "Active CERT Lifter and MMT top modules shift MoRo's center of gravity dynamically during operation. Raising a loaded Lifter deck or latching a heavy part rack on an MMT alters stopping distance and tip stability, requiring stricter speed and acceleration limits than passive trays.",
       "keyTerms": [
         {
           "term": "center of gravity",
@@ -49,7 +49,7 @@
         "Understand the key parameters involved in configuring CERT top modules",
         "Recognize the relationship between configuration limits and load-specific requirements"
       ],
-      "content": "Commissioning CERT top modules requires calibrating limits to the exact payload. Follow this 4-step checklist. Step 1: Set Lifter upper/lower stroke limits and verify dual limit switches. Step 2: Enforce raised-mast speed (`<= 0.5 m/s`) and reduced acceleration caps. Step 3: Set MMT docking tolerance (`±1 cm`) and latch sensor timeouts. Step 4: Update MoRo's safety-zone footprint to cover full loaded overhang.",
+      "content": "Calibrate every CERT top module to its rated payload envelope before live cell operation:\n- Stroke & switches: set Lifter upper and lower travel limits and verify dual limit-switch cutoffs.\n- Elevated-load dynamics: cap raised-deck transit speed at <= 0.5 m/s with reduced acceleration curves.\n- MMT docking & latch: enforce ±1 cm station alignment tolerance and configure latch-sensor confirmation timeouts.\n- Scanner footprint: expand MoRo's active safety-zone profile to cover the full loaded rack or tray overhang.",
       "keyTerms": [],
       "widget": {
         "type": "cert-envelope-sim"
@@ -63,7 +63,7 @@
         "Understand safety considerations unique to MMT and Lifter actuation",
         "Recognize how this extends the general loaded-payload safety principles from L2-M2"
       ],
-      "content": "Beyond the general loaded-payload safety principles covered in L2-M2, MMT and Lifter configurations require additional vertical and dock-entry clearance checks. Overhanging trolleys or raised lift platforms can extend beyond the base robot footprint and alter sensor visibility. Cell and workspace design must account for the full actuated envelope, not just the unloaded base footprint.",
+      "content": "Beyond standard payload clearance rules, CERT MMT and Lifter deployments require vertical and dock-entry envelope checks. Overhanging payload racks or raised lift platforms extend past the base chassis and can occlude LiDAR visibility unless the safety-zone footprint covers the full actuated envelope.",
       "keyTerms": [
         {
           "term": "actuated envelope",
@@ -183,7 +183,7 @@
       "Measure the full actuated payload envelope (base chassis + overhang/fixture clearance) and update MoRo safety-zone footprint parameters to prevent sensor occlusion.",
       "Configure raised-platform speed/acceleration derating caps, Lifter stroke limits, and MMT latch-confirmation timeouts per the DiFacto Site Integration Specification.",
       "Tie the L3B-M4 station handshake to verified limit-switch / latch-sensor confirmation (never fixed blind timers) so `Transfer_Complete` cannot assert prematurely.",
-      "Validate end-to-end across the full operational envelope: empty-to-rated payload (A-250/A-500/A-1000 limits), all target Lifter heights, and every MMT docking station."
+      "Validate end-to-end across the full operational envelope: empty-to-rated payload (A-250/A-500/A-1000 limits), all target Lifter heights, and every A-250/A-500 MMT docking station."
     ],
     "passFailRubric": [
       "L4B Practical Rubric: Actuated envelope & CoG verification, sensor-confirmed handshake gating, and full-load validation across all stations (Safety Gate: MUST-PASS)."
