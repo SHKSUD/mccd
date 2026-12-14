@@ -2482,17 +2482,17 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
         }
         /* ── FINAL CASCADE: v1.5 Industrial 3-Finish System (Silver · Titanium · Obsidian + Auto + High Contrast) ── */
         :root, html[data-theme="silver"] {
-            --surface-page: #FBFBFD;
+            --surface-page: #F5F5F7;
             --surface-card: #FFFFFF;
             --surface-elevated: #FFFFFF;
-            --surface-control: rgba(46, 109, 180, 0.08);
-            --surface-control-hover: rgba(46, 109, 180, 0.14);
+            --surface-control: rgba(118, 118, 128, 0.12);
+            --surface-control-hover: rgba(118, 118, 128, 0.18);
             --ink-primary: #1D1D1F;
-            --ink-secondary: #5F5F5F;
-            --accent-primary: #2E6DB4;
-            --accent-hover: #245A96;
+            --ink-secondary: #6E6E73;
+            --accent-primary: #0071E3;
+            --accent-hover: #0077ED;
             --accent-ink: #FFFFFF;
-            --border-hairline: #D2D2D7;
+            --border-hairline: rgba(0, 0, 0, 0.08);
             --bg-canvas: var(--surface-page);
             --bg-surface: var(--surface-card);
             --bg-elevated: var(--surface-elevated);
@@ -2645,6 +2645,25 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
                 background: var(--surface-card) !important;
                 border-color: var(--border-hairline) !important;
                 color: var(--ink-primary) !important;
+                box-shadow: none !important;
+            }
+            html body .b-quiet {
+                background: transparent !important;
+                border: 1px solid var(--border-hairline) !important;
+                border-radius: 18px !important;
+                color: var(--ink-primary) !important;
+            }
+            html body .ex-row {
+                background: transparent !important;
+                border-left: 0 !important;
+                border-right: 0 !important;
+                border-radius: 0 !important;
+            }
+            html body .drawer-level {
+                border-bottom: 1px solid var(--border-hairline) !important;
+            }
+            html body .drawer-level summary:hover {
+                background: var(--surface-control) !important;
             }
             html body :is(.drawer,.read-panel,.install-panel,.pw-panel,.fb-modal,.name-pop) {
                 background: var(--surface-elevated) !important;
