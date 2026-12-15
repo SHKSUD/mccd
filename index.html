@@ -4142,6 +4142,9 @@ function showHome() {
         buildHomeView();
         document.body.classList.add('home-mode');
         document.getElementById('homeView').style.display = 'block';
+        if (!document.body.classList.contains('ob-mode') && typeof injectFloorReadinessCard === 'function') {
+            injectFloorReadinessCard();
+        }
         document.getElementById('moduleView').style.display = 'none';
         document.getElementById('progressWrap').style.display = 'none';
         document.getElementById('homeBtn').style.display = 'none';
@@ -4438,6 +4441,12 @@ function toggleSopStep(btn) {
     const done = all.length > 0 && all.every(b => b.classList.contains('checked'));
     const badge = document.getElementById('sopVerifiedBadge');
     if (badge) badge.hidden = !done;
+    if (done && currentModule && currentModule.moduleId) {
+        try {
+            const sops = JSON.parse(localStorage.getItem('moroSopsDone') || '[]');
+            if (!sops.includes(currentModule.moduleId)) { sops.push(currentModule.moduleId); localStorage.setItem('moroSopsDone', JSON.stringify(sops)); }
+        } catch (e) {}
+    }
     playUiCue(done ? 'pass' : 'step');
 }
 function microDecisionHTML(md) {
@@ -4471,6 +4480,12 @@ function pickMicroDecision(idx) {
     }
     const badge = document.getElementById('mdVerifiedBadge');
     if (badge) badge.hidden = !ok;
+    if (ok && currentModule && currentModule.moduleId) {
+        try {
+            const decs = JSON.parse(localStorage.getItem('moroDecisionsDone') || '[]');
+            if (!decs.includes(currentModule.moduleId)) { decs.push(currentModule.moduleId); localStorage.setItem('moroDecisionsDone', JSON.stringify(decs)); }
+        } catch (e) {}
+    }
     playUiCue(ok ? 'pass' : 'warn');
 }
 function audioReaderControlsHTML() {
@@ -5991,6 +6006,39 @@ function initCReveal() {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
     root.classList.add('js-reveal');
     root.querySelectorAll('.c-reveal').forEach(el => io.observe(el));
+}
+function injectFloorReadinessCard() {
+    const hv = document.getElementById('homeView');
+    if (!hv || document.getElementById('floorReadinessCard')) return;
+    const done = getCompletedModules();
+    const totalMods = 41;
+    let decCount = 0, sopCount = 0;
+    try {
+        decCount = JSON.parse(localStorage.getItem('moroDecisionsDone') || '[]').length;
+        sopCount = JSON.parse(localStorage.getItem('moroSopsDone') || '[]').length;
+    } catch (e) {}
+    const r = computeFloorReadiness();
+    const allIds = (typeof MODULES_INDEX !== 'undefined' && Array.isArray(MODULES_INDEX)) ? MODULES_INDEX.map(m => m.moduleId) : ['L1-M1'];
+    const nextMod = allIds.find(id => !done.includes(id)) || 'L1-M1';
+    const card = document.createElement('section');
+    card.id = 'floorReadinessCard';
+    card.className = 'mod-lp-panel';
+    card.style.cssText = 'max-width:1040px;margin:16px auto 0;padding:18px 20px;';
+    card.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
+            <div>
+                <div class="mod-lp-kicker" style="margin-bottom:2px;">Floor Readiness Diagnostic</div>
+                <div style="font-size:16px;font-weight:700;color:var(--ink-primary);">Status: ${escapeHtml(r.tier)}</div>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="loadModule('${escapeHtml(nextMod)}')">Recommended Next Step (${escapeHtml(nextMod)}) &rarr;</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;font-size:13px;">
+            <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border-hairline);"><strong>Modules Passed</strong><br>${done.length} / ${totalMods}</div>
+            <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border-hairline);"><strong>Safety-Critical Gate</strong><br>80% + 100% Safety</div>
+            <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border-hairline);"><strong>Decisions &amp; SOPs</strong><br>${decCount} Decisions &middot; ${sopCount} SOPs</div>
+            <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border-hairline);"><strong>Next Milestone</strong><br>${escapeHtml(r.next)}</div>
+        </div>`;
+    hv.insertBefore(card, hv.firstChild);
 }
 function showHotspotInfo(boxId, title, detail, group, idx) {
     const el = document.getElementById(boxId);
