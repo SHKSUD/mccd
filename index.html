@@ -4280,8 +4280,7 @@ function renderModule(data, resumeIndex, visitedSections) {
 
 function renderModuleOverview(data, resumeIndex) {
     stopAudioReader();
-    const secRail = document.getElementById('secRail');
-    if (secRail) secRail.style.display = 'none';
+    if (typeof syncSecRail === 'function') syncSecRail();
     const objectives = [];
     const seen = new Set();
     let hasLab = Boolean(data.practicalLab);
