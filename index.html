@@ -4280,7 +4280,7 @@ function renderModule(data, resumeIndex, visitedSections) {
 
 function renderModuleOverview(data, resumeIndex) {
     stopAudioReader();
-    if (typeof syncSecRail === 'function') syncSecRail();
+    if (typeof updateRail === 'function') updateRail();
     const objectives = [];
     const seen = new Set();
     let hasLab = Boolean(data.practicalLab);
