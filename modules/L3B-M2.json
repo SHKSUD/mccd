@@ -101,7 +101,21 @@
         "Understand the general concept of managing multiple distinct map areas",
         "Recognize this as context for larger or more complex deployments"
       ],
-      "content": "Multi-floor buildings and isolated production wings require separate SLAM map files rather than one oversized map:\n- Separate map boundaries: define distinct maps per floor or air-locked zone and document exact elevator or transfer-gate handoff waypoints.\n- Fleet consistency: version-control each zone map so every unit loads the matching map revision before dispatch."
+      "content": "Multi-floor buildings and isolated production wings require separate SLAM map files rather than one oversized map:\n- Separate map boundaries: define distinct maps per floor or air-locked zone and document exact elevator or transfer-gate handoff waypoints.\n- Fleet consistency: version-control each zone map so every unit loads the matching map revision before dispatch.",
+      "microDecision": {
+        "scenario": "{name}, a new storage rack was added along a 12% section of an existing shop-floor map. How should you update the ANT Server map?",
+        "options": [
+          "Perform a <= 0.6 m/s guided SLAM pass of the changed area and run a partial-map merge (<= 20% change), then verify localization.",
+          "Drive at maximum speed to remap the entire plant from scratch.",
+          "Disable the safety LiDAR so the new rack does not trigger obstacles."
+        ],
+        "correctIndex": 0,
+        "consequences": [
+          "Correct: Changes <= 20% qualify for a <= 0.6 m/s partial-map merge in ANT Server without a full plant remap.",
+          "Incorrect: A full remap is unnecessary for a 12% local change and mapping must stay <= 0.6 m/s.",
+          "Incorrect: Never disable safety LiDAR; safety zones are mandatory under ISO 3691-4."
+        ]
+      }
     }
   ],
   "quiz": {

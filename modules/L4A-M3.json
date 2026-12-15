@@ -106,6 +106,20 @@
         "duration": "0:30",
         "transcript": "OPC-UA or a custom API? OPC-UA suits established industrial systems. Such as SCADA and many PLC platforms. They natively expect it. A custom REST API suits bespoke needs. A custom dashboard, an unusual report. Choose by what the receiving system expects.",
         "placeholder": true
+      },
+      "microDecision": {
+        "scenario": "{name}, an MES/WMS order retry arrives with the same idempotency_key after a brief Wi-Fi drop. How should the ANT Server integration handle it?",
+        "options": [
+          "Dispatch a second MoRo unit immediately so the line never waits.",
+          "Deduplicate using idempotency_key and return the existing order_id / correlation_id state without creating a duplicate mission.",
+          "Drop the message silently and wait for an operator to notice."
+        ],
+        "correctIndex": 1,
+        "consequences": [
+          "Incorrect: Dispatching a duplicate mission causes traffic deadlocks and double-pickups.",
+          "Correct: Idempotent handling via idempotency_key prevents duplicate dispatches during network retries.",
+          "Incorrect: Silent drops break MES/WMS state synchronization."
+        ]
       }
     }
   ],

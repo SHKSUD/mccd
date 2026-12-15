@@ -105,7 +105,21 @@
         "Recognize the importance of testing both trigger and reporting directions"
       ],
       "content": "Validate MES/WMS integration in both directions before production go-live. First confirm that production events trigger the right ANT missions. Separately confirm that mission completion and fault webhooks update MES/WMS records cleanly.",
-      "keyTerms": []
+      "keyTerms": [],
+      "microDecision": {
+        "scenario": "{name}, an MES/WMS order retry arrives with the same idempotency_key after a brief Wi-Fi drop. How should the ANT Server integration handle it?",
+        "options": [
+          "Dispatch a second MoRo unit immediately so the line never waits.",
+          "Deduplicate using idempotency_key and return the existing order_id / correlation_id state without creating a duplicate mission.",
+          "Drop the message silently and wait for an operator to notice."
+        ],
+        "correctIndex": 1,
+        "consequences": [
+          "Incorrect: Dispatching a duplicate mission causes traffic deadlocks and double-pickups.",
+          "Correct: Idempotent handling via idempotency_key prevents duplicate dispatches during network retries.",
+          "Incorrect: Silent drops break MES/WMS state synchronization."
+        ]
+      }
     }
   ],
   "quiz": {

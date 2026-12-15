@@ -2498,6 +2498,20 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
             padding: 0;
             box-shadow: none;
         }
+        .eyebrow-row { padding-top: 16px; scroll-margin-top: 72px; }
+        .sop-checklist { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-hairline); }
+        .sop-checklist-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-secondary); }
+        .sop-verified-badge { font-size: 12px; font-weight: 700; color: #16a34a; }
+        .sop-step-btn { width: 100%; min-height: 44px; display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; margin-bottom: 8px; border-radius: 10px; border: 1px solid var(--border-hairline); background: var(--surface-control); color: var(--ink-primary); font-size: 14px; line-height: 1.45; text-align: left; cursor: pointer; }
+        .sop-step-btn.checked { border-color: #16a34a; opacity: 0.9; }
+        .sop-step-box { flex: 0 0 20px; width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--border-strong, #8e8e93); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; margin-top: 1px; }
+        .sop-step-btn.checked .sop-step-box { background: #16a34a; border-color: #16a34a; color: #fff; }
+        .micro-decision-card { display: flex; flex-direction: column; gap: 10px; }
+        .md-scenario { font-size: 15px; line-height: 1.55; color: var(--ink-primary); font-weight: 500; margin: 0 0 4px 0; }
+        .md-opt-btn { width: 100%; min-height: 44px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border-hairline); background: var(--surface-card, transparent); color: var(--ink-primary); font-size: 14px; line-height: 1.45; text-align: left; cursor: pointer; }
+        .md-opt-btn.is-correct { border-color: #16a34a; background: rgba(22, 163, 74, 0.12); }
+        .md-opt-btn.is-wrong { border-color: #dc2626; background: rgba(220, 38, 38, 0.10); }
+        .md-feedback { padding: 10px 12px; border-radius: 10px; font-size: 13.5px; line-height: 1.45; border: 1px solid var(--border-hairline); }
         .practice-ref-head {
             display: flex;
             align-items: center;
@@ -4344,6 +4358,101 @@ function audioPauseSvg() {
 function audioStopSvg() {
     return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
 }
+let uiCueMuted = false;
+try { uiCueMuted = localStorage.getItem('moroUiCueMuted') === '1'; } catch (e) {}
+function toggleUiCueMute() {
+    uiCueMuted = !uiCueMuted;
+    try { localStorage.setItem('moroUiCueMuted', uiCueMuted ? '1' : '0'); } catch (e) {}
+    const btn = document.getElementById('uiCueMuteBtn');
+    if (btn) {
+        btn.setAttribute('aria-pressed', uiCueMuted ? 'true' : 'false');
+        btn.textContent = uiCueMuted ? 'Cues Off' : 'Cues On';
+    }
+}
+function playUiCue(type) {
+    if (uiCueMuted) return;
+    try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        const now = ctx.currentTime;
+        if (type === 'pass') {
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.setValueAtTime(659.25, now + 0.08);
+            gain.gain.setValueAtTime(0.06, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+            osc.start(now); osc.stop(now + 0.22);
+        } else if (type === 'warn') {
+            osc.frequency.setValueAtTime(240, now);
+            gain.gain.setValueAtTime(0.06, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+            osc.start(now); osc.stop(now + 0.16);
+        } else {
+            osc.frequency.setValueAtTime(440, now);
+            gain.gain.setValueAtTime(0.04, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+            osc.start(now); osc.stop(now + 0.08);
+        }
+    } catch (e) {}
+}
+function sopChecklistHTML(steps) {
+    if (!Array.isArray(steps) || !steps.length) return '';
+    return `<div class="sop-checklist" id="sopChecklist">
+        <div class="sop-checklist-head">
+            <span>Interactive SOP Checklist</span>
+            <span class="sop-verified-badge" id="sopVerifiedBadge" hidden>Procedure Verified &#10003;</span>
+        </div>
+        ${steps.map((s, i) => `<button type="button" class="sop-step-btn" data-sop-idx="${i}" aria-pressed="false" onclick="toggleSopStep(this)"><span class="sop-step-box" aria-hidden="true"></span><span>${escapeHtml(s)}</span></button>`).join('')}
+    </div>`;
+}
+function toggleSopStep(btn) {
+    const checked = btn.classList.toggle('checked');
+    btn.setAttribute('aria-pressed', checked ? 'true' : 'false');
+    const box = btn.querySelector('.sop-step-box');
+    if (box) box.textContent = checked ? '\u2713' : '';
+    const all = Array.from(document.querySelectorAll('#sopChecklist .sop-step-btn'));
+    const done = all.length > 0 && all.every(b => b.classList.contains('checked'));
+    const badge = document.getElementById('sopVerifiedBadge');
+    if (badge) badge.hidden = !done;
+    playUiCue(done ? 'pass' : 'step');
+}
+function microDecisionHTML(md) {
+    if (!md || !Array.isArray(md.options)) return '';
+    let learner = 'Operator';
+    try { learner = (localStorage.getItem('moroLearnerName') || '').trim() || 'Operator'; } catch (e) {}
+    const scenario = String(md.scenario || '').replace(/\{name\}/g, learner);
+    window._activeMicroDecision = md;
+    return `<div class="micro-decision-card" id="microDecisionCard">
+        <div class="sop-checklist-head">
+            <span>What Do You Do Next?</span>
+            <span class="sop-verified-badge" id="mdVerifiedBadge" hidden>Decision Verified &#10003;</span>
+        </div>
+        <p class="md-scenario">${escapeHtml(scenario)}</p>
+        ${md.options.map((opt, i) => `<button type="button" class="md-opt-btn" data-md-idx="${i}" onclick="pickMicroDecision(${i})">${escapeHtml(opt)}</button>`).join('')}
+        <div class="md-feedback" id="mdFeedback" hidden></div>
+    </div>`;
+}
+function pickMicroDecision(idx) {
+    const md = window._activeMicroDecision;
+    if (!md) return;
+    const ok = idx === md.correctIndex;
+    document.querySelectorAll('#microDecisionCard .md-opt-btn').forEach((b, i) => {
+        b.classList.remove('is-correct', 'is-wrong');
+        if (i === idx) b.classList.add(ok ? 'is-correct' : 'is-wrong');
+    });
+    const fb = document.getElementById('mdFeedback');
+    if (fb) {
+        fb.hidden = false;
+        fb.textContent = (md.consequences && md.consequences[idx]) ? md.consequences[idx] : (ok ? 'Correct.' : 'Review the safety rule and try again.');
+    }
+    const badge = document.getElementById('mdVerifiedBadge');
+    if (badge) badge.hidden = !ok;
+    playUiCue(ok ? 'pass' : 'warn');
+}
 function audioReaderControlsHTML() {
     const sup = speechSupported();
     const rateTxt = audioRate === 1.25 ? '1.25x' : '1x';
@@ -4351,6 +4460,7 @@ function audioReaderControlsHTML() {
         <button type="button" class="audio-btn" id="audioListenBtn" onclick="toggleAudioReader()" aria-pressed="false" aria-label="Listen to core concept">${audioSpeakerSvg()}<span id="audioListenLbl">Listen</span></button>
         <button type="button" class="audio-btn" id="audioStopBtn" onclick="stopAudioReader()" aria-label="Stop audio reader" hidden>${audioStopSvg()}<span>Stop</span></button>
         <button type="button" class="audio-btn audio-rate-btn" id="audioRateBtn" onclick="cycleAudioRate()" aria-label="Playback speed ${rateTxt}">${rateTxt}</button>
+        <button type="button" class="audio-btn" id="uiCueMuteBtn" onclick="toggleUiCueMute()" aria-pressed="${uiCueMuted ? 'true' : 'false'}" aria-label="Toggle UI audio cues">${uiCueMuted ? 'Cues Off' : 'Cues On'}</button>
     </div>`;
 }
 function syncAudioReaderUI() {
@@ -4586,6 +4696,7 @@ function renderSection(index) {
     const productWidgetHTML = moroProductWidgetHTML(data.moduleId, index, sec);
 
     const coreBodyHTML = formatCoreConceptHTML(sec.content);
+    const sopHTML = sopChecklistHTML(sec.sopSteps);
     const coreConceptCardHTML = `
         <section class="core-concept-card" id="coreConceptCard" aria-label="Core Concept">
             <div class="core-concept-head">
@@ -4593,10 +4704,13 @@ function renderSection(index) {
                 ${audioReaderControlsHTML()}
             </div>
             ${coreBodyHTML}
+            ${sopHTML}
         </section>`;
 
     const deckItems = [];
+    const mdHTML = microDecisionHTML(sec.microDecision);
     if (productWidgetHTML) deckItems.push({ id: 'sim', label: 'Interactive Sim / Diagram', html: productWidgetHTML });
+    if (mdHTML) deckItems.push({ id: 'decision', label: 'Floor Decision', html: mdHTML });
     if (videoHTML) deckItems.push({ id: 'video', label: 'Demo Video', html: videoHTML });
     if (practicalLabHTML) deckItems.push({ id: 'lab', label: 'Practical Scorecard', html: practicalLabHTML });
     if (specCardHTML) deckItems.push({ id: 'specs', label: 'Key Specs', html: specCardHTML });
@@ -4687,6 +4801,10 @@ function resetMoroChk() {
     document.querySelectorAll('#moroDockChk input[type="checkbox"]').forEach(cb => { cb.checked = false; toggleMoroChk(cb); });
 }
 function moroProductWidgetHTML(moduleId, secIdx, secObj) {
+    if (secObj && secObj.diagram && MORO_CONCEPT_DIAGRAMS[secObj.diagram] && MORO_CONCEPT_DIAGRAMS[secObj.diagram].svg) {
+        const d = MORO_CONCEPT_DIAGRAMS[secObj.diagram];
+        return `<div class="diagram-card"><div class="diagram-title">${escapeHtml(d.title)}</div><p class="body-text" style="font-size:13px;margin:4px 0 10px;">${escapeHtml(d.caption)}</p>${d.svg}</div>`;
+    }
     const wType = (secObj && secObj.widget && secObj.widget.type) || '';
     if (wType === 'spec-switcher' || (moduleId === 'L1-M1' && secIdx === 0)) {
         const s = MORO_SPECS['A-250-MMT'];
@@ -4905,6 +5023,38 @@ function toggleInterlockGate(cb) {
 }
 
 const MORO_CONCEPT_DIAGRAMS = {
+    'chassis-xray': {
+        title: 'MoRo Chassis X-Ray — Interactive Hardware Hotspots',
+        caption: 'Tap any of the 5 hardware pins to inspect live specs and pre-shift checks.',
+        svg: `<div style="display:flex;flex-direction:column;gap:10px;">
+            <svg viewBox="0 0 420 180" style="width:100%;max-width:420px;height:auto;border-radius:12px;border:1px solid var(--border-hairline);background:var(--surface-control);" role="img" aria-label="MoRo Chassis X-Ray">
+                <rect x="70" y="30" width="280" height="120" rx="18" fill="none" stroke="currentColor" stroke-width="2"/>
+                <rect x="115" y="55" width="190" height="70" rx="8" fill="none" stroke="currentColor" stroke-dasharray="4 3" opacity="0.6"/>
+                <text x="210" y="95" text-anchor="middle" fill="currentColor" font-size="12" font-weight="600">MoRo A-250 / A-500 / A-1000</text>
+            </svg>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <button type="button" class="practice-deck-tab" onclick="showHotspotInfo('xrayInfo','E-Stop Mushroom Button','Red twist-release E-Stop on chassis corners. Halts traction and top-module motion immediately; verify unobstructed access pre-shift.')">1. E-Stop</button>
+                <button type="button" class="practice-deck-tab" onclick="showHotspotInfo('xrayInfo','2.0 m LiDAR Window','Safety-rated 2D/3D LiDAR optics (2.0 m warning / 0.8 m protective stop). Wipe with a clean dry microfiber cloth; never use solvents.')">2. LiDAR (2.0 m)</button>
+                <button type="button" class="practice-deck-tab" onclick="showHotspotInfo('xrayInfo','Chassis Status LED Strip','360-degree status ring: Green = Ready, Amber = Warning/Hold, Red = Protective Stop/E-Stop, Blue = Charging.')">3. Status LED</button>
+                <button type="button" class="practice-deck-tab" onclick="showHotspotInfo('xrayInfo','Wireless Charge Pad (±1 cm)','Inductive charging interface requiring ±1 cm dock alignment. Keep free of metal debris (FOD) and fluids.')">4. Charge Pad</button>
+                <button type="button" class="practice-deck-tab" onclick="showHotspotInfo('xrayInfo','CERT MMT / Lifter Interface','Payload top-module mount (A-250: 250 kg, A-500: 500 kg, A-1000: 1,000 kg). Confirm load is centered and latched before dispatch.')">5. Top Interface</button>
+            </div>
+            <div id="xrayInfo" class="md-feedback" hidden></div>
+        </div>`
+    },
+    'ant-dashboard-sim': {
+        title: 'ANT Fleet Manager — Interactive Status Indicators',
+        caption: 'Tap any of the 4 live dashboard indicators to see the exact operator action.',
+        svg: `<div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;">
+                <button type="button" class="practice-deck-tab" onclick="showHotspotInfo('antSimInfo','Ready / Fault State','Green READY = available for dispatch. Amber/Red FAULT = read fault code, clear only operator-level faults, or escalate to L3A.')">Ready / Fault State</button>
+                <button type="button" class="practice-deck-tab" onclick="showHotspotInfo('antSimInfo','Battery SoC & LFP Charge','Verify >= 25% SoC before starting a shift. Route to dock if SoC drops below threshold.')">Battery SoC (LFP)</button>
+                <button type="button" class="practice-deck-tab" onclick="showHotspotInfo('antSimInfo','Localization Confidence','Confirm SLAM localization is locked before dispatch. If lost, drive in <= 0.25 m/s Manual mode to a known landmark and relocalize.')">Localization</button>
+                <button type="button" class="practice-deck-tab" onclick="showHotspotInfo('antSimInfo','Active Mission Queue','Monitor queued transfers, pause or cancel safely, and never force-dispatch into an occupied cell.')">Mission Queue</button>
+            </div>
+            <div id="antSimInfo" class="md-feedback" hidden></div>
+        </div>`
+    },
     'system-arch': { title: 'MoRo 4-Layer Plant Architecture & Safety Stack', tag: 'L4A Diagram', layers: [{ label: 'MES/WMS (REST)', color: '#1A5276', detail: 'Production order dispatch & inventory milestones; decoupled from real-time safety.' }, { label: 'SCADA (OPC-UA)', color: '#7D6608', detail: 'TLS-authenticated read-only fleet KPIs and alarm severities.' }, { label: 'ANT Fleet Manager', color: '#0A1D44', detail: 'Traffic locks, mission queuing, and staggered opportunity charging on OT VLAN.' }, { label: 'Safety Layer (PL d)', color: '#DC2626', detail: 'Onboard ISO 3691-4 LiDAR + hardwired EN ISO 13849-1 Cat 3 / PL d Safety PLC.' }], svg: `<svg viewBox="0 0 520 155" role="img" aria-label="MoRo 4-layer architecture"><rect x="20" y="8" width="225" height="30" rx="6" fill="#1A5276"/><text x="132" y="27" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">MES / WMS (REST API)</text><rect x="275" y="8" width="225" height="30" rx="6" fill="#7D6608"/><text x="387" y="27" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">SCADA (OPC-UA)</text><rect x="70" y="54" width="380" height="34" rx="7" fill="#0A1D44"/><text x="260" y="75" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">ANT Fleet Manager (OT VLAN · Traffic &amp; Charging)</text><rect x="20" y="104" width="225" height="38" rx="7" fill="#DC2626"/><text x="132" y="127" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">ISO 3691-4 Onboard LiDAR</text><rect x="275" y="104" width="225" height="38" rx="7" fill="#991B1B"/><text x="387" y="127" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">EN ISO 13849-1 Safety PLC</text></svg>` },
     'zone-layout': { title: 'Factory Floor Speed & Safety Zone Map', tag: 'L3B Diagram', layers: [{ label: 'Nominal (1.2 m/s)', color: '#16A34A', detail: '2.0 m warning / 0.8 m protective stop in wide aisles.' }, { label: 'Reduced (0.6 m/s)', color: '#D97706', detail: '1.4 m warning / 0.5 m protective stop at blind corners & crossings.' }, { label: 'Docking (0.25 m/s)', color: '#2E6DB4', detail: '0.8 m warning / 0.3 m protective stop for ±1 cm station alignment.' }], svg: `<svg viewBox="0 0 520 140" role="img" aria-label="Floor zone layout"><rect x="16" y="14" width="150" height="110" rx="7" fill="rgba(22,163,74,0.18)" stroke="#16A34A"/><text x="91" y="73" text-anchor="middle" fill="#166534" font-size="11" font-weight="700">Nominal 1.2 m/s</text><rect x="182" y="14" width="150" height="110" rx="7" fill="rgba(217,119,6,0.18)" stroke="#D97706"/><text x="257" y="73" text-anchor="middle" fill="#92400E" font-size="11" font-weight="700">Reduced 0.6 m/s</text><rect x="348" y="14" width="156" height="110" rx="7" fill="rgba(46,109,180,0.18)" stroke="#2E6DB4"/><text x="426" y="73" text-anchor="middle" fill="#1E3A8A" font-size="11" font-weight="700">Dock 0.25 m/s</text></svg>` },
     'loto-energy-map': {
@@ -5812,6 +5962,25 @@ function initCReveal() {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
     root.classList.add('js-reveal');
     root.querySelectorAll('.c-reveal').forEach(el => io.observe(el));
+}
+function showHotspotInfo(boxId, title, detail) {
+    const el = document.getElementById(boxId);
+    if (!el) return;
+    el.hidden = false;
+    el.innerHTML = `<strong>${escapeHtml(title)}:</strong> ${escapeHtml(detail)}`;
+    if (typeof playUiCue === 'function') playUiCue('step');
+}
+function computeFloorReadiness() {
+    const done = getCompletedModules();
+    const hasL1 = done.filter(id => id.startsWith('L1-')).length >= 3;
+    const hasL2 = done.filter(id => id.startsWith('L2-')).length >= 4;
+    const hasL3 = done.some(id => id.startsWith('L3'));
+    const hasL45 = done.some(id => id.startsWith('L4') || id.startsWith('L5'));
+    if (hasL45) return { tier: 'Shift Lead', next: 'All core & integration tracks active' };
+    if (hasL3) return { tier: 'Fault Responder', next: 'Complete L4A/L4B/L5 for Shift Lead' };
+    if (hasL2) return { tier: 'Certified Operator', next: 'Complete L3A/L3B for Fault Responder' };
+    if (hasL1) return { tier: 'Perimeter Aware', next: 'Complete L2 for Certified Operator' };
+    return { tier: 'Onboarding', next: 'Complete L1 modules to earn Perimeter Aware' };
 }
 function renderHomeC() {
     document.body.classList.remove('ob-mode');

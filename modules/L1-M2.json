@@ -104,7 +104,21 @@
         "Understand the practical implication of sensor-based navigation for floor personnel",
         "Recognize what to be mindful of given LiDAR's known limitations"
       ],
-      "content": "Because MoRo's navigation depends on LiDAR detecting solid surfaces, be mindful of what it may not reliably register — transparent barriers, highly reflective surfaces, and very low-profile floor obstructions. This isn't a flaw to be anxious about; it's simply how the sensing technology works. Understanding the technology builds appropriate trust — not blind trust, not undue suspicion."
+      "content": "Because MoRo's navigation depends on LiDAR detecting solid surfaces, be mindful of what it may not reliably register — transparent barriers, highly reflective surfaces, and very low-profile floor obstructions. This isn't a flaw to be anxious about; it's simply how the sensing technology works. Understanding the technology builds appropriate trust — not blind trust, not undue suspicion.",
+      "microDecision": {
+        "scenario": "{name}, you are walking down an aisle and see MoRo pause 0.8 m in front of a pallet while its status light pulses amber. What do you do next?",
+        "options": [
+          "Push MoRo slightly to the side so you can squeeze past.",
+          "Stay outside the 2.0 m warning zone, keep the path clear, and let MoRo's LiDAR safety scanner hold or resume safely.",
+          "Step directly over MoRo's deck to save time."
+        ],
+        "correctIndex": 1,
+        "consequences": [
+          "Incorrect: Never push or lean on a live MoRo unit; manual force can trigger a drive fault or unexpected recovery.",
+          "Correct: Staying outside the 2.0 m zone respects ISO 3691-4 safety zones and lets MoRo resume or hold safely.",
+          "Incorrect: Stepping over MoRo violates floor safety rules and risks injury if motion resumes."
+        ]
+      }
     }
   ],
   "quiz": {

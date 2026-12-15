@@ -109,7 +109,21 @@
         "Understand what extended validation looks like for this use case"
       ],
       "content": "Given how central this use case is, validation should extend beyond a handful of test cycles. Run an extended continuous test period instead - one that surfaces issues only visible after many repetitions. This is similar in principle to the repeated-cycle testing emphasized for handshake configuration in L3B-M4, but applied to the full tending cycle over a longer duration.",
-      "keyTerms": []
+      "keyTerms": [],
+      "microDecision": {
+        "scenario": "{name}, during a 24V MoRo <-> FANUC cell handshake, the PLC watchdog heartbeat stops toggling for > 2.0 s. What state must the cell interface enter?",
+        "options": [
+          "Hold the last motion command and wait 60 seconds before alerting.",
+          "Freeze the handshake state machine immediately, inhibit cell entry/handoff, and require an operator/integrator fault-clear.",
+          "Bypass the watchdog bit in the PLC so the FANUC robot keeps tending."
+        ],
+        "correctIndex": 1,
+        "consequences": [
+          "Incorrect: Holding motion on a stale watchdog risks a collision between MoRo and the FANUC cell.",
+          "Correct: A watchdog timeout must freeze the handshake and inhibit entry until safely cleared.",
+          "Incorrect: Never bypass a PLC watchdog; it is a core cell-synchronization safeguard."
+        ]
+      }
     }
   ],
   "quiz": {

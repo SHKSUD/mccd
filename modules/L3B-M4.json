@@ -110,7 +110,21 @@
         "Understand how FANUC integration fits into the broader commissioning workflow",
         "Recognize this as preparation for the L3B capstone"
       ],
-      "content": "FANUC 24V I/O configuration pairs directly with SLAM mapping (L3B-M2) and mission programming (L3B-M1) during site commissioning. Master all three together before running the L3B-M6 capstone deployment."
+      "content": "FANUC 24V I/O configuration pairs directly with SLAM mapping (L3B-M2) and mission programming (L3B-M1) during site commissioning. Master all three together before running the L3B-M6 capstone deployment.",
+      "microDecision": {
+        "scenario": "{name}, a new storage rack was added along a 12% section of an existing shop-floor map. How should you update the ANT Server map?",
+        "options": [
+          "Perform a <= 0.6 m/s guided SLAM pass of the changed area and run a partial-map merge (<= 20% change), then verify localization.",
+          "Drive at maximum speed to remap the entire plant from scratch.",
+          "Disable the safety LiDAR so the new rack does not trigger obstacles."
+        ],
+        "correctIndex": 0,
+        "consequences": [
+          "Correct: Changes <= 20% qualify for a <= 0.6 m/s partial-map merge in ANT Server without a full plant remap.",
+          "Incorrect: A full remap is unnecessary for a 12% local change and mapping must stay <= 0.6 m/s.",
+          "Incorrect: Never disable safety LiDAR; safety zones are mandatory under ISO 3691-4."
+        ]
+      }
     }
   ],
   "quiz": {

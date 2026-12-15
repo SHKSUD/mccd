@@ -101,7 +101,21 @@
         "Recognize optimization as one component of the broader Advanced Programming competency"
       ],
       "content": "Optimization completes your L4B engineering toolkit—combining CNC tending, PLC state machines, and CERT integration into the L4B-M5 capstone project.",
-      "keyTerms": []
+      "keyTerms": [],
+      "microDecision": {
+        "scenario": "{name}, during a 24V MoRo <-> FANUC cell handshake, the PLC watchdog heartbeat stops toggling for > 2.0 s. What state must the cell interface enter?",
+        "options": [
+          "Hold the last motion command and wait 60 seconds before alerting.",
+          "Freeze the handshake state machine immediately, inhibit cell entry/handoff, and require an operator/integrator fault-clear.",
+          "Bypass the watchdog bit in the PLC so the FANUC robot keeps tending."
+        ],
+        "correctIndex": 1,
+        "consequences": [
+          "Incorrect: Holding motion on a stale watchdog risks a collision between MoRo and the FANUC cell.",
+          "Correct: A watchdog timeout must freeze the handshake and inhibit entry until safely cleared.",
+          "Incorrect: Never bypass a PLC watchdog; it is a core cell-synchronization safeguard."
+        ]
+      }
     }
   ],
   "quiz": {

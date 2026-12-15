@@ -106,7 +106,21 @@
         "Understand the progression through the remaining L3A modules",
         "Recognize the certification this track leads to"
       ],
-      "content": "Applying PM schedules, predictive trending, battery diagnostics, and fault trees prepares you for the L3A field drill and DiFacto Certified IMR Technician assessment."
+      "content": "Applying PM schedules, predictive trending, battery diagnostics, and fault trees prepares you for the L3A field drill and DiFacto Certified IMR Technician assessment.",
+      "microDecision": {
+        "scenario": "{name}, you are called to inspect a MoRo unit with an intermittent drive-wheel fault. Before opening the chassis service panel, what must you verify first?",
+        "options": [
+          "Open the panel while powered so you can watch the motor controller LEDs.",
+          "Execute OSHA 1910.147 LOTO: press E-Stop, open the main DC isolator, apply your personal lock/tag, and verify 0 V DC after capacitor bleed-down.",
+          "Simply pause the mission in ANT Fleet Manager and begin unbolting."
+        ],
+        "correctIndex": 1,
+        "consequences": [
+          "Incorrect: Opening the chassis without LOTO exposes you to live DC bus energy and unexpected motion.",
+          "Correct: Full OSHA 1910.147 LOTO and 0 V DC verification are mandatory before internal mechanical or electrical work.",
+          "Incorrect: A software pause is not an energy-isolation state under OSHA 1910.147."
+        ]
+      }
     }
   ],
   "quiz": {

@@ -100,7 +100,21 @@
         "Know the criteria for escalating beyond technician-level repair",
         "Understand that escalation is a normal part of the diagnostic process, not a failure"
       ],
-      "content": "Not every fault is field-serviceable. Escalate to DiFacto engineering when a fault code points to internal firmware or safety-controller hardware, when structured isolation cannot pinpoint the cause, or when multiple units show the same defect. Escalating early with full logs shows sound diagnostic judgment."
+      "content": "Not every fault is field-serviceable. Escalate to DiFacto engineering when a fault code points to internal firmware or safety-controller hardware, when structured isolation cannot pinpoint the cause, or when multiple units show the same defect. Escalating early with full logs shows sound diagnostic judgment.",
+      "microDecision": {
+        "scenario": "{name}, you are called to inspect a MoRo unit with an intermittent drive-wheel fault. Before opening the chassis service panel, what must you verify first?",
+        "options": [
+          "Open the panel while powered so you can watch the motor controller LEDs.",
+          "Execute OSHA 1910.147 LOTO: press E-Stop, open the main DC isolator, apply your personal lock/tag, and verify 0 V DC after capacitor bleed-down.",
+          "Simply pause the mission in ANT Fleet Manager and begin unbolting."
+        ],
+        "correctIndex": 1,
+        "consequences": [
+          "Incorrect: Opening the chassis without LOTO exposes you to live DC bus energy and unexpected motion.",
+          "Correct: Full OSHA 1910.147 LOTO and 0 V DC verification are mandatory before internal mechanical or electrical work.",
+          "Incorrect: A software pause is not an energy-isolation state under OSHA 1910.147."
+        ]
+      }
     }
   ],
   "quiz": {

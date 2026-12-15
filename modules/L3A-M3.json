@@ -102,7 +102,21 @@
         "Understand how predictive observation connects to the diagnostic methodology in later modules",
         "Recognize this module's place in building toward full diagnostic competency"
       ],
-      "content": "Predictive maintenance and diagnostic troubleshooting rely on the same baseline: knowing normal behavior well enough to spot drift. PdM catches issues before failure, while structured diagnostics isolate root causes after a fault triggers."
+      "content": "Predictive maintenance and diagnostic troubleshooting rely on the same baseline: knowing normal behavior well enough to spot drift. PdM catches issues before failure, while structured diagnostics isolate root causes after a fault triggers.",
+      "microDecision": {
+        "scenario": "{name}, you are called to inspect a MoRo unit with an intermittent drive-wheel fault. Before opening the chassis service panel, what must you verify first?",
+        "options": [
+          "Open the panel while powered so you can watch the motor controller LEDs.",
+          "Execute OSHA 1910.147 LOTO: press E-Stop, open the main DC isolator, apply your personal lock/tag, and verify 0 V DC after capacitor bleed-down.",
+          "Simply pause the mission in ANT Fleet Manager and begin unbolting."
+        ],
+        "correctIndex": 1,
+        "consequences": [
+          "Incorrect: Opening the chassis without LOTO exposes you to live DC bus energy and unexpected motion.",
+          "Correct: Full OSHA 1910.147 LOTO and 0 V DC verification are mandatory before internal mechanical or electrical work.",
+          "Incorrect: A software pause is not an energy-isolation state under OSHA 1910.147."
+        ]
+      }
     }
   ],
   "quiz": {

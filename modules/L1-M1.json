@@ -85,7 +85,8 @@
         "duration": "0:30",
         "transcript": "Three models, three jobs. The A-250 carries up to 250 kg, and moves faster. It suits light assembly and small-item transport. The A-500 carries up to 500 kg. It is the most deployed, for machine tending. The A-1000 carries up to 1,000 kg, and moves slower. It suits heavy transfer and forklift replacement.",
         "placeholder": true
-      }
+      },
+      "diagram": "chassis-xray"
     },
     {
       "sectionId": 4,
@@ -160,6 +161,20 @@
         "duration": "0:08",
         "transcript": "MoRo operating alongside a FANUC robot in a live CNC machine-tending cell. MoRo transports raw and finished parts autonomously, docks accurately at the cell interface, and coordinates payload transfer with fixed automation.",
         "placeholder": false
+      },
+      "microDecision": {
+        "scenario": "{name}, you are walking down an aisle and see MoRo pause 0.8 m in front of a pallet while its status light pulses amber. What do you do next?",
+        "options": [
+          "Push MoRo slightly to the side so you can squeeze past.",
+          "Stay outside the 2.0 m warning zone, keep the path clear, and let MoRo's LiDAR safety scanner hold or resume safely.",
+          "Step directly over MoRo's deck to save time."
+        ],
+        "correctIndex": 1,
+        "consequences": [
+          "Incorrect: Never push or lean on a live MoRo unit; manual force can trigger a drive fault or unexpected recovery.",
+          "Correct: Staying outside the 2.0 m zone respects ISO 3691-4 safety zones and lets MoRo resume or hold safely.",
+          "Incorrect: Stepping over MoRo violates floor safety rules and risks injury if motion resumes."
+        ]
       }
     }
   ],

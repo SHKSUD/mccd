@@ -104,7 +104,21 @@
         "Recognize when facility-side PLC expertise should be consulted"
       ],
       "content": "Advanced PLC integration often means working alongside a facility's own PLC programming team, not working in isolation. Their knowledge of the broader facility PLC environment complements an Advanced Programmer's MoRo-specific expertise. Effective collaboration here, rather than working around facility teams, tends to produce more maintainable integrated systems.",
-      "keyTerms": []
+      "keyTerms": [],
+      "microDecision": {
+        "scenario": "{name}, during a 24V MoRo <-> FANUC cell handshake, the PLC watchdog heartbeat stops toggling for > 2.0 s. What state must the cell interface enter?",
+        "options": [
+          "Hold the last motion command and wait 60 seconds before alerting.",
+          "Freeze the handshake state machine immediately, inhibit cell entry/handoff, and require an operator/integrator fault-clear.",
+          "Bypass the watchdog bit in the PLC so the FANUC robot keeps tending."
+        ],
+        "correctIndex": 1,
+        "consequences": [
+          "Incorrect: Holding motion on a stale watchdog risks a collision between MoRo and the FANUC cell.",
+          "Correct: A watchdog timeout must freeze the handshake and inhibit entry until safely cleared.",
+          "Incorrect: Never bypass a PLC watchdog; it is a core cell-synchronization safeguard."
+        ]
+      }
     }
   ],
   "quiz": {

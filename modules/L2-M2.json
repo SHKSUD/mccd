@@ -46,7 +46,8 @@
         "Know that a payload attachment must be confirmed secure and correctly configured before a mission is assigned",
         "Know why attachment verification matters before mission assignment"
       ],
-      "content": "Before starting any material transfer, confirm the payload and CERT top module are secure using this 3-point pre-flight check:\n- Rated weight: verify total payload plus CERT dead weight stays within unit limits (A-250: 250 kg, A-500: 500 kg, A-1000: 1,000 kg).\n- Datum & clearance: confirm the tray or cart sits flush inside datum pins with zero overhang into the LiDAR plane.\n- Sensor lock: verify the top-module seated sensor reads TRUE in Fleet Manager."
+      "content": "Before starting any material transfer, confirm the payload and CERT top module are secure using this 3-point pre-flight check:\n- Rated weight: verify total payload plus CERT dead weight stays within unit limits (A-250: 250 kg, A-500: 500 kg, A-1000: 1,000 kg).\n- Datum & clearance: confirm the tray or cart sits flush inside datum pins with zero overhang into the LiDAR plane.\n- Sensor lock: verify the top-module seated sensor reads TRUE in Fleet Manager.",
+      "diagram": "chassis-xray"
     },
     {
       "sectionId": 3,
@@ -105,7 +106,21 @@
         "Recognize common categories of payload-related issues",
         "Know the appropriate operator-level response"
       ],
-      "content": "Common payload faults include a misaligned attachment, a stalled handshake, or an unstable load. Operators do not diagnose mechanical or PLC root causes at Level 2. Never force a misaligned tray or cart into place. Stop the transfer safely, note what you observed, and escalate to your supervisor or L3A technician."
+      "content": "Common payload faults include a misaligned attachment, a stalled handshake, or an unstable load. Operators do not diagnose mechanical or PLC root causes at Level 2. Never force a misaligned tray or cart into place. Stop the transfer safely, note what you observed, and escalate to your supervisor or L3A technician.",
+      "microDecision": {
+        "scenario": "{name}, MoRo finishes a transfer but stops 4 cm short of the charging dock target, outside the ±1 cm docking tolerance. What is your next step?",
+        "options": [
+          "Switch to Manual mode (<= 0.25 m/s), back MoRo out to 1.5 m clear space, and trigger a clean auto-dock.",
+          "Leave MoRo at 4 cm and force-start the next mission from ANT Fleet Manager.",
+          "Kick the rear caster to align it with the dock."
+        ],
+        "correctIndex": 0,
+        "consequences": [
+          "Correct: Backing out 1.5 m in <= 0.25 m/s Manual mode lets MoRo re-acquire the dock marker within ±1 cm.",
+          "Incorrect: Charging and handoff alignment require ±1 cm tolerance; forcing a mission risks a dock collision.",
+          "Incorrect: Never apply physical force to align MoRo; always use <= 0.25 m/s Manual recovery."
+        ]
+      }
     }
   ],
   "quiz": {

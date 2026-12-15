@@ -102,7 +102,21 @@
         "Recognize the certification this track leads to"
       ],
       "content": "Strong adult-learning delivery forms the base of Level 5. Next, you will master assessment design, FANUC cell co-training, lab staging, instructor mentorship, and observed delivery toward DiFacto Master IMR Instructor certification.",
-      "keyTerms": []
+      "keyTerms": [],
+      "microDecision": {
+        "scenario": "{name}, a trainee scores 84% on a module quiz but misses one safetyCritical question about E-Stop recovery. How do you record their module result?",
+        "options": [
+          "Pass them because 84% is above the 80% module pass mark.",
+          "Mark the module as Not Yet Passed and require remediation/retake until both >= 80% and 100% of safetyCritical items are passed.",
+          "Override the score manually in the cohort log."
+        ],
+        "correctIndex": 1,
+        "consequences": [
+          "Incorrect: Missing any safetyCritical question blocks progression regardless of overall percentage.",
+          "Correct: Academy policy requires >= 80% overall AND 100% accuracy on all safetyCritical questions.",
+          "Incorrect: Manual overrides violate Master Instructor certification governance."
+        ]
+      }
     }
   ],
   "quiz": {
