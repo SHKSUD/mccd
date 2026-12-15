@@ -17,7 +17,7 @@
         "Understand what the ANT interface is, and that you do not need a technical background to use it",
         "Recognize the difference between monitoring MoRo and actively controlling it"
       ],
-      "content": "Every MoRo unit runs through a Human-Machine Interface (HMI) called ANT, so you monitor and guide it via software rather than physical levers. At Level 1, you do not need a technical background or engineering menu access—your interaction is purely observational.",
+      "content": "Every MoRo unit runs through a Human-Machine Interface (HMI) called ANT, which lets operators monitor and guide the fleet through software rather than physical levers. You do not need a technical background or engineering menu access to understand what ANT shows.\n\nAt Level 1, your role is purely observational: you recognize that MoRo is following supervisory commands, never touch unauthorized controls or tablets, and report any unusual behavior or screen alerts to your shift operator.",
       "keyTerms": [
         {
           "term": "HMI (Human-Machine Interface)",
@@ -50,7 +50,7 @@
         "Identify the main categories of information on the dashboard",
         "Know where to find MoRo's current status versus its assigned tasks"
       ],
-      "content": "The ANT dashboard is your quick-glance window into what MoRo is doing:\n- Unit state: ready, running, paused, or faulted.\n- Active mission: where MoRo is heading.\n- Battery & alerts: current charge level and any active warnings.",
+      "content": "The ANT dashboard is a real-time window into what each MoRo unit is doing across the floor:\n- Unit state: whether the robot is ready, running, paused, or faulted.\n- Active mission: where MoRo is heading and which task is queued next.\n- Battery & alerts: current charge level and any active warnings.\n\nKnowing how to read these three areas helps you tell normal fleet movement from a stalled unit, so you can give right-of-way and notify an operator quickly when an alert appears.",
       "keyTerms": [
         {
           "term": "fleet status",
@@ -70,7 +70,7 @@
         "List the startup sequence: visual check, power on, wait for the ready state, then assign a mission",
         "Understand why the ready state matters before assigning work"
       ],
-      "content": "Before dispatching MoRo, a trained operator waits for its internal startup diagnostic to confirm a Ready state:\n- Walkaround check: the operator inspects the chassis, wheels, unlatched E-stop buttons, and clean LiDAR windows.\n- 45–60 second boot: onboard computers and LiDAR sensors initialize after power-on.\n- Ready confirmation: the operator presses Safety Reset if prompted and verifies a steady Ready light, >= 25% battery charge, and valid map localization in ANT.",
+      "content": "Before dispatching MoRo, a trained operator waits for its internal startup diagnostic to confirm a Ready state:\n- Walkaround check: the operator inspects the chassis, wheels, unlatched E-stop buttons, and clean LiDAR windows.\n- 45–60 second boot: onboard computers and LiDAR sensors initialize after power-on.\n- Ready confirmation: the operator presses Safety Reset if prompted and verifies a steady Ready light, >= 25% battery charge, and valid map localization in ANT.\n\nFor floor staff, never step into MoRo's path or place loads on it during startup—wait until the Ready light is steady and the operator clears the bay.",
       "keyTerms": [
         {
           "term": "internal diagnostic",
@@ -103,7 +103,7 @@
         "Understand when manual override is appropriate versus autonomous operation",
         "Know how emergency stop functions relative to manual and autonomous modes"
       ],
-      "content": "MoRo operates autonomously by default. Manual override exists for specific situations — repositioning during setup, clearing a blocked path, or post-maintenance testing. Manual override does not disable safety systems. Emergency stop (E-stop) functions identically in both manual and autonomous modes: it takes immediate priority and halts all operation regardless of current state.",
+      "content": "MoRo operates autonomously by default, following mapped routes and safety zones without direct steering. Manual override (<= 0.25 m/s) is reserved for trained operators during setup repositioning, clearing a blocked aisle, or post-maintenance checks—and it never disables MoRo's LiDAR safety systems.\n\nEmergency stop (E-stop) works identically in both manual and autonomous modes: pressing any red E-stop button takes immediate priority and halts all motion regardless of current state. If you see a hazard, hit E-stop first and notify the shift operator.",
       "keyTerms": [
         {
           "term": "manual override",
@@ -140,7 +140,7 @@
         "Describe the basic mission lifecycle: load, start, monitor, pause, resume",
         "Understand what happens to a paused mission"
       ],
-      "content": "Every MoRo mission follows a clear lifecycle: loaded, started, monitored, and paused or resumed when needed. Pausing a mission holds MoRo safely in place so it resumes from the same point, whereas cancelling aborts the task."
+      "content": "Every MoRo mission follows a predictable lifecycle: loaded, started, monitored, and paused or resumed when needed. Pausing a mission holds MoRo safely in place so it can resume from the exact same point once the path is clear, whereas cancelling aborts the task completely.\n\nIf you see a MoRo stopped mid-aisle with a paused mission, do not push it, step over it, or remove its load—keep the 2.0 m zone clear and let the operator resume or clear the route."
     },
     {
       "sectionId": 6,
@@ -150,7 +150,7 @@
         "Recognize what MoRo's status indicators communicate at a glance",
         "Know the three general kinds of status signal: normal operation, waiting or paused, and attention-needed"
       ],
-      "content": "Beyond the ANT screen, MoRo shows its live state through chassis LED strips for quick floor checks:\n- Steady Green or Blue: ready or running a normal mission.\n- Flashing Amber or Yellow: waiting, paused, or slowed inside the 2-meter warning zone—do not step in front.\n- Solid or Flashing Red: protective stop, latched E-stop, or fault—stay clear and alert the operator.\n\nConfirm site-specific blink patterns against your DiFacto legend.",
+      "content": "Beyond the ANT screen, MoRo communicates its live state through chassis LED strips so floor staff can read it at a glance without a tablet:\n- Steady Green or Blue: ready or running a normal mission.\n- Flashing Amber or Yellow: waiting, paused, or slowed inside the 2.0 m warning zone—do not step in front.\n- Solid or Flashing Red: protective stop, latched E-stop, or fault—stay clear and alert the operator.\n\nAlways treat Amber or Red as a signal to hold back and keep the aisle clear, and confirm site-specific blink patterns against your DiFacto legend.",
       "keyTerms": [
         {
           "term": "status indicator",

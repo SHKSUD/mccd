@@ -2453,12 +2453,50 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
             color: var(--ink-primary);
         }
         .practice-ref-tier {
-            margin-top: 28px;
+            margin-top: 20px;
             margin-bottom: 24px;
             padding: clamp(18px, 2.6vw, 24px);
             background: var(--surface-control);
             border: 1px solid var(--border-hairline);
             border-radius: 18px;
+        }
+        .practice-deck-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+        .practice-deck-tab {
+            min-height: 44px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--border-hairline);
+            background: var(--surface-elevated, transparent);
+            color: var(--ink-secondary);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+        .practice-deck-tab.active {
+            background: var(--surface-card, rgba(128, 128, 128, 0.14));
+            color: var(--ink-primary);
+            border-color: var(--border-strong, rgba(128, 128, 128, 0.35));
+        }
+        .practice-deck-panel {
+            display: none;
+        }
+        .practice-deck-panel.active {
+            display: block;
+        }
+        .practice-deck-panel[data-deck-panel="video"] .video-card,
+        .practice-deck-panel[data-deck-panel="sim"] .diagram-card {
+            border: none;
+            background: transparent;
+            padding: 0;
+            box-shadow: none;
         }
         .practice-ref-head {
             display: flex;
@@ -4234,10 +4272,59 @@ function renderModule(data, resumeIndex, visitedSections) {
     // Progress
     updateProgress(resumeIndex + 1, data.sections.length + 1);
 
-    // Render at resume position (or section 0 for a first-time visit)
-    renderSection(resumeIndex);
+    // Render Module Overview landing card before entering section
+    renderModuleOverview(data, resumeIndex);
     updateSidebarToggle();
     toggleSidebarNav(false);
+}
+
+function renderModuleOverview(data, resumeIndex) {
+    stopAudioReader();
+    const secRail = document.getElementById('secRail');
+    if (secRail) secRail.style.display = 'none';
+    const objectives = [];
+    const seen = new Set();
+    let hasLab = Boolean(data.practicalLab);
+    (data.sections || []).forEach(sec => {
+        if (sec.practicalLab) hasLab = true;
+        (sec.learningObjectives || []).forEach(obj => {
+            const clean = String(obj || '').trim();
+            if (clean && !seen.has(clean.toLowerCase())) {
+                seen.add(clean.toLowerCase());
+                objectives.push(clean);
+            }
+        });
+    });
+    const shownObjectives = objectives.slice(0, 6);
+    const ctaLabel = resumeIndex > 0 ? `Resume Section ${resumeIndex + 1} \u2192` : 'Start Module \u2192';
+    const restartBtn = resumeIndex > 0
+        ? `<button class="btn btn-secondary" onclick="renderSection(0)">Start from Section 1</button>`
+        : '';
+    document.getElementById('mainContent').innerHTML = `
+        <div class="view active" id="moduleOverviewCard">
+            <div class="section-eyebrow">${escapeHtml(data.level)} &middot; Module ${escapeHtml(String(data.moduleNumber || ''))} &middot; Module Overview</div>
+            <div class="section-title" role="heading" aria-level="1">${escapeHtml(data.title)}</div>
+            <div class="core-concept-card" style="margin-top:16px;">
+                <div class="core-concept-head">
+                    <span class="core-concept-label">What You Will Learn</span>
+                </div>
+                <p class="body-text" style="margin-bottom:12px;">By the end of this module, you will be able to:</p>
+                ${shownObjectives.length
+                    ? `<ul class="body-text" style="margin:0 0 16px 18px;padding:0;line-height:1.65;">${shownObjectives.map(o => `<li style="margin-bottom:6px;">${escapeHtml(o)}</li>`).join('')}</ul>`
+                    : `<p class="body-text" style="margin-bottom:16px;">Complete all ${data.sections.length} sections and pass the Knowledge Check.</p>`}
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:13px;color:var(--text-secondary);">
+                    <span style="padding:4px 10px;border-radius:999px;border:1px solid var(--border-subtle);">${escapeHtml(data.duration || 'Self-paced')}</span>
+                    <span style="padding:4px 10px;border-radius:999px;border:1px solid var(--border-subtle);">${data.sections.length} Sections + Quiz</span>
+                    <span style="padding:4px 10px;border-radius:999px;border:1px solid var(--border-subtle);">Pass Gate: 80% + safety-critical</span>
+                    ${hasLab ? `<span style="padding:4px 10px;border-radius:999px;border:1px solid var(--border-subtle);">Includes Practical Lab</span>` : ''}
+                </div>
+            </div>
+            <div class="btn-row" style="margin-top:20px;">
+                <button class="btn btn-primary" onclick="renderSection(${resumeIndex})">${ctaLabel}</button>
+                ${restartBtn}
+            </div>
+        </div>`;
+    focusHeading();
 }
 
 // ═══════════════════════════════════════════════════
@@ -4433,6 +4520,21 @@ function formatCoreConceptHTML(text) {
     return `<p class="body-text core-concept-body">${raw}</p>`;
 }
 
+function switchPracticeDeckTab(tabId) {
+    stopAudioReader();
+    const deck = document.querySelector('.practice-ref-deck');
+    if (!deck) return;
+    deck.querySelectorAll('video').forEach(v => { try { v.pause(); } catch (e) {} });
+    deck.querySelectorAll('.practice-deck-tab').forEach(btn => {
+        const isTarget = btn.getAttribute('data-deck-tab') === tabId;
+        btn.classList.toggle('active', isTarget);
+        btn.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+    });
+    deck.querySelectorAll('.practice-deck-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.getAttribute('data-deck-panel') === tabId);
+    });
+}
+
 function renderSection(index) {
     stopAudioReader();
     const data = currentModule;
@@ -4494,12 +4596,20 @@ function renderSection(index) {
             ${coreBodyHTML}
         </section>`;
 
-    const secondaryParts = [videoHTML, productWidgetHTML, practicalLabHTML, specCardHTML].filter(Boolean);
-    const onlyVideo = secondaryParts.length === 1 && !!videoHTML;
-    const secondaryTierHTML = secondaryParts.length
-        ? `<section class="practice-ref-tier${onlyVideo ? ' video-only' : ''}" aria-label="Interactive Practice and Reference">
-            <div class="practice-ref-head">Interactive Practice &amp; Reference</div>
-            ${secondaryParts.join('')}
+    const deckItems = [];
+    if (productWidgetHTML) deckItems.push({ id: 'sim', label: 'Interactive Sim / Diagram', html: productWidgetHTML });
+    if (videoHTML) deckItems.push({ id: 'video', label: 'Demo Video', html: videoHTML });
+    if (practicalLabHTML) deckItems.push({ id: 'lab', label: 'Practical Scorecard', html: practicalLabHTML });
+    if (specCardHTML) deckItems.push({ id: 'specs', label: 'Key Specs', html: specCardHTML });
+    if (objectivesHTML) deckItems.push({ id: 'objectives', label: 'Learning Objectives', html: objectivesHTML });
+    if (keyTermsHTML) deckItems.push({ id: 'terms', label: 'Key Terms', html: keyTermsHTML });
+    const onlyVideo = deckItems.length === 1 && deckItems[0].id === 'video';
+    const secondaryTierHTML = deckItems.length
+        ? `<section class="practice-ref-tier practice-ref-deck${onlyVideo ? ' video-only' : ''}" aria-label="Interactive Practice and Reference">
+            <div class="practice-deck-tabs" role="tablist" aria-label="Supporting Practice and Reference">
+                ${deckItems.map((item, idx) => `<button type="button" role="tab" aria-selected="${idx === 0 ? 'true' : 'false'}" class="practice-deck-tab${idx === 0 ? ' active' : ''}" data-deck-tab="${item.id}" onclick="switchPracticeDeckTab('${item.id}')">${item.label}</button>`).join('')}
+            </div>
+            ${deckItems.map((item, idx) => `<div class="practice-deck-panel${idx === 0 ? ' active' : ''}" data-deck-panel="${item.id}">${item.html}</div>`).join('')}
         </section>`
         : '';
 
@@ -4510,8 +4620,6 @@ function renderSection(index) {
             <div class="section-rule"></div>
             ${coreConceptCardHTML}
             ${complianceBarHTML}
-            ${objectivesHTML}
-            ${keyTermsHTML}
             ${secondaryTierHTML}
             <div class="btn-row sticky-actions">
                 ${prevBtn}
