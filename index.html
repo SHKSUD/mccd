@@ -2518,6 +2518,14 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
         .hotspot-pin.active circle { fill: var(--accent, #0071E3); stroke: #fff; }
         .hotspot-pin.active text { fill: #fff; }
         .hotspot-pill.active { background: var(--accent, #0071E3); color: #fff; border-color: transparent; font-weight: 700; }
+        .mod-launchpad { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; margin-top: 18px; }
+        @media (max-width: 760px) { .mod-launchpad { grid-template-columns: 1fr; } }
+        .mod-lp-panel { padding: 20px; border-radius: 16px; border: 1px solid var(--border-hairline); background: var(--surface-control); }
+        .mod-lp-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-secondary); margin-bottom: 10px; }
+        .mod-lp-agenda { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; color: var(--ink-primary); }
+        .mod-lp-agenda li { display: flex; justify-content: space-between; gap: 8px; padding-bottom: 7px; border-bottom: 1px solid var(--border-hairline); }
+        .mod-lp-agenda li:last-child { border-bottom: none; padding-bottom: 0; }
+        .mod-lp-agenda span:last-child { font-weight: 600; color: var(--ink-secondary); }
         .practice-ref-head {
             display: flex;
             align-items: center;
@@ -4315,27 +4323,33 @@ function renderModuleOverview(data, resumeIndex) {
         });
     });
     const shownObjectives = objectives.slice(0, 6);
+    const hasDecision = (data.sections || []).some(s => Boolean(s.microDecision));
     const ctaLabel = resumeIndex > 0 ? `Resume Section ${resumeIndex + 1} \u2192` : 'Start Module \u2192';
     const restartBtn = resumeIndex > 0
         ? `<button class="btn btn-secondary" onclick="renderSection(0)">Start from Section 1</button>`
         : '';
+    const progressNote = resumeIndex > 0 ? `<div style="font-size:13px;color:var(--ink-secondary);margin-top:6px;">Progress: Section ${resumeIndex + 1} of ${data.sections.length}</div>` : '';
     document.getElementById('mainContent').innerHTML = `
         <div class="view active" id="moduleOverviewCard">
-            <div class="section-eyebrow">${escapeHtml(data.level)} &middot; Module ${escapeHtml(String(data.moduleNumber || ''))} &middot; Module Overview</div>
+            <div class="section-eyebrow">${escapeHtml(data.level)} &middot; Module ${escapeHtml(String(data.moduleNumber || ''))} &middot; Module Launchpad</div>
             <div class="section-title" role="heading" aria-level="1">${escapeHtml(data.title)}</div>
-            <div class="core-concept-card" style="margin-top:16px;">
-                <div class="core-concept-head">
-                    <span class="core-concept-label">What You Will Learn</span>
+            ${progressNote}
+            <div class="mod-launchpad">
+                <div class="mod-lp-panel">
+                    <div class="mod-lp-kicker">By the end of this module, you will be able to</div>
+                    ${shownObjectives.length
+                        ? `<ul class="body-text" style="margin:0 0 0 18px;padding:0;line-height:1.65;">${shownObjectives.map(o => `<li style="margin-bottom:6px;">${escapeHtml(o)}</li>`).join('')}</ul>`
+                        : `<p class="body-text" style="margin:0;">Complete all ${data.sections.length} sections and pass the Knowledge Check.</p>`}
                 </div>
-                <p class="body-text" style="margin-bottom:12px;">By the end of this module, you will be able to:</p>
-                ${shownObjectives.length
-                    ? `<ul class="body-text" style="margin:0 0 16px 18px;padding:0;line-height:1.65;">${shownObjectives.map(o => `<li style="margin-bottom:6px;">${escapeHtml(o)}</li>`).join('')}</ul>`
-                    : `<p class="body-text" style="margin-bottom:16px;">Complete all ${data.sections.length} sections and pass the Knowledge Check.</p>`}
-                <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:13px;color:var(--text-secondary);">
-                    <span style="padding:4px 10px;border-radius:999px;border:1px solid var(--border-subtle);">${escapeHtml(data.duration || 'Self-paced')}</span>
-                    <span style="padding:4px 10px;border-radius:999px;border:1px solid var(--border-subtle);">${data.sections.length} Sections + Quiz</span>
-                    <span style="padding:4px 10px;border-radius:999px;border:1px solid var(--border-subtle);">Pass Gate: 80% + safety-critical</span>
-                    ${hasLab ? `<span style="padding:4px 10px;border-radius:999px;border:1px solid var(--border-subtle);">Includes Practical Lab</span>` : ''}
+                <div class="mod-lp-panel">
+                    <div class="mod-lp-kicker">What&rsquo;s Inside</div>
+                    <ul class="mod-lp-agenda">
+                        <li><span>Estimated Time</span><span>${escapeHtml(data.duration || 'Self-paced')}</span></li>
+                        <li><span>Lesson Sections</span><span>${data.sections.length} Sections</span></li>
+                        ${hasLab ? `<li><span>Hands-On</span><span>Practical Lab</span></li>` : ''}
+                        ${hasDecision ? `<li><span>Scenario</span><span>Floor Decision</span></li>` : ''}
+                        <li><span>Pass Gate</span><span>80% + safety-critical</span></li>
+                    </ul>
                 </div>
             </div>
             <div class="btn-row" style="margin-top:20px;">
