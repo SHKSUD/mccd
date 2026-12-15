@@ -54,7 +54,7 @@
       "title": "Handshake Signals",
       "learningObjectives": [
         "Understand the concept of a handshake in machine coordination",
-        "Recognize the operator-level implication of handshake states"
+        "Recognize you-level implication of handshake states"
       ],
       "content": "When MoRo transfers parts at a CNC or conveyor, both machines exchange a handshake—a sequence of ready, permit, and complete signals. Neither machine should move until the other confirms it is safe. At Level 2, you do not program this logic. Instead, check the ANT Station/Cell Status panel and cell stack light so you can spot and flag a stalled handshake right away.",
       "keyTerms": [
@@ -93,7 +93,7 @@
       "title": "Coordinating With Fixed Machines",
       "learningObjectives": [
         "Understand the general principle of timing in machine-to-machine handoffs",
-        "Recognize the operator's role during a coordinated handoff"
+        "Recognize your role during a coordinated handoff"
       ],
       "content": "Timing matters whenever MoRo exchanges loads with fixed equipment. Even though handshake signals run automatically, an operator watching a handoff should verify that both MoRo and the machine show a ready or completing state. Never walk away assuming the transfer succeeded just because MoRo stopped at the station."
     },

@@ -73,7 +73,7 @@
       "eyebrow": "Level 2 - Module 3 - Section 05",
       "title": "Monitoring Battery Health",
       "learningObjectives": [
-        "Understand what battery health monitoring involves at the operator level",
+        "Understand what battery health monitoring involves at you level",
         "Know the general signs worth flagging"
       ],
       "content": "At Level 2, battery monitoring is observational. Watch for units that drain faster than normal, charge slowly, or fail to show active charging on the dock. Detailed cell and BMS diagnostics belong to L3A technicians. Your job is to spot early warning signs and report them promptly."

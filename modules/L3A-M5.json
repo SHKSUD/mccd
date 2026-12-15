@@ -30,7 +30,7 @@
       "eyebrow": "Level 3A · Module 5 · Section 02",
       "title": "The Diagnostic Tool Interface",
       "learningObjectives": [
-        "Understand the general purpose of the diagnostic interface, distinct from the operator-level ANT dashboard",
+        "Understand the general purpose of the diagnostic interface, distinct from you-level ANT dashboard",
         "Know what kind of information the diagnostic view exposes"
       ],
       "content": "While the L1/L2 ANT dashboard shows mission status, the technician diagnostic interface exposes live sensor data, subsystem health, and fault logs. Use it to inspect wheel odometry, LiDAR point clouds, and BMS telemetry during troubleshooting. Refer to DiFacto's technician manual for exact screen navigation.",

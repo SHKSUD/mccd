@@ -40,7 +40,7 @@
       "title": "Collision Avoidance Across Units",
       "learningObjectives": [
         "Understand the general principle of multi-robot collision avoidance",
-        "Recognize that this is handled automatically, not by the operator"
+        "Recognize that this is handled automatically, not by you"
       ],
       "content": "When multiple MoRo units share a floor, Fleet Manager tracks every unit's position and coordinates paths automatically. Operators do not manually steer units around each other. Your role is simply to understand that fleet-wide collision avoidance runs continuously in the background."
     },

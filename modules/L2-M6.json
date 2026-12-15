@@ -56,7 +56,7 @@
       "title": "Thinking About Performance",
       "learningObjectives": [
         "Understand basic performance metrics relevant to mission execution",
-        "Recognize why performance awareness matters at the operator level"
+        "Recognize why performance awareness matters at you level"
       ],
       "content": "Performance tracks two simple numbers: cycle time (how long one mission takes) and throughput (how many loads move per shift). You do not tune these at Level 2. Still, if a routine mission suddenly takes much longer than usual, report it—slowdowns often signal congestion or early wear.",
       "keyTerms": [

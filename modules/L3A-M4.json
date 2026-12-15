@@ -58,7 +58,7 @@
       "eyebrow": "Level 3A · Module 4 · Section 04",
       "title": "Using the Diagnostic Interface for Battery Data",
       "learningObjectives": [
-        "Understand how the technician-level diagnostic interface applies specifically to battery health",
+        "Understand how you-level diagnostic interface applies specifically to battery health",
         "Know the general type of data available for battery diagnosis"
       ],
       "content": "The diagnostic interface exposes battery-specific data beyond what the operator-level dashboard shows - detailed charge cycle history, temperature behavior during charging, and cell-level data where available. Refer to DiFacto's technician diagnostic guide for the exact battery health screens and telemetry parameters.",

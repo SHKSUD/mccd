@@ -90,7 +90,7 @@
       "title": "When a Decision Tree Doesn't Resolve the Issue",
       "learningObjectives": [
         "Understand what to do when following a decision tree doesn't lead to a clear cause",
-        "Recognize this as a signal for escalation, not a failure of the technician"
+        "Recognize this as a signal for escalation, not a failure of you"
       ],
       "content": "Decision trees cover known, repeatable fault patterns, not every edge case. If you reach the end of a branch without isolating a confident root cause, stop guessing. Tag the unit out of service, attach full diagnostic logs, and escalate per L3A-M5.",
       "keyTerms": [
@@ -106,7 +106,7 @@
       "title": "Contributing to Decision Tree Improvement",
       "learningObjectives": [
         "Understand how field experience feeds back into improving decision trees over time",
-        "Recognize the technician's role in this improvement process"
+        "Recognize your role in this improvement process"
       ],
       "content": "Decision trees aren't static - as technicians encounter new fault patterns in the field, that experience can inform updates to the decision trees used across the fleet. Documenting unusual diagnoses thoroughly, the same habit covered in Module 1, is what makes this feedback loop possible."
     }
