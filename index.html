@@ -1746,8 +1746,8 @@
         .ob-ln.p, .ob-ln.n { cursor: pointer; }
         .ob-ln.p:hover, .ob-ln.n:hover { color: var(--ob-ink); }
         @media (prefers-reduced-motion: reduce) { .ob-hint { transition: none; } }
-        /* ── LESSON PROGRESS RAIL: hidden to keep the right margin calm (sidebar + bottom nav already cover sections) ── */
-        .sec-rail { display: none !important; position: fixed; right: 24px; top: 50%; z-index: 40; width: 32px; transform: translateY(-50%); }
+        /* ── LESSON PROGRESS RAIL: one dot per section, a preview card on hover or focus ── */
+        .sec-rail { position: fixed; right: 24px; top: 50%; z-index: 40; width: 32px; transform: translateY(-50%); }
         .sec-rail[hidden] { display: none; }
         body.home-mode .sec-rail, body.ob-mode .sec-rail, body:not(.inner-y) .sec-rail { display: none; }
         @media (max-width: 1099px), (pointer: coarse) { .sec-rail { display: none !important; } }
