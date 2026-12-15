@@ -2512,6 +2512,12 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
         .md-opt-btn.is-correct { border-color: #16a34a; background: rgba(22, 163, 74, 0.12); }
         .md-opt-btn.is-wrong { border-color: #dc2626; background: rgba(220, 38, 38, 0.10); }
         .md-feedback { padding: 10px 12px; border-radius: 10px; font-size: 13.5px; line-height: 1.45; border: 1px solid var(--border-hairline); }
+        .hotspot-pin { cursor: pointer; }
+        .hotspot-pin circle { fill: var(--surface-card, #fff); stroke: var(--accent, #0071E3); stroke-width: 2; transition: fill 0.15s ease, stroke 0.15s ease; }
+        .hotspot-pin text { fill: var(--ink-primary); font-size: 11px; font-weight: 700; pointer-events: none; }
+        .hotspot-pin.active circle { fill: var(--accent, #0071E3); stroke: #fff; }
+        .hotspot-pin.active text { fill: #fff; }
+        .hotspot-pill.active { background: var(--accent, #0071E3); color: #fff; border-color: transparent; font-weight: 700; }
         .practice-ref-head {
             display: flex;
             align-items: center;
@@ -5025,19 +5031,28 @@ function toggleInterlockGate(cb) {
 const MORO_CONCEPT_DIAGRAMS = {
     'chassis-xray': {
         title: 'MoRo Chassis X-Ray — Interactive Hardware Hotspots',
-        caption: 'Tap any of the 5 hardware pins to inspect live specs and pre-shift checks.',
+        caption: 'Tap any numbered pin on the chassis or pill below to inspect live specs and pre-shift checks.',
         svg: `<div style="display:flex;flex-direction:column;gap:10px;">
-            <svg viewBox="0 0 420 180" style="width:100%;max-width:420px;height:auto;border-radius:12px;border:1px solid var(--border-hairline);background:var(--surface-control);" role="img" aria-label="MoRo Chassis X-Ray">
-                <rect x="70" y="30" width="280" height="120" rx="18" fill="none" stroke="currentColor" stroke-width="2"/>
-                <rect x="115" y="55" width="190" height="70" rx="8" fill="none" stroke="currentColor" stroke-dasharray="4 3" opacity="0.6"/>
-                <text x="210" y="95" text-anchor="middle" fill="currentColor" font-size="12" font-weight="600">MoRo A-250 / A-500 / A-1000</text>
+            <svg viewBox="0 0 420 190" style="width:100%;max-width:420px;height:auto;border-radius:12px;border:1px solid var(--border-hairline);background:var(--surface-control);" role="img" aria-label="MoRo Chassis X-Ray">
+                <path d="M 340 42 L 398 18 L 398 168 L 340 144 Z" fill="var(--accent, #0071E3)" opacity="0.12"/>
+                <text x="350" y="98" fill="var(--accent, #0071E3)" font-size="10" font-weight="700">FRONT &rarr;</text>
+                <rect x="135" y="24" width="60" height="10" rx="3" fill="currentColor" opacity="0.45"/>
+                <rect x="135" y="156" width="60" height="10" rx="3" fill="currentColor" opacity="0.45"/>
+                <rect x="70" y="34" width="270" height="122" rx="18" fill="none" stroke="currentColor" stroke-width="2"/>
+                <rect x="120" y="58" width="165" height="74" rx="8" fill="none" stroke="currentColor" stroke-dasharray="4 3" opacity="0.6"/>
+                <text x="202" y="99" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600">CERT MMT / Lifter Deck</text>
+                <g class="hotspot-pin" data-hs-group="xray" data-hs-idx="1" onclick="showHotspotInfo('xrayInfo','E-Stop Mushroom Button','Red twist-release E-Stop on chassis corners. Halts traction and top-module motion immediately; verify unobstructed access pre-shift.','xray',1)"><circle cx="84" cy="46" r="12"/><text x="84" y="50" text-anchor="middle">1</text></g>
+                <g class="hotspot-pin" data-hs-group="xray" data-hs-idx="2" onclick="showHotspotInfo('xrayInfo','2.0 m LiDAR Window','Safety-rated 2D/3D LiDAR optics (2.0 m warning / 0.8 m protective stop). Wipe with a clean dry microfiber cloth; never use solvents.','xray',2)"><circle cx="332" cy="95" r="12"/><text x="332" y="99" text-anchor="middle">2</text></g>
+                <g class="hotspot-pin" data-hs-group="xray" data-hs-idx="3" onclick="showHotspotInfo('xrayInfo','Chassis Status LED Strip','360-degree status ring: Green = Ready, Amber = Warning/Hold, Red = Protective Stop/E-Stop, Blue = Charging.','xray',3)"><circle cx="202" cy="34" r="12"/><text x="202" y="38" text-anchor="middle">3</text></g>
+                <g class="hotspot-pin" data-hs-group="xray" data-hs-idx="4" onclick="showHotspotInfo('xrayInfo','Wireless Charge Pad (±1 cm)','Inductive charging interface requiring ±1 cm dock alignment. Keep free of metal debris (FOD) and fluids.','xray',4)"><circle cx="84" cy="144" r="12"/><text x="84" y="148" text-anchor="middle">4</text></g>
+                <g class="hotspot-pin" data-hs-group="xray" data-hs-idx="5" onclick="showHotspotInfo('xrayInfo','CERT MMT / Lifter Interface','Payload top-module mount (A-250: 250 kg, A-500: 500 kg, A-1000: 1,000 kg). Confirm load is centered and latched before dispatch.','xray',5)"><circle cx="202" cy="122" r="12"/><text x="202" y="126" text-anchor="middle">5</text></g>
             </svg>
             <div style="display:flex;flex-wrap:wrap;gap:8px;">
-                <button type="button" class="practice-deck-tab" onclick="showHotspotInfo('xrayInfo','E-Stop Mushroom Button','Red twist-release E-Stop on chassis corners. Halts traction and top-module motion immediately; verify unobstructed access pre-shift.')">1. E-Stop</button>
-                <button type="button" class="practice-deck-tab" onclick="showHotspotInfo('xrayInfo','2.0 m LiDAR Window','Safety-rated 2D/3D LiDAR optics (2.0 m warning / 0.8 m protective stop). Wipe with a clean dry microfiber cloth; never use solvents.')">2. LiDAR (2.0 m)</button>
-                <button type="button" class="practice-deck-tab" onclick="showHotspotInfo('xrayInfo','Chassis Status LED Strip','360-degree status ring: Green = Ready, Amber = Warning/Hold, Red = Protective Stop/E-Stop, Blue = Charging.')">3. Status LED</button>
-                <button type="button" class="practice-deck-tab" onclick="showHotspotInfo('xrayInfo','Wireless Charge Pad (±1 cm)','Inductive charging interface requiring ±1 cm dock alignment. Keep free of metal debris (FOD) and fluids.')">4. Charge Pad</button>
-                <button type="button" class="practice-deck-tab" onclick="showHotspotInfo('xrayInfo','CERT MMT / Lifter Interface','Payload top-module mount (A-250: 250 kg, A-500: 500 kg, A-1000: 1,000 kg). Confirm load is centered and latched before dispatch.')">5. Top Interface</button>
+                <button type="button" class="practice-deck-tab hotspot-pill" data-hs-group="xray" data-hs-idx="1" onclick="showHotspotInfo('xrayInfo','E-Stop Mushroom Button','Red twist-release E-Stop on chassis corners. Halts traction and top-module motion immediately; verify unobstructed access pre-shift.','xray',1)">1. E-Stop</button>
+                <button type="button" class="practice-deck-tab hotspot-pill" data-hs-group="xray" data-hs-idx="2" onclick="showHotspotInfo('xrayInfo','2.0 m LiDAR Window','Safety-rated 2D/3D LiDAR optics (2.0 m warning / 0.8 m protective stop). Wipe with a clean dry microfiber cloth; never use solvents.','xray',2)">2. LiDAR (2.0 m)</button>
+                <button type="button" class="practice-deck-tab hotspot-pill" data-hs-group="xray" data-hs-idx="3" onclick="showHotspotInfo('xrayInfo','Chassis Status LED Strip','360-degree status ring: Green = Ready, Amber = Warning/Hold, Red = Protective Stop/E-Stop, Blue = Charging.','xray',3)">3. Status LED</button>
+                <button type="button" class="practice-deck-tab hotspot-pill" data-hs-group="xray" data-hs-idx="4" onclick="showHotspotInfo('xrayInfo','Wireless Charge Pad (±1 cm)','Inductive charging interface requiring ±1 cm dock alignment. Keep free of metal debris (FOD) and fluids.','xray',4)">4. Charge Pad</button>
+                <button type="button" class="practice-deck-tab hotspot-pill" data-hs-group="xray" data-hs-idx="5" onclick="showHotspotInfo('xrayInfo','CERT MMT / Lifter Interface','Payload top-module mount (A-250: 250 kg, A-500: 500 kg, A-1000: 1,000 kg). Confirm load is centered and latched before dispatch.','xray',5)">5. Top Interface</button>
             </div>
             <div id="xrayInfo" class="md-feedback" hidden></div>
         </div>`
@@ -5047,10 +5062,10 @@ const MORO_CONCEPT_DIAGRAMS = {
         caption: 'Tap any of the 4 live dashboard indicators to see the exact operator action.',
         svg: `<div style="display:flex;flex-direction:column;gap:10px;">
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;">
-                <button type="button" class="practice-deck-tab" onclick="showHotspotInfo('antSimInfo','Ready / Fault State','Green READY = available for dispatch. Amber/Red FAULT = read fault code, clear only operator-level faults, or escalate to L3A.')">Ready / Fault State</button>
-                <button type="button" class="practice-deck-tab" onclick="showHotspotInfo('antSimInfo','Battery SoC & LFP Charge','Verify >= 25% SoC before starting a shift. Route to dock if SoC drops below threshold.')">Battery SoC (LFP)</button>
-                <button type="button" class="practice-deck-tab" onclick="showHotspotInfo('antSimInfo','Localization Confidence','Confirm SLAM localization is locked before dispatch. If lost, drive in <= 0.25 m/s Manual mode to a known landmark and relocalize.')">Localization</button>
-                <button type="button" class="practice-deck-tab" onclick="showHotspotInfo('antSimInfo','Active Mission Queue','Monitor queued transfers, pause or cancel safely, and never force-dispatch into an occupied cell.')">Mission Queue</button>
+                <button type="button" class="practice-deck-tab hotspot-pill" data-hs-group="ant" data-hs-idx="1" onclick="showHotspotInfo('antSimInfo','Ready / Fault State','Green READY = available for dispatch. Amber/Red FAULT = read fault code, clear only operator-level faults, or escalate to L3A.','ant',1)">Ready / Fault State</button>
+                <button type="button" class="practice-deck-tab hotspot-pill" data-hs-group="ant" data-hs-idx="2" onclick="showHotspotInfo('antSimInfo','Battery SoC & LFP Charge','Verify >= 25% SoC before starting a shift. Route to dock if SoC drops below threshold.','ant',2)">Battery SoC (LFP)</button>
+                <button type="button" class="practice-deck-tab hotspot-pill" data-hs-group="ant" data-hs-idx="3" onclick="showHotspotInfo('antSimInfo','Localization Confidence','Confirm SLAM localization is locked before dispatch. If lost, drive in <= 0.25 m/s Manual mode to a known landmark and relocalize.','ant',3)">Localization</button>
+                <button type="button" class="practice-deck-tab hotspot-pill" data-hs-group="ant" data-hs-idx="4" onclick="showHotspotInfo('antSimInfo','Active Mission Queue','Monitor queued transfers, pause or cancel safely, and never force-dispatch into an occupied cell.','ant',4)">Mission Queue</button>
             </div>
             <div id="antSimInfo" class="md-feedback" hidden></div>
         </div>`
@@ -5963,11 +5978,17 @@ function initCReveal() {
     root.classList.add('js-reveal');
     root.querySelectorAll('.c-reveal').forEach(el => io.observe(el));
 }
-function showHotspotInfo(boxId, title, detail) {
+function showHotspotInfo(boxId, title, detail, group, idx) {
     const el = document.getElementById(boxId);
-    if (!el) return;
-    el.hidden = false;
-    el.innerHTML = `<strong>${escapeHtml(title)}:</strong> ${escapeHtml(detail)}`;
+    if (el) {
+        el.hidden = false;
+        el.innerHTML = `<strong>${escapeHtml(title)}:</strong> ${escapeHtml(detail)}`;
+    }
+    if (group && idx !== undefined) {
+        document.querySelectorAll(`[data-hs-group="${group}"]`).forEach(n => {
+            n.classList.toggle('active', String(n.getAttribute('data-hs-idx')) === String(idx));
+        });
+    }
     if (typeof playUiCue === 'function') playUiCue('step');
 }
 function computeFloorReadiness() {
