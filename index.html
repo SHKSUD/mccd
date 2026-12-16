@@ -6008,8 +6008,9 @@ function initCReveal() {
     root.querySelectorAll('.c-reveal').forEach(el => io.observe(el));
 }
 function injectFloorReadinessCard() {
-    const hv = document.getElementById('homeView');
-    if (!hv || document.getElementById('floorReadinessCard')) return;
+    const bHome = document.querySelector('#homeView .vb.b-home');
+    const bTop = bHome ? bHome.querySelector('.b-top') : null;
+    if (!bHome || !bTop || document.getElementById('floorReadinessCard')) return;
     const done = getCompletedModules();
     const totalMods = 41;
     let decCount = 0, sopCount = 0;
@@ -6023,12 +6024,12 @@ function injectFloorReadinessCard() {
     const card = document.createElement('section');
     card.id = 'floorReadinessCard';
     card.className = 'mod-lp-panel';
-    card.style.cssText = 'max-width:1040px;margin:16px auto 0;padding:18px 20px;';
+    card.style.cssText = 'margin:0 0 22px;padding:16px 20px;';
     card.innerHTML = `
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
             <div>
                 <div class="mod-lp-kicker" style="margin-bottom:2px;">Floor Readiness Diagnostic</div>
-                <div style="font-size:16px;font-weight:700;color:var(--ink-primary);">Status: ${escapeHtml(r.tier)}</div>
+                <div style="font-size:15px;font-weight:700;color:var(--ink-primary);">Status: ${escapeHtml(r.tier)}</div>
             </div>
             <button type="button" class="btn btn-primary" onclick="loadModule('${escapeHtml(nextMod)}')">Recommended Next Step (${escapeHtml(nextMod)}) &rarr;</button>
         </div>
@@ -6038,7 +6039,7 @@ function injectFloorReadinessCard() {
             <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border-hairline);"><strong>Decisions &amp; SOPs</strong><br>${decCount} Decisions &middot; ${sopCount} SOPs</div>
             <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border-hairline);"><strong>Next Milestone</strong><br>${escapeHtml(r.next)}</div>
         </div>`;
-    hv.insertBefore(card, hv.firstChild);
+    bTop.insertAdjacentElement('afterend', card);
 }
 function showHotspotInfo(boxId, title, detail, group, idx) {
     const el = document.getElementById(boxId);
