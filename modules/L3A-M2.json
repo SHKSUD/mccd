@@ -383,17 +383,17 @@
       ],
       "content": "When a routine PM inspection uncovers abnormal wear—such as pitted charging contacts or rising wheel drag—switch immediately from the PM checklist to root-cause diagnostics. Catching faults during scheduled PM prevents mid-shift production stops.",
       "microDecision": {
-        "scenario": "{name}, you are called to inspect a MoRo unit with an intermittent drive-wheel fault. What is the correct DiFACTO inspection and recovery sequence?",
+        "scenario": "{name}, during a 90-day Preventive Maintenance (PM) check, you find a loose chassis fastener and dusty LiDAR optics. What do you do?",
         "options": [
-          "Open the drawer while powered and clear the fault in ANT without pressing EMG.",
-          "Press the EMG button, open the MoRo drawer to read the servo motor drive error code, stop MoRo from ANT / Fleet Management, resolve the fault, then release EMG and check the HMI screen.",
-          "Restart the unit from the power switch without reading the servo drive code."
+          "Torque the fastener to spec, clean the LiDAR optics per the 24-hour schedule, and log both actions in the PM record.",
+          "Ignore the fastener until the 365-day wheel replacement.",
+          "Wipe the LiDAR optics with industrial solvent while MoRo is running a mission."
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "consequences": [
-          "Incorrect: Always press the EMG button before opening the MoRo drawer to inspect the servo motor drive.",
-          "Correct: Press EMG, open the drawer to read the servo drive error code, stop MoRo in ANT, implement the fix, then release EMG and verify the HMI screen.",
-          "Incorrect: Power-cycling without reading the servo drive error code loses diagnostic evidence."
+          "Correct: Completing the 90-day fastener torque, 24-hour LiDAR cleaning, and logging the PM visit keeps MoRo compliant.",
+          "Incorrect: Loose chassis fasteners can cause vibration damage and sensor drift long before 365 days.",
+          "Incorrect: Never clean LiDAR optics during a live mission or with harsh solvents."
         ]
       }
     }

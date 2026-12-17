@@ -4475,6 +4475,67 @@ function toggleSopStep(btn) {
     }
     playUiCue(done ? 'pass' : 'step');
 }
+function sequenceDrillHTML(sd) {
+    if (!sd || !Array.isArray(sd.steps) || !sd.steps.length) return '';
+    const indexed = sd.steps.map((t, i) => ({ t, i }));
+    const shuffled = indexed.slice().sort((a, b) => ((a.i * 7 + 3) % indexed.length) - ((b.i * 7 + 3) % indexed.length));
+    window._activeSequenceDrill = sd.steps;
+    return `<div class="micro-decision-card" id="sequenceDrillCard">
+        <div class="sop-checklist-head">
+            <span>Arrange the Sequence (Drag or Tap &uarr;/&darr;)</span>
+            <span class="sop-verified-badge" id="seqVerifiedBadge" hidden>Sequence Verified &#10003;</span>
+        </div>
+        <p class="md-scenario">${escapeHtml(sd.prompt || 'Arrange the steps in the correct order:')}</p>
+        <div id="seqList" style="display:flex;flex-direction:column;gap:8px;">
+            ${shuffled.map((item, pos) => `
+                <div class="sop-step-btn" draggable="true" data-seq-orig="${item.i}" ondragstart="window._seqDragEl=this" ondragover="event.preventDefault()" ondrop="seqDrop(this)" style="align-items:center;justify-content:space-between;cursor:grab;">
+                    <span style="flex:1;padding-right:8px;">${escapeHtml(item.t)}</span>
+                    <span style="display:flex;gap:4px;">
+                        <button type="button" class="audio-btn" style="min-height:32px;padding:2px 8px;" onclick="seqMove(this,-1)" aria-label="Move step up">&uarr;</button>
+                        <button type="button" class="audio-btn" style="min-height:32px;padding:2px 8px;" onclick="seqMove(this,1)" aria-label="Move step down">&darr;</button>
+                    </span>
+                </div>`).join('')}
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:4px;">
+            <button type="button" class="btn btn-primary" onclick="checkSequenceDrill()">Check Sequence</button>
+            <span id="seqFeedback" style="font-size:13.5px;font-weight:600;"></span>
+        </div>
+    </div>`;
+}
+function seqMove(btn, dir) {
+    const row = btn.closest('[data-seq-orig]');
+    const list = document.getElementById('seqList');
+    if (!row || !list) return;
+    if (dir < 0 && row.previousElementSibling) list.insertBefore(row, row.previousElementSibling);
+    else if (dir > 0 && row.nextElementSibling) list.insertBefore(row.nextElementSibling, row);
+    if (typeof playUiCue === 'function') playUiCue('step');
+}
+function seqDrop(targetRow) {
+    const list = document.getElementById('seqList');
+    const drag = window._seqDragEl;
+    if (!list || !drag || drag === targetRow) return;
+    const rows = Array.from(list.children);
+    if (rows.indexOf(drag) < rows.indexOf(targetRow)) list.insertBefore(drag, targetRow.nextSibling);
+    else list.insertBefore(drag, targetRow);
+    if (typeof playUiCue === 'function') playUiCue('step');
+}
+function checkSequenceDrill() {
+    const list = document.getElementById('seqList');
+    const steps = window._activeSequenceDrill || [];
+    if (!list || !steps.length) return;
+    const rows = Array.from(list.children);
+    const ok = rows.every((r, idx) => Number(r.getAttribute('data-seq-orig')) === idx);
+    rows.forEach((r, idx) => {
+        const match = Number(r.getAttribute('data-seq-orig')) === idx;
+        r.classList.toggle('checked', ok);
+        r.style.borderColor = match ? '#16a34a' : '#dc2626';
+    });
+    const badge = document.getElementById('seqVerifiedBadge');
+    if (badge) badge.hidden = !ok;
+    const fb = document.getElementById('seqFeedback');
+    if (fb) fb.textContent = ok ? 'Correct! Exact DiFACTO sequence.' : 'Not quite — check the highlighted steps and reorder.';
+    if (typeof playUiCue === 'function') playUiCue(ok ? 'pass' : 'warn');
+}
 function microDecisionHTML(md) {
     if (!md || !Array.isArray(md.options)) return '';
     let learner = 'Operator';
@@ -4769,8 +4830,10 @@ function renderSection(index) {
         </section>`;
 
     const deckItems = [];
+    const seqHTML = sequenceDrillHTML(sec.sequenceDrill);
     const mdHTML = microDecisionHTML(sec.microDecision);
     if (productWidgetHTML) deckItems.push({ id: 'sim', label: 'Interactive Sim / Diagram', html: productWidgetHTML });
+    if (seqHTML) deckItems.push({ id: 'seq', label: 'Sequence Drill', html: seqHTML });
     if (mdHTML) deckItems.push({ id: 'decision', label: 'Floor Decision', html: mdHTML });
     if (videoHTML) deckItems.push({ id: 'video', label: 'Demo Video', html: videoHTML });
     if (practicalLabHTML) deckItems.push({ id: 'lab', label: 'Practical Scorecard', html: practicalLabHTML });

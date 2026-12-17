@@ -547,6 +547,15 @@
           "Correct: Press EMG, open the drawer to read the servo drive error code, stop MoRo in ANT, implement the fix, then release EMG and verify the HMI screen.",
           "Incorrect: Power-cycling without reading the servo drive error code loses diagnostic evidence."
         ]
+      },
+      "sequenceDrill": {
+        "prompt": "Arrange the 4-step DiFACTO inspection and recovery sequence for an intermittent drive-wheel fault:",
+        "steps": [
+          "Press the EMG button.",
+          "Open the MoRo drawer and check the error code written on the servo motor drive.",
+          "Stop MoRo from ANT software / Fleet Management, look up the recorded error, and implement the solution.",
+          "Release the EMG button and check the HMI screen to confirm no further errors appear."
+        ]
       }
     }
   ],
