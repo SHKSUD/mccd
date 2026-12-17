@@ -4591,7 +4591,7 @@ function goSection(index) {
     stopAudioReader();
     currentSectionIndex = index;
     if (index === 'quiz') {
-        renderQuiz();
+        renderModuleSummary(currentModule);
     } else {
         renderSection(index);
         const dot = document.getElementById(`nav-dot-${index}`);
@@ -5377,6 +5377,51 @@ function playVideoCard(btn) {
 // ═══════════════════════════════════════════════════
 // QUIZ RENDERER
 // ═══════════════════════════════════════════════════
+function renderModuleSummary(data) {
+    if (!data) { renderQuiz(); return; }
+    stopAudioReader();
+    const objs = [];
+    const seen = new Set();
+    (data.sections || []).forEach(s => {
+        (s.learningObjectives || []).forEach(o => {
+            const c = String(o || '').trim();
+            if (c && !seen.has(c.toLowerCase())) { seen.add(c.toLowerCase()); objs.push(c); }
+        });
+    });
+    let sopDone = false, decDone = false;
+    try {
+        sopDone = JSON.parse(localStorage.getItem('moroSopsDone') || '[]').includes(data.moduleId);
+        decDone = JSON.parse(localStorage.getItem('moroDecisionsDone') || '[]').includes(data.moduleId);
+    } catch (e) {}
+    const lastIdx = Math.max(0, (data.sections || []).length - 1);
+    document.getElementById('mainContent').innerHTML = `
+        <div class="view active" id="moduleSummaryCard">
+            <div class="section-eyebrow">${escapeHtml(data.level)} &middot; Module ${escapeHtml(String(data.moduleNumber || ''))} &middot; Module Summary</div>
+            <div class="section-title" role="heading" aria-level="1">Ready for Knowledge Check?</div>
+            <div class="mod-launchpad">
+                <div class="mod-lp-panel">
+                    <div class="mod-lp-kicker">Key Takeaways Covered</div>
+                    <ul class="body-text" style="margin:0 0 0 18px;padding:0;line-height:1.65;">
+                        ${objs.slice(0, 5).map(o => `<li style="margin-bottom:6px;">${escapeHtml(o)}</li>`).join('')}
+                    </ul>
+                </div>
+                <div class="mod-lp-panel">
+                    <div class="mod-lp-kicker">Readiness Check</div>
+                    <ul class="mod-lp-agenda">
+                        <li><span>SOP Checklist</span><span>${sopDone ? 'Verified &#10003;' : 'Optional / Review'}</span></li>
+                        <li><span>Floor Decision</span><span>${decDone ? 'Verified &#10003;' : 'Optional / Review'}</span></li>
+                        <li><span>Pass Gate</span><span>80% + 100% Safety</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="btn-row" style="margin-top:20px;">
+                <button type="button" class="btn btn-secondary" onclick="goSection(${lastIdx})">&larr; Back to Last Section</button>
+                <button type="button" class="btn btn-primary" onclick="renderQuiz()">Start Knowledge Check &rarr;</button>
+            </div>
+        </div>`;
+    if (typeof updateRail === 'function') updateRail();
+    focusHeading();
+}
 function renderQuiz() {
     stopAudioReader();
     const data = currentModule;
