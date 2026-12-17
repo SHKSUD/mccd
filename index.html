@@ -2499,6 +2499,7 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
             box-shadow: none;
         }
         .eyebrow-row { padding-top: 16px; scroll-margin-top: 72px; }
+        [onclick*="L3A-M4"] { display: none !important; }
         .sop-checklist { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-hairline); }
         .sop-checklist-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-secondary); }
         .sop-verified-badge { font-size: 12px; font-weight: 700; color: #16a34a; }
@@ -5838,7 +5839,7 @@ function levelCta(l) {
     const label = 'Level ' + l.id.slice(1);
     return { text: (done === 0 ? 'Start ' : (done >= titles.length ? 'Review ' : 'Continue ')) + label, moduleId: `${l.id}-M${(firstOpen === -1 ? 0 : firstOpen) + 1}` };
 }
-function allModuleIds() { const out = []; LEVELS.forEach(l => builtTitles(l.id).forEach((t, i) => out.push(`${l.id}-M${i + 1}`))); return out; }
+function allModuleIds() { const out = []; LEVELS.forEach(l => builtTitles(l.id).forEach((t, i) => { const id = `${l.id}-M${i + 1}`; if (id !== 'L3A-M4') out.push(id); })); return out; }
 
 function renderGreetingB() {
     const h = document.getElementById('bHello'); if (!h) return;
