@@ -5395,7 +5395,7 @@ function renderModuleSummary(data) {
         learnerName = (localStorage.getItem('moroLearnerName') || '').trim() || 'Operator';
     } catch (e) {}
     const lastIdx = Math.max(0, (data.sections || []).length - 1);
-    const qpItems = Array.isArray(data.quiz) ? data.quiz.slice(0, 4) : [];
+    const qpItems = Array.isArray(data.quiz) ? data.quiz.slice(0, 4) : (data.quiz && Array.isArray(data.quiz.questions) ? data.quiz.questions.slice(0, 4) : []);
     window._qpItems = qpItems;
     const qpHTML = qpItems.length ? `
         <div id="quickPracticeBox" class="mod-lp-panel" style="margin-top:16px;" hidden>
