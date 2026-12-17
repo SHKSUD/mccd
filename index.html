@@ -5388,16 +5388,36 @@ function renderModuleSummary(data) {
             if (c && !seen.has(c.toLowerCase())) { seen.add(c.toLowerCase()); objs.push(c); }
         });
     });
-    let sopDone = false, decDone = false;
+    let sopDone = false, decDone = false, learnerName = 'Operator';
     try {
         sopDone = JSON.parse(localStorage.getItem('moroSopsDone') || '[]').includes(data.moduleId);
         decDone = JSON.parse(localStorage.getItem('moroDecisionsDone') || '[]').includes(data.moduleId);
+        learnerName = (localStorage.getItem('moroLearnerName') || '').trim() || 'Operator';
     } catch (e) {}
     const lastIdx = Math.max(0, (data.sections || []).length - 1);
+    const qpItems = Array.isArray(data.quiz) ? data.quiz.slice(0, 4) : [];
+    window._qpItems = qpItems;
+    const qpHTML = qpItems.length ? `
+        <div id="quickPracticeBox" class="mod-lp-panel" style="margin-top:16px;" hidden>
+            <div class="mod-lp-kicker">Ungraded Warm-Up (${qpItems.length} Questions)</div>
+            ${qpItems.map((q, qi) => `
+                <div style="padding:12px 0;border-bottom:1px solid var(--border-hairline);" data-qp-q="${qi}">
+                    <div style="font-weight:600;font-size:14px;margin-bottom:8px;">${qi + 1}. ${escapeHtml(q.question)}</div>
+                    <div style="display:flex;flex-direction:column;gap:6px;">
+                        ${(q.options || []).map((opt, oi) => `<button type="button" class="md-opt-btn" onclick="pickQuickPractice(${qi},${oi},this)">${escapeHtml(opt)}</button>`).join('')}
+                    </div>
+                    <div style="margin-top:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                        <button type="button" class="btn btn-secondary" style="min-height:36px;padding:4px 12px;font-size:12px;" onclick="toggleQpHint(${qi})">Show Hint</button>
+                        <span id="qpFeedback-${qi}" style="font-size:13px;font-weight:600;"></span>
+                    </div>
+                    <div id="qpHint-${qi}" class="md-feedback" style="margin-top:8px;" hidden>${escapeHtml(q.explanation || 'Review the Key Takeaways above before starting.')}</div>
+                </div>`).join('')}
+        </div>` : '';
     document.getElementById('mainContent').innerHTML = `
         <div class="view active" id="moduleSummaryCard">
             <div class="section-eyebrow">${escapeHtml(data.level)} &middot; Module ${escapeHtml(String(data.moduleNumber || ''))} &middot; Module Summary</div>
             <div class="section-title" role="heading" aria-level="1">Ready for Knowledge Check?</div>
+            <p class="body-text" style="margin:6px 0 0;">Hi ${escapeHtml(learnerName)}, you&rsquo;ve just covered <strong>${escapeHtml(data.title)}</strong>. Review your takeaways or try an ungraded warm-up below.</p>
             <div class="mod-launchpad">
                 <div class="mod-lp-panel">
                     <div class="mod-lp-kicker">Key Takeaways Covered</div>
@@ -5414,13 +5434,30 @@ function renderModuleSummary(data) {
                     </ul>
                 </div>
             </div>
+            ${qpHTML}
             <div class="btn-row" style="margin-top:20px;">
                 <button type="button" class="btn btn-secondary" onclick="goSection(${lastIdx})">&larr; Back to Last Section</button>
+                ${qpItems.length ? `<button type="button" class="btn btn-secondary" onclick="const b=document.getElementById('quickPracticeBox');if(b)b.hidden=!b.hidden;">Quick Practice (${qpItems.length} Questions)</button>` : ''}
                 <button type="button" class="btn btn-primary" onclick="renderQuiz()">Start Knowledge Check &rarr;</button>
             </div>
         </div>`;
     if (typeof updateRail === 'function') updateRail();
     focusHeading();
+}
+function pickQuickPractice(qi, oi, btn) {
+    const q = (window._qpItems || [])[qi];
+    if (!q) return;
+    const ok = oi === q.correctAnswer;
+    const wrap = btn.closest('[data-qp-q]');
+    if (wrap) wrap.querySelectorAll('.md-opt-btn').forEach(b => b.classList.remove('is-correct', 'is-wrong'));
+    btn.classList.add(ok ? 'is-correct' : 'is-wrong');
+    const fb = document.getElementById(`qpFeedback-${qi}`);
+    if (fb) fb.textContent = ok ? 'Correct \u2713' : 'Try again or check Hint';
+    if (typeof playUiCue === 'function') playUiCue(ok ? 'pass' : 'warn');
+}
+function toggleQpHint(qi) {
+    const h = document.getElementById(`qpHint-${qi}`);
+    if (h) h.hidden = !h.hidden;
 }
 function renderQuiz() {
     stopAudioReader();
