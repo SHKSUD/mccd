@@ -116,6 +116,15 @@
           "Incorrect: Charging and handoff alignment require ±1 cm tolerance; forcing a mission risks a dock collision.",
           "Incorrect: Never apply physical force to align MoRo; always use <= 0.25 m/s Manual recovery."
         ]
+      },
+      "sequenceDrill": {
+        "prompt": "Arrange the 4-step ±1 cm docking and charging verification sequence:",
+        "steps": [
+          "Confirm the wireless dock pad is free of debris and fluids.",
+          "Assign a dock-and-charge mission in ANT Fleet Manager.",
+          "Verify MoRo aligns within ±1 cm and the status LED shows Charging (White blink).",
+          "If misaligned, switch to <= 0.25 m/s Manual mode, back out 1.5 m, and retry auto-dock."
+        ]
       }
     }
   ],

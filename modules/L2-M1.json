@@ -52,6 +52,15 @@
       "widget": {
         "type": "boot-redock-sim",
         "mode": "boot"
+      },
+      "sequenceDrill": {
+        "prompt": "Arrange the 4-step pre-shift startup and mission dispatch sequence:",
+        "steps": [
+          "Walk around MoRo to confirm E-Stops are released and the 2.0 m LiDAR window is clean.",
+          "Power on MoRo and wait 45-60 s for boot and Safety Reset.",
+          "Verify >= 25% SoC and SLAM localization lock in ANT Fleet Manager.",
+          "Confirm the aisle is clear and dispatch the mission."
+        ]
       }
     },
     {

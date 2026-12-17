@@ -55,7 +55,16 @@
           "term": "fault code tree",
           "note": "A hierarchical structure organizing fault codes from broad category down to specific identified cause."
         }
-      ]
+      ],
+      "sequenceDrill": {
+        "prompt": "Arrange the 4-step DiFACTO fault-tree isolation sequence:",
+        "steps": [
+          "Identify the fault domain in ANT (NAV/SLAM, PWR/BMS, DRV/MECH, or COM/CELL).",
+          "Press EMG before opening the MoRo drawer to inspect internal hardware.",
+          "Read the servo drive or FX5 PLC alarm register (D1018-D1024).",
+          "Implement the fix, release EMG, and verify the HMI screen is clear."
+        ]
+      }
     },
     {
       "sectionId": 4,

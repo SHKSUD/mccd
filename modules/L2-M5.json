@@ -101,6 +101,15 @@
           "Incorrect: Charging and handoff alignment require ±1 cm tolerance; forcing a mission risks a dock collision.",
           "Incorrect: Never apply physical force to align MoRo; always use <= 0.25 m/s Manual recovery."
         ]
+      },
+      "sequenceDrill": {
+        "prompt": "Arrange the 4-step operator fault triage and safe recovery sequence:",
+        "steps": [
+          "Do not push MoRo; read the chassis LED and ANT Fleet Manager fault code.",
+          "Check the 2.0 m LiDAR zone for obstacles or transparent/reflective hazards.",
+          "If blocking an aisle, clear only operator-level faults or jog out at <= 0.25 m/s Manual mode.",
+          "Escalate repeated or critical faults (e.g., D1018) to L3A Maintenance."
+        ]
       }
     }
   ],
