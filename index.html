@@ -3100,7 +3100,7 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
         </div>
     </section>
 
-    <p class="foot-welcome"><button class="foot-link" id="footGlossary" onclick="loadGlossary()">Glossary</button><span class="foot-sep" aria-hidden="true">&middot;</span><button class="foot-link" id="footVideos" onclick="loadVideos()">Videos</button><span class="foot-sep" aria-hidden="true">&middot;</span><button class="foot-link" id="footOffline" onclick="openInstallPanel(event)">Use offline</button><span class="foot-sep" aria-hidden="true">&middot;</span><button class="foot-link" id="footExportProgress" onclick="exportProgressBackup()">Back up progress</button><span class="foot-sep" aria-hidden="true">&middot;</span><button class="foot-link" id="footRestoreProgress" onclick="triggerProgressRestore()">Restore progress</button><input type="file" id="progressRestoreInput" accept="application/json,.json" hidden onchange="restoreProgressFromFile(this)"><span class="foot-sep" aria-hidden="true">&middot;</span><button class="foot-link" id="footWelcome" onclick="showWelcome()">Welcome screen</button><span class="foot-sep" aria-hidden="true">&middot;</span><a class="foot-link" id="footFeedback" href="#" hidden onclick="return sendFeedback(event)">Tell us what you are stuck on</a><span class="foot-sep" id="footFeedbackSep" aria-hidden="true" hidden>&middot;</span><a class="foot-link" href="https://www.difacto.com/" target="_top" rel="noopener" data-difacto-site onclick="return leaveForDifacto(event)">DiFACTO website</a><span id="progressBackupStatus" role="status" aria-live="polite" style="display:block;margin-top:8px;font-size:12.5px;color:var(--muted);"></span></p>
+    <p class="foot-welcome"><button class="foot-link" id="footGlossary" onclick="loadGlossary()">Glossary</button><span class="foot-sep" aria-hidden="true">&middot;</span><button class="foot-link" id="footFloorLookup" onclick="openFloorLookup('leds')">Floor Lookup</button><span class="foot-sep" aria-hidden="true">&middot;</span><button class="foot-link" id="footVideos" onclick="loadVideos()">Videos</button><span class="foot-sep" aria-hidden="true">&middot;</span><button class="foot-link" id="footOffline" onclick="openInstallPanel(event)">Use offline</button><span class="foot-sep" aria-hidden="true">&middot;</span><button class="foot-link" id="footExportProgress" onclick="exportProgressBackup()">Back up progress</button><span class="foot-sep" aria-hidden="true">&middot;</span><button class="foot-link" id="footRestoreProgress" onclick="triggerProgressRestore()">Restore progress</button><input type="file" id="progressRestoreInput" accept="application/json,.json" hidden onchange="restoreProgressFromFile(this)"><span class="foot-sep" aria-hidden="true">&middot;</span><button class="foot-link" id="footWelcome" onclick="showWelcome()">Welcome screen</button><span class="foot-sep" aria-hidden="true">&middot;</span><a class="foot-link" id="footFeedback" href="#" hidden onclick="return sendFeedback(event)">Tell us what you are stuck on</a><span class="foot-sep" id="footFeedbackSep" aria-hidden="true" hidden>&middot;</span><a class="foot-link" href="https://www.difacto.com/" target="_top" rel="noopener" data-difacto-site onclick="return leaveForDifacto(event)">DiFACTO website</a><span id="progressBackupStatus" role="status" aria-live="polite" style="display:block;margin-top:8px;font-size:12.5px;color:var(--muted);"></span></p>
     <footer class="section-footer" style="margin-top:48px;">
         <p>&copy; 2026 DiFACTO Robotics &amp; Automation &middot; <a href="https://www.difacto.com" target="_blank" rel="noopener">www.difacto.com</a></p>
     </footer>
@@ -3216,7 +3216,8 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
     <div class="drawer-body" id="drawerBody"></div>
     <div class="drawer-footer" id="drawerFooter">
         <div class="finish-seg drawer-finish-seg" id="drawerFinishSeg" role="radiogroup" aria-label="Appearance finish"></div>
-        <button class="drawer-lock drawer-offline" id="drawerOffline" onclick="menuOffline(event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Use offline</button>
+        <button class="drawer-lock drawer-offline" id="drawerFloorLookup" onclick="openFloorLookup('leds')">Floor Lookup</button>
+<button class="drawer-lock drawer-offline" id="drawerOffline" onclick="menuOffline(event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Use offline</button>
         <a class="drawer-lock drawer-site" href="https://www.difacto.com/" target="_top" rel="noopener" data-difacto-site onclick="return leaveForDifacto(event)">DiFACTO website</a>
         <button class="drawer-lock drawer-welcome" id="drawerWelcome" onclick="menuWelcome()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>Welcome screen</button>
         <button class="drawer-lock" id="drawerReviewBtn" onclick="toggleReviewerBypass()" hidden>Reviewer bypass: OFF</button>
@@ -3270,6 +3271,31 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
 <div class="offline-pill" id="offlinePill" role="status" hidden>You're offline. Saved modules still work.</div>
 
 <!-- IN-APP FEEDBACK MODAL (100% Free, zero setup) -->
+<div class="fb-modal-overlay" id="floorLookupOverlay" hidden onclick="if(event.target===this)closeFloorLookup()">
+    <div class="fb-modal" role="dialog" aria-modal="true" aria-labelledby="flTitle" style="max-width:680px;">
+        <div class="fb-modal-head">
+            <h2 id="flTitle" style="margin:0;font-size:18px;">Floor Lookup — LEDs &amp; ANT Alarms</h2>
+            <button type="button" class="fb-modal-close" onclick="closeFloorLookup()" aria-label="Close Floor Lookup">&times;</button>
+        </div>
+        <div class="practice-deck-tabs" style="margin:12px 0;">
+            <button type="button" class="practice-deck-tab active" id="flTabLeds" onclick="switchFloorLookupTab('leds')">Chassis LEDs</button>
+            <button type="button" class="practice-deck-tab" id="flTabAlarms" onclick="switchFloorLookupTab('alarms')">ANT Alarms (D1018–D1024)</button>
+        </div>
+        <div id="flPanelLeds" style="max-height:55vh;overflow:auto;font-size:13.5px;">
+            <table style="width:100%;border-collapse:collapse;">
+                <thead><tr><th style="text-align:left;padding:6px;border-bottom:1px solid var(--border-hairline);">LED Pattern</th><th style="text-align:left;padding:6px;border-bottom:1px solid var(--border-hairline);">Meaning</th><th style="text-align:left;padding:6px;border-bottom:1px solid var(--border-hairline);">First Floor Action</th></tr></thead>
+                <tbody id="flLedsBody"></tbody>
+            </table>
+        </div>
+        <div id="flPanelAlarms" hidden style="max-height:55vh;overflow:auto;font-size:13.5px;">
+            <input type="search" id="flAlarmSearch" placeholder="Search code (D1018, B28) or fault..." oninput="filterAntAlarms(this.value)" style="width:100%;min-height:40px;padding:8px 12px;margin-bottom:10px;border-radius:10px;border:1px solid var(--border-hairline);background:var(--surface-control);color:var(--ink-primary);">
+            <table style="width:100%;border-collapse:collapse;">
+                <thead><tr><th style="text-align:left;padding:6px;border-bottom:1px solid var(--border-hairline);">Register / Bit</th><th style="text-align:left;padding:6px;border-bottom:1px solid var(--border-hairline);">Severity</th><th style="text-align:left;padding:6px;border-bottom:1px solid var(--border-hairline);">Description &amp; Action</th></tr></thead>
+                <tbody id="flAlarmsBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
 <div class="fb-modal-overlay" id="fbModalOverlay" hidden onclick="if(event.target===this)closeFeedbackModal()">
     <div class="fb-modal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
         <div class="fb-modal-head">
@@ -6122,6 +6148,64 @@ function injectFloorReadinessCard() {
             <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border-hairline);"><strong>Next Milestone</strong><br>${escapeHtml(r.next)}</div>
         </div>`;
     bTop.insertAdjacentElement('afterend', card);
+}
+const FLOOR_LEDS_DATA = [
+    ['White + Green (alt blink)', 'Steady State', 'Normal idle; ready for ANT dispatch.'],
+    ['Blue blink', 'All Error OK', 'System clear; no active faults.'],
+    ['Red fast blink', 'AMR Fault / Error', 'Check ANT / HMI fault code; press EMG before opening drawer.'],
+    ['Cyan blink (Left/Right)', 'Vehicle Moving / Turning', 'Keep 2.0 m zone clear; do not cross path.'],
+    ['Green blink', 'ANT Mission Running', 'Autonomous transfer active; yield right-of-way.'],
+    ['Amber blink', 'Warning', 'Check outer/middle zone or low battery; clear obstruction.'],
+    ['White blink', 'Pause / Manual / Charging', 'Confirm operator mode or >= 25% SoC before dispatch.']
+];
+const ANT_ALARMS_DATA = [
+    ['D1018.0 / B10', 'CRITICAL', 'Generic Critical Error — Stop MoRo, press EMG, escalate to L3A.'],
+    ['D1018.2 / B12', 'CRITICAL', 'No Range Data Available — Inspect 2.0 m LiDAR optics & cabling.'],
+    ['D1018.3 / B13', 'CRITICAL', 'Bus Link Broken — LOTO & inspect internal FX5 / drive bus.'],
+    ['D1018.6 / B16', 'CRITICAL', 'Steering Calibration Failed — Escalate to L3A for ANT Lab calibration.'],
+    ['D1018.7 / B17', 'CRITICAL', 'IO Board Link Broken — Check FX5 I/O power & bus connector.'],
+    ['D1018.B / B1B', 'CRITICAL', 'Temperature Critically High (>55°C) — Immediate LOTO & battery quarantine.'],
+    ['D1019.1 / B21', 'ERROR', 'Vehicle Lost (Auto Mode) — Switch to <=0.25 m/s Manual, move to landmark & relocalize.'],
+    ['D1019.2 / B22', 'ERROR', 'Encoder Speed Too High — Press EMG, inspect servo drive error in drawer.'],
+    ['D1019.3 / B23', 'ERROR', 'PLC Communication Interrupted — Check Wi-Fi / FX5 handshake link.'],
+    ['D1019.4 / B24', 'ERROR', 'Too Far From Path (Auto) — Manual <=0.25 m/s recovery back to route.'],
+    ['D1019.8 / B28', 'ERROR', 'Battery Critically Low — Route immediately to ±1 cm charging dock.'],
+    ['D1020.2-3 / B32-B33', 'WARNING', 'Front/Rear Scanner OSSD Fault — Clean LiDAR window; check safety relay.'],
+    ['D1020.5 / B35', 'WARNING', 'Stopped by Obstacle — Clear 2.0 m zone; do not push MoRo.'],
+    ['D1020.9 / B39', 'WARNING', 'Battery Low — Finish current transfer and dock for charge.'],
+    ['D1021.0 / B40', 'WARNING', 'Temperature Too High — Monitor thermal trend; prepare quarantine if >=55°C.'],
+    ['D1022.4 / B54', 'NOTICE', 'Manual Mode — <=0.25 m/s jog active; deadman required.'],
+    ['D1024.1-5 / B71-B75', 'INFO', 'Motion State (Forward/Back/Turn) — Normal autonomous motion telemetry.']
+];
+function openFloorLookup(tab) {
+    const ov = document.getElementById('floorLookupOverlay');
+    if (!ov) return;
+    if (typeof closeMenu === 'function') closeMenu();
+    const lb = document.getElementById('flLedsBody');
+    if (lb && !lb.innerHTML) {
+        lb.innerHTML = FLOOR_LEDS_DATA.map(r => `<tr><td style="padding:7px 6px;border-bottom:1px solid var(--border-hairline);font-weight:600;">${escapeHtml(r[0])}</td><td style="padding:7px 6px;border-bottom:1px solid var(--border-hairline);">${escapeHtml(r[1])}</td><td style="padding:7px 6px;border-bottom:1px solid var(--border-hairline);">${escapeHtml(r[2])}</td></tr>`).join('');
+    }
+    filterAntAlarms('');
+    switchFloorLookupTab(tab || 'leds');
+    ov.hidden = false;
+}
+function closeFloorLookup() {
+    const ov = document.getElementById('floorLookupOverlay');
+    if (ov) ov.hidden = true;
+}
+function switchFloorLookupTab(tab) {
+    const isLeds = tab !== 'alarms';
+    document.getElementById('flPanelLeds').hidden = !isLeds;
+    document.getElementById('flPanelAlarms').hidden = isLeds;
+    document.getElementById('flTabLeds').classList.toggle('active', isLeds);
+    document.getElementById('flTabAlarms').classList.toggle('active', !isLeds);
+}
+function filterAntAlarms(q) {
+    const ab = document.getElementById('flAlarmsBody');
+    if (!ab) return;
+    const term = String(q || '').trim().toLowerCase();
+    const rows = term ? ANT_ALARMS_DATA.filter(r => r.join(' ').toLowerCase().includes(term)) : ANT_ALARMS_DATA;
+    ab.innerHTML = rows.map(r => `<tr><td style="padding:7px 6px;border-bottom:1px solid var(--border-hairline);font-weight:600;">${escapeHtml(r[0])}</td><td style="padding:7px 6px;border-bottom:1px solid var(--border-hairline);">${escapeHtml(r[1])}</td><td style="padding:7px 6px;border-bottom:1px solid var(--border-hairline);">${escapeHtml(r[2])}</td></tr>`).join('');
 }
 function showHotspotInfo(boxId, title, detail, group, idx) {
     const el = document.getElementById(boxId);
