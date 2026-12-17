@@ -47,7 +47,7 @@
         "Understand general categories of battery-related diagnostic signals",
         "Distinguish normal aging from an abnormal issue"
       ],
-      "content": "Battery diagnostics track three core indicators—charge duration, shift runtime, and cell voltage balance:\n- Normal aging vs. fault: gradual decline across months reflects normal LFP aging, whereas a sudden drop signals a pack or charger fault.\n- BMS telemetry: inspect State of Health (SoH %), max cell-voltage delta (mV), and pack temperature (°C) against the DiFacto Battery Service Spec.\n- Thermal quarantine (> 45 °C): if a pack hits 52 °C with a 140 mV cell delta, apply OSHA 1910.147 LOTO and quarantine it immediately.",
+      "content": "Battery diagnostics track three core indicators—charge duration, shift runtime, and cell voltage balance:\n- Normal aging vs. fault: gradual decline across months reflects normal LFP aging, whereas a sudden drop signals a pack or charger fault.\n- BMS telemetry: inspect State of Health (SoH %), max cell-voltage delta (mV), and pack temperature (°C) against the DiFacto Battery Service Spec.\n- Thermal quarantine (> 45 °C): if a pack hits 52 °C with a 140 mV cell delta, apply OSHA 1910.147 LOTO and quarantine it immediately.\n\nConfirmed DiFacto BMS thresholds: 70% SoH cutoff, 100 mV max cell-voltage delta, 1,000-cycle threshold, and 55°C over-temperature quarantine cutoff.",
       "widget": {
         "type": "concept-diagram",
         "mode": "bms-triage-matrix"
@@ -95,7 +95,7 @@
         "Understand general safety considerations specific to battery handling",
         "Recognize when battery work falls within Technician scope versus requiring escalation"
       ],
-      "content": "LFP chemistry is thermally stable, but battery packs still carry high energy. Always apply OSHA 1910.147 LOTO and verify 0 V DC before opening covers or disconnecting harnesses. Never charge or handle a swollen, leaking, odorous, or over-temperature (> 45 °C) pack—quarantine it and escalate immediately.",
+      "content": "LFP chemistry is thermally stable, but battery packs still carry high energy. Always apply OSHA 1910.147 LOTO and verify 0 V DC before opening covers or disconnecting harnesses. Never charge or handle a swollen, leaking, odorous, or over-temperature (> 45 °C) pack—quarantine it and escalate immediately.\n\nConfirmed LOTO isolation: open the main DC isolator located at the back drawer of MoRo and wait 5 minutes (300 s) for capacitor bleed-down before verifying 0 V DC.",
       "keyTerms": [
         {
           "term": "Lockout/tagout (LOTO)",

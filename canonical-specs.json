@@ -6,34 +6,47 @@
     "manufacturer": "DiFacto Robotics & Automation Pvt. Ltd.",
     "hmiPlatform": "ANT (Fleet Manager)"
   },
-  "variants": [
-    {
-      "id": "A-250",
+  "variants": {
+    "A-250": {
       "payloadKg": 250,
-      "role": "Light assembly & small-item transport",
-      "topModules": ["MMT", "Lifter"]
+      "weightKg": 220,
+      "dimensionsMm": "980x720x300",
+      "maxSpeedMs": 1.5,
+      "accuracy": "±1 cm / ±1°",
+      "runtimeHrs": 8,
+      "wirelessChargeMin": "<30 (10-80%)"
     },
-    {
-      "id": "A-500",
-      "payloadKg": 500,
-      "role": "Machine tending & part transfer",
-      "topModules": ["MMT", "Lifter"]
+    "A-600": {
+      "payloadKg": 600,
+      "weightKg": 240,
+      "dimensionsMm": "1000x750x350",
+      "maxSpeedMs": 1.2,
+      "accuracy": "±1 cm / ±1°",
+      "runtimeHrs": 8,
+      "wirelessChargeMin": "<30 (10-80%)"
     },
-    {
-      "id": "A-1000",
-      "payloadKg": 1000,
-      "role": "Heavy transfer & forklift replacement",
-      "topModules": ["Lifter"]
+    "A-1200": {
+      "payloadKg": 1200,
+      "weightKg": 400,
+      "dimensionsMm": "1500x900x350",
+      "maxSpeedMs": 0.8,
+      "accuracy": "±2 cm / ±1°",
+      "runtimeHrs": 6,
+      "wirelessChargeMin": "<50 (10-80%)"
     }
-  ],
+  },
   "topModules": {
     "MMT": {
       "fullName": "Material Movement Top",
-      "bannedAliases": ["Material Movement Trolley"]
+      "bannedAliases": [
+        "Material Movement Trolley"
+      ]
     },
     "Lifter": {
       "fullName": "Lift Only",
-      "bannedAliases": ["Lift & Rotate"]
+      "bannedAliases": [
+        "Lift & Rotate"
+      ]
     }
   },
   "safety": {
@@ -96,5 +109,25 @@
     "A-1200",
     "Material Movement Trolley",
     "Lift & Rotate"
-  ]
+  ],
+  "bms": {
+    "chemistry": "LFP",
+    "sohCutoffPct": 70,
+    "maxCellDeltaMv": 100,
+    "cycleThreshold": 1000,
+    "thermalCutoffC": 55,
+    "dcBleedTimeSec": 300,
+    "dcIsolatorLocation": "back drawer"
+  },
+  "pmIntervals": {
+    "lidarCleanHours": 24,
+    "fastenerCheckDays": 90,
+    "wheelReplaceDays": 365
+  },
+  "plc": {
+    "cpu": "Mitsubishi FX5",
+    "assignableBits": 64,
+    "inputs": "X0-X17",
+    "outputs": "Y0-Y37"
+  }
 }

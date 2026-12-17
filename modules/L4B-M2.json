@@ -33,7 +33,7 @@
         "Understand general PLC programming concepts relevant to this integration work",
         "Recognize the distinction between reading PLC status and understanding or writing PLC-side logic"
       ],
-      "content": "Replace blind PLC timers with deterministic sensor-confirmed state machines:\n- State transitions: structure `DB_MoRo_Handshake` around `IDLE` -> `DOCK_OK` (±1 cm locked) -> `TRANSFER_ACTIVE` (`FANUC_Cell_Ready` and `Transfer_Permit` TRUE) -> `COMPLETE` -> `FAULT_HOLD` on any interlock drop.\n- Watchdog supervision: monitor a toggling 1 Hz PLC-to-MoRo heartbeat bit; on timeout, assert `FAULT_HOLD` and require manual re-sync from `IDLE`.",
+      "content": "Replace blind PLC timers with deterministic sensor-confirmed state machines:\n- State transitions: structure `DB_MoRo_Handshake` around `IDLE` -> `DOCK_OK` (±1 cm locked) -> `TRANSFER_ACTIVE` (`FANUC_Cell_Ready` and `Transfer_Permit` TRUE) -> `COMPLETE` -> `FAULT_HOLD` on any interlock drop.\n- Watchdog supervision: monitor a toggling 1 Hz PLC-to-MoRo heartbeat bit; on timeout, assert `FAULT_HOLD` and require manual re-sync from `IDLE`.\n\nConfirmed onboard PLC: Mitsubishi FX5 CPU with 64 assignable bits. Key Inputs (X0-X17): X0/X1 Charging Stop/Start PB, X2 Fault Reset PB, X3-X5 Cobot Cycle/Auto/Reset PB, X6-X11 Front/Rear AS DSSD-1/2, X12-X13 Lift Up/Down Feedback. Key Outputs (Y0-Y37): Y0 Charge ON Coil, Y1-Y6 Direction LEDs, Y7 Fault Reset LED, Y26-Y27 Lift Up/Down, Y28-Y30 EMG Lamps, Y31 Safety OK.",
       "keyTerms": [
         {
           "term": "mission logic",

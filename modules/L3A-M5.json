@@ -49,7 +49,7 @@
         "Understand the general structure of a fault code hierarchy",
         "Know how to navigate from a general fault category to a specific cause"
       ],
-      "content": "MoRo fault codes group into four diagnostic domains so you isolate the right subsystem before swapping parts:\n- NAV / SLAM: localization drops, map mismatches, and LiDAR timeouts.\n- PWR / BMS: LFP over-temperature, cell delta-V imbalance, and wireless charger timeouts.\n- DRV / MECH: drive overcurrent, encoder faults, and brake interlocks.\n- COM / CELL: Wi-Fi dropouts, PLC/FANUC handshake timeouts, and CERT lock sensors.",
+      "content": "MoRo fault codes group into four diagnostic domains so you isolate the right subsystem before swapping parts:\n- NAV / SLAM: localization drops, map mismatches, and LiDAR timeouts.\n- PWR / BMS: LFP over-temperature, cell delta-V imbalance, and wireless charger timeouts.\n- DRV / MECH: drive overcurrent, encoder faults, and brake interlocks.\n- COM / CELL: Wi-Fi dropouts, PLC/FANUC handshake timeouts, and CERT lock sensors.\n\nConfirmed ANT alarm register mapping: D1018 (B10-B1F) Critical, D1019 (B20-B2F) Errors, D1020-D1021 (B30-B40) Warnings, D1022 (B50-B5F) Notices, and D1024 (B70-B7E) Information.",
       "keyTerms": [
         {
           "term": "fault code tree",
