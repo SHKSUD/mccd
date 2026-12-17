@@ -46,7 +46,7 @@
         "Know that a payload attachment must be confirmed secure and correctly configured before a mission is assigned",
         "Know why attachment verification matters before mission assignment"
       ],
-      "content": "Before starting any material transfer, confirm the payload and CERT top module are secure using this 3-point pre-flight check:\n- Rated weight: verify total payload plus CERT dead weight stays within unit limits (A-250: 250 kg, A-500: 500 kg, A-1000: 1,000 kg).\n- Datum & clearance: confirm the tray or cart sits flush inside datum pins with zero overhang into the LiDAR plane.\n- Sensor lock: verify the top-module seated sensor reads TRUE in Fleet Manager.",
+      "content": "Before starting any material transfer, confirm the payload and CERT top module are secure using this 3-point pre-flight check:\n- Rated weight: verify total payload plus CERT dead weight stays within unit limits (A-250: 250 kg, A-600: 600 kg, A-1200: 1,200 kg).\n- Datum & clearance: confirm the tray or cart sits flush inside datum pins with zero overhang into the LiDAR plane.\n- Sensor lock: verify the top-module seated sensor reads TRUE in Fleet Manager.",
       "diagram": "chassis-xray"
     },
     {
@@ -208,7 +208,7 @@
     ],
     "steps": [
       "Match cards to the confirmed payload configurations (CERT MMT, CERT Lifter, and conveyor) and to the handling need each suits.",
-      "Confirm the attachment is secure using the CERT Pre-Flight Checklist: verify total weight within variant limit (A-250: 250 kg, A-500: 500 kg, A-1000: 1,000 kg), flush seating inside datum pins with zero LiDAR overhang, and lock/seated sensor TRUE in Fleet Manager.",
+      "Confirm the attachment is secure using the CERT Pre-Flight Checklist: verify total weight within variant limit (A-250: 250 kg, A-600: 600 kg, A-1200: 1,200 kg), flush seating inside datum pins with zero LiDAR overhang, and lock/seated sensor TRUE in Fleet Manager.",
       "Case discussion: an attachment looks misaligned. Learners say what to do: do not force it, note the issue and escalate.",
       "Watch a loaded unit move from the marked area, if a payload is available. Discuss how weight shifts the center of gravity and affects stopping and stability, especially with lifting.",
       "State the rule: never adjust or steady a load manually while MoRo is moving. Maintain >= 2.0 m interactive zone clearance (ISO 3691-4 / OSHA 1910.176) around loaded units.",

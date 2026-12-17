@@ -93,7 +93,7 @@
         "Understand why integration failure handling needs explicit design",
         "Recognize the risk of an integration that fails silently"
       ],
-      "content": "Networks and servers drop briefly on real plant floors, so integrations must recover without ghost missions or stranded robots. Suppose MES hits a 90-second HTTP 503 outage while an A-500 tends CNC-02. Unique `idempotency_key` values block duplicate dispatches when MES retries. Meanwhile, ANT buffers `IN_PROGRESS` and `COMPLETED` webhooks locally and replays them once HTTP 200 returns.",
+      "content": "Networks and servers drop briefly on real plant floors, so integrations must recover without ghost missions or stranded robots. Suppose MES hits a 90-second HTTP 503 outage while an A-600 tends CNC-02. Unique `idempotency_key` values block duplicate dispatches when MES retries. Meanwhile, ANT buffers `IN_PROGRESS` and `COMPLETED` webhooks locally and replays them once HTTP 200 returns.",
       "keyTerms": []
     },
     {

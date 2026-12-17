@@ -42,7 +42,7 @@
         "Dry-run logic review, reduced-speed empty test run, then loaded verification with E-Stop supervision",
         "Deploy directly to all units at full speed during peak shift",
         "Test only the final docking step and skip transit waypoints",
-        "Skip dry-run logic review and test directly with a 1,000 kg load"
+        "Skip dry-run logic review and test directly with a 1,200 kg load"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Staged commissioning (dry run → empty low-speed → loaded) catches waypoint and timing bugs safely."

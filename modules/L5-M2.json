@@ -28,7 +28,7 @@
         "Understand the concept of assessment validity",
         "Recognize common ways an assessment can fail to measure what it intends to"
       ],
-      "content": "Valid assessments test the exact skill required on the job—written exams verify concepts, while practical rubrics verify safe floor execution:\n- Dual-gate policy: Level 2+ certification requires passing BOTH the written exam (`L1: 70%`, `L2/L3A/L3B: 80%`, `L4A/L4B/L5: 85%`) AND the observed practical rubric.\n- Safety veto: any safety or OSHA 1910.147 LOTO breach is a non-compensatory automatic fail.",
+      "content": "Valid assessments test the exact skill required on the job—written exams verify concepts, while practical rubrics verify safe floor execution:\n- Dual-gate policy: Level 2+ certification requires passing BOTH the written exam (`L1: 70%`, `L2/L3A/L3B: 80%`, `L4A/L4B/L5: 85%`) AND the observed practical rubric.\n- Safety veto: any safety or DiFACTO EMG + Back-Drawer DC Isolator breach is a non-compensatory automatic fail.",
       "keyTerms": [
         {
           "term": "assessment validity",

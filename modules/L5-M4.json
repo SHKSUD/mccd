@@ -28,7 +28,7 @@
         "Understand the proposed minimum lab specification for L2 and above",
         "Recognize how lab requirements scale with the level being taught"
       ],
-      "content": "Stage lab infrastructure to match each cohort's certification level:\n- Level 2+ baseline: at least one A-250-MMT unit, ANT Server workstation, >= 10 x 8 m taped demo bay with >= 2.0 m learner standoff, verified E-stops, offline Academy cache, and printed A5 floor cards (`cards/*.pdf`).\n- Level 3A+ additions: calibrated maintenance tools, spare sensors, OSHA 1910.147 LOTO lock kit, VLAN switching, and FANUC controller access.",
+      "content": "Stage lab infrastructure to match each cohort's certification level:\n- Level 2+ baseline: at least one A-250-MMT unit, ANT Server workstation, >= 10 x 8 m taped demo bay with >= 2.0 m learner standoff, verified E-stops, offline Academy cache, and printed A5 floor cards (`cards/*.pdf`).\n- Level 3A+ additions: calibrated maintenance tools, spare sensors, DiFACTO EMG + Back-Drawer DC Isolator lock kit, VLAN switching, and FANUC controller access.",
       "keyTerms": [
         {
           "term": "ANT Server",
@@ -174,8 +174,8 @@
       "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
     },
     {
-      "code": "OSHA 1910.147",
-      "summary": "Control of hazardous energy (Lockout / Tagout — LOTO)"
+      "code": "DiFACTO EMG + DC Isolator",
+      "summary": "Control of hazardous energy (Lockout / Tagout — EMG + DC Isolation)"
     },
     {
       "code": "OSHA 1910.176",

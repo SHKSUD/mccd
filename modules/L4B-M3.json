@@ -21,7 +21,7 @@
       "keyTerms": [
         {
           "term": "CERT top module",
-          "note": "DiFACTO's confirmed active payload interfaces: MMT (Material Movement Top for A-250/A-500) and Lifter (Lift Only for A-250/A-500/A-1000)."
+          "note": "DiFACTO's confirmed active payload interfaces: MMT (Material Movement Top for A-250/A-600) and Lifter (Lift Only for A-250/A-600/A-1200)."
         }
       ]
     },
@@ -181,8 +181,8 @@
       "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
     },
     {
-      "code": "OSHA 1910.147",
-      "summary": "Control of hazardous energy (Lockout / Tagout — LOTO)"
+      "code": "DiFACTO EMG + DC Isolator",
+      "summary": "Control of hazardous energy (Lockout / Tagout — EMG + DC Isolation)"
     }
   ],
   "practicalLab": {
@@ -190,14 +190,14 @@
     "title": "CERT MMT & CERT Lifter Configuration",
     "preLabSafetyLockout": [
       "Confirm CNC/cell door interlock, chuck/spindle 0 RPM feedback, and E-Stop loop continuity prior to automated tending cycle.",
-      "Verify payload mass + CERT top-module weight stay within variant rating (A-250 / A-500 / A-1000) and deck lock is engaged."
+      "Verify payload mass + CERT top-module weight stay within variant rating (A-250 / A-600 / A-1200) and deck lock is engaged."
     ],
     "steps": [
       "Verify CERT Lifter vertical stroke limits and CERT MMT mechanical latch-engagement sensors; explain how Center of Gravity (CoG) shifts during lift elevation and MMT payload transfer.",
       "Measure the full actuated payload envelope (base chassis + overhang/fixture clearance) and update MoRo safety-zone footprint parameters to prevent sensor occlusion.",
       "Configure raised-platform speed/acceleration derating caps, Lifter stroke limits, and MMT latch-confirmation timeouts per the DiFACTO Site Integration Specification.",
       "Tie the L3B-M4 station handshake to verified limit-switch / latch-sensor confirmation (never fixed blind timers) so `Transfer_Complete` cannot assert prematurely.",
-      "Validate end-to-end across the full operational envelope: empty-to-rated payload (A-250/A-500/A-1000 limits), all target Lifter heights, and every A-250/A-500 MMT docking station."
+      "Validate end-to-end across the full operational envelope: empty-to-rated payload (A-250/A-600/A-1200 limits), all target Lifter heights, and every A-250/A-600 MMT docking station."
     ],
     "passFailRubric": [
       "L4B Practical Rubric: Actuated envelope & CoG verification, sensor-confirmed handshake gating, and full-load validation across all stations (Safety Gate: MUST-PASS)."

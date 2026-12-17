@@ -173,7 +173,7 @@
         "Clearly taped demo perimeter with ≥ 2.0 m clearance, unobstructed LiDAR landmarks, verified E-Stop access, and charged/inspected MoRo unit",
         "Running MoRo in an unmarked hallway with foot traffic",
         "Turning off overhead lighting to highlight LED colors",
-        "Testing LOTO isolation on an energized unit inside a live aisle"
+        "Testing EMG + DC Isolation isolation on an energized unit inside a live aisle"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Controlled lab geometry, clear markings, and pre-checked hardware are foundational to safe training delivery."
@@ -207,15 +207,15 @@
     {
       "id": 16,
       "sourceModule": "L5-M4",
-      "question": "When preparing a L3A Maintenance lab involving LOTO and battery inspection, what must the instructor stage beforehand?",
+      "question": "When preparing a L3A Maintenance lab involving EMG + DC Isolation and battery inspection, what must the instructor stage beforehand?",
       "options": [
-        "Personal LOTO locks/tags, zero-energy verification checklist, insulated PPE, and clearly marked safe-service staging area",
+        "Personal EMG + DC Isolation locks/tags, zero-energy verification checklist, insulated PPE, and clearly marked safe-service staging area",
         "Only a standard screwdriver",
         "A live production unit still assigned to active factory missions",
-        "Demonstrate LOTO verbally on slides only without physical locks, tags, or zero-energy verification"
+        "Demonstrate EMG + DC Isolation verbally on slides only without physical locks, tags, or zero-energy verification"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Authentic OSHA 1910.147 tooling and isolated training hardware reinforce real workplace habits.",
+      "feedback": "Correct. Authentic DiFACTO EMG + DC Isolator tooling and isolated training hardware reinforce real workplace habits.",
       "safetyCritical": true
     },
     {
@@ -236,7 +236,7 @@
       "sourceModule": "L5-M5",
       "question": "When IS it mandatory for a mentoring Master Instructor to step in immediately during a trainee instructor's live lab?",
       "options": [
-        "Whenever an imminent safety violation occurs (e.g., learner crossing active zone, skipped LOTO, unmonitored E-Stop)",
+        "Whenever an imminent safety violation occurs (e.g., learner crossing active zone, skipped EMG + DC Isolation, unmonitored E-Stop)",
         "Whenever the trainee reads a slide slightly slower than planned",
         "Never, under any circumstances",
         "Only after the shift ends, even if a learner crosses into a hazard zone"

@@ -207,7 +207,7 @@
     "title": "CNC machine tending cycle",
     "preLabSafetyLockout": [
       "Confirm CNC/cell door interlock, chuck/spindle 0 RPM feedback, and E-Stop loop continuity prior to automated tending cycle.",
-      "Verify payload mass + CERT top-module weight stay within variant rating (A-250 / A-500 / A-1000) and deck lock is engaged."
+      "Verify payload mass + CERT top-module weight stay within variant rating (A-250 / A-600 / A-1200) and deck lock is engaged."
     ],
     "steps": [
       "Choose the payload approach for the parts: depends heavily on their geometry, weight and loading orientation (for example gripper-style handling or tray-based transfer).",

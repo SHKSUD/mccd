@@ -169,7 +169,7 @@
     {
       "id": 13,
       "sourceModule": "L4B-M3",
-      "question": "When integrating a CERT top module onto a MoRo A-250 or A-500 base, how must payload mass and center of gravity (CoG) be validated?",
+      "question": "When integrating a CERT top module onto a MoRo A-250 or A-600 base, how must payload mass and center of gravity (CoG) be validated?",
       "options": [
         "Include both top-module dead weight and maximum live payload within the variant's rated capacity and stability envelope",
         "Count only the live part weight and ignore the top-module weight",
@@ -184,7 +184,7 @@
       "sourceModule": "L4B-M3",
       "question": "What safety check is required before servicing or swapping a CERT top module on the MoRo chassis?",
       "options": [
-        "Apply OSHA 1910.147 LOTO, lower lift mechanism to zero-potential mechanical rest, and disconnect power/signal harnesses",
+        "Apply DiFACTO EMG + Back-Drawer DC Isolator, lower lift mechanism to zero-potential mechanical rest, and disconnect power/signal harnesses",
         "Leave the Lifter raised to maximum height so bolts are easier to reach",
         "Swap harnesses hot so Fleet Manager stays online",
         "Leave traction power enabled so the top module can be jogged while technicians unbolt the mount"

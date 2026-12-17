@@ -2306,9 +2306,14 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
             background: var(--surface-card);
             border: 1px solid var(--border-hairline);
             border-radius: 18px;
-            padding: clamp(24px, 3.5vw, 32px);
+            padding: clamp(26px, 3.8vw, 36px);
+            max-width: 78ch;
+            width: 100%;
             margin: 0 0 24px;
             color: var(--ink-primary);
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+            font-size: 16.5px;
+            line-height: 1.7;
             box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }

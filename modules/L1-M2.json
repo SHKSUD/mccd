@@ -78,7 +78,7 @@
         "Know MoRo's rated positioning accuracy (±1 cm across the product line)",
         "Understand what ±1 cm positioning accuracy means for docking and material transfer"
       ],
-      "content": "MoRo is rated at ±1 cm positioning accuracy across the A-250, A-500, and A-1000 variants. This consistent positioning tolerance lets you plan docking and handoff clearances around ±1 cm across the fleet, while still verifying exact station tolerances against your deployment specification.",
+      "content": "MoRo is rated at ±1 cm positioning accuracy across the A-250, A-600, and A-1200 variants. This consistent positioning tolerance lets you plan docking and handoff clearances around ±1 cm across the fleet, while still verifying exact station tolerances against your deployment specification.",
       "keyTerms": [
         {
           "term": "positioning accuracy",
@@ -161,12 +161,12 @@
         "id": 4,
         "question": "Two different MoRo variants work on your floor. What should you know about their rated positioning accuracy?",
         "options": [
-          "All three variants (A-250, A-500, A-1000) are rated at ±1 cm positioning accuracy",
+          "All three variants (A-250, A-600, A-1200) are rated at ±1 cm positioning accuracy",
           "Only the A-250 can dock accurately; larger units cannot",
           "Accuracy changes randomly on every shift"
         ],
         "correctAnswer": 0,
-        "feedback": "Correct. MoRo is rated at ±1 cm positioning accuracy across the A-250, A-500, and A-1000 variants (always verify site-specific station clearances)."
+        "feedback": "Correct. MoRo is rated at ±1 cm positioning accuracy across the A-250, A-600, and A-1200 variants (always verify site-specific station clearances)."
       },
       {
         "id": 5,

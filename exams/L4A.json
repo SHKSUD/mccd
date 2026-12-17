@@ -235,11 +235,11 @@
     {
       "id": 18,
       "sourceModule": "L4A-M5",
-      "question": "How should mixed-fleet cells (e.g., MoRo A-250 + A-1000 sharing aisles with fixed FANUC arms) handle clearance geometry?",
+      "question": "How should mixed-fleet cells (e.g., MoRo A-250 + A-1200 sharing aisles with fixed FANUC arms) handle clearance geometry?",
       "options": [
         "Design aisle widths, turning radii, and buffer clearances around the largest vehicle + load envelope plus safety margins",
         "Size aisles strictly for the smallest A-250 chassis",
-        "Allow A-1000 units to overhang into pedestrian lanes on turns",
+        "Allow A-1200 units to overhang into pedestrian lanes on turns",
         "Allow mixed fleets to share single-lane dead-end bays without waiting nodes"
       ],
       "correctAnswer": 0,

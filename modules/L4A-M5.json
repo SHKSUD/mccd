@@ -28,7 +28,7 @@
         "Understand general factors influencing how many units a cell requires",
         "Recognize the trade-offs involved in fleet sizing decisions"
       ],
-      "content": "Model cell fleet size from real shift demand instead of guessing, balancing three engineering inputs:\n- Hourly move demand: calculate peak cycles per hour and route travel plus dock dwell times.\n- Physical footprint: size aisles, turning radii, and off-aisle staging pockets around the largest deployed variant (`A-250`, `A-500`, or `A-1000`) plus ISO 3691-4 margins.\n- Redundancy & charging: place opportunity chargers near peak-demand hubs and size spare capacity for PM windows.",
+      "content": "Model cell fleet size from real shift demand instead of guessing, balancing three engineering inputs:\n- Hourly move demand: calculate peak cycles per hour and route travel plus dock dwell times.\n- Physical footprint: size aisles, turning radii, and off-aisle staging pockets around the largest deployed variant (`A-250`, `A-600`, or `A-1200`) plus ISO 3691-4 margins.\n- Redundancy & charging: place opportunity chargers near peak-demand hubs and size spare capacity for PM windows.",
       "keyTerms": [
         {
           "term": "throughput",

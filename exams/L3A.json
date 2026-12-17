@@ -4,22 +4,22 @@
   "levelName": "IMR Maintenance Technician",
   "certification": "DiFACTO Certified IMR Maintenance Technician",
   "passMark": 80,
-  "practical": "The Level 3A practical assessment (LOTO verification, PM inspection, battery health check, and 2 live fault-tree recoveries) is completed in person with a certified instructor.",
+  "practical": "The Level 3A practical assessment (EMG + DC Isolation verification, PM inspection, battery health check, and 2 live fault-tree recoveries) is completed in person with a certified instructor.",
   "maxAttempts": 2,
   "questionCount": 28,
   "questions": [
     {
       "id": 1,
       "sourceModule": "L3A-M1",
-      "question": "Before opening a MoRo service panel or disconnecting electrical harnesses, what is the mandatory first step under OSHA 1910.147?",
+      "question": "Before opening a MoRo service panel or disconnecting electrical harnesses, what is the mandatory first step under DiFACTO EMG + DC Isolator?",
       "options": [
-        "Apply Lockout/Tagout (LOTO) and verify a zero-energy state",
+        "Apply Lockout/Tagout (EMG + DC Isolation) and verify a zero-energy state",
         "Pause the current mission in Fleet Manager and keep the main breaker on",
         "Place a traffic cone beside the unit while leaving the battery connected",
         "Rely on a software pause command in ANT Fleet Manager without physical lock/tag isolation"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. OSHA 1910.147 requires physical isolation, LOTO application, and zero-energy verification before servicing.",
+      "feedback": "Correct. DiFACTO EMG + DC Isolator requires physical isolation, EMG + DC Isolation application, and zero-energy verification before servicing.",
       "safetyCritical": true
     },
     {
@@ -121,7 +121,7 @@
         "PdM monitors condition trends—such as motor current, temperature, and battery impedance—to intervene before breakdown",
         "PdM eliminates the need for any physical safety inspections",
         "PdM replaces components randomly on a weekly cycle",
-        "PdM replaces physical LOTO with software-only pause commands"
+        "PdM replaces physical EMG + DC Isolation with software-only pause commands"
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Condition monitoring catches incipient wear (bearings, cells, drift) before it causes an unplanned stop."
@@ -183,13 +183,13 @@
       "sourceModule": "L3A-M4",
       "question": "Before disconnecting or lifting a MoRo battery pack during replacement, what safety measures are required?",
       "options": [
-        "Apply LOTO, confirm zero-voltage isolation, wear insulated PPE, and check pack temperature/swelling",
+        "Apply EMG + DC Isolation, confirm zero-voltage isolation, wear insulated PPE, and check pack temperature/swelling",
         "Unplug the pack while the unit is docked on the charger to keep memory alive",
         "Short the terminals briefly to discharge static electricity",
         "Charge the pack to 100% immediately before pulling the main breaker"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. High-energy industrial packs require LOTO isolation, visual thermal/swelling checks, and appropriate PPE."
+      "feedback": "Correct. High-energy industrial packs require EMG + DC Isolation isolation, visual thermal/swelling checks, and appropriate PPE."
     },
     {
       "id": 15,
@@ -366,13 +366,13 @@
       "sourceModule": "L3A-M7",
       "question": "Which behavior is an automatic fail criterion during the Level 3A practical assessment?",
       "options": [
-        "Bypassing a safety interlock or working on energized hardware without OSHA 1910.147 LOTO",
+        "Bypassing a safety interlock or working on energized hardware without DiFACTO EMG + Back-Drawer DC Isolator",
         "Consulting the approved troubleshooting decision tree during diagnosis",
         "Taking two extra minutes to verify torque and connector latching",
         "Verifying 0 V DC with a calibrated meter after locking out the main DC breaker"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Any safety or LOTO violation is an immediate fail; referencing approved documentation is encouraged.",
+      "feedback": "Correct. Any safety or EMG + DC Isolation violation is an immediate fail; referencing approved documentation is encouraged.",
       "safetyCritical": true
     }
   ]

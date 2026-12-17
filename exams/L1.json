@@ -24,15 +24,15 @@
     {
       "id": 2,
       "sourceModule": "L1-M1",
-      "question": "Which MoRo variant has a 500 kg payload rating, typically used for machine tending and part transfer?",
+      "question": "Which MoRo variant has a 600 kg payload rating, typically used for machine tending and part transfer?",
       "options": [
         "A-250",
-        "A-500",
-        "A-1000",
+        "A-600",
+        "A-1200",
         "A-250-Lite"
       ],
       "correctAnswer": 1,
-      "feedback": "Correct. The A-500 carries 500 kg and is typically used for machine tending and part transfer."
+      "feedback": "Correct. The A-600 carries 600 kg and is typically used for machine tending and part transfer."
     },
     {
       "id": 3,

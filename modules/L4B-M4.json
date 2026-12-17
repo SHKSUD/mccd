@@ -193,7 +193,7 @@
     "title": "Fleet optimization, before and after",
     "preLabSafetyLockout": [
       "Confirm CNC/cell door interlock, chuck/spindle 0 RPM feedback, and E-Stop loop continuity prior to automated tending cycle.",
-      "Verify payload mass + CERT top-module weight stay within variant rating (A-250 / A-500 / A-1000) and deck lock is engaged."
+      "Verify payload mass + CERT top-module weight stay within variant rating (A-250 / A-600 / A-1200) and deck lock is engaged."
     ],
     "steps": [
       "Analyze the logs to find where genuine inefficiency exists. Do not optimize on intuition.",

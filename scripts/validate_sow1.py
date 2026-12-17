@@ -67,8 +67,8 @@ def check_modules():
     l2_to_l5_count = 0
     widget_count = 0
     banned_global = [
-        "A-1200",
-        "1,200 kg",
+        "A-500",
+        "A-1000",
         "Lift & Rotate",
         "Material Movement Trolley",
         "once multi-plant case examples are available",
@@ -169,28 +169,28 @@ def check_exams_and_specs():
 def check_assets_and_scrub():
     print("\n4. Legacy Leak Scrub, Media Assets & Service Worker Hardening")
     html = (ROOT / "index.html").read_text(encoding="utf-8")
-    for b in ("A-1200", "1,200 kg", "Lift & Rotate", "Material Movement Trolley"):
+    for b in ("Lift & Rotate", "Material Movement Trolley"):
         if b.lower() in html.lower():
             err(f"index.html contains banned legacy string '{b}'")
 
     vi = (ROOT / "videos-index.json").read_text(encoding="utf-8")
-    for b in ("A-1200", "1,200 kg", "towing", "cobot"):
+    for b in ("towing", "cobot"):
         if re.search(rf"\b{re.escape(b)}\b", vi, flags=re.I):
             err(f"videos-index.json contains banned legacy string '{b}'")
 
     for lv in ("L1", "L2", "L3A", "L3B", "L4A", "L4B", "L5"):
         ex_raw = (ROOT / "exams" / f"{lv}.json").read_text(encoding="utf-8")
-        for b in ("A-1200", "1,200 kg", "Lift & Rotate", "Material Movement Trolley"):
+        for b in ("Lift & Rotate", "Material Movement Trolley"):
             if b.lower() in ex_raw.lower():
                 err(f"exams/{lv}.json contains banned legacy string '{b}'")
 
     mc_raw = (ROOT / "module-cards.json").read_text(encoding="utf-8")
-    for b in ("A-1200", "1,200 kg", "Lift & Rotate", "Material Movement Trolley", "to be confirmed", "not yet confirmed", "Assessment Framework"):
+    for b in ("Lift & Rotate", "Material Movement Trolley", "to be confirmed", "not yet confirmed", "Assessment Framework"):
         if b.lower() in mc_raw.lower():
             err(f"module-cards.json contains banned/draft string '{b}'")
 
     gl_raw = (ROOT / "glossary.json").read_text(encoding="utf-8")
-    for b in ("A-1200", "1,200 kg", "Lift & Rotate", "Material Movement Trolley"):
+    for b in ("Lift & Rotate", "Material Movement Trolley"):
         if b.lower() in gl_raw.lower():
             err(f"glossary.json contains banned legacy string '{b}'")
 

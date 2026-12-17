@@ -26,7 +26,7 @@
       "src": "videos/V001.mp4",
       "poster": "videos/V001.jpg",
       "placeholder": true,
-      "transcript": "Meet MoRo. MoRo is an autonomous mobile robot. It moves loads around your floor, on its own. No tape and no magnets on the floor. It maps the room with LiDAR, so it always knows where it is. Three models: A-250, A-500 and A-1000. Same navigation. Different payloads: 250, 500 and 1,000 kg. On screen at the end: Next: working safely around MoRo. MoRo Academy, DiFACTO Robotics & Automation."
+      "transcript": "Meet MoRo. MoRo is an autonomous mobile robot. It moves loads around your floor, on its own. No tape and no magnets on the floor. It maps the room with LiDAR, so it always knows where it is. Three models: A-250, A-600 and A-1200. Same navigation. Different payloads: 250, 500 and 1,200 kg. On screen at the end: Next: working safely around MoRo. MoRo Academy, DiFACTO Robotics & Automation."
     },
     {
       "id": "V004",
@@ -40,7 +40,7 @@
       "src": "videos/V004.mp4",
       "poster": "videos/V004.jpg",
       "placeholder": true,
-      "transcript": "Three models, three jobs. The A-250 carries up to 250 kg, and moves faster. It suits light assembly and small-item transport. The A-500 carries up to 500 kg. It is the most deployed, for machine tending. The A-1000 carries up to 1,000 kg, and moves slower. It suits heavy transfer and forklift replacement."
+      "transcript": "Three models, three jobs. The A-250 carries up to 250 kg, and moves faster. It suits light assembly and small-item transport. The A-600 carries up to 600 kg. It is the most deployed, for machine tending. The A-1200 carries up to 1,200 kg, and moves slower. It suits heavy transfer and forklift replacement."
     },
     {
       "id": "V048",
