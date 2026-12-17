@@ -47,7 +47,8 @@
     <meta name="twitter:description" content="A structured certification pathway for Intelligent Mobile Robots: seven role-based levels and 41 modules, from working safely alongside MoRo to training others.">
     <meta name="twitter:image" content="https://mccd-v121.vercel.app/share-image.jpg">
     <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
@@ -2311,7 +2312,7 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
             width: 100%;
             margin: 0 0 24px;
             color: var(--ink-primary);
-            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+            font-family: "IBM Plex Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
             font-size: 16.5px;
             line-height: 1.7;
             box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
@@ -2495,6 +2496,17 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
         }
         .practice-deck-panel.active {
             display: block;
+        }
+        .practice-deck-panel[data-deck-panel="objectives"] .objectives-card,
+        .practice-deck-panel[data-deck-panel="objectives"] {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .practice-deck-panel[data-deck-panel="objectives"] ul {
+            margin: 6px 0 0 18px;
+        }
+        .practice-deck-panel[data-deck-panel="objectives"] li {
+            margin-bottom: 4px;
         }
         .practice-deck-panel[data-deck-panel="video"] .video-card,
         .practice-deck-panel[data-deck-panel="sim"] .diagram-card {
