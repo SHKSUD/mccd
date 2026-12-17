@@ -2459,13 +2459,20 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
             color: var(--ink-primary);
         }
         .practice-ref-tier {
-            margin-top: 20px;
+            margin-top: 24px;
             margin-bottom: 24px;
-            padding: clamp(18px, 2.6vw, 24px);
-            background: var(--surface-control);
-            border: 1px solid var(--border-hairline);
-            border-radius: 18px;
+            padding: 0;
+            background: transparent;
+            border: none;
         }
+        #coreConceptCard .body-text > p,
+        #coreConceptCard .body-text > li {
+            animation: moroObjIn 1.1s ease-out both;
+            margin-bottom: 12px;
+        }
+        #coreConceptCard .body-text > :nth-child(2) { animation-delay: 0.15s; }
+        #coreConceptCard .body-text > :nth-child(3) { animation-delay: 0.3s; }
+        #coreConceptCard .body-text > :nth-child(4) { animation-delay: 0.45s; }
         .practice-deck-tabs {
             display: flex;
             flex-wrap: wrap;
@@ -2496,6 +2503,10 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
         }
         .practice-deck-panel.active {
             display: block;
+            padding: 18px 20px;
+            border: 1px solid var(--border-hairline);
+            border-radius: 14px;
+            background: var(--surface-control);
         }
         .practice-deck-panel[data-deck-panel="objectives"] .objectives-card,
         .practice-deck-panel[data-deck-panel="objectives"] {
@@ -4775,13 +4786,15 @@ function switchPracticeDeckTab(tabId) {
     const deck = document.querySelector('.practice-ref-deck');
     if (!deck) return;
     deck.querySelectorAll('video').forEach(v => { try { v.pause(); } catch (e) {} });
+    const targetBtn = deck.querySelector(`.practice-deck-tab[data-deck-tab="${tabId}"]`);
+    const wasActive = targetBtn && targetBtn.classList.contains('active');
     deck.querySelectorAll('.practice-deck-tab').forEach(btn => {
-        const isTarget = btn.getAttribute('data-deck-tab') === tabId;
+        const isTarget = !wasActive && btn.getAttribute('data-deck-tab') === tabId;
         btn.classList.toggle('active', isTarget);
         btn.setAttribute('aria-selected', isTarget ? 'true' : 'false');
     });
     deck.querySelectorAll('.practice-deck-panel').forEach(panel => {
-        panel.classList.toggle('active', panel.getAttribute('data-deck-panel') === tabId);
+        panel.classList.toggle('active', !wasActive && panel.getAttribute('data-deck-panel') === tabId);
     });
 }
 
@@ -4863,9 +4876,9 @@ function renderSection(index) {
     const secondaryTierHTML = deckItems.length
         ? `<section class="practice-ref-tier practice-ref-deck${onlyVideo ? ' video-only' : ''}" aria-label="Interactive Practice and Reference">
             <div class="practice-deck-tabs" role="tablist" aria-label="Supporting Practice and Reference">
-                ${deckItems.map((item, idx) => `<button type="button" role="tab" aria-selected="${idx === 0 ? 'true' : 'false'}" class="practice-deck-tab${idx === 0 ? ' active' : ''}" data-deck-tab="${item.id}" onclick="switchPracticeDeckTab('${item.id}')">${item.label}</button>`).join('')}
+                ${deckItems.map(item => `<button type="button" role="tab" aria-selected="false" class="practice-deck-tab" data-deck-tab="${item.id}" onclick="switchPracticeDeckTab('${item.id}')">${item.label}</button>`).join('')}
             </div>
-            ${deckItems.map((item, idx) => `<div class="practice-deck-panel${idx === 0 ? ' active' : ''}" data-deck-panel="${item.id}">${item.html}</div>`).join('')}
+            ${deckItems.map(item => `<div class="practice-deck-panel" data-deck-panel="${item.id}">${item.html}</div>`).join('')}
         </section>`
         : '';
 
