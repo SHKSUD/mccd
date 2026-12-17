@@ -7,7 +7,7 @@
   "nextModule": "L1-M2",
   "previousModule": null,
   "prerequisite": "None",
-  "contentStatus": "Draft for DiFacto review.",
+  "contentStatus": "Draft for DiFACTO review.",
   "sections": [
     {
       "sectionId": 1,
@@ -38,7 +38,7 @@
         "poster": "videos/V001.jpg",
         "title": "Meet MoRo in 30 seconds",
         "duration": "0:30",
-        "transcript": "Meet MoRo. MoRo is an autonomous mobile robot. It moves loads around your floor, on its own. No tape and no magnets on the floor. It maps the room with LiDAR, so it always knows where it is. Three models: A-250, A-500 and A-1000. Same navigation. Different payloads: 250, 500 and 1,000 kg. On screen at the end: Next: working safely around MoRo. MoRo Academy, DiFacto Robotics & Automation.",
+        "transcript": "Meet MoRo. MoRo is an autonomous mobile robot. It moves loads around your floor, on its own. No tape and no magnets on the floor. It maps the room with LiDAR, so it always knows where it is. Three models: A-250, A-500 and A-1000. Same navigation. Different payloads: 250, 500 and 1,000 kg. On screen at the end: Next: working safely around MoRo. MoRo Academy, DiFACTO Robotics & Automation.",
         "placeholder": true
       }
     },
@@ -50,7 +50,7 @@
         "State MoRo's official definition and what each part of it means",
         "Identify what MoRo can and cannot do"
       ],
-      "content": "MoRo is an Autonomous Mobile Robot (AMR) built by DiFacto for repeatable floor transport:\n- Autonomous: plans routes without a driver.\n- Mobile: travels independently between workstations.\n- Programmed rules: navigates, avoids obstacles, coordinates with machines, reports faults, and charges itself—but never improvises outside programmed safety limits.",
+      "content": "MoRo is an Autonomous Mobile Robot (AMR) built by DiFACTO for repeatable floor transport:\n- Autonomous: plans routes without a driver.\n- Mobile: travels independently between workstations.\n- Programmed rules: navigates, avoids obstacles, coordinates with machines, reports faults, and charges itself—but never improvises outside programmed safety limits.",
       "keyTerms": [
         {
           "term": "autonomous",
@@ -70,7 +70,7 @@
         "Identify the three MoRo variants and their typical applications",
         "Understand that operating principles are consistent across all three"
       ],
-      "content": "DiFacto builds three MoRo variants using the same navigation and safety principles:\n- A-250 (250 kg payload, faster travel): built for light assembly and small-part delivery.\n- A-500 (500 kg payload, most widely deployed): built for CNC machine tending and general part transfer.\n- A-1000 (1,000 kg payload, slower travel): built for heavy pallet transfer and forklift replacement.\n\nSafety zones, status lights, and floor habits work the same across all three models.",
+      "content": "DiFACTO builds three MoRo variants using the same navigation and safety principles:\n- A-250 (250 kg payload, faster travel): built for light assembly and small-part delivery.\n- A-500 (500 kg payload, most widely deployed): built for CNC machine tending and general part transfer.\n- A-1000 (1,000 kg payload, slower travel): built for heavy pallet transfer and forklift replacement.\n\nSafety zones, status lights, and floor habits work the same across all three models.",
       "keyTerms": [
         {
           "term": "variant",
@@ -146,7 +146,7 @@
         "Recognize how MoRo (mobile transport) pairs with fixed FANUC robotic cells",
         "State the safety rule when MoRo pauses at a FANUC cell"
       ],
-      "content": "In many DiFacto cells, MoRo works alongside fixed FANUC robotic arms for machine tending, assembly, or palletizing. MoRo handles floor transport between stations, while the FANUC arm loads or processes parts inside its cell. When MoRo docks at a cell, both machines exchange signals and may wait on each other. Treat the handoff area as active equipment and never step between MoRo and the cell.",
+      "content": "In many DiFACTO cells, MoRo works alongside fixed FANUC robotic arms for machine tending, assembly, or palletizing. MoRo handles floor transport between stations, while the FANUC arm loads or processes parts inside its cell. When MoRo docks at a cell, both machines exchange signals and may wait on each other. Treat the handoff area as active equipment and never step between MoRo and the cell.",
       "keyTerms": [
         {
           "term": "FANUC cell pairing",

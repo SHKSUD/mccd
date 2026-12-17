@@ -7,7 +7,7 @@
   "nextModule": "L3A-M6",
   "previousModule": "L3A-M4",
   "prerequisite": "L3A-M4 (80%)",
-  "contentStatus": "Draft for DiFacto review.",
+  "contentStatus": "Draft for DiFACTO review.",
   "sections": [
     {
       "sectionId": 1,
@@ -33,7 +33,7 @@
         "Understand the general purpose of the diagnostic interface, distinct from you-level ANT dashboard",
         "Know what kind of information the diagnostic view exposes"
       ],
-      "content": "While the L1/L2 ANT dashboard shows mission status, the technician diagnostic interface exposes live sensor data, subsystem health, and fault logs. Use it to inspect wheel odometry, LiDAR point clouds, and BMS telemetry during troubleshooting. Refer to DiFacto's technician manual for exact screen navigation.",
+      "content": "While the L1/L2 ANT dashboard shows mission status, the technician diagnostic interface exposes live sensor data, subsystem health, and fault logs. Use it to inspect wheel odometry, LiDAR point clouds, and BMS telemetry during troubleshooting. Refer to DiFACTO's technician manual for exact screen navigation.",
       "keyTerms": [
         {
           "term": "diagnostic interface",
@@ -90,7 +90,7 @@
         "Understand why diagnostic documentation matters beyond the immediate fix",
         "Know what information a complete diagnostic record includes"
       ],
-      "content": "A diagnosis is only complete when documented clearly. Record the observed symptom, the checks you ran, the verified root cause, and the fix applied. Good notes build fleet reliability history and let DiFacto engineering help without repeating your tests."
+      "content": "A diagnosis is only complete when documented clearly. Record the observed symptom, the checks you ran, the verified root cause, and the fix applied. Good notes build fleet reliability history and let DiFACTO engineering help without repeating your tests."
     },
     {
       "sectionId": 6,
@@ -100,7 +100,7 @@
         "Know the criteria for escalating beyond technician-level repair",
         "Understand that escalation is a normal part of the diagnostic process, not a failure"
       ],
-      "content": "Not every fault is field-serviceable. Escalate to DiFacto engineering when a fault code points to internal firmware or safety-controller hardware, when structured isolation cannot pinpoint the cause, or when multiple units show the same defect. Escalating early with full logs shows sound diagnostic judgment.",
+      "content": "Not every fault is field-serviceable. Escalate to DiFACTO engineering when a fault code points to internal firmware or safety-controller hardware, when structured isolation cannot pinpoint the cause, or when multiple units show the same defect. Escalating early with full logs shows sound diagnostic judgment.",
       "microDecision": {
         "scenario": "{name}, you are called to inspect a MoRo unit with an intermittent drive-wheel fault. Before opening the chassis service panel, what must you verify first?",
         "options": [

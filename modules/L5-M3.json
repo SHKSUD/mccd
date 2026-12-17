@@ -7,17 +7,17 @@
   "nextModule": "L5-M4",
   "previousModule": "L5-M2",
   "prerequisite": "L5-M2 (80%)",
-  "contentStatus": "Draft for DiFacto review.",
+  "contentStatus": "Draft for DiFACTO review.",
   "sections": [
     {
       "sectionId": 1,
       "eyebrow": "Level 5 · Module 3 · Section 01",
       "title": "Why FANUC Co-Training Exists",
       "learningObjectives": [
-        "Understand DiFacto's position as an integrator of both MoRo and FANUC systems",
+        "Understand DiFACTO's position as an integrator of both MoRo and FANUC systems",
         "Recognize why this makes a dual-system Master Instructor more valuable"
       ],
-      "content": "Many DiFacto deployments pair MoRo with fixed FANUC robotic arms (using the 24V handshakes from L3B-M4). Instructors who understand both sides of that cell deliver far stronger training than those who only teach MoRo in isolation.",
+      "content": "Many DiFACTO deployments pair MoRo with fixed FANUC robotic arms (using the 24V handshakes from L3B-M4). Instructors who understand both sides of that cell deliver far stronger training than those who only teach MoRo in isolation.",
       "keyTerms": [
         {
           "term": "FANUC",
@@ -84,7 +84,7 @@
         "Understand what co-delivery with a FANUC-side trainer might involve",
         "Recognize that co-delivery by two instructors may be more effective for advanced troubleshooting"
       ],
-      "content": "Co-deliver complex cell workshops with a FANUC specialist using clear, pre-agreed instructional boundaries:\n- DiFacto trainer: owns MoRo safety zones, ±1 cm docking, and ANT tags.\n- FANUC trainer: owns teach-pendant jog, cell guarding, and robot I/O.\n- Joint safety brief: both instructors brief E-stop locations together and run the `Cell_Ready` -> `Transfer_Execute` fault drill.",
+      "content": "Co-deliver complex cell workshops with a FANUC specialist using clear, pre-agreed instructional boundaries:\n- DiFACTO trainer: owns MoRo safety zones, ±1 cm docking, and ANT tags.\n- FANUC trainer: owns teach-pendant jog, cell guarding, and robot I/O.\n- Joint safety brief: both instructors brief E-stop locations together and run the `Cell_Ready` -> `Transfer_Execute` fault drill.",
       "keyTerms": [
         {
           "term": "co-delivery",
@@ -98,7 +98,7 @@
       "title": "Certification Implications",
       "learningObjectives": [
         "Know what completing this module signals about a Master Instructor",
-        "Recognize the value this adds to DiFacto's instructor network"
+        "Recognize the value this adds to DiFACTO's instructor network"
       ],
       "content": "Completing L5-M3 qualifies you to train teams on integrated MoRo + FANUC cells rather than standalone mobile units.",
       "keyTerms": [],
@@ -123,9 +123,9 @@
     "questions": [
       {
         "id": 1,
-        "question": "Why does DiFacto want Master Instructors who can train on the FANUC integration points?",
+        "question": "Why does DiFACTO want Master Instructors who can train on the FANUC integration points?",
         "options": [
-          "Many DiFacto deployments have MoRo working alongside FANUC systems",
+          "Many DiFACTO deployments have MoRo working alongside FANUC systems",
           "L5 certification includes FANUC's own certification",
           "MoRo-only training is delivered by FANUC-side trainers"
         ],
@@ -171,7 +171,7 @@
         "options": [
           "They can train on a common deployment pattern: MoRo integrated with FANUC",
           "They no longer need to keep MoRo-specific knowledge current",
-          "They hold FANUC's own certification as well as DiFacto's"
+          "They hold FANUC's own certification as well as DiFACTO's"
         ],
         "correctAnswer": 0,
         "feedback": "Correct. It signals readiness to train on the combined system, not MoRo in isolation."
@@ -202,7 +202,7 @@
     "steps": [
       "Explain the combined system to a learner who is new to one side: the handshake from both sides.",
       "Anticipate the common confusion: learners think each system acts independently. In fact each waits on signals from the other. Address it early and build on L3B-M4.",
-      "Plan a co-delivery session using the Standard Co-Delivery Split: assign MoRo/ANT topics to the DiFacto Instructor, DCS/pendant topics to the FANUC Trainer, and schedule a joint dual-E-Stop safety briefing and handshake fault drill.",
+      "Plan a co-delivery session using the Standard Co-Delivery Split: assign MoRo/ANT topics to the DiFACTO Instructor, DCS/pendant topics to the FANUC Trainer, and schedule a joint dual-E-Stop safety briefing and handshake fault drill.",
       "Decide when co-delivery is more effective, for example advanced troubleshooting."
     ],
     "passFailRubric": [

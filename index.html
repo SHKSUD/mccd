@@ -1078,7 +1078,7 @@
         @keyframes bd-in { from { transform: translateY(calc(var(--dir) * -100% + var(--from))); } to { transform: translateY(0); } }
         @media (prefers-reduced-motion: reduce) { .bd-layer { animation-duration: 1ms !important; transition: none !important; } }
 
-        /* ── PRE-ONBOARDING (first visit): neutral grey + MoRo blue, separate from the DiFacto look ── */
+        /* ── PRE-ONBOARDING (first visit): neutral grey + MoRo blue, separate from the DiFACTO look ── */
         body.ob-mode .header img { filter: none; }
         .ob { display: none; }
         body.ob-mode .ob { display: block; }
@@ -1695,7 +1695,7 @@
         body.inner-y:not(.home-mode):not(.ob-mode) .exam-bar i { background: var(--y-blue); }
         @media (prefers-reduced-motion: reduce) { .exam-bar i { transition: none; } }
         #certOverlay:focus { outline: none; }
-        /* ── HEADER LINKS: DiFacto leads to its website, MoRo Academy leads to the Welcome screen ── */
+        /* ── HEADER LINKS: DiFACTO leads to its website, MoRo Academy leads to the Welcome screen ── */
         .header-left .hdr-link { display: flex; align-items: center; color: inherit; text-decoration: none; border-radius: 6px; }
         .header-left .hdr-link:focus-visible { outline: 3px solid var(--orange-ink); outline-offset: 4px; }
         body.inner-y .header-left .hdr-link:focus-visible { outline-color: #2E6DB4; }
@@ -1966,7 +1966,7 @@
                 --hover: rgba(96, 165, 250, 0.12); --orange: #F29A5A; --orange-ink: #FFA566; color-scheme: dark;
             }
             body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) .header, body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) .drawer, body.read-dark:not(.inner-y):not(.home-mode):not(.ob-mode) .read-panel { --muted: var(--text-muted); }
-        /* DiFacto logo: always in its own red and navy, never greyed or dimmed. Dark reading mode sets it on a light plate (the navy would vanish on dark). */
+        /* DiFACTO logo: always in its own red and navy, never greyed or dimmed. Dark reading mode sets it on a light plate (the navy would vanish on dark). */
         body.home-b.home-mode:not(.ob-mode) .header img { filter: none; }
         body.inner-y:not(.home-mode):not(.ob-mode) .header img { filter: none; }
         body.read-dark:not(.home-mode):not(.ob-mode) .header .hdr-difacto, body.read-dark:not(.home-mode):not(.ob-mode) .header .hdr-moro { filter: none; box-sizing: content-box; padding: 4px 7px; margin: -4px 0; background: #fff; border-radius: 8px; }
@@ -2795,7 +2795,7 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
 <a class="skip-link" href="#mainContent" onclick="skipToMain(event)">Skip to main content</a>
 <header class="header">
     <div class="header-left">
-        <a class="hdr-link hdr-link-difacto" href="https://www.difacto.com/" target="_top" rel="noopener" data-difacto-site onclick="return leaveForDifacto(event)" aria-label="DiFacto website. Leaves the Academy.">
+        <a class="hdr-link hdr-link-difacto" href="https://www.difacto.com/" target="_top" rel="noopener" data-difacto-site onclick="return leaveForDifacto(event)" aria-label="DiFACTO website. Leaves the Academy.">
             <img class="hdr-difacto" src="./difacto-logo.png" alt="" width="360" height="74" style="width: 138px; height: auto;">
         </a>
         <div class="separator"></div>
@@ -2889,8 +2889,8 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
 
         <section class="c-sec c-reveal" id="cTrust" aria-labelledby="cTrustH">
             <p class="c-eyebrow">Who is behind it</p>
-            <h2 class="c-h2" id="cTrustH">Built by DiFacto.</h2>
-            <p class="c-body">DiFacto has delivered industrial automation for 17 years. This training is written for the factory floor, and its safety lessons cover ISO 3691-4, ANSI B56.5 and EN ISO 13849.</p>
+            <h2 class="c-h2" id="cTrustH">Built by DiFACTO.</h2>
+            <p class="c-body">DiFACTO has delivered industrial automation for 17 years. This training is written for the factory floor, and its safety lessons cover ISO 3691-4, ANSI B56.5 and EN ISO 13849.</p>
         </section>
 
         <section class="c-sec c-reveal" id="cFaq" aria-labelledby="cFaqH">
@@ -3067,7 +3067,7 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
             <div class="lp-step">
                 <div class="lp-step-top"><div class="lp-step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/></svg></div><div class="lp-step-num">03</div></div>
                 <div class="lp-step-title">Certify</div>
-                <p>Complete every module in a level and pass its live exam &mdash; all 7 level exams across Levels 1&ndash;5 (including the 3A/4A Technician and 3B/4B Programmer tracks) are live &mdash; to earn the DiFacto certification for that role.</p>
+                <p>Complete every module in a level and pass its live exam &mdash; all 7 level exams across Levels 1&ndash;5 (including the 3A/4A Technician and 3B/4B Programmer tracks) are live &mdash; to earn the DiFACTO certification for that role.</p>
             </div>
         </div>
         <div class="lp-stepper" id="lpStepper">
@@ -3100,9 +3100,9 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
         </div>
     </section>
 
-    <p class="foot-welcome"><button class="foot-link" id="footGlossary" onclick="loadGlossary()">Glossary</button><span class="foot-sep" aria-hidden="true">&middot;</span><button class="foot-link" id="footVideos" onclick="loadVideos()">Videos</button><span class="foot-sep" aria-hidden="true">&middot;</span><button class="foot-link" id="footOffline" onclick="openInstallPanel(event)">Use offline</button><span class="foot-sep" aria-hidden="true">&middot;</span><button class="foot-link" id="footExportProgress" onclick="exportProgressBackup()">Back up progress</button><span class="foot-sep" aria-hidden="true">&middot;</span><button class="foot-link" id="footRestoreProgress" onclick="triggerProgressRestore()">Restore progress</button><input type="file" id="progressRestoreInput" accept="application/json,.json" hidden onchange="restoreProgressFromFile(this)"><span class="foot-sep" aria-hidden="true">&middot;</span><button class="foot-link" id="footWelcome" onclick="showWelcome()">Welcome screen</button><span class="foot-sep" aria-hidden="true">&middot;</span><a class="foot-link" id="footFeedback" href="#" hidden onclick="return sendFeedback(event)">Tell us what you are stuck on</a><span class="foot-sep" id="footFeedbackSep" aria-hidden="true" hidden>&middot;</span><a class="foot-link" href="https://www.difacto.com/" target="_top" rel="noopener" data-difacto-site onclick="return leaveForDifacto(event)">DiFacto website</a><span id="progressBackupStatus" role="status" aria-live="polite" style="display:block;margin-top:8px;font-size:12.5px;color:var(--muted);"></span></p>
+    <p class="foot-welcome"><button class="foot-link" id="footGlossary" onclick="loadGlossary()">Glossary</button><span class="foot-sep" aria-hidden="true">&middot;</span><button class="foot-link" id="footVideos" onclick="loadVideos()">Videos</button><span class="foot-sep" aria-hidden="true">&middot;</span><button class="foot-link" id="footOffline" onclick="openInstallPanel(event)">Use offline</button><span class="foot-sep" aria-hidden="true">&middot;</span><button class="foot-link" id="footExportProgress" onclick="exportProgressBackup()">Back up progress</button><span class="foot-sep" aria-hidden="true">&middot;</span><button class="foot-link" id="footRestoreProgress" onclick="triggerProgressRestore()">Restore progress</button><input type="file" id="progressRestoreInput" accept="application/json,.json" hidden onchange="restoreProgressFromFile(this)"><span class="foot-sep" aria-hidden="true">&middot;</span><button class="foot-link" id="footWelcome" onclick="showWelcome()">Welcome screen</button><span class="foot-sep" aria-hidden="true">&middot;</span><a class="foot-link" id="footFeedback" href="#" hidden onclick="return sendFeedback(event)">Tell us what you are stuck on</a><span class="foot-sep" id="footFeedbackSep" aria-hidden="true" hidden>&middot;</span><a class="foot-link" href="https://www.difacto.com/" target="_top" rel="noopener" data-difacto-site onclick="return leaveForDifacto(event)">DiFACTO website</a><span id="progressBackupStatus" role="status" aria-live="polite" style="display:block;margin-top:8px;font-size:12.5px;color:var(--muted);"></span></p>
     <footer class="section-footer" style="margin-top:48px;">
-        <p>&copy; 2026 DiFacto Robotics &amp; Automation &middot; <a href="https://www.difacto.com" target="_blank" rel="noopener">www.difacto.com</a></p>
+        <p>&copy; 2026 DiFACTO Robotics &amp; Automation &middot; <a href="https://www.difacto.com" target="_blank" rel="noopener">www.difacto.com</a></p>
     </footer>
 </main>
 
@@ -3217,7 +3217,7 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
     <div class="drawer-footer" id="drawerFooter">
         <div class="finish-seg drawer-finish-seg" id="drawerFinishSeg" role="radiogroup" aria-label="Appearance finish"></div>
         <button class="drawer-lock drawer-offline" id="drawerOffline" onclick="menuOffline(event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Use offline</button>
-        <a class="drawer-lock drawer-site" href="https://www.difacto.com/" target="_top" rel="noopener" data-difacto-site onclick="return leaveForDifacto(event)">DiFacto website</a>
+        <a class="drawer-lock drawer-site" href="https://www.difacto.com/" target="_top" rel="noopener" data-difacto-site onclick="return leaveForDifacto(event)">DiFACTO website</a>
         <button class="drawer-lock drawer-welcome" id="drawerWelcome" onclick="menuWelcome()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>Welcome screen</button>
         <button class="drawer-lock" id="drawerReviewBtn" onclick="toggleReviewerBypass()" hidden>Reviewer bypass: OFF</button>
         <button class="drawer-lock" id="drawerLockBtn" onclick="lockSite()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg> Lock this session</button>
@@ -3341,7 +3341,7 @@ const LEVELS = [
     { id: 'L3B', requires: ['L2'], short: 'Programmer',       name: 'Programmer',                            role: 'Automation Programmer',          hours: 40, track: 'Programmer track',  entry: 'Level 2 certified',           assessment: 'Written test and a site commissioning exercise',       next: 'Level 4B',                       outcome: 'Commission sites, build maps and program missions',         desc: 'Mission programming, mapping and site commissioning.',                color: '#7D6608' },
     { id: 'L4A', requires: ['L3A'], short: 'Systems Engineer',  name: 'Systems Engineer',                      role: 'Systems / Automation Engineer',  hours: 44, track: 'Technician track',  entry: 'Level 3A certified',          assessment: 'Written test and a multi-robot cell integration task', next: 'Level 5, Master Instructor',     outcome: 'Design and integrate multi-robot cells',                    desc: 'PLC, OPC-UA, MES integration and multi-robot cell design.',           color: '#922B21' },
     { id: 'L4B', requires: ['L3B'], short: 'Adv. Programming', name: 'Advanced Programming',                  role: 'Advanced Programmer',            hours: 50, track: 'Programmer track',  entry: 'Level 3B certified',          assessment: 'Peer-reviewed capstone project',                       next: 'Level 5, Master Instructor',     outcome: 'Connect MoRo with existing factory machines and systems',   desc: 'Full CNC/PLC/IMR integrated workflows; capstone project.',            color: '#76448A' },
-    { id: 'L5', requires: ['L4A', 'L4B'], short: 'Master Instructor', name: 'Master Instructor / Train-the-Trainer', role: 'Master Instructor',              hours: 80, track: 'Instructor',        entry: 'Level 4A or 4B certified',    assessment: 'Curriculum exam and observed live delivery',           next: null,                             outcome: 'Train and certify other MoRo users',                        desc: 'Certifying DiFacto and partner staff to train other MoRo users.',     color: '#17202A' }
+    { id: 'L5', requires: ['L4A', 'L4B'], short: 'Master Instructor', name: 'Master Instructor / Train-the-Trainer', role: 'Master Instructor',              hours: 80, track: 'Instructor',        entry: 'Level 4A or 4B certified',    assessment: 'Curriculum exam and observed live delivery',           next: null,                             outcome: 'Train and certify other MoRo users',                        desc: 'Certifying DiFACTO and partner staff to train other MoRo users.',     color: '#17202A' }
 ];
 
 // title: null  ->  the module slot exists but its title is not set.
@@ -3451,7 +3451,7 @@ function okToLeaveExam() {
     const n = examHasAnswers(); if (!n) return true;
     try { return window.confirm(`Leave the exam? Your ${n} answer${n === 1 ? '' : 's'} will not be saved.`); } catch (e) { return true; }
 }
-const DIFACTO_SITE_URL = 'https://www.difacto.com/';   // the one place to change where the DiFacto logo leads
+const DIFACTO_SITE_URL = 'https://www.difacto.com/';   // the one place to change where the DiFACTO logo leads
 let leavingForSite = false;
 function leaveForDifacto(e) { if (!okToLeaveExam()) { if (e && e.preventDefault) e.preventDefault(); return false; } leavingForSite = true; return true; }
 window.addEventListener('beforeunload', e => { if (!leavingForSite && examHasAnswers()) { e.preventDefault(); e.returnValue = ''; } });
@@ -4235,7 +4235,7 @@ async function loadModule(moduleId) {
                 </div>
                 <div class="btn-row">
                     <button class="btn btn-primary" onclick="loadModule('${escapeHtml(target)}')">Open ${escapeHtml(target)} &rarr;</button>
-                    <button class="btn btn-secondary" onclick="toggleReviewerBypass(true); loadModule('${escapeHtml(moduleId)}')">DiFacto Reviewer Bypass</button>
+                    <button class="btn btn-secondary" onclick="toggleReviewerBypass(true); loadModule('${escapeHtml(moduleId)}')">DiFACTO Reviewer Bypass</button>
                     <button class="btn btn-secondary" onclick="goHome()">&#8592; Back to My learning</button>
                 </div>
             </div>`;
@@ -4885,7 +4885,7 @@ function moroProductWidgetHTML(moduleId, secIdx, secObj) {
                     <p><strong>Operator Action:</strong> ${l.action}</p>
                     <p><strong>Escalation:</strong> ${l.escalate}</p>
                 </div>
-                <p style="margin:8px 0 0;font-size:11.5px;color:var(--muted);"><em>Note: Baseline indicator convention — confirm final hardware LED color reference against DiFacto unit manual before site sign-off.</em></p>
+                <p style="margin:8px 0 0;font-size:11.5px;color:var(--muted);"><em>Note: Baseline indicator convention — confirm final hardware LED color reference against DiFACTO unit manual before site sign-off.</em></p>
             </div>
         </div>`;
     }
@@ -5134,7 +5134,7 @@ const MORO_CONCEPT_DIAGRAMS = {
             <rect x="16" y="16" width="152" height="84" rx="10" fill="rgba(22,163,74,0.14)" stroke="var(--status-pass, #16A34A)" stroke-width="1.6"/><text x="92" y="44" text-anchor="middle" fill="var(--ink-primary)" font-size="11" font-weight="700">Nominal Band</text><text x="92" y="64" text-anchor="middle" fill="var(--ink-secondary)" font-size="10">&lt;= 45 °C · Balanced mV</text><text x="92" y="82" text-anchor="middle" fill="var(--status-pass, #16A34A)" font-size="10" font-weight="600">Normal Dispatch</text>
             <rect x="184" y="16" width="152" height="84" rx="10" fill="rgba(217,119,6,0.14)" stroke="var(--status-practical, #D97706)" stroke-width="1.6"/><text x="260" y="44" text-anchor="middle" fill="var(--ink-primary)" font-size="11" font-weight="700">Degrading SoH %</text><text x="260" y="64" text-anchor="middle" fill="var(--ink-secondary)" font-size="10">High Delta-V / Slow Charge</text><text x="260" y="82" text-anchor="middle" fill="var(--status-practical, #D97706)" font-size="10" font-weight="600">Schedule OEM Check</text>
             <rect x="352" y="16" width="152" height="84" rx="10" fill="rgba(220,38,38,0.15)" stroke="var(--status-safety, #DC2626)" stroke-width="1.6"/><text x="428" y="44" text-anchor="middle" fill="var(--ink-primary)" font-size="11" font-weight="700">Quarantine (&gt; 45 °C)</text><text x="428" y="64" text-anchor="middle" fill="var(--ink-secondary)" font-size="10">Swell / Odor / Over-Temp</text><text x="428" y="82" text-anchor="middle" fill="var(--status-safety, #DC2626)" font-size="10" font-weight="600">LOTO · No Charge</text>
-            <text x="260" y="126" text-anchor="middle" fill="var(--ink-secondary)" font-size="10.5">Verify exact SoH % &amp; mV replacement thresholds in the DiFacto Battery Service Spec.</text>
+            <text x="260" y="126" text-anchor="middle" fill="var(--ink-secondary)" font-size="10.5">Verify exact SoH % &amp; mV replacement thresholds in the DiFACTO Battery Service Spec.</text>
         </svg>`
     },
     'fanuc-io-timing': {
@@ -5441,7 +5441,7 @@ function renderQuiz() {
 
             <div class="section-footer">
                 <p>MoRo IMR Training Academy — ${data.level}, Module ${data.moduleNumber}: ${data.title}</p>
-                <p>&copy; 2026 DiFacto Robotics &amp; Automation</p>
+                <p>&copy; 2026 DiFACTO Robotics &amp; Automation</p>
             </div>
         </div>`;
 }
@@ -5496,7 +5496,7 @@ function showGate(onUnlock) {
             <label class="gate-remember"><input type="checkbox" id="gateRemember"> Keep me unlocked on this device for 7 days</label>
             <button class="gate-btn" id="gateBtn" onclick="gateSubmit()">Continue</button>
             <div class="gate-error" id="gateError" role="alert"></div>
-            <p class="gate-foot">MoRo Academy &middot; by DiFacto</p>
+            <p class="gate-foot">MoRo Academy &middot; by DiFACTO</p>
         </div>`;
     document.body.appendChild(overlay);
     document.body.classList.add('gate-locked');
@@ -6090,13 +6090,13 @@ function renderHomeC() {
 // ═══════════════════════════════════════════════════
 const EXAM_MAX_ATTEMPTS = 2;   // first attempt plus one re-sit, as the curriculum design specifies
 const EXAM_META = {
-    L1:  { count: 20, passMark: 70, certification: 'DiFacto Certified IMR Awareness Practitioner', practical: false },
-    L2:  { count: 30, passMark: 80, certification: 'DiFacto Certified IMR Operator', practical: true },
-    L3A: { count: 28, passMark: 80, certification: 'DiFacto Certified IMR Maintenance Technician', practical: true },
-    L3B: { count: 24, passMark: 80, certification: 'DiFacto Certified IMR Mission Programmer', practical: true },
-    L4A: { count: 24, passMark: 85, certification: 'DiFacto Certified IMR Systems Engineer', practical: true },
-    L4B: { count: 25, passMark: 85, certification: 'DiFacto Certified IMR Advanced Programmer', practical: true },
-    L5:  { count: 24, passMark: 85, certification: 'DiFacto Certified IMR Master Instructor', practical: true }
+    L1:  { count: 20, passMark: 70, certification: 'DiFACTO Certified IMR Awareness Practitioner', practical: false },
+    L2:  { count: 30, passMark: 80, certification: 'DiFACTO Certified IMR Operator', practical: true },
+    L3A: { count: 28, passMark: 80, certification: 'DiFACTO Certified IMR Maintenance Technician', practical: true },
+    L3B: { count: 24, passMark: 80, certification: 'DiFACTO Certified IMR Mission Programmer', practical: true },
+    L4A: { count: 24, passMark: 85, certification: 'DiFACTO Certified IMR Systems Engineer', practical: true },
+    L4B: { count: 25, passMark: 85, certification: 'DiFACTO Certified IMR Advanced Programmer', practical: true },
+    L5:  { count: 24, passMark: 85, certification: 'DiFACTO Certified IMR Master Instructor', practical: true }
 };
 let currentExam = null, examRun = null;
 function getExamStore() { try { return JSON.parse(localStorage.getItem('moroExams') || '{}') || {}; } catch (e) { return {}; } }
@@ -6266,7 +6266,7 @@ function showLevelCertificate(levelId) {
             <button class="btn btn-secondary" onclick="closeCertificate()">Close</button>
         </div>
         <div class="cert-sheet">
-            <div class="cert-logos"><img src="${DIFACTO_LOGO_B64}" alt="DiFacto Logo"><div class="cert-logo-divider"></div><img src="${MORO_LOGO_B64}" alt="MoRo Logo"></div>
+            <div class="cert-logos"><img src="${DIFACTO_LOGO_B64}" alt="DiFACTO Logo"><div class="cert-logo-divider"></div><img src="${MORO_LOGO_B64}" alt="MoRo Logo"></div>
             <div class="cert-eyebrow">MoRo IMR TRAINING ACADEMY</div>
             <h1>${full ? 'Certificate of Achievement' : 'Certificate of Written Assessment'}</h1>
             <p>This certifies that</p>
@@ -6274,7 +6274,7 @@ function showLevelCertificate(levelId) {
             <p>${full ? 'has achieved' : 'has passed the written exam for'}</p>
             <div class="cert-module">${full ? escapeHtml(meta.certification) : 'Level ' + levelId.slice(1) + ' &middot; ' + escapeHtml(lv.name)}</div>
             ${full ? `<p>Level ${levelId.slice(1)} &middot; ${escapeHtml(lv.name)}</p>` : `<p>${escapeHtml(meta.certification)} is awarded when the practical assessment is also complete.</p>`}
-            <div class="cert-meta">Issued ${when} &middot; DiFacto Robotics &amp; Automation</div>
+            <div class="cert-meta">Issued ${when} &middot; DiFACTO Robotics &amp; Automation</div>
         </div>`;
     document.body.appendChild(overlay);
     document.body.classList.add('cert-open');
@@ -6927,7 +6927,7 @@ function showCertificate(moduleId) {
         </div>
         <div class="cert-sheet">
             <div class="cert-logos">
-                <img src="${DIFACTO_LOGO_B64}" alt="DiFacto Logo">
+                <img src="${DIFACTO_LOGO_B64}" alt="DiFACTO Logo">
                 <div class="cert-logo-divider"></div>
                 <img src="${MORO_LOGO_B64}" alt="MoRo Logo">
             </div>
@@ -6937,7 +6937,7 @@ function showCertificate(moduleId) {
             <div class="cert-name">${learnerName}</div>
             <p>has successfully completed</p>
             <div class="cert-module">${escapeHtml(level)} &middot; ${escapeHtml(title)}</div>
-            <div class="cert-meta">Issued ${today} &middot; DiFacto Robotics &amp; Automation</div>
+            <div class="cert-meta">Issued ${today} &middot; DiFACTO Robotics &amp; Automation</div>
         </div>`;
     document.body.appendChild(overlay);
     document.body.classList.add('cert-open');
@@ -7221,7 +7221,7 @@ bindPathwayDrag();
 })();
 loadReadPrefs(); applyReadPrefs(); initSlides(); initHeaderAutoHide(); registerServiceWorker();
 document.querySelectorAll('[data-difacto-site]').forEach(a => { a.href = DIFACTO_SITE_URL; });
-if (FEEDBACK_EMAIL) { ['footFeedback', 'footFeedbackSep'].forEach(i => { const e = document.getElementById(i); if (e) e.hidden = false; }); }   // one place to change the DiFacto address
+if (FEEDBACK_EMAIL) { ['footFeedback', 'footFeedbackSep'].forEach(i => { const e = document.getElementById(i); if (e) e.hidden = false; }); }   // one place to change the DiFACTO address
 try { const mq = window.matchMedia('(prefers-color-scheme: dark)'); if (mq.addEventListener) mq.addEventListener('change', applyReadPrefs); else if (mq.addListener) mq.addListener(applyReadPrefs); } catch (e) {}
 syncHeaderHeight(); window.addEventListener('resize', syncHeaderHeight);
 if (window.ResizeObserver && document.querySelector('.header')) new ResizeObserver(syncHeaderHeight).observe(document.querySelector('.header'));

@@ -7,7 +7,7 @@
   "nextModule": "L2-M2",
   "previousModule": "L1-M5",
   "prerequisite": "L1-M5 (80%), L1 certification complete",
-  "contentStatus": "Draft for DiFacto review.",
+  "contentStatus": "Draft for DiFACTO review.",
   "sections": [
     {
       "sectionId": 1,
@@ -33,7 +33,7 @@
         "Define a mission in operational terms",
         "Understand the basic components of mission structure"
       ],
-      "content": "A mission is a defined task with a clear origin, destination, and completion condition - move from point A to point B, execute a handoff, follow a multi-stop route. In DiFacto ANT deployments, mission types are organized in the interface according to your site's configured workflow templates. The underlying principle holds regardless: every mission has a defined start, a defined objective, and a defined end state.",
+      "content": "A mission is a defined task with a clear origin, destination, and completion condition - move from point A to point B, execute a handoff, follow a multi-stop route. In DiFACTO ANT deployments, mission types are organized in the interface according to your site's configured workflow templates. The underlying principle holds regardless: every mission has a defined start, a defined objective, and a defined end state.",
       "keyTerms": [
         {
           "term": "mission",

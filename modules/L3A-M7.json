@@ -7,7 +7,7 @@
   "nextModule": "L3A Certification Assessment",
   "previousModule": "L3A-M6",
   "prerequisite": "L3A-M6 (80%)",
-  "contentStatus": "Draft for DiFacto review.",
+  "contentStatus": "Draft for DiFACTO review.",
   "sections": [
     {
       "sectionId": 1,
@@ -17,7 +17,7 @@
         "Understand the purpose of a timed field drill as a capstone assessment",
         "Recognize the difference between knowing procedures and performing them under pressure"
       ],
-      "content": "The L3A field drill tests your full technician toolkit under realistic pressure:\n- Diagnose unfamiliar fault presentations without step-by-step prompts.\n- Work safely under time pressure while maintaining OSHA 1910.147 LOTO discipline.\n- Decide accurately when to repair in the field versus escalate to DiFacto engineering.",
+      "content": "The L3A field drill tests your full technician toolkit under realistic pressure:\n- Diagnose unfamiliar fault presentations without step-by-step prompts.\n- Work safely under time pressure while maintaining OSHA 1910.147 LOTO discipline.\n- Decide accurately when to repair in the field versus escalate to DiFACTO engineering.",
       "keyTerms": [
         {
           "term": "IMR (Intelligent Mobile Robot)",
@@ -100,9 +100,9 @@
       "title": "Completing L3A Certification",
       "learningObjectives": [
         "Understand how this module completes the L3A certification requirement",
-        "Recognize what DiFacto Certified IMR Technician status represents"
+        "Recognize what DiFACTO Certified IMR Technician status represents"
       ],
-      "content": "Passing this drill alongside Modules 1–6 prepares you for DiFacto Certified IMR Technician assessment. Never close a repair until you run a functional test inside a cleared 2.0 m zone. Finally, brief the shift supervisor on the root cause, parts replaced, and safe return-to-service status.",
+      "content": "Passing this drill alongside Modules 1–6 prepares you for DiFACTO Certified IMR Technician assessment. Never close a repair until you run a functional test inside a cleared 2.0 m zone. Finally, brief the shift supervisor on the root cause, parts replaced, and safe return-to-service status.",
       "microDecision": {
         "scenario": "{name}, you are called to inspect a MoRo unit with an intermittent drive-wheel fault. Before opening the chassis service panel, what must you verify first?",
         "options": [

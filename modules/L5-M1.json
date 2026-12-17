@@ -7,7 +7,7 @@
   "nextModule": "L5-M2",
   "previousModule": "L4A or L4B certification",
   "prerequisite": "L4A or L4B certification complete (senior practitioner status required)",
-  "contentStatus": "Draft for DiFacto review.",
+  "contentStatus": "Draft for DiFACTO review.",
   "sections": [
     {
       "sectionId": 1,
@@ -101,7 +101,7 @@
         "Understand the progression through the remaining L5 modules",
         "Recognize the certification this track leads to"
       ],
-      "content": "Strong adult-learning delivery forms the base of Level 5. Next, you will master assessment design, FANUC cell co-training, lab staging, instructor mentorship, and observed delivery toward DiFacto Master IMR Instructor certification.",
+      "content": "Strong adult-learning delivery forms the base of Level 5. Next, you will master assessment design, FANUC cell co-training, lab staging, instructor mentorship, and observed delivery toward DiFACTO Master IMR Instructor certification.",
       "keyTerms": [],
       "microDecision": {
         "scenario": "{name}, a trainee scores 84% on a module quiz but misses one safetyCritical question about E-Stop recovery. How do you record their module result?",

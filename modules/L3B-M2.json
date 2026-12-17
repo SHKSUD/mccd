@@ -7,7 +7,7 @@
   "nextModule": "L3B-M3",
   "previousModule": "L3B-M1",
   "prerequisite": "L3B-M1 (80%)",
-  "contentStatus": "Draft for DiFacto review.",
+  "contentStatus": "Draft for DiFACTO review.",
   "sections": [
     {
       "sectionId": 1,
@@ -91,7 +91,7 @@
         "Know when an existing map needs updating",
         "Recognize the difference between a full remapping and a partial update"
       ],
-      "content": "When a facility layout changes - new equipment, relocated obstacles - the existing map needs updating rather than necessarily starting over completely. Depending on the scope of change, this might mean a full remapping pass or a more targeted update covering just the changed area. Follow your facility's DiFacto map-management SOP when merging or re-recording updated floor areas."
+      "content": "When a facility layout changes - new equipment, relocated obstacles - the existing map needs updating rather than necessarily starting over completely. Depending on the scope of change, this might mean a full remapping pass or a more targeted update covering just the changed area. Follow your facility's DiFACTO map-management SOP when merging or re-recording updated floor areas."
     },
     {
       "sectionId": 6,

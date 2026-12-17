@@ -7,7 +7,7 @@
   "nextModule": "L3A-M5",
   "previousModule": "L3A-M3",
   "prerequisite": "L3A-M3 (80%)",
-  "contentStatus": "Draft for DiFacto review.",
+  "contentStatus": "Draft for DiFACTO review.",
   "sections": [
     {
       "sectionId": 1,
@@ -47,7 +47,7 @@
         "Understand general categories of battery-related diagnostic signals",
         "Distinguish normal aging from an abnormal issue"
       ],
-      "content": "Battery diagnostics track three core indicators—charge duration, shift runtime, and cell voltage balance:\n- Normal aging vs. fault: gradual decline across months reflects normal LFP aging, whereas a sudden drop signals a pack or charger fault.\n- BMS telemetry: inspect State of Health (SoH %), max cell-voltage delta (mV), and pack temperature (°C) against the DiFacto Battery Service Spec.\n- Thermal quarantine (> 45 °C): if a pack hits 52 °C with a 140 mV cell delta, apply OSHA 1910.147 LOTO and quarantine it immediately.\n\nConfirmed DiFacto BMS thresholds: 70% SoH cutoff, 100 mV max cell-voltage delta, 1,000-cycle threshold, and 55°C over-temperature quarantine cutoff.",
+      "content": "Battery diagnostics track three core indicators—charge duration, shift runtime, and cell voltage balance:\n- Normal aging vs. fault: gradual decline across months reflects normal LFP aging, whereas a sudden drop signals a pack or charger fault.\n- BMS telemetry: inspect State of Health (SoH %), max cell-voltage delta (mV), and pack temperature (°C) against the DiFACTO Battery Service Spec.\n- Thermal quarantine (> 45 °C): if a pack hits 52 °C with a 140 mV cell delta, apply OSHA 1910.147 LOTO and quarantine it immediately.\n\nConfirmed DiFACTO BMS thresholds: 70% SoH cutoff, 100 mV max cell-voltage delta, 1,000-cycle threshold, and 55°C over-temperature quarantine cutoff.",
       "widget": {
         "type": "concept-diagram",
         "mode": "bms-triage-matrix"
@@ -61,7 +61,7 @@
         "Understand how you-level diagnostic interface applies specifically to battery health",
         "Know the general type of data available for battery diagnosis"
       ],
-      "content": "The diagnostic interface exposes battery-specific data beyond what the operator-level dashboard shows - detailed charge cycle history, temperature behavior during charging, and cell-level data where available. Refer to DiFacto's technician diagnostic guide for the exact battery health screens and telemetry parameters.",
+      "content": "The diagnostic interface exposes battery-specific data beyond what the operator-level dashboard shows - detailed charge cycle history, temperature behavior during charging, and cell-level data where available. Refer to DiFACTO's technician diagnostic guide for the exact battery health screens and telemetry parameters.",
       "keyTerms": [
         {
           "term": "Diagnostic interface",
@@ -85,7 +85,7 @@
         "Understand the general criteria for recommending battery replacement",
         "Recognize this as a judgment call informed by data, not a fixed rule alone"
       ],
-      "content": "Battery replacement balances remaining capacity against daily shift demand. A pack below its original rating can stay in service if it still covers the route safely with margin. Always follow the exact SoH % and voltage-delta limits in DiFacto's Battery Service Spec."
+      "content": "Battery replacement balances remaining capacity against daily shift demand. A pack below its original rating can stay in service if it still covers the route safely with margin. Always follow the exact SoH % and voltage-delta limits in DiFACTO's Battery Service Spec."
     },
     {
       "sectionId": 6,
@@ -214,7 +214,7 @@
       "Open the technician diagnostic interface and inspect BMS telemetry: State of Health (SoH %), max cell-voltage delta (mV), pack temperature (°C), charge cycle history, and charging temperature curve.",
       "Decide whether the decline is gradual and expected, or a sudden change in charging or runtime behavior.",
       "Compare remaining capacity with the unit's actual runtime need, not only the original specification.",
-      "Decide: replace now, or continue monitoring, weighing remaining capacity against shift runtime demand and DiFacto Battery Service Spec replacement limits.",
+      "Decide: replace now, or continue monitoring, weighing remaining capacity against shift runtime demand and DiFACTO Battery Service Spec replacement limits.",
       "Scenario cards (no real battery handling): physical damage, unusual heat, or swelling. Learners say: stop handling the battery and escalate immediately."
     ],
     "passFailRubric": [

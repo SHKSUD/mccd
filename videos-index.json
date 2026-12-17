@@ -26,7 +26,7 @@
       "src": "videos/V001.mp4",
       "poster": "videos/V001.jpg",
       "placeholder": true,
-      "transcript": "Meet MoRo. MoRo is an autonomous mobile robot. It moves loads around your floor, on its own. No tape and no magnets on the floor. It maps the room with LiDAR, so it always knows where it is. Three models: A-250, A-500 and A-1000. Same navigation. Different payloads: 250, 500 and 1,000 kg. On screen at the end: Next: working safely around MoRo. MoRo Academy, DiFacto Robotics & Automation."
+      "transcript": "Meet MoRo. MoRo is an autonomous mobile robot. It moves loads around your floor, on its own. No tape and no magnets on the floor. It maps the room with LiDAR, so it always knows where it is. Three models: A-250, A-500 and A-1000. Same navigation. Different payloads: 250, 500 and 1,000 kg. On screen at the end: Next: working safely around MoRo. MoRo Academy, DiFACTO Robotics & Automation."
     },
     {
       "id": "V004",
@@ -214,7 +214,7 @@
       "src": "videos/V002.mp4",
       "poster": "videos/V002.jpg",
       "placeholder": true,
-      "transcript": "Power and charging, in 30 seconds. All MoRo models use LFP batteries. LFP is stable, long-lasting and fine with partial charges. MoRo is rated for 8 hours of runtime. The same on all three models. It charges wirelessly in under 1 hour. Charging needs MoRo to align correctly with the dock. On screen at the end: Next: charging dock alignment. MoRo Academy, DiFacto Robotics & Automation."
+      "transcript": "Power and charging, in 30 seconds. All MoRo models use LFP batteries. LFP is stable, long-lasting and fine with partial charges. MoRo is rated for 8 hours of runtime. The same on all three models. It charges wirelessly in under 1 hour. Charging needs MoRo to align correctly with the dock. On screen at the end: Next: charging dock alignment. MoRo Academy, DiFACTO Robotics & Automation."
     },
     {
       "id": "V009",
@@ -620,7 +620,7 @@
       "src": "videos/V047.mp4",
       "poster": "videos/V047.jpg",
       "placeholder": true,
-      "transcript": "Observed delivery, in 30 seconds. An experienced evaluator watches you teach. Senior faculty, working alongside DiFacto. A real or representative session. Not just technical accuracy: teaching skills. Structure, checking understanding, feedback, environment. An unsuccessful attempt is feedback, not final."
+      "transcript": "Observed delivery, in 30 seconds. An experienced evaluator watches you teach. Senior faculty, working alongside DiFACTO. A real or representative session. Not just technical accuracy: teaching skills. Structure, checking understanding, feedback, environment. An unsuccessful attempt is feedback, not final."
     }
   ]
 }

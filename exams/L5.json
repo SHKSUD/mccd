@@ -2,9 +2,9 @@
   "levelId": "L5",
   "title": "Level 5 Exam",
   "levelName": "IMR Master Instructor",
-  "certification": "DiFacto Certified IMR Master Instructor",
+  "certification": "DiFACTO Certified IMR Master Instructor",
   "passMark": 85,
-  "practical": "The Level 5 practical assessment (observed live cohort delivery, practical rubric calibration, lab safety setup, and instructor coaching debrief) is evaluated by a DiFacto Master Assessor.",
+  "practical": "The Level 5 practical assessment (observed live cohort delivery, practical rubric calibration, lab safety setup, and instructor coaching debrief) is evaluated by a DiFACTO Master Assessor.",
   "maxAttempts": 2,
   "questionCount": 24,
   "questions": [
@@ -268,12 +268,12 @@
         "To allow each plant to invent incompatible safety thresholds"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Inter-rater calibration protects the credibility of DiFacto Academy certifications."
+      "feedback": "Correct. Inter-rater calibration protects the credibility of DiFACTO Academy certifications."
     },
     {
       "id": 21,
       "sourceModule": "L5-M6",
-      "question": "During the L5 Observed Delivery assessment, what four dimensions are evaluated by the DiFacto Master Assessor?",
+      "question": "During the L5 Observed Delivery assessment, what four dimensions are evaluated by the DiFACTO Master Assessor?",
       "options": [
         "Technical accuracy, lab safety discipline, learner engagement/pedagogy, and accurate practical rubric administration",
         "Slide animation count, speaking volume alone, and room temperature",
@@ -288,7 +288,7 @@
       "sourceModule": "L5-M6",
       "question": "If a learner asks a site-specific technical question whose answer depends on the Site Integration Specification or is unknown to the instructor, what is the right response?",
       "options": [
-        "State clearly that it is site-specific/unconfirmed, avoid guessing safety limits, log the question, and follow up with verified DiFacto data",
+        "State clearly that it is site-specific/unconfirmed, avoid guessing safety limits, log the question, and follow up with verified DiFACTO data",
         "Invent a plausible number so you look authoritative",
         "Tell the learner the question is irrelevant",
         "Disable the safety zone temporarily to see what happens"
@@ -312,7 +312,7 @@
     {
       "id": 24,
       "sourceModule": "L5-M6",
-      "question": "How does a DiFacto Certified Master Instructor maintain currency after initial L5 certification?",
+      "question": "How does a DiFACTO Certified Master Instructor maintain currency after initial L5 certification?",
       "options": [
         "Track firmware/safety standard updates, participate in instructor refreshers, and review field feedback from deployed sites",
         "Teach the original slide deck unchanged for ten years",

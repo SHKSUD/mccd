@@ -2,7 +2,7 @@
   "levelId": "L4A",
   "title": "Level 4A Exam",
   "levelName": "IMR Systems Engineer",
-  "certification": "DiFacto Certified IMR Systems Engineer",
+  "certification": "DiFACTO Certified IMR Systems Engineer",
   "passMark": 85,
   "practical": "The Level 4A practical assessment (system architecture review, MES/OPC-UA interface test, EN ISO 13849-1 safety PLC interlock validation, and multi-robot cell design defense) is completed with a senior engineering assessor.",
   "maxAttempts": 2,

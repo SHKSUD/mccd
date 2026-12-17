@@ -2,7 +2,7 @@
   "levelId": "L3B",
   "title": "Level 3B Exam",
   "levelName": "IMR Mission Programmer",
-  "certification": "DiFacto Certified IMR Mission Programmer",
+  "certification": "DiFACTO Certified IMR Mission Programmer",
   "passMark": 80,
   "practical": "The Level 3B practical assessment (SLAM map build, zone/traffic rules, FANUC I/O handshake verification, and live commissioning mission) is completed in person with a certified instructor.",
   "maxAttempts": 2,
@@ -261,7 +261,7 @@
       "sourceModule": "L3B-M5",
       "question": "Where must API payload schemas, error codes, and webhook endpoints be documented during a project?",
       "options": [
-        "In a versioned Interface Control Document (ICD) shared between controls, IT/OT, and DiFacto engineering",
+        "In a versioned Interface Control Document (ICD) shared between controls, IT/OT, and DiFACTO engineering",
         "Only inside comments in a temporary test script",
         "Nowhere, since JSON is self-explanatory",
         "Memorized verbally by the commissioning engineer"

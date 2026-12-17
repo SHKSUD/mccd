@@ -2,7 +2,7 @@
   "levelId": "L4B",
   "title": "Level 4B Exam",
   "levelName": "IMR Advanced Programmer",
-  "certification": "DiFacto Certified IMR Advanced Programmer",
+  "certification": "DiFACTO Certified IMR Advanced Programmer",
   "passMark": 85,
   "practical": "The Level 4B practical assessment (CNC machine-tending cycle, PLC workflow interlocks, CERT MMT/Lifter commissioning, fleet optimization, and peer-reviewed capstone) is completed with a senior technical assessor.",
   "maxAttempts": 2,
@@ -142,7 +142,7 @@
     {
       "id": 11,
       "sourceModule": "L4B-M3",
-      "question": "What are the two standard DiFacto CERT top modules covered in L4B integration, and how do they differ?",
+      "question": "What are the two standard DiFACTO CERT top modules covered in L4B integration, and how do they differ?",
       "options": [
         "CERT MMT (Material Movement Top for tray/cell handover) and CERT Lifter (Lift Only vertical deck for under-ride rack/cart pickup)",
         "Fixed Gravity Roller Deck and Magnetic Tow Hitch",
@@ -150,7 +150,7 @@
         "Manual Pallet Jack and Overhead Gantry Crane"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Standard DiFacto CERT top modules are MMT (Material Movement Top) and Lifter (Lift Only)."
+      "feedback": "Correct. Standard DiFACTO CERT top modules are MMT (Material Movement Top) and Lifter (Lift Only)."
     },
     {
       "id": 12,
@@ -329,7 +329,7 @@
       "sourceModule": "L4B-M5",
       "question": "What is the role of post-deployment lessons-learned documentation after capstone sign-off?",
       "options": [
-        "Feed verified cycle-time, layout, and I/O lessons back into DiFacto's reusable cell templates and training curriculum",
+        "Feed verified cycle-time, layout, and I/O lessons back into DiFACTO's reusable cell templates and training curriculum",
         "Archive the file unread immediately",
         "Delete test records to save disk space",
         "Lock the commissioning notes behind an unshared personal account"

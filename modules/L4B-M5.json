@@ -7,7 +7,7 @@
   "nextModule": "L4B Certification Complete",
   "previousModule": "L4B-M4",
   "prerequisite": "L4B-M4 (80%)",
-  "contentStatus": "Draft for DiFacto review.",
+  "contentStatus": "Draft for DiFACTO review.",
   "sections": [
     {
       "sectionId": 1,
@@ -42,7 +42,7 @@
         "Understand the general scope of a capstone project",
         "Recognize how it draws on the full L4B module sequence"
       ],
-      "content": "The capstone combines every L4B skill—CNC tending, PLC state-machine logic, CERT MMT/Lifter integration, and fleet optimization—into one cohesive project. Your program lead assigns the brief to match DiFacto's real-world deployment standards.",
+      "content": "The capstone combines every L4B skill—CNC tending, PLC state-machine logic, CERT MMT/Lifter integration, and fleet optimization—into one cohesive project. Your program lead assigns the brief to match DiFACTO's real-world deployment standards.",
       "keyTerms": [
         {
           "term": "SME (Subject Matter Expert)",
@@ -69,7 +69,7 @@
         "Understand the general structure of peer review for this capstone",
         "Recognize the value of peer review beyond pass/fail determination"
       ],
-      "content": "Peer review means the capstone is evaluated by others who've completed or are completing the same track, not solely by an instructor - reflecting how real engineering work gets reviewed in practice. Panel composition and review logistics are set by the program lead in line with DiFacto's cohort guidelines. Beyond determining pass/fail, peer review exposes candidates to different approaches other participants took to similar problems.",
+      "content": "Peer review means the capstone is evaluated by others who've completed or are completing the same track, not solely by an instructor - reflecting how real engineering work gets reviewed in practice. Panel composition and review logistics are set by the program lead in line with DiFACTO's cohort guidelines. Beyond determining pass/fail, peer review exposes candidates to different approaches other participants took to similar problems.",
       "keyTerms": [
         {
           "term": "peer review",
@@ -98,10 +98,10 @@
       "eyebrow": "Level 4B · Module 5 · Section 06",
       "title": "Completing Advanced Programming Certification",
       "learningObjectives": [
-        "Understand what DiFacto Certified Advanced IMR Programmer status represents",
+        "Understand what DiFACTO Certified Advanced IMR Programmer status represents",
         "Recognize the path forward into L5"
       ],
-      "content": "Successfully completing the capstone, evaluated by panel review, completes the requirements for DiFacto Certified Advanced IMR Programmer status - the highest technical certification level before L5 (Master Instructor). This status reflects genuine integration competency demonstrated through real work, consistent with how the capstone model was designed from the outset.",
+      "content": "Successfully completing the capstone, evaluated by panel review, completes the requirements for DiFACTO Certified Advanced IMR Programmer status - the highest technical certification level before L5 (Master Instructor). This status reflects genuine integration competency demonstrated through real work, consistent with how the capstone model was designed from the outset.",
       "keyTerms": [],
       "microDecision": {
         "scenario": "{name}, during a 24V MoRo <-> FANUC cell handshake, the PLC watchdog heartbeat stops toggling for > 2.0 s. What state must the cell interface enter?",
@@ -175,7 +175,7 @@
           "It completes the Advanced IMR Programmer certification requirements"
         ],
         "correctAnswer": 2,
-        "feedback": "Correct. Successful capstone completion confers DiFacto Certified Advanced IMR Programmer status."
+        "feedback": "Correct. Successful capstone completion confers DiFACTO Certified Advanced IMR Programmer status."
       }
     ]
   },

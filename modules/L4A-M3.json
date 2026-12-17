@@ -7,7 +7,7 @@
   "nextModule": "L4A-M4",
   "previousModule": "L4A-M2",
   "prerequisite": "L4A-M2 (80%)",
-  "contentStatus": "Draft for DiFacto review.",
+  "contentStatus": "Draft for DiFACTO review.",
   "sections": [
     {
       "sectionId": 1,
@@ -53,7 +53,7 @@
         "Understand the general setup process for OPC-UA connectivity",
         "Recognize security considerations specific to this protocol"
       ],
-      "content": "Setting up OPC-UA connectivity involves configuring MoRo's system as an OPC-UA server (or connecting to one) that SCADA clients can query, with appropriate security certificates and access permissions configured. While exact configuration steps are detailed in DiFacto's OPC-UA technical documentation, security configuration is never optional - an improperly secured OPC-UA connection exposes operational data broadly.",
+      "content": "Setting up OPC-UA connectivity involves configuring MoRo's system as an OPC-UA server (or connecting to one) that SCADA clients can query, with appropriate security certificates and access permissions configured. While exact configuration steps are detailed in DiFACTO's OPC-UA technical documentation, security configuration is never optional - an improperly secured OPC-UA connection exposes operational data broadly.",
       "keyTerms": [
         {
           "term": "security certificate",

@@ -258,7 +258,7 @@
     {
       "key": "cert-top-module",
       "term": "CERT top module",
-      "note": "DiFacto's confirmed active payload interfaces: MMT (Material Movement Top for A-250/A-500) and Lifter (Lift Only for A-250/A-500/A-1000).",
+      "note": "DiFACTO's confirmed active payload interfaces: MMT (Material Movement Top for A-250/A-500) and Lifter (Lift Only for A-250/A-500/A-1000).",
       "firstModule": "L4B-M3",
       "modules": [
         "L4B-M3"

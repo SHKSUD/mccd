@@ -7,7 +7,7 @@
   "nextModule": "L3B-M5",
   "previousModule": "L3B-M3",
   "prerequisite": "L3B-M3 (80%)",
-  "contentStatus": "Draft for DiFacto review.",
+  "contentStatus": "Draft for DiFACTO review.",
   "sections": [
     {
       "sectionId": 1,
@@ -17,7 +17,7 @@
         "Recall the handshake concept introduced in L2-M2",
         "Understand the Programmer's role in configuring FANUC integration"
       ],
-      "content": "L2-M2 introduced the handshake concept at an operator level - recognizing when a signal exchange has stalled. As a Programmer, you configure the handshake itself, specifically for FANUC robotic systems MoRo commonly integrates with. This integration reflects DiFacto's position as an integrator of both systems.",
+      "content": "L2-M2 introduced the handshake concept at an operator level - recognizing when a signal exchange has stalled. As a Programmer, you configure the handshake itself, specifically for FANUC robotic systems MoRo commonly integrates with. This integration reflects DiFACTO's position as an integrator of both systems.",
       "keyTerms": [
         {
           "term": "FANUC",

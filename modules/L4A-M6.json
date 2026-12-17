@@ -7,7 +7,7 @@
   "nextModule": "L4A Certification Assessment",
   "previousModule": "L4A-M5",
   "prerequisite": "L4A-M5 (80%)",
-  "contentStatus": "Draft for DiFacto review.",
+  "contentStatus": "Draft for DiFACTO review.",
   "sections": [
     {
       "sectionId": 1,
@@ -39,7 +39,7 @@
         "Understand how network and infrastructure considerations change across multiple sites",
         "Recognize centralized versus distributed infrastructure trade-offs"
       ],
-      "content": "Scaling across multiple factories requires separating real-time floor control from enterprise reporting:\n- Local site autonomy: run a dedicated ANT Fleet Manager on each plant's isolated OT VLAN so WAN outages or latency never stall live traffic or opportunity charging.\n- Centralized enterprise rollup: stream read-only utilization, MTBF/MTTR, and alarm summaries upward via TLS-secured APIs or OPC-UA gateways.\n- Site standard baseline: match network VLANs, Wi-Fi roaming (802.11r/k/v), and backup runbooks to DiFacto's Site Integration Specification.",
+      "content": "Scaling across multiple factories requires separating real-time floor control from enterprise reporting:\n- Local site autonomy: run a dedicated ANT Fleet Manager on each plant's isolated OT VLAN so WAN outages or latency never stall live traffic or opportunity charging.\n- Centralized enterprise rollup: stream read-only utilization, MTBF/MTTR, and alarm summaries upward via TLS-secured APIs or OPC-UA gateways.\n- Site standard baseline: match network VLANs, Wi-Fi roaming (802.11r/k/v), and backup runbooks to DiFACTO's Site Integration Specification.",
       "keyTerms": [
         {
           "term": "centralized infrastructure",
@@ -202,7 +202,7 @@
     "steps": [
       "Compare two ways to roll out: identical configuration (easier to maintain and train for, may not fit every site) and full customization (fits each site, sites diverge, long-term maintenance burden).",
       "Find where standardization serves the business and where a site adaptation is worth the added complexity.",
-      "Compare centralized (one system monitoring all sites) and distributed (each site largely independent, central reporting only) infrastructure. Specific recommendations depend on DiFacto's infrastructure and client context.",
+      "Compare centralized (one system monitoring all sites) and distributed (each site largely independent, central reporting only) infrastructure. Specific recommendations depend on DiFACTO's infrastructure and client context.",
       "Build the components of an ROI case: deployment cost against expected returns (throughput, reduced labor dependency).",
       "Check the projections against sample deployment data."
     ],

@@ -7,7 +7,7 @@
   "nextModule": "L1-M4",
   "previousModule": "L1-M2",
   "prerequisite": "L1-M2 (80%)",
-  "contentStatus": "Draft for DiFacto review.",
+  "contentStatus": "Draft for DiFACTO review.",
   "sections": [
     {
       "sectionId": 1,
@@ -151,7 +151,7 @@
         "Recognize what MoRo's status indicators communicate at a glance",
         "Know the three general kinds of status signal: normal operation, waiting or paused, and attention-needed"
       ],
-      "content": "Beyond the ANT screen, MoRo communicates its live state through chassis LED strips so floor staff can read it at a glance without a tablet:\n- Steady Green or Blue: ready or running a normal mission.\n- Flashing Amber or Yellow: waiting, paused, or slowed inside the 2.0 m warning zone—do not step in front.\n- Solid or Flashing Red: protective stop, latched E-stop, or fault—stay clear and alert the operator.\n\nAlways treat Amber or Red as a signal to hold back and keep the aisle clear, and confirm site-specific blink patterns against your DiFacto legend.\n\nConfirmed DiFacto chassis LED codes: Steady State = White + Green alternate blink; All Error OK = Blue blink; AMR Fault = Red fast blink; Vehicle Moving = Cyan blink (Left/Right turn = Left/Right Cyan); ANT Mission Running = Green blink; Warning = Amber blink; Pause / Manual / Charging = White blink.",
+      "content": "Beyond the ANT screen, MoRo communicates its live state through chassis LED strips so floor staff can read it at a glance without a tablet:\n- Steady Green or Blue: ready or running a normal mission.\n- Flashing Amber or Yellow: waiting, paused, or slowed inside the 2.0 m warning zone—do not step in front.\n- Solid or Flashing Red: protective stop, latched E-stop, or fault—stay clear and alert the operator.\n\nAlways treat Amber or Red as a signal to hold back and keep the aisle clear, and confirm site-specific blink patterns against your DiFACTO legend.\n\nConfirmed DiFACTO chassis LED codes: Steady State = White + Green alternate blink; All Error OK = Blue blink; AMR Fault = Red fast blink; Vehicle Moving = Cyan blink (Left/Right turn = Left/Right Cyan); ANT Mission Running = Green blink; Warning = Amber blink; Pause / Manual / Charging = White blink.",
       "keyTerms": [
         {
           "term": "status indicator",

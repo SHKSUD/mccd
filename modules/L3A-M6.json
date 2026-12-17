@@ -7,7 +7,7 @@
   "nextModule": "L3A-M7",
   "previousModule": "L3A-M5",
   "prerequisite": "L3A-M5 (80%)",
-  "contentStatus": "Draft for DiFacto review.",
+  "contentStatus": "Draft for DiFACTO review.",
   "sections": [
     {
       "sectionId": 1,
@@ -177,7 +177,7 @@
         "question": "How do decision trees improve over time?",
         "options": [
           "Field experience and thorough documentation feed back into updating them",
-          "Only DiFacto engineering updates them, with no field input",
+          "Only DiFACTO engineering updates them, with no field input",
           "They never change once created"
         ],
         "correctAnswer": 0,

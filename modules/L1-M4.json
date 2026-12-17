@@ -7,7 +7,7 @@
   "nextModule": "L1-M5",
   "previousModule": "L1-M3",
   "prerequisite": "L1-M3 (80%)",
-  "contentStatus": "Draft for DiFacto review.",
+  "contentStatus": "Draft for DiFACTO review.",
   "sections": [
     {
       "sectionId": 1,
@@ -46,7 +46,7 @@
         "Know the interactive zone distance used in this course (currently 2 meters)",
         "Understand how MoRo's behavior changes within this zone"
       ],
-      "content": "MoRo maintains an interactive zone of 2 meters around itself, detected continuously through onboard sensors. Within this zone, MoRo's behavior shifts automatically — reducing speed or stopping, depending on proximity — without requiring a human to intervene. This 2-meter figure represents DiFacto's standard baseline clearance; always follow your site's deployed safety configuration for facility-specific zone limits.",
+      "content": "MoRo maintains an interactive zone of 2 meters around itself, detected continuously through onboard sensors. Within this zone, MoRo's behavior shifts automatically — reducing speed or stopping, depending on proximity — without requiring a human to intervene. This 2-meter figure represents DiFACTO's standard baseline clearance; always follow your site's deployed safety configuration for facility-specific zone limits.",
       "keyTerms": [
         {
           "term": "interactive zone",
@@ -186,7 +186,7 @@
           "5 meters"
         ],
         "correctAnswer": 1,
-        "feedback": "Correct. This course uses 2 meters per DiFacto guidance; always verify your site's configured safety zones.",
+        "feedback": "Correct. This course uses 2 meters per DiFACTO guidance; always verify your site's configured safety zones.",
         "safetyCritical": true
       },
       {

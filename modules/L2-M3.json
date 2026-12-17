@@ -7,7 +7,7 @@
   "nextModule": "L2-M4",
   "previousModule": "L2-M2",
   "prerequisite": "L2-M2 (80%)",
-  "contentStatus": "Draft for DiFacto review.",
+  "contentStatus": "Draft for DiFACTO review.",
   "sections": [
     {
       "sectionId": 1,
@@ -17,7 +17,7 @@
         "Identify MoRo's battery chemistry",
         "Understand why this chemistry was chosen"
       ],
-      "content": "All MoRo variants (A-250, A-500, and A-1000) use LFP (Lithium Iron Phosphate) batteries. DiFacto uses LFP because it is thermally stable, long-lasting, and handles frequent partial charges well. That makes it ideal for short opportunity-charging windows throughout a shift instead of waiting for a full overnight charge.",
+      "content": "All MoRo variants (A-250, A-500, and A-1000) use LFP (Lithium Iron Phosphate) batteries. DiFACTO uses LFP because it is thermally stable, long-lasting, and handles frequent partial charges well. That makes it ideal for short opportunity-charging windows throughout a shift instead of waiting for a full overnight charge.",
       "keyTerms": [
         {
           "term": "LFP (Lithium Iron Phosphate)",
@@ -40,7 +40,7 @@
         "poster": "videos/V002.jpg",
         "title": "Power and charging in 30 seconds",
         "duration": "0:30",
-        "transcript": "Power and charging, in 30 seconds. All MoRo models use LFP batteries. LFP is stable, long-lasting and fine with partial charges. MoRo is rated for 8 hours of runtime. The same on all three models. It charges wirelessly in under 1 hour. Charging needs MoRo to align correctly with the dock. On screen at the end: Next: charging dock alignment. MoRo Academy, DiFacto Robotics & Automation.",
+        "transcript": "Power and charging, in 30 seconds. All MoRo models use LFP batteries. LFP is stable, long-lasting and fine with partial charges. MoRo is rated for 8 hours of runtime. The same on all three models. It charges wirelessly in under 1 hour. Charging needs MoRo to align correctly with the dock. On screen at the end: Next: charging dock alignment. MoRo Academy, DiFACTO Robotics & Automation.",
         "placeholder": true
       }
     },
@@ -207,7 +207,7 @@
       "Learners must not open the unit or inspect the battery pack (escalate BMS/pack faults to L3A)."
     ],
     "passFailRubric": [
-      "Criterion 5 safe conduct (MUST-PASS), criterion 6 reporting. A battery-specific criterion to be added once DiFacto confirms the docking steps."
+      "Criterion 5 safe conduct (MUST-PASS), criterion 6 reporting. A battery-specific criterion to be added once DiFACTO confirms the docking steps."
     ],
     "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }

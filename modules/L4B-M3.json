@@ -7,7 +7,7 @@
   "nextModule": "L4B-M4",
   "previousModule": "L4B-M2",
   "prerequisite": "L4B-M2 (80%)",
-  "contentStatus": "Draft for DiFacto review.",
+  "contentStatus": "Draft for DiFACTO review.",
   "sections": [
     {
       "sectionId": 1,
@@ -17,11 +17,11 @@
         "Understand why CERT top modules (MMT and Lifter) require dedicated integration engineering",
         "Recognize how this builds on payload fundamentals from L2-M2"
       ],
-      "content": "DiFacto's CERT top modules—MMT (Mobile Machine Tending) and Lifter—add powered mechanical actuation onto the mobile MoRo chassis, requiring stricter speed, stability, and interlock rules than passive payloads.",
+      "content": "DiFACTO's CERT top modules—MMT (Mobile Machine Tending) and Lifter—add powered mechanical actuation onto the mobile MoRo chassis, requiring stricter speed, stability, and interlock rules than passive payloads.",
       "keyTerms": [
         {
           "term": "CERT top module",
-          "note": "DiFacto's confirmed active payload interfaces: MMT (Material Movement Top for A-250/A-500) and Lifter (Lift Only for A-250/A-500/A-1000)."
+          "note": "DiFACTO's confirmed active payload interfaces: MMT (Material Movement Top for A-250/A-500) and Lifter (Lift Only for A-250/A-500/A-1000)."
         }
       ]
     },
@@ -195,7 +195,7 @@
     "steps": [
       "Verify CERT Lifter vertical stroke limits and CERT MMT mechanical latch-engagement sensors; explain how Center of Gravity (CoG) shifts during lift elevation and MMT payload transfer.",
       "Measure the full actuated payload envelope (base chassis + overhang/fixture clearance) and update MoRo safety-zone footprint parameters to prevent sensor occlusion.",
-      "Configure raised-platform speed/acceleration derating caps, Lifter stroke limits, and MMT latch-confirmation timeouts per the DiFacto Site Integration Specification.",
+      "Configure raised-platform speed/acceleration derating caps, Lifter stroke limits, and MMT latch-confirmation timeouts per the DiFACTO Site Integration Specification.",
       "Tie the L3B-M4 station handshake to verified limit-switch / latch-sensor confirmation (never fixed blind timers) so `Transfer_Complete` cannot assert prematurely.",
       "Validate end-to-end across the full operational envelope: empty-to-rated payload (A-250/A-500/A-1000 limits), all target Lifter heights, and every A-250/A-500 MMT docking station."
     ],

@@ -4,10 +4,10 @@
   "level": "L5",
   "moduleNumber": 6,
   "duration": "12 hrs",
-  "nextModule": "DiFacto Master IMR Instructor Certification Complete",
+  "nextModule": "DiFACTO Master IMR Instructor Certification Complete",
   "previousModule": "L5-M5",
   "prerequisite": "L5-M5 (80%)",
-  "contentStatus": "Draft for DiFacto review.",
+  "contentStatus": "Draft for DiFACTO review.",
   "sections": [
     {
       "sectionId": 1,
@@ -33,7 +33,7 @@
         "Understand the general format of an observed delivery assessment",
         "Recognize what's being evaluated during the observation"
       ],
-      "content": "In Observed Delivery, a senior DiFacto assessor watches you teach a live or representative session across four scoring pillars:\n- MoRo technical accuracy and strict lab safety discipline.\n- Adult explain-back engagement and fair practical rubric scoring.\n- Cohort close-out: submit the attendance roster, exam scores, signed rubrics, and lab-readiness log.",
+      "content": "In Observed Delivery, a senior DiFACTO assessor watches you teach a live or representative session across four scoring pillars:\n- MoRo technical accuracy and strict lab safety discipline.\n- Adult explain-back engagement and fair practical rubric scoring.\n- Cohort close-out: submit the attendance roster, exam scores, signed rubrics, and lab-readiness log.",
       "keyTerms": [],
       "video": {
         "id": "V047",
@@ -41,7 +41,7 @@
         "poster": "videos/V047.jpg",
         "title": "Observed delivery in 30 seconds",
         "duration": "0:30",
-        "transcript": "Observed delivery, in 30 seconds. An experienced evaluator watches you teach. Senior faculty, working alongside DiFacto. A real or representative session. Not just technical accuracy: teaching skills. Structure, checking understanding, feedback, environment. An unsuccessful attempt is feedback, not final.",
+        "transcript": "Observed delivery, in 30 seconds. An experienced evaluator watches you teach. Senior faculty, working alongside DiFACTO. A real or representative session. Not just technical accuracy: teaching skills. Structure, checking understanding, feedback, environment. An unsuccessful attempt is feedback, not final.",
         "placeholder": true
       }
     },
@@ -64,7 +64,7 @@
         "Understand the general structure of the observed delivery evaluation",
         "Recognize this as an application of the rubric design principles from L5-M2"
       ],
-      "content": "Evaluators score Observed Delivery using DiFacto's standardized instructor competency rubric—applying the exact observable criteria from L5-M2 so certification stays consistent across sites.",
+      "content": "Evaluators score Observed Delivery using DiFACTO's standardized instructor competency rubric—applying the exact observable criteria from L5-M2 so certification stays consistent across sites.",
       "keyTerms": []
     },
     {
@@ -86,12 +86,12 @@
     {
       "sectionId": 6,
       "eyebrow": "Level 5 · Module 6 · Section 06",
-      "title": "Becoming Part of DiFacto's Instructor Network",
+      "title": "Becoming Part of DiFACTO's Instructor Network",
       "learningObjectives": [
-        "Understand what DiFacto Master IMR Instructor certification enables",
-        "Recognize the ongoing role within DiFacto's training ecosystem"
+        "Understand what DiFACTO Master IMR Instructor certification enables",
+        "Recognize the ongoing role within DiFACTO's training ecosystem"
       ],
-      "content": "Passing the L5 exam and Observed Delivery earns DiFacto Master IMR Instructor certification. Certified instructors can train and certify MoRo operators, technicians, and engineers independently—scaling consistent, safe training across every DiFacto customer site.",
+      "content": "Passing the L5 exam and Observed Delivery earns DiFACTO Master IMR Instructor certification. Certified instructors can train and certify MoRo operators, technicians, and engineers independently—scaling consistent, safe training across every DiFACTO customer site.",
       "keyTerms": [],
       "microDecision": {
         "scenario": "{name}, a trainee scores 84% on a module quiz but misses one safetyCritical question about E-Stop recovery. How do you record their module result?",
@@ -158,14 +158,14 @@
       },
       {
         "id": 5,
-        "question": "What does DiFacto Master IMR Instructor certification enable?",
+        "question": "What does DiFACTO Master IMR Instructor certification enable?",
         "options": [
           "Training and certifying other MoRo users independently",
-          "Training other MoRo users, with DiFacto staff carrying out each certification",
+          "Training other MoRo users, with DiFACTO staff carrying out each certification",
           "Training and certifying, but only in sessions co-delivered with senior faculty"
         ],
         "correctAnswer": 0,
-        "feedback": "Correct. Certified Master Instructors become part of DiFacto's scaling mechanism for training delivery."
+        "feedback": "Correct. Certified Master Instructors become part of DiFACTO's scaling mechanism for training delivery."
       }
     ]
   },

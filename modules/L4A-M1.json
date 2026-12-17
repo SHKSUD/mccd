@@ -7,7 +7,7 @@
   "nextModule": "L4A-M2",
   "previousModule": "L3A-M7",
   "prerequisite": "L3A certification complete (Systems Engineer track requires Technician foundation)",
-  "contentStatus": "Draft for DiFacto review.",
+  "contentStatus": "Draft for DiFACTO review.",
   "sections": [
     {
       "sectionId": 1,
@@ -108,7 +108,7 @@
         "Understand the progression through the remaining L4A modules",
         "Recognize the certification this track leads to"
       ],
-      "content": "You will apply this 4-layer architecture across MES/WMS contracts, TLS-secured OPC-UA telemetry, EN ISO 13849-1 safety loops, multi-robot cells, and enterprise scaling toward DiFacto Certified IMR Systems Engineer status.",
+      "content": "You will apply this 4-layer architecture across MES/WMS contracts, TLS-secured OPC-UA telemetry, EN ISO 13849-1 safety loops, multi-robot cells, and enterprise scaling toward DiFACTO Certified IMR Systems Engineer status.",
       "keyTerms": [],
       "microDecision": {
         "scenario": "{name}, an MES/WMS order retry arrives with the same idempotency_key after a brief Wi-Fi drop. How should the ANT Server integration handle it?",

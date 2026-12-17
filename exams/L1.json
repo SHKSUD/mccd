@@ -2,7 +2,7 @@
   "levelId": "L1",
   "title": "Level 1 Exam",
   "levelName": "IMR Awareness",
-  "certification": "DiFacto Certified IMR Awareness Practitioner",
+  "certification": "DiFACTO Certified IMR Awareness Practitioner",
   "passMark": 70,
   "practical": null,
   "maxAttempts": 2,
@@ -132,7 +132,7 @@
       "options": [
         "Approval from the maintenance team that the unit has been serviced this week",
         "A ready state, confirmed after MoRo's internal diagnostic completes",
-        "A message from the DiFacto office",
+        "A message from the DiFACTO office",
         "A manual calibration pass using a handheld tape measure"
       ],
       "correctAnswer": 1,
@@ -181,7 +181,7 @@
     {
       "id": 14,
       "sourceModule": "L1-M4",
-      "question": "What is MoRo's nominal interactive warning zone distance, per DiFacto's guidance?",
+      "question": "What is MoRo's nominal interactive warning zone distance, per DiFACTO's guidance?",
       "options": [
         "5 meters",
         "2 meters",
@@ -189,7 +189,7 @@
         "15 meters"
       ],
       "correctAnswer": 1,
-      "feedback": "Correct. DiFacto's baseline interactive zone is 2 meters (verify any site-specific thresholds in your facility's safety plan).",
+      "feedback": "Correct. DiFACTO's baseline interactive zone is 2 meters (verify any site-specific thresholds in your facility's safety plan).",
       "safetyCritical": true
     },
     {
