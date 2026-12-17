@@ -104,17 +104,17 @@
       ],
       "content": "Predictive maintenance and diagnostic troubleshooting rely on the same baseline: knowing normal behavior well enough to spot drift. PdM catches issues before failure, while structured diagnostics isolate root causes after a fault triggers.",
       "microDecision": {
-        "scenario": "{name}, you are called to inspect a MoRo unit with an intermittent drive-wheel fault. Before opening the chassis service panel, what must you verify first?",
+        "scenario": "{name}, during a weekly inspection trend review, you notice a MoRo unit’s LiDAR optics are dusty and its drive-wheel current is creeping up over three consecutive logs. What do you do next?",
         "options": [
-          "Open the panel while powered so you can watch the motor controller LEDs.",
-          "Execute OSHA 1910.147 LOTO: press E-Stop, open the main DC isolator, apply your personal lock/tag, and verify 0 V DC after capacitor bleed-down.",
-          "Simply pause the mission in ANT Fleet Manager and begin unbolting."
+          "Wait until the unit throws a critical fault on the line before scheduling service.",
+          "Clean the LiDAR optics per the 24-hour schedule, inspect the drive wheel/caster for debris or wear, and log the trend in the maintenance record.",
+          "Reset the fault log so the trend alert disappears."
         ],
         "correctIndex": 1,
         "consequences": [
-          "Incorrect: Opening the chassis without LOTO exposes you to live DC bus energy and unexpected motion.",
-          "Correct: Full OSHA 1910.147 LOTO and 0 V DC verification are mandatory before internal mechanical or electrical work.",
-          "Incorrect: A software pause is not an energy-isolation state under OSHA 1910.147."
+          "Incorrect: Predictive maintenance acts on rising trends before an unplanned line stop occurs.",
+          "Correct: Acting on the 24-hour LiDAR cleaning and drive-wheel trend prevents unscheduled downtime.",
+          "Incorrect: Clearing logs without inspecting hardware masks a developing mechanical or sensor issue."
         ]
       }
     }

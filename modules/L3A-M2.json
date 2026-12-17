@@ -383,17 +383,17 @@
       ],
       "content": "When a routine PM inspection uncovers abnormal wear—such as pitted charging contacts or rising wheel drag—switch immediately from the PM checklist to root-cause diagnostics. Catching faults during scheduled PM prevents mid-shift production stops.",
       "microDecision": {
-        "scenario": "{name}, you are called to inspect a MoRo unit with an intermittent drive-wheel fault. Before opening the chassis service panel, what must you verify first?",
+        "scenario": "{name}, you are called to inspect a MoRo unit with an intermittent drive-wheel fault. What is the correct DiFACTO inspection and recovery sequence?",
         "options": [
-          "Open the panel while powered so you can watch the motor controller LEDs.",
-          "Execute OSHA 1910.147 LOTO: press E-Stop, open the main DC isolator, apply your personal lock/tag, and verify 0 V DC after capacitor bleed-down.",
-          "Simply pause the mission in ANT Fleet Manager and begin unbolting."
+          "Open the drawer while powered and clear the fault in ANT without pressing EMG.",
+          "Press the EMG button, open the MoRo drawer to read the servo motor drive error code, stop MoRo from ANT / Fleet Management, resolve the fault, then release EMG and check the HMI screen.",
+          "Restart the unit from the power switch without reading the servo drive code."
         ],
         "correctIndex": 1,
         "consequences": [
-          "Incorrect: Opening the chassis without LOTO exposes you to live DC bus energy and unexpected motion.",
-          "Correct: Full OSHA 1910.147 LOTO and 0 V DC verification are mandatory before internal mechanical or electrical work.",
-          "Incorrect: A software pause is not an energy-isolation state under OSHA 1910.147."
+          "Incorrect: Always press the EMG button before opening the MoRo drawer to inspect the servo motor drive.",
+          "Correct: Press EMG, open the drawer to read the servo drive error code, stop MoRo in ANT, implement the fix, then release EMG and verify the HMI screen.",
+          "Incorrect: Power-cycling without reading the servo drive error code loses diagnostic evidence."
         ]
       }
     }
