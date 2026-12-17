@@ -518,6 +518,27 @@
       ]
     },
     {
+      "key": "emg-back-drawer-dc-isolation",
+      "term": "EMG + Back-Drawer DC Isolation (EMG + DC Isolation)",
+      "note": "A safety procedure confirming equipment is de-energized and physically secured before maintenance work begins.",
+      "firstModule": "L3A-M4",
+      "modules": [
+        "L3A-M4",
+        "L3A-M7"
+      ],
+      "others": []
+    },
+    {
+      "key": "emg-dc-isolation",
+      "term": "EMG + DC Isolation (EMG + Back-Drawer DC Isolation)",
+      "note": "A safety procedure confirming equipment is de-energized and physically secured before maintenance work begins.",
+      "firstModule": "L3A-M1",
+      "modules": [
+        "L3A-M1"
+      ],
+      "others": []
+    },
+    {
       "key": "en-iso-13849",
       "term": "EN ISO 13849",
       "note": "The international standard governing the safety of machinery and control systems, relevant to designing safety-related functions in an automated cell.",
@@ -858,27 +879,6 @@
       "firstModule": "L1-M2",
       "modules": [
         "L1-M2"
-      ],
-      "others": []
-    },
-    {
-      "key": "lockout-tagout",
-      "term": "Lockout/tagout (LOTO)",
-      "note": "A safety procedure confirming equipment is de-energized and physically secured before maintenance work begins.",
-      "firstModule": "L3A-M4",
-      "modules": [
-        "L3A-M4",
-        "L3A-M7"
-      ],
-      "others": []
-    },
-    {
-      "key": "loto",
-      "term": "LOTO (lockout/tagout)",
-      "note": "A safety procedure confirming equipment is de-energized and physically secured before maintenance work begins.",
-      "firstModule": "L3A-M1",
-      "modules": [
-        "L3A-M1"
       ],
       "others": []
     },

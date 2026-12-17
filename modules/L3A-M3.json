@@ -185,15 +185,15 @@
       "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
     },
     {
-      "code": "OSHA 1910.147",
-      "summary": "Control of hazardous energy (Lockout / Tagout — LOTO)"
+      "code": "DiFACTO EMG + DC Isolator",
+      "summary": "Control of hazardous energy (Lockout / Tagout — EMG + DC Isolation)"
     }
   ],
   "practicalLab": {
     "labCode": "L3A-LAB3",
     "title": "Predictive inspection and reading a trend",
     "preLabSafetyLockout": [
-      "Apply OSHA 1910.147 Lockout/Tagout (LOTO) at main DC disconnect and verify zero-energy state before opening service panels or disconnecting BMS leads.",
+      "Apply DiFACTO EMG + DC Isolator EMG + Back-Drawer DC Isolation (EMG + DC Isolation) at main DC disconnect and verify zero-energy state before opening service panels or disconnecting BMS leads.",
       "Verify wheel chocks/brakes and clear 2.0 m work perimeter before post-service functional restart."
     ],
     "steps": [

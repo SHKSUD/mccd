@@ -47,7 +47,7 @@
         "Understand general categories of battery-related diagnostic signals",
         "Distinguish normal aging from an abnormal issue"
       ],
-      "content": "Battery diagnostics track three core indicators—charge duration, shift runtime, and cell voltage balance:\n- Normal aging vs. fault: gradual decline across months reflects normal LFP aging, whereas a sudden drop signals a pack or charger fault.\n- BMS telemetry: inspect State of Health (SoH %), max cell-voltage delta (mV), and pack temperature (°C) against the DiFACTO Battery Service Spec.\n- Thermal quarantine (> 45 °C): if a pack hits 52 °C with a 140 mV cell delta, apply OSHA 1910.147 LOTO and quarantine it immediately.\n\nConfirmed DiFACTO BMS thresholds: 70% SoH cutoff, 100 mV max cell-voltage delta, 1,000-cycle threshold, and 55°C over-temperature quarantine cutoff.",
+      "content": "Battery diagnostics track three core indicators—charge duration, shift runtime, and cell voltage balance:\n- Normal aging vs. fault: gradual decline across months reflects normal LFP aging, whereas a sudden drop signals a pack or charger fault.\n- BMS telemetry: inspect State of Health (SoH %), max cell-voltage delta (mV), and pack temperature (°C) against the DiFACTO Battery Service Spec.\n- Thermal quarantine (> 45 °C): if a pack hits 52 °C with a 140 mV cell delta, apply DiFACTO EMG + Back-Drawer DC Isolator and quarantine it immediately.\n\nConfirmed DiFACTO BMS thresholds: 70% SoH cutoff, 100 mV max cell-voltage delta, 1,000-cycle threshold, and 55°C over-temperature quarantine cutoff.",
       "widget": {
         "type": "concept-diagram",
         "mode": "bms-triage-matrix"
@@ -95,10 +95,10 @@
         "Understand general safety considerations specific to battery handling",
         "Recognize when battery work falls within Technician scope versus requiring escalation"
       ],
-      "content": "LFP chemistry is thermally stable, but battery packs still carry high energy. Always apply OSHA 1910.147 LOTO and verify 0 V DC before opening covers or disconnecting harnesses. Never charge or handle a swollen, leaking, odorous, or over-temperature (> 45 °C) pack—quarantine it and escalate immediately.\n\nConfirmed LOTO isolation: open the main DC isolator located at the back drawer of MoRo and wait 5 minutes (300 s) for capacitor bleed-down before verifying 0 V DC.",
+      "content": "LFP chemistry is thermally stable, but battery packs still carry high energy. Always apply DiFACTO EMG + Back-Drawer DC Isolator and verify 0 V DC before opening covers or disconnecting harnesses. Never charge or handle a swollen, leaking, odorous, or over-temperature (> 45 °C) pack—quarantine it and escalate immediately.\n\nConfirmed EMG + DC Isolation isolation: open the main DC isolator located at the back drawer of MoRo and wait 5 minutes (300 s) for capacitor bleed-down before verifying 0 V DC.",
       "keyTerms": [
         {
-          "term": "Lockout/tagout (LOTO)",
+          "term": "EMG + Back-Drawer DC Isolation (EMG + DC Isolation)",
           "note": "A safety procedure confirming equipment is de-energized and physically secured before maintenance work begins."
         }
       ],
@@ -119,14 +119,14 @@
         "scenario": "{name}, you are called to inspect a MoRo unit with an intermittent drive-wheel fault. Before opening the chassis service panel, what must you verify first?",
         "options": [
           "Open the panel while powered so you can watch the motor controller LEDs.",
-          "Execute OSHA 1910.147 LOTO: press E-Stop, open the main DC isolator, apply your personal lock/tag, and verify 0 V DC after capacitor bleed-down.",
+          "Execute DiFACTO EMG + Back-Drawer DC Isolator: press E-Stop, open the main DC isolator, apply your personal lock/tag, and verify 0 V DC after capacitor bleed-down.",
           "Simply pause the mission in ANT Fleet Manager and begin unbolting."
         ],
         "correctIndex": 1,
         "consequences": [
-          "Incorrect: Opening the chassis without LOTO exposes you to live DC bus energy and unexpected motion.",
-          "Correct: Full OSHA 1910.147 LOTO and 0 V DC verification are mandatory before internal mechanical or electrical work.",
-          "Incorrect: A software pause is not an energy-isolation state under OSHA 1910.147."
+          "Incorrect: Opening the chassis without EMG + DC Isolation exposes you to live DC bus energy and unexpected motion.",
+          "Correct: Full DiFACTO EMG + Back-Drawer DC Isolator and 0 V DC verification are mandatory before internal mechanical or electrical work.",
+          "Incorrect: A software pause is not an energy-isolation state under DiFACTO EMG + DC Isolator."
         ]
       }
     }
@@ -199,15 +199,15 @@
       "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
     },
     {
-      "code": "OSHA 1910.147",
-      "summary": "Control of hazardous energy (Lockout / Tagout — LOTO)"
+      "code": "DiFACTO EMG + DC Isolator",
+      "summary": "Control of hazardous energy (Lockout / Tagout — EMG + DC Isolation)"
     }
   ],
   "practicalLab": {
     "labCode": "L3A-LAB4",
     "title": "Battery health review",
     "preLabSafetyLockout": [
-      "Apply OSHA 1910.147 Lockout/Tagout (LOTO) at main DC disconnect and verify zero-energy state before opening service panels or disconnecting BMS leads.",
+      "Apply DiFACTO EMG + DC Isolator EMG + Back-Drawer DC Isolation (EMG + DC Isolation) at main DC disconnect and verify zero-energy state before opening service panels or disconnecting BMS leads.",
       "Verify wheel chocks/brakes and clear 2.0 m work perimeter before post-service functional restart."
     ],
     "steps": [

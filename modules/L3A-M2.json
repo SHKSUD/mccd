@@ -464,19 +464,19 @@
       "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
     },
     {
-      "code": "OSHA 1910.147",
-      "summary": "Control of hazardous energy (Lockout / Tagout — LOTO)"
+      "code": "DiFACTO EMG + DC Isolator",
+      "summary": "Control of hazardous energy (Lockout / Tagout — EMG + DC Isolation)"
     }
   ],
   "practicalLab": {
     "labCode": "L3A-LAB2",
     "title": "Preventive maintenance visit",
     "preLabSafetyLockout": [
-      "Apply OSHA 1910.147 Lockout/Tagout (LOTO) at main DC disconnect and verify zero-energy state before opening service panels or disconnecting BMS leads.",
+      "Apply DiFACTO EMG + DC Isolator EMG + Back-Drawer DC Isolation (EMG + DC Isolation) at main DC disconnect and verify zero-energy state before opening service panels or disconnecting BMS leads.",
       "Verify wheel chocks/brakes and clear 2.0 m work perimeter before post-service functional restart."
     ],
     "steps": [
-      "Isolate the unit using the 4-step MoRo OSHA 1910.147 LOTO sequence (de-queue, wheel chocks, zero-potential deck rest, DC isolator locked/tagged, 0 V verified).",
+      "Isolate the unit using the 4-step MoRo DiFACTO EMG + Back-Drawer DC Isolator sequence (de-queue, wheel chocks, zero-potential deck rest, DC isolator locked/tagged, 0 V verified).",
       "Select the checklist for this point in the schedule. An early-life check differs from a check at much higher operating hours.",
       "Inspect mechanical components for wear: drive wheel tread/odometry wear, caster bearings, structural fasteners, and CERT top-module mounts against DiFACTO Maintenance Manual wear/torque limits. Inspect each item properly; do not mark from memory.",
       "Clean the LiDAR optical windows using a lint-free optical cloth only (no abrasive solvents) and run a ±1 cm docking repeatability / sensor alignment verification check.",

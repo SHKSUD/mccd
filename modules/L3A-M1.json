@@ -511,12 +511,12 @@
       "title": "Safety During Maintenance Work",
       "learningObjectives": [
         "Understand how safety procedures during maintenance differ from operational safety",
-        "Recognize lockout/tagout as a foundational maintenance safety practice"
+        "Recognize EMG + Back-Drawer DC Isolation as a foundational maintenance safety practice"
       ],
-      "content": "Isolate all hazardous energy before opening covers or servicing harnesses using the 4-point OSHA 1910.147 LOTO sequence:\n- De-queue & chock: remove MoRo from the ANT Fleet Manager dispatch queue, park in the maintenance bay, and chock the wheels.\n- Zero mechanical potential: lower any CERT Lifter or MMT deck to its mechanical rest position.\n- Lock & tag DC power: switch the main DC breaker OFF and attach your personal LOTO padlock and tag.\n- Verify 0 V DC: let drive bus capacitors bleed down and confirm 0 V DC with a calibrated meter at service terminals.",
+      "content": "Isolate all hazardous energy before opening covers or servicing harnesses using the 4-point DiFACTO EMG + Back-Drawer DC Isolator sequence:\n- De-queue & chock: remove MoRo from the ANT Fleet Manager dispatch queue, park in the maintenance bay, and chock the wheels.\n- Zero mechanical potential: lower any CERT Lifter or MMT deck to its mechanical rest position.\n- Lock & tag DC power: switch the main DC breaker OFF and attach your personal EMG + DC Isolation padlock and tag.\n- Verify 0 V DC: let drive bus capacitors bleed down and confirm 0 V DC with a calibrated meter at service terminals.",
       "keyTerms": [
         {
-          "term": "LOTO (lockout/tagout)",
+          "term": "EMG + DC Isolation (EMG + Back-Drawer DC Isolation)",
           "note": "A safety procedure confirming equipment is de-energized and physically secured before maintenance work begins."
         }
       ],
@@ -609,14 +609,14 @@
       },
       {
         "id": 5,
-        "question": "What is lockout/tagout (LOTO) primarily for?",
+        "question": "What is EMG + Back-Drawer DC Isolation (EMG + DC Isolation) primarily for?",
         "options": [
           "Marking a unit as due for scheduled maintenance",
           "Confirming a unit is de-energized and secured before physical maintenance work begins",
           "Keeping people clear of an active unit"
         ],
         "correctAnswer": 1,
-        "feedback": "Correct. LOTO confirms the unit is de-energized and secured before physical work begins.",
+        "feedback": "Correct. EMG + DC Isolation confirms the unit is de-energized and secured before physical work begins.",
         "safetyCritical": true
       }
     ]
@@ -627,25 +627,25 @@
       "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
     },
     {
-      "code": "OSHA 1910.147",
-      "summary": "Control of hazardous energy (Lockout / Tagout — LOTO)"
+      "code": "DiFACTO EMG + DC Isolator",
+      "summary": "Control of hazardous energy (Lockout / Tagout — EMG + DC Isolation)"
     }
   ],
   "practicalLab": {
     "labCode": "L3A-LAB1",
     "title": "Maintenance categories and safe isolation walkthrough",
     "preLabSafetyLockout": [
-      "Apply OSHA 1910.147 Lockout/Tagout (LOTO) at main DC disconnect and verify zero-energy state before opening service panels or disconnecting BMS leads.",
+      "Apply DiFACTO EMG + DC Isolator EMG + Back-Drawer DC Isolation (EMG + DC Isolation) at main DC disconnect and verify zero-energy state before opening service panels or disconnecting BMS leads.",
       "Verify wheel chocks/brakes and clear 2.0 m work perimeter before post-service functional restart."
     ],
     "steps": [
       "Sort twelve maintenance events into preventive, predictive and corrective. Discuss why a mature program relies primarily on preventive and predictive work.",
       "Review a sample maintenance record: what was done, when, and why. Discuss how patterns across a unit's history reveal what one event cannot.",
-      "Execute the 4-step MoRo OSHA 1910.147 LOTO sequence before physical work: (1) remove unit from Fleet Manager dispatch and chock wheels, (2) lower CERT Lifter deck to zero-potential mechanical rest, (3) switch main DC isolator OFF and apply personal padlock & tag, and (4) verify 0 V at service terminals with a calibrated meter.",
+      "Execute the 4-step MoRo DiFACTO EMG + Back-Drawer DC Isolator sequence before physical work: (1) remove unit from Fleet Manager dispatch and chock wheels, (2) lower CERT Lifter deck to zero-potential mechanical rest, (3) switch main DC isolator OFF and apply personal padlock & tag, and (4) verify 0 V at service terminals with a calibrated meter.",
       "Discuss operational safety (stay clear of an active unit) versus maintenance safety (confirm de-energized and locked out first)."
     ],
     "passFailRubric": [
-      "L3A Practical Scorecard: criterion 1 safe working & OSHA 1910.147 LOTO (MUST-PASS), criterion 5 maintenance records."
+      "L3A Practical Scorecard: criterion 1 safe working & DiFACTO EMG + Back-Drawer DC Isolator (MUST-PASS), criterion 5 maintenance records."
     ],
     "digitalTwinFallback": "a recorded interface session or the matching Academy demo video."
   }

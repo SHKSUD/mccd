@@ -17,7 +17,7 @@
         "Understand the purpose of a timed field drill as a capstone assessment",
         "Recognize the difference between knowing procedures and performing them under pressure"
       ],
-      "content": "The L3A field drill tests your full technician toolkit under realistic pressure:\n- Diagnose unfamiliar fault presentations without step-by-step prompts.\n- Work safely under time pressure while maintaining OSHA 1910.147 LOTO discipline.\n- Decide accurately when to repair in the field versus escalate to DiFACTO engineering.",
+      "content": "The L3A field drill tests your full technician toolkit under realistic pressure:\n- Diagnose unfamiliar fault presentations without step-by-step prompts.\n- Work safely under time pressure while maintaining DiFACTO EMG + Back-Drawer DC Isolator discipline.\n- Decide accurately when to repair in the field versus escalate to DiFACTO engineering.",
       "keyTerms": [
         {
           "term": "IMR (Intelligent Mobile Robot)",
@@ -73,14 +73,14 @@
         "Understand that safety protocols don't relax under time pressure",
         "Recognize this as part of the assessment criteria, not a separate concern"
       ],
-      "content": "Time pressure is never a justification for skipping safety procedures - lockout/tagout before physical maintenance work, proper E-stop usage during testing, careful handling around powered systems. This is assessed as part of the drill, not treated separately: a technically correct fix achieved by bypassing safety procedure does not pass.",
+      "content": "Time pressure is never a justification for skipping safety procedures - EMG + Back-Drawer DC Isolation before physical maintenance work, proper E-stop usage during testing, careful handling around powered systems. This is assessed as part of the drill, not treated separately: a technically correct fix achieved by bypassing safety procedure does not pass.",
       "keyTerms": [
         {
           "term": "E-stop (emergency stop)",
           "note": "A control that immediately stops the unit for safety."
         },
         {
-          "term": "Lockout/tagout (LOTO)",
+          "term": "EMG + Back-Drawer DC Isolation (EMG + DC Isolation)",
           "note": "A safety procedure confirming equipment is de-energized and physically secured before maintenance work begins."
         }
       ],
@@ -107,14 +107,14 @@
         "scenario": "{name}, you are called to inspect a MoRo unit with an intermittent drive-wheel fault. Before opening the chassis service panel, what must you verify first?",
         "options": [
           "Open the panel while powered so you can watch the motor controller LEDs.",
-          "Execute OSHA 1910.147 LOTO: press E-Stop, open the main DC isolator, apply your personal lock/tag, and verify 0 V DC after capacitor bleed-down.",
+          "Execute DiFACTO EMG + Back-Drawer DC Isolator: press E-Stop, open the main DC isolator, apply your personal lock/tag, and verify 0 V DC after capacitor bleed-down.",
           "Simply pause the mission in ANT Fleet Manager and begin unbolting."
         ],
         "correctIndex": 1,
         "consequences": [
-          "Incorrect: Opening the chassis without LOTO exposes you to live DC bus energy and unexpected motion.",
-          "Correct: Full OSHA 1910.147 LOTO and 0 V DC verification are mandatory before internal mechanical or electrical work.",
-          "Incorrect: A software pause is not an energy-isolation state under OSHA 1910.147."
+          "Incorrect: Opening the chassis without EMG + DC Isolation exposes you to live DC bus energy and unexpected motion.",
+          "Correct: Full DiFACTO EMG + Back-Drawer DC Isolator and 0 V DC verification are mandatory before internal mechanical or electrical work.",
+          "Incorrect: A software pause is not an energy-isolation state under DiFACTO EMG + DC Isolator."
         ]
       }
     }
@@ -157,7 +157,7 @@
       },
       {
         "id": 4,
-        "question": "A technician reaches a correct fix but skipped lockout/tagout before physical work. What is the result?",
+        "question": "A technician reaches a correct fix but skipped EMG + Back-Drawer DC Isolation before physical work. What is the result?",
         "options": [
           "Pass, since the fix is correct",
           "Does not pass",
@@ -186,22 +186,22 @@
       "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
     },
     {
-      "code": "OSHA 1910.147",
-      "summary": "Control of hazardous energy (Lockout / Tagout — LOTO)"
+      "code": "DiFACTO EMG + DC Isolator",
+      "summary": "Control of hazardous energy (Lockout / Tagout — EMG + DC Isolation)"
     }
   ],
   "practicalLab": {
     "labCode": "L3A-LAB7",
     "title": "Maintenance simulation and field drill",
     "preLabSafetyLockout": [
-      "Apply OSHA 1910.147 Lockout/Tagout (LOTO) at main DC disconnect and verify zero-energy state before opening service panels or disconnecting BMS leads.",
+      "Apply DiFACTO EMG + DC Isolator EMG + Back-Drawer DC Isolation (EMG + DC Isolation) at main DC disconnect and verify zero-energy state before opening service panels or disconnecting BMS leads.",
       "Verify wheel chocks/brakes and clear 2.0 m work perimeter before post-service functional restart."
     ],
     "steps": [
       "Receive the scenario with no step-by-step guidance.",
       "Confirm the category of fault first, then narrow down systematically. Do not guess under time pressure.",
-      "Complete lockout/tagout before any physical work.",
-      "Maintain active E-stop readiness during powered testing, keep hands/tools clear of drive wheels and CERT lift pinch points, and re-apply full OSHA 1910.147 LOTO before any physical adjustment.",
+      "Complete EMG + Back-Drawer DC Isolation before any physical work.",
+      "Maintain active E-stop readiness during powered testing, keep hands/tools clear of drive wheels and CERT lift pinch points, and re-apply full DiFACTO EMG + Back-Drawer DC Isolator before any physical adjustment.",
       "Decide whether the issue is within field-serviceable scope. If not, escalate using the L3A-M5 criteria.",
       "Document the diagnosis and the work.",
       "Debrief against the L3A Practical Assessment Scorecard (confirming diagnostic methodology, safety compliance, escalation judgment, and documentation)."

@@ -105,14 +105,14 @@
         "scenario": "{name}, you are called to inspect a MoRo unit with an intermittent drive-wheel fault. Before opening the chassis service panel, what must you verify first?",
         "options": [
           "Open the panel while powered so you can watch the motor controller LEDs.",
-          "Execute OSHA 1910.147 LOTO: press E-Stop, open the main DC isolator, apply your personal lock/tag, and verify 0 V DC after capacitor bleed-down.",
+          "Execute DiFACTO EMG + Back-Drawer DC Isolator: press E-Stop, open the main DC isolator, apply your personal lock/tag, and verify 0 V DC after capacitor bleed-down.",
           "Simply pause the mission in ANT Fleet Manager and begin unbolting."
         ],
         "correctIndex": 1,
         "consequences": [
-          "Incorrect: Opening the chassis without LOTO exposes you to live DC bus energy and unexpected motion.",
-          "Correct: Full OSHA 1910.147 LOTO and 0 V DC verification are mandatory before internal mechanical or electrical work.",
-          "Incorrect: A software pause is not an energy-isolation state under OSHA 1910.147."
+          "Incorrect: Opening the chassis without EMG + DC Isolation exposes you to live DC bus energy and unexpected motion.",
+          "Correct: Full DiFACTO EMG + Back-Drawer DC Isolator and 0 V DC verification are mandatory before internal mechanical or electrical work.",
+          "Incorrect: A software pause is not an energy-isolation state under DiFACTO EMG + DC Isolator."
         ]
       }
     }
@@ -183,15 +183,15 @@
       "summary": "Safety requirements for driverless industrial trucks (AMRs) and their systems"
     },
     {
-      "code": "OSHA 1910.147",
-      "summary": "Control of hazardous energy (Lockout / Tagout — LOTO)"
+      "code": "DiFACTO EMG + DC Isolator",
+      "summary": "Control of hazardous energy (Lockout / Tagout — EMG + DC Isolation)"
     }
   ],
   "practicalLab": {
     "labCode": "L3A-LAB5",
     "title": "Structured diagnosis",
     "preLabSafetyLockout": [
-      "Apply OSHA 1910.147 Lockout/Tagout (LOTO) at main DC disconnect and verify zero-energy state before opening service panels or disconnecting BMS leads.",
+      "Apply DiFACTO EMG + DC Isolator EMG + Back-Drawer DC Isolation (EMG + DC Isolation) at main DC disconnect and verify zero-energy state before opening service panels or disconnecting BMS leads.",
       "Verify wheel chocks/brakes and clear 2.0 m work perimeter before post-service functional restart."
     ],
     "steps": [
