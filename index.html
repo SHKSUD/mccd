@@ -3302,6 +3302,21 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
 <div class="offline-pill" id="offlinePill" role="status" hidden>You're offline. Saved modules still work.</div>
 
 <!-- IN-APP FEEDBACK MODAL (100% Free, zero setup) -->
+<div class="fb-modal-overlay" id="howToTakeOverlay" hidden onclick="if(event.target===this)closeHowToTakeModal()">
+    <div class="fb-modal" role="dialog" aria-modal="true" aria-labelledby="httTitle" style="max-width:560px;">
+        <div class="fb-modal-head">
+            <h2 id="httTitle" style="margin:0;font-size:18px;">How to Make the Most of This Module</h2>
+            <button type="button" class="fb-modal-close" onclick="closeHowToTakeModal()" aria-label="Close guide">&times;</button>
+        </div>
+        <ol class="body-text" style="margin:14px 0 16px 20px;padding:0;line-height:1.65;">
+            <li style="margin-bottom:8px;"><strong>Read or Listen:</strong> Use the <em>Core Concept</em> card (toggle <strong>Guided</strong> mode if you want practice checks auto-expanded).</li>
+            <li style="margin-bottom:8px;"><strong>Practice:</strong> Complete the <em>SOP Checklist</em>, <em>Sequence Drill</em>, or <em>Floor Decision</em> tabs below each section.</li>
+            <li style="margin-bottom:8px;"><strong>Warm Up:</strong> Review the <em>Module Summary</em> and try the ungraded <em>Quick Practice</em> questions.</li>
+            <li><strong>Pass:</strong> Score <strong>80%+</strong> on the <em>Knowledge Check</em> (and 100% on safety-critical items) to unlock the next module.</li>
+        </ol>
+        <div class="btn-row"><button type="button" class="btn btn-primary" onclick="closeHowToTakeModal()">Got it</button></div>
+    </div>
+</div>
 <div class="fb-modal-overlay" id="floorLookupOverlay" hidden onclick="if(event.target===this)closeFloorLookup()">
     <div class="fb-modal" role="dialog" aria-modal="true" aria-labelledby="flTitle" style="max-width:680px;">
         <div class="fb-modal-head">
@@ -4415,6 +4430,7 @@ function renderModuleOverview(data, resumeIndex) {
             <div class="btn-row" style="margin-top:20px;">
                 <button class="btn btn-primary" onclick="renderSection(${resumeIndex})">${ctaLabel}</button>
                 ${restartBtn}
+                <button type="button" class="btn btn-secondary" onclick="openHowToTakeModal()">How to take this module</button>
             </div>
         </div>`;
     focusHeading();
@@ -6282,6 +6298,14 @@ const ANT_ALARMS_DATA = [
     ['D1022.4 / B54', 'NOTICE', 'Manual Mode — <=0.25 m/s jog active; deadman required.'],
     ['D1024.1-5 / B71-B75', 'INFO', 'Motion State (Forward/Back/Turn) — Normal autonomous motion telemetry.']
 ];
+function openHowToTakeModal() {
+    const ov = document.getElementById('howToTakeOverlay');
+    if (ov) ov.hidden = false;
+}
+function closeHowToTakeModal() {
+    const ov = document.getElementById('howToTakeOverlay');
+    if (ov) ov.hidden = true;
+}
 function openDiFactoVault() {
     try {
         if (sessionStorage.getItem('moroVaultOk') === '1') { window.open('./vault/', '_blank', 'noopener'); return; }

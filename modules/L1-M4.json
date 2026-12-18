@@ -55,6 +55,20 @@
       ],
       "widget": {
         "type": "safety-zone-sim"
+      },
+      "microDecision": {
+        "scenario": "{name}, MoRo slows down as you approach within 2.0 m. Which safety zone have you entered?",
+        "options": [
+          "Outer Detection / Warning Zone — MoRo reduces speed.",
+          "Inner Stop Zone — MoRo is already in E-Stop.",
+          "Charging Zone — MoRo is looking for a dock."
+        ],
+        "correctIndex": 0,
+        "consequences": [
+          "Correct: Entering the 2.0 m outer zone triggers speed reduction; hold back and keep the path clear.",
+          "Incorrect: The inner stop zone halts MoRo immediately.",
+          "Incorrect: The 2.0 m zone is a LiDAR safety zone, not a charging zone."
+        ]
       }
     },
     {
@@ -77,7 +91,21 @@
         "Wait for MoRo to come to a complete stop and verify the Red fast-blink fault LED.",
         "Clear the hazard and twist-release the E-Stop button.",
         "Press the small physical Reset button next to the E-Stop and confirm Blue/Steady LED."
-      ]
+      ],
+      "microDecision": {
+        "scenario": "{name}, after pressing and twist-releasing a red E-Stop button on MoRo, what must you do before MoRo can resume?",
+        "options": [
+          "Push MoRo 1 meter forward to wake the motors.",
+          "Confirm the hazard is clear, press the small physical Reset button next to the E-Stop, and verify Blue/Steady LED.",
+          "Nothing — MoRo restarts automatically as soon as you twist-release."
+        ],
+        "correctIndex": 1,
+        "consequences": [
+          "Incorrect: Never push a MoRo unit.",
+          "Correct: Twist-releasing alone does not clear E-Stop; press the small physical Reset button after clearing the hazard.",
+          "Incorrect: A physical Reset button press is required after twist-release."
+        ]
+      }
     },
     {
       "sectionId": 4,

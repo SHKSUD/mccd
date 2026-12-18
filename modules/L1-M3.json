@@ -137,6 +137,20 @@
           "title": "E-stop card",
           "src": "cards/e-stop-and-unexpected-behaviour.pdf"
         }
+      },
+      "microDecision": {
+        "scenario": "{name}, you need to move a paused MoRo unit out of an aisle manually. What is the maximum allowed manual jog speed?",
+        "options": [
+          "1.5 m/s (full autonomous speed)",
+          "<= 0.25 m/s with active deadman control",
+          "0.6 m/s (SLAM mapping speed)"
+        ],
+        "correctIndex": 1,
+        "consequences": [
+          "Incorrect: Full autonomous speed is never permitted in manual recovery.",
+          "Correct: Manual jog recovery is strictly capped at <= 0.25 m/s with active deadman control.",
+          "Incorrect: 0.6 m/s is the SLAM mapping pass speed, not manual recovery."
+        ]
       }
     },
     {

@@ -64,7 +64,21 @@
         "Confirm ANT Fleet Manager and MoRo chassis LED (White blink) show active charging.",
         "If docked without charging, abort, jog 1.5 m clear in Manual mode (<= 0.25 m/s), and re-dock.",
         "If charging still fails or a BMS thermal alarm appears, escalate to L3A Maintenance."
-      ]
+      ],
+      "microDecision": {
+        "scenario": "{name}, MoRo is parked at the wireless dock, but ANT Fleet Manager shows it is not charging. What is your first recovery move?",
+        "options": [
+          "Jog 1.5 m clear in Manual mode (<= 0.25 m/s), inspect the pad for debris, and re-dock within ±1 cm.",
+          "Force-start the next mission anyway.",
+          "Nudge the chassis with your foot until the LED turns White."
+        ],
+        "correctIndex": 0,
+        "consequences": [
+          "Correct: Backing out 1.5 m in <= 0.25 m/s Manual mode and re-docking within ±1 cm resolves most alignment misses.",
+          "Incorrect: Dispatching without charging risks mid-mission depletion.",
+          "Incorrect: Never push or kick MoRo; always use <= 0.25 m/s Manual recovery."
+        ]
+      }
     },
     {
       "sectionId": 4,
