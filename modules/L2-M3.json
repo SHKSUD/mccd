@@ -33,7 +33,7 @@
         "State MoRo's confirmed runtime and charging specifications",
         "Understand the wireless charging approach"
       ],
-      "content": "All three MoRo variants share the same wireless charging performance for flexible shift scheduling:\n- 8 hours of runtime per full charge.\n- Under 1 hour to recharge wirelessly at an aligned dock—no manual plug required.\n- Supports opportunity charging during natural idle gaps instead of long overnight waits.",
+      "content": "All three MoRo variants share the same wireless charging performance for flexible shift scheduling:\n- 8 hours of runtime per full charge.\n- Under 1 hour to recharge wirelessly at an aligned dock—no manual plug required.\n- Supports opportunity charging during natural idle gaps instead of long overnight waits.\n\nWireless inductive charging is the default MoRo configuration (< 30 min for 10–80% on A-250 / A-600; < 50 min on A-1200), with wired charging available as a customer option.",
       "video": {
         "id": "V002",
         "src": "videos/V002.mp4",
