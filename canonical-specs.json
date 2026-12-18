@@ -125,7 +125,7 @@
     "wheelReplaceDays": 365
   },
   "plc": {
-    "cpu": "Mitsubishi FX5",
+    "cpu": "FX5",
     "assignableBits": 64,
     "inputs": "X0-X17",
     "outputs": "Y0-Y37"
