@@ -157,7 +157,16 @@
         "Recognize what MoRo's status indicators communicate at a glance",
         "Know the three general kinds of status signal: normal operation, waiting or paused, and attention-needed"
       ],
-      "content": "Beyond the ANT screen, MoRo communicates its live state through chassis LED strips so floor staff can read it at a glance without a tablet:\n- Steady Green or Blue: ready or running a normal mission.\n- Flashing Amber or Yellow: waiting, paused, or slowed inside the 2.0 m warning zone—do not step in front.\n- Solid or Flashing Red: protective stop, latched E-stop, or fault—stay clear and alert the operator.\n\nAlways treat Amber or Red as a signal to hold back and keep the aisle clear, and confirm site-specific blink patterns against your DiFACTO legend.\n\nConfirmed DiFACTO chassis LED codes: Steady State = White + Green alternate blink; All Error OK = Blue blink; AMR Fault = Red fast blink; Vehicle Moving = Cyan blink (Left/Right turn = Left/Right Cyan); ANT Mission Running = Green blink; Warning = Amber blink; Pause / Manual / Charging = White blink.",
+      "content": [
+        "Beyond the ANT screen, MoRo communicates its live state through chassis LED strips so you can read it at a glance without a tablet:",
+        "⚪🟢 White + Green (alternate blink) — Steady State: MoRo is idle and ready for your dispatch.",
+        "🔵 Blue blink — All Error OK: System is clear with no active faults.",
+        "🟢 Green blink — ANT Mission Running: Autonomous transfer is active; keep the aisle clear.",
+        "🩵 Cyan blink — Vehicle Moving (Left/Right Cyan = turning): Stay outside the 2.0 m zone.",
+        "🟡 Amber blink — Warning: Hold back and check for an obstacle or low battery.",
+        "⚪ White blink — Pause / Manual / Charging: Verify mode or >= 25% SoC before dispatch.",
+        "🔴 Red fast blink — AMR Fault / Error: Stay clear, press EMG if needed, and alert L3A Maintenance."
+      ],
       "keyTerms": [
         {
           "term": "status indicator",

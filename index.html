@@ -4606,6 +4606,13 @@ function pickMicroDecision(idx) {
     }
     playUiCue(ok ? 'pass' : 'warn');
 }
+let guidedMode = false;
+try { guidedMode = localStorage.getItem('moroGuidedMode') === '1'; } catch (e) {}
+function toggleGuidedMode() {
+    guidedMode = !guidedMode;
+    try { localStorage.setItem('moroGuidedMode', guidedMode ? '1' : '0'); } catch (e) {}
+    if (typeof currentSectionIndex === 'number' && typeof renderSection === 'function') renderSection(currentSectionIndex);
+}
 function audioReaderControlsHTML() {
     const sup = speechSupported();
     const rateTxt = audioRate === 1.25 ? '1.25x' : '1x';
@@ -4614,6 +4621,7 @@ function audioReaderControlsHTML() {
         <button type="button" class="audio-btn" id="audioStopBtn" onclick="stopAudioReader()" aria-label="Stop audio reader" hidden>${audioStopSvg()}<span>Stop</span></button>
         <button type="button" class="audio-btn audio-rate-btn" id="audioRateBtn" onclick="cycleAudioRate()" aria-label="Playback speed ${rateTxt}">${rateTxt}</button>
         <button type="button" class="audio-btn" id="uiCueMuteBtn" onclick="toggleUiCueMute()" aria-pressed="${uiCueMuted ? 'true' : 'false'}" aria-label="Toggle UI audio cues">${uiCueMuted ? 'Cues Off' : 'Cues On'}</button>
+        <button type="button" class="audio-btn" id="guidedModeBtn" onclick="toggleGuidedMode()" aria-pressed="${guidedMode ? 'true' : 'false'}" aria-label="Toggle Guided or Standard mode">${guidedMode ? 'Guided' : 'Standard'}</button>
     </div>`;
 }
 function syncAudioReaderUI() {
@@ -4877,9 +4885,9 @@ function renderSection(index) {
     const secondaryTierHTML = deckItems.length
         ? `<section class="practice-ref-tier practice-ref-deck${onlyVideo ? ' video-only' : ''}" aria-label="Interactive Practice and Reference">
             <div class="practice-deck-tabs" role="tablist" aria-label="Supporting Practice and Reference">
-                ${deckItems.map(item => `<button type="button" role="tab" aria-selected="false" class="practice-deck-tab" data-deck-tab="${item.id}" onclick="switchPracticeDeckTab('${item.id}')">${item.label}</button>`).join('')}
+                ${deckItems.map((item, idx) => `<button type="button" role="tab" aria-selected="${guidedMode && idx === 0 ? 'true' : 'false'}" class="practice-deck-tab${guidedMode && idx === 0 ? ' active' : ''}" data-deck-tab="${item.id}" onclick="switchPracticeDeckTab('${item.id}')">${item.label}</button>`).join('')}
             </div>
-            ${deckItems.map(item => `<div class="practice-deck-panel" data-deck-panel="${item.id}">${item.html}</div>`).join('')}
+            ${deckItems.map((item, idx) => `<div class="practice-deck-panel${guidedMode && idx === 0 ? ' active' : ''}" data-deck-panel="${item.id}">${item.html}</div>`).join('')}
         </section>`
         : '';
 
