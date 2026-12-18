@@ -54,10 +54,10 @@
       ],
       "content": [
         "Wireless charging requires MoRo to align within ±1 cm of the dock pad. If charging fails, follow this 4-step recovery SOP:",
-        "Step 1 — Inspect the pad: Check that the dock pad is free of metal debris and that your alignment markers are clean.",
-        "Step 2 — Confirm indicators: Verify that both ANT Fleet Manager and MoRo’s chassis LED (White blink) show active charging.",
-        "Step 3 — Re-dock once: If MoRo is docked without charging, abort the charge, jog 1.5 m clear in Manual mode (<= 0.25 m/s), and trigger a clean re-dock.",
-        "Step 4 — Escalate: If charging still fails or a BMS thermal alarm appears, stop and escalate to L3A Maintenance."
+        "- Step 1 — Inspect the pad: Check that the dock pad is free of metal debris and that your alignment markers are clean.",
+        "- Step 2 — Confirm indicators: Verify that both ANT Fleet Manager and MoRo’s chassis LED (White blink) show active charging.",
+        "- Step 3 — Re-dock once: If MoRo is docked without charging, abort the charge, jog 1.5 m clear in Manual mode (<= 0.25 m/s), and trigger a clean re-dock.",
+        "- Step 4 — Escalate: If charging still fails or a BMS thermal alarm appears, stop and escalate to L3A Maintenance."
       ],
       "sopSteps": [
         "Inspect the wireless dock pad for metal debris and clean alignment markers.",

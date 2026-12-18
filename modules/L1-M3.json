@@ -200,6 +200,15 @@
           "Correct: Red fast blink indicates an AMR Fault / Error. Stay clear and escalate to L3A Maintenance.",
           "Incorrect: White blink is Charging Mode; Red fast blink is AMR Fault / Error."
         ]
+      },
+      "sequenceDrill": {
+        "prompt": "Arrange the DiFACTO chassis LED states in order from Idle → Active Mission → Warning → Fault:",
+        "steps": [
+          "⚪ 🟢 White + Green (alternate blink) — Steady State (Idle / Ready)",
+          "🟢 Green blink — ANT Mission Running (Active Transfer)",
+          "🟡 Amber blink — Warning (Hold back / Check obstacle or battery)",
+          "🔴 Red fast blink — AMR Fault / Error (Stay clear / Alert L3A)"
+        ]
       }
     }
   ],
