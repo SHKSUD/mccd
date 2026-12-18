@@ -87,7 +87,13 @@
       "widget": {
         "type": "interlock-gate-sim",
         "mode": "safety-plc"
-      }
+      },
+      "sopSteps": [
+        "Verify dual-channel E-Stop and OSSD safety inputs meet Cat 3 / PL d (EN ISO 13849-1).",
+        "Confirm built-in STO and EDM feedback wiring on MoRo traction drives.",
+        "Test cell-wide E-Stop propagation and verify safe stop before reset.",
+        "Document risk assessment and commissioning sign-off."
+      ]
     },
     {
       "sectionId": 5,

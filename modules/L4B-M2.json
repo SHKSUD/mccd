@@ -43,6 +43,12 @@
           "term": "state machine",
           "note": "A way of organizing logic as a set of defined states and the conditions that move it from one to the next."
         }
+      ],
+      "sopSteps": [
+        "Verify Mitsubishi FX5 CPU status and 64 assignable bit mapping.",
+        "Check key inputs (X0-X13) and outputs (Y0-Y31) against the cell I/O schedule.",
+        "Run the 4-step MoRo <-> PLC state-freeze isolation test on a simulated timeout.",
+        "Confirm clean recovery only after operator/integrator fault-clear."
       ]
     },
     {

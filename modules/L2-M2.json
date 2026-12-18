@@ -47,7 +47,13 @@
         "Know why attachment verification matters before mission assignment"
       ],
       "content": "Before starting any material transfer, confirm the payload and CERT top module are secure using this 3-point pre-flight check:\n- Rated weight: verify total payload plus CERT dead weight stays within unit limits (A-250: 250 kg, A-600: 600 kg, A-1200: 1,200 kg).\n- Datum & clearance: confirm the tray or cart sits flush inside datum pins with zero overhang into the LiDAR plane.\n- Sensor lock: verify the top-module seated sensor reads TRUE in Fleet Manager.",
-      "diagram": "chassis-xray"
+      "diagram": "chassis-xray",
+      "sopSteps": [
+        "Confirm the payload weight is within variant limits (A-250: 250 kg, A-600: 600 kg, A-1200: 1,200 kg).",
+        "Verify the CERT MMT or Lifter top module is centered and mechanically latched.",
+        "Check that no overhang blocks the front or rear 2.0 m LiDAR scan plane.",
+        "Confirm the destination cell status is Ready in ANT Fleet Manager before dispatch."
+      ]
     },
     {
       "sectionId": 3,

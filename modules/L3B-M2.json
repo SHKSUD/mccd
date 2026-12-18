@@ -65,7 +65,13 @@
       ],
       "widget": {
         "type": "slam-merge-sim"
-      }
+      },
+      "sopSteps": [
+        "Confirm the floor is in representative production state with no temporary clutter.",
+        "Drive MoRo at <= 0.6 m/s during the guided SLAM mapping pass.",
+        "For layout changes <= 20%, run a partial-map merge instead of a full remap.",
+        "Validate localization confidence across all docks and aisles before go-live."
+      ]
     },
     {
       "sectionId": 4,

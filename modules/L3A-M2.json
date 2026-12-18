@@ -85,6 +85,12 @@
           "term": "Maintenance checklist",
           "note": "A list of items to inspect at a given point in the schedule, each one confirmed and recorded."
         }
+      ],
+      "sopSteps": [
+        "Clean front and rear LiDAR optics per the 24-hour schedule using a dry microfiber cloth.",
+        "Torque-check chassis fasteners per the 90-day Preventive Maintenance schedule.",
+        "Inspect drive wheels and casters for wear or debris (365-day replacement cycle).",
+        "Log all measured values and actions in the maintenance record."
       ]
     },
     {

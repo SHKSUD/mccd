@@ -67,7 +67,13 @@
       "widget": {
         "type": "concept-diagram",
         "mode": "fanuc-io-timing"
-      }
+      },
+      "sopSteps": [
+        "Verify 24V DC digital I/O mapping between MoRo and the FANUC cell.",
+        "Confirm Request -> Ready -> Complete handshake transitions in sequence.",
+        "Test watchdog timeout behavior to ensure the cell freezes safely if stalled.",
+        "Run at least 3 consecutive full handoff cycles before releasing to production."
+      ]
     },
     {
       "sectionId": 4,

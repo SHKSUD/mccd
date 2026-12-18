@@ -47,7 +47,13 @@
         "type": "fault-tree-sim",
         "mode": "operator"
       },
-      "diagram": "ant-dashboard-sim"
+      "diagram": "ant-dashboard-sim",
+      "sopSteps": [
+        "Do not push or lean on MoRo; read the chassis LED color and ANT fault code (D1018-D1024).",
+        "Inspect the 2.0 m LiDAR zone for obstacles, shrink-wrap, or reflective hazards.",
+        "If blocking an aisle, clear operator-level warnings or jog clear at <= 0.25 m/s Manual mode.",
+        "Escalate any CRITICAL (D1018) or repeated ERROR (D1019) fault to L3A Maintenance."
+      ]
     },
     {
       "sectionId": 3,

@@ -71,6 +71,12 @@
           "term": "E-stop",
           "note": "An immediate, unconditional halt that takes priority over all other operations."
         }
+      ],
+      "sopSteps": [
+        "Press the nearest red E-Stop mushroom button immediately if a person or load is at risk.",
+        "Wait for MoRo to come to a complete stop and verify the Red fast-blink fault LED.",
+        "Clear the hazard and twist-release the E-Stop button.",
+        "Press the small physical Reset button next to the E-Stop and confirm Blue/Steady LED."
       ]
     },
     {

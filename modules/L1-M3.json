@@ -94,7 +94,13 @@
           "title": "Startup checklist",
           "src": "cards/startup-sequence.pdf"
         }
-      }
+      },
+      "sopSteps": [
+        "Walk around MoRo to confirm no physical damage, loose parts, or obstacles.",
+        "Confirm both E-Stop mushroom buttons are released and the 2.0 m LiDAR window is clean.",
+        "Power on MoRo and wait 45-60 s for the Steady State LED (White + Green alternate blink).",
+        "Verify ANT Fleet Manager shows Ready before assigning a mission."
+      ]
     },
     {
       "sectionId": 4,

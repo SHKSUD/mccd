@@ -42,6 +42,12 @@
           "term": "VLAN (Virtual Local Area Network)",
           "note": "A method of segmenting network traffic, relevant to L3A+ training that covers network configuration."
         }
+      ],
+      "sopSteps": [
+        "Verify the A-250-MMT training unit, ANT Lab, and ANT Server are online.",
+        "Tape a clear 2.0 m interactive zone around the training bay.",
+        "Confirm E-Stop, Reset button, and <= 0.25 m/s Manual jog work as expected.",
+        "Verify all printed governance rubrics and checksheets are ready for the cohort."
       ]
     },
     {

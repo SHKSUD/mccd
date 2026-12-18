@@ -61,7 +61,13 @@
           "Verify >= 25% SoC and SLAM localization lock in ANT Fleet Manager.",
           "Confirm the aisle is clear and dispatch the mission."
         ]
-      }
+      },
+      "sopSteps": [
+        "Confirm >= 25% LFP battery SoC and SLAM localization lock in ANT Fleet Manager.",
+        "Verify the aisle and destination dock are clear of people and pallets.",
+        "Select the target mission in ANT Fleet Manager and dispatch MoRo.",
+        "Monitor the first 5 m of travel to confirm normal speed and Green-blink mission LED."
+      ]
     },
     {
       "sectionId": 3,

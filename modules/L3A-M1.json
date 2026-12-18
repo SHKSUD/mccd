@@ -98,7 +98,13 @@
       "widget": {
         "type": "concept-diagram",
         "mode": "loto-energy-map"
-      }
+      },
+      "sopSteps": [
+        "Press the red EMG button before opening MoRo for internal inspection.",
+        "Open the back drawer and locate the main DC isolator.",
+        "Wait 5 minutes (300 s) for capacitor bleed-down and verify 0 V DC.",
+        "Record the servo motor drive or FX5 PLC error code before clearing."
+      ]
     },
     {
       "sectionId": 6,

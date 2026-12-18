@@ -64,7 +64,13 @@
           "Read the servo drive or FX5 PLC alarm register (D1018-D1024).",
           "Implement the fix, release EMG, and verify the HMI screen is clear."
         ]
-      }
+      },
+      "sopSteps": [
+        "Identify the fault domain in ANT (NAV/SLAM, PWR/BMS, DRV/MECH, or COM/CELL).",
+        "Cross-check the ANT alarm register (D1018 Critical, D1019 Error, D1020-D1021 Warning).",
+        "Press EMG, inspect the servo drive / FX5 I/O in the drawer, and isolate the root cause.",
+        "Implement the fix, release EMG, press Reset, and verify the HMI screen is clear."
+      ]
     },
     {
       "sectionId": 4,
