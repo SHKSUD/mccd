@@ -78,6 +78,15 @@
           "Incorrect: Dispatching without charging risks mid-mission depletion.",
           "Incorrect: Never push or kick MoRo; always use <= 0.25 m/s Manual recovery."
         ]
+      },
+      "sequenceDrill": {
+        "prompt": "Arrange the 4-step wireless charging recovery SOP in the correct order:",
+        "steps": [
+          "Inspect the wireless dock pad for metal debris and clean alignment markers.",
+          "Confirm both ANT Fleet Manager and MoRo chassis LED (White blink) show active charging.",
+          "If docked without charging, abort, jog 1.5 m clear in Manual mode (<= 0.25 m/s), and re-dock within ±1 cm.",
+          "If charging still fails or a BMS thermal alarm appears, escalate to L3A Maintenance."
+        ]
       }
     },
     {
