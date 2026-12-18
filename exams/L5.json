@@ -19,7 +19,8 @@
         "By reading JSON schema files aloud without floor practice"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Adults retain practical industrial skills when relevance, active practice, and immediate feedback are combined."
+      "feedback": "Correct. Adults retain practical industrial skills when relevance, active practice, and immediate feedback are combined.",
+      "category": "Theory & Spec"
     },
     {
       "id": 2,
@@ -32,7 +33,8 @@
         "Remove the learner from the course without explaining the hazard"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Demonstrable standards-based mechanics and respectful engagement build genuine safety buy-in."
+      "feedback": "Correct. Demonstrable standards-based mechanics and respectful engagement build genuine safety buy-in.",
+      "category": "Theory & Spec"
     },
     {
       "id": 3,
@@ -45,7 +47,8 @@
         "To skip the practical rubric sign-off on busy shifts"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Explain-back quickly reveals hidden misconceptions before learners operate live equipment."
+      "feedback": "Correct. Explain-back quickly reveals hidden misconceptions before learners operate live equipment.",
+      "category": "Theory & Spec"
     },
     {
       "id": 4,
@@ -58,7 +61,8 @@
         "Run two completely separate unapproved curricula in parallel"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Differentiated prompts keep advanced learners engaged without compromising foundational mastery."
+      "feedback": "Correct. Differentiated prompts keep advanced learners engaged without compromising foundational mastery.",
+      "category": "Floor Situation"
     },
     {
       "id": 5,
@@ -71,7 +75,8 @@
         "Because L1 awareness requires a 4-hour live PLC commissioning lab"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Job readiness on industrial robotics requires both sound mental models and demonstrated floor competence."
+      "feedback": "Correct. Job readiness on industrial robotics requires both sound mental models and demonstrated floor competence.",
+      "category": "Theory & Spec"
     },
     {
       "id": 6,
@@ -84,7 +89,8 @@
         "Allowing learners to grade their own practical checklists"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Explicit observable criteria and safety gates ensure certification means the same standard everywhere."
+      "feedback": "Correct. Explicit observable criteria and safety gates ensure certification means the same standard everywhere.",
+      "category": "Theory & Spec"
     },
     {
       "id": 7,
@@ -97,7 +103,8 @@
         "Pass the practical automatically if the learner promises to be careful next time"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Safety violations are non-compensatory; high written scores never override an unsafe practical performance."
+      "feedback": "Correct. Safety violations are non-compensatory; high written scores never override an unsafe practical performance.",
+      "category": "Floor Situation"
     },
     {
       "id": 8,
@@ -110,7 +117,8 @@
         "Delete the most missed questions from the exam bank"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Cohort miss analysis drives continuous improvement in both facilitation and course materials."
+      "feedback": "Correct. Cohort miss analysis drives continuous improvement in both facilitation and course materials.",
+      "category": "Theory & Spec"
     },
     {
       "id": 9,
@@ -123,7 +131,8 @@
         "Eliminate all safety interlocks between MoRo and fixed FANUC cells"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Co-training aligns mobile AMR instruction with fixed FANUC workcell safety and integration standards."
+      "feedback": "Correct. Co-training aligns mobile AMR instruction with fixed FANUC workcell safety and integration standards.",
+      "category": "Theory & Spec"
     },
     {
       "id": 10,
@@ -137,7 +146,8 @@
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Dual-system cells carry combined hazards under ISO 3691-4 and ISO 10218-2 and require strict boundary control.",
-      "safetyCritical": true
+      "safetyCritical": true,
+      "category": "Safety-Critical"
     },
     {
       "id": 11,
@@ -150,7 +160,8 @@
         "Allow learners to enter the active FANUC envelope during live motion"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Clear co-facilitation roles eliminate ambiguity during live robotic cell demonstrations."
+      "feedback": "Correct. Clear co-facilitation roles eliminate ambiguity during live robotic cell demonstrations.",
+      "category": "Theory & Spec"
     },
     {
       "id": 12,
@@ -163,7 +174,8 @@
         "Show unrelated conveyor videos and skip handshake timing"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Digital-twin alternatives preserve conceptual and sequence mastery while noting practical hardware sign-off separately."
+      "feedback": "Correct. Digital-twin alternatives preserve conceptual and sequence mastery while noting practical hardware sign-off separately.",
+      "category": "Theory & Spec"
     },
     {
       "id": 13,
@@ -176,7 +188,8 @@
         "Testing EMG + DC Isolation isolation on an energized unit inside a live aisle"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Controlled lab geometry, clear markings, and pre-checked hardware are foundational to safe training delivery."
+      "feedback": "Correct. Controlled lab geometry, clear markings, and pre-checked hardware are foundational to safe training delivery.",
+      "category": "Theory & Spec"
     },
     {
       "id": 14,
@@ -189,7 +202,8 @@
         "To prevent learners from viewing glossy floor diagrams"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Offline PWA caching plus A5 quick-reference cards guarantee uninterrupted lab delivery in industrial facilities."
+      "feedback": "Correct. Offline PWA caching plus A5 quick-reference cards guarantee uninterrupted lab delivery in industrial facilities.",
+      "category": "Theory & Spec"
     },
     {
       "id": 15,
@@ -202,7 +216,8 @@
         "Skip post-cohort E-Stop and LiDAR inspections to save time"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Standardized lab reset ensures every cohort starts from a safe, predictable baseline."
+      "feedback": "Correct. Standardized lab reset ensures every cohort starts from a safe, predictable baseline.",
+      "category": "Theory & Spec"
     },
     {
       "id": 16,
@@ -216,7 +231,8 @@
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Authentic DiFACTO EMG + DC Isolator tooling and isolated training hardware reinforce real workplace habits.",
-      "safetyCritical": true
+      "safetyCritical": true,
+      "category": "Safety-Critical"
     },
     {
       "id": 17,
@@ -229,7 +245,8 @@
         "Wait six months before mentioning any safety or pacing issues"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Timely, specific, respectful coaching builds instructor confidence and raises delivery quality fast."
+      "feedback": "Correct. Timely, specific, respectful coaching builds instructor confidence and raises delivery quality fast.",
+      "category": "Theory & Spec"
     },
     {
       "id": 18,
@@ -242,7 +259,8 @@
         "Only after the shift ends, even if a learner crosses into a hazard zone"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Physical safety always overrides coaching etiquette; non-safety feedback waits for the private debrief."
+      "feedback": "Correct. Physical safety always overrides coaching etiquette; non-safety feedback waits for the private debrief.",
+      "category": "Theory & Spec"
     },
     {
       "id": 19,
@@ -255,7 +273,8 @@
         "It lets trainee instructors bypass L1–L4 technical prerequisites"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Scaffolded progression verifies both technical accuracy and live classroom/lab command."
+      "feedback": "Correct. Scaffolded progression verifies both technical accuracy and live classroom/lab command.",
+      "category": "Theory & Spec"
     },
     {
       "id": 20,
@@ -268,7 +287,8 @@
         "To allow each plant to invent incompatible safety thresholds"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Inter-rater calibration protects the credibility of DiFACTO Academy certifications."
+      "feedback": "Correct. Inter-rater calibration protects the credibility of DiFACTO Academy certifications.",
+      "category": "Theory & Spec"
     },
     {
       "id": 21,
@@ -281,7 +301,8 @@
         "Only the total number of minutes spent lecturing"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Master Instructors must model technical mastery, unwavering safety, effective facilitation, and fair assessment."
+      "feedback": "Correct. Master Instructors must model technical mastery, unwavering safety, effective facilitation, and fair assessment.",
+      "category": "Theory & Spec"
     },
     {
       "id": 22,
@@ -294,7 +315,8 @@
         "Disable the safety zone temporarily to see what happens"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Never improvising unverified safety or hardware specifications is a core Master Instructor integrity standard."
+      "feedback": "Correct. Never improvising unverified safety or hardware specifications is a core Master Instructor integrity standard.",
+      "category": "Theory & Spec"
     },
     {
       "id": 23,
@@ -307,7 +329,8 @@
         "Delete the cohort attendance sheet after verbal sign-off"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Complete cohort documentation supports certification issuance, compliance audits, and curriculum refinement."
+      "feedback": "Correct. Complete cohort documentation supports certification issuance, compliance audits, and curriculum refinement.",
+      "category": "Theory & Spec"
     },
     {
       "id": 24,
@@ -320,7 +343,8 @@
         "Avoid reviewing site feedback or firmware release notes"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Continuous technical currency keeps Academy delivery aligned with evolving MoRo hardware and safety standards."
+      "feedback": "Correct. Continuous technical currency keeps Academy delivery aligned with evolving MoRo hardware and safety standards.",
+      "category": "Theory & Spec"
     }
   ]
 }

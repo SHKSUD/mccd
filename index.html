@@ -3307,6 +3307,7 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
         <div class="fb-modal-head">
             <h2 id="vaultTitle" style="margin:0;font-size:18px;">DiFACTO Vault</h2>
             <div style="display:flex;gap:8px;align-items:center;">
+                <button type="button" class="btn btn-secondary" style="min-height:36px;padding:4px 12px;font-size:12.5px;" onclick="const f=document.getElementById('vaultFrame');if(f)f.src='./vault/question-bank.html';">Question Bank (175)</button>
                 <a href="./vault/" target="_blank" rel="noopener" class="btn btn-secondary" style="min-height:36px;padding:4px 12px;font-size:12.5px;text-decoration:none;">Open in New Tab &#8599;</a>
                 <button type="button" class="btn btn-secondary" style="min-height:36px;padding:4px 12px;font-size:12.5px;" onclick="closeVaultModal()">&larr; Back</button>
             </div>
@@ -6518,7 +6519,7 @@ function startExam() {
     examRun = { items: shuffled(ex.questions).map(q => ({ q, order: shuffled(q.options.map((_, i) => i)) })) };
     const qs = examRun.items.map((it, i) => `
         <fieldset class="question-block exam-q">
-            <legend><span class="question-num">Question ${String(i + 1).padStart(2, '0')} of ${String(total).padStart(2, '0')}${it.q.safetyCritical ? '<span class="safety-crit-pill">Safety-critical &middot; Must-pass</span>' : ''}</span><span class="question-text">${escapeHtml(it.q.question)}</span></legend>
+            <legend><span class="question-num">Question ${String(i + 1).padStart(2, '0')} of ${String(total).padStart(2, '0')}${it.q.category ? ` &middot; ${escapeHtml(it.q.category)}` : ''}${it.q.safetyCritical ? '<span class="safety-crit-pill">Safety-critical &middot; Must-pass</span>' : ''}</span><span class="question-text">${escapeHtml(it.q.question)}</span></legend>
             <ul class="options-list">${it.order.map((orig, pos) => `
                 <li class="option"><label class="option-label"><input type="radio" name="eq${i}" value="${pos}" id="eq${i}o${pos}" onchange="updateExamCount()"><span class="option-text">${escapeHtml(it.q.options[orig])}</span></label></li>`).join('')}</ul>
         </fieldset>`).join('');

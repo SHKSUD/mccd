@@ -19,7 +19,8 @@
         "Because OPC-UA servers cannot run on the same plant subnet as MES"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Deterministic safety (onboard LiDAR + safety PLC) must operate reliably even if enterprise IT networks drop."
+      "feedback": "Correct. Deterministic safety (onboard LiDAR + safety PLC) must operate reliably even if enterprise IT networks drop.",
+      "category": "Theory & Spec"
     },
     {
       "id": 2,
@@ -32,7 +33,8 @@
         "The brand of overhead LED lighting used in the shipping bay"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Accurate fleet sizing models peak throughput, round-trip times, opportunity charging overhead, and traffic queuing."
+      "feedback": "Correct. Accurate fleet sizing models peak throughput, round-trip times, opportunity charging overhead, and traffic queuing.",
+      "category": "Theory & Spec"
     },
     {
       "id": 3,
@@ -45,7 +47,8 @@
         "To stream uncompressed 4K camera feeds over public internet tunnels"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Fast roaming and OT VLAN isolation keep fleet coordination, traffic locks, and telemetry rock-solid."
+      "feedback": "Correct. Fast roaming and OT VLAN isolation keep fleet coordination, traffic locks, and telemetry rock-solid.",
+      "category": "Theory & Spec"
     },
     {
       "id": 4,
@@ -58,7 +61,8 @@
         "Disable Fleet Manager failover so operators handle routing manually"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Addressing SPOFs early protects plant OEE and simplifies recovery during component outages."
+      "feedback": "Correct. Addressing SPOFs early protects plant OEE and simplifies recovery during component outages.",
+      "category": "Theory & Spec"
     },
     {
       "id": 5,
@@ -71,7 +75,8 @@
         "SCADA directly triggers individual wheel-encoder resets over OPC-UA"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Clean separation of concerns keeps enterprise ERP/MES decoupled from real-time fleet kinematics and charging."
+      "feedback": "Correct. Clean separation of concerns keeps enterprise ERP/MES decoupled from real-time fleet kinematics and charging.",
+      "category": "Theory & Spec"
     },
     {
       "id": 6,
@@ -84,7 +89,8 @@
         "Force the mission into the station and override the FANUC Cell_Ready bit"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Buffer-state pre-checks prevent aisle congestion and cascading fleet deadlocks."
+      "feedback": "Correct. Buffer-state pre-checks prevent aisle congestion and cascading fleet deadlocks.",
+      "category": "Theory & Spec"
     },
     {
       "id": 7,
@@ -97,7 +103,8 @@
         "Only raw Wi-Fi RSSI packets once per shift"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Lifecycle milestone events synchronize physical material movement with digital inventory records."
+      "feedback": "Correct. Lifecycle milestone events synchronize physical material movement with digital inventory records.",
+      "category": "Theory & Spec"
     },
     {
       "id": 8,
@@ -110,7 +117,8 @@
         "Automatically delete failed MES orders after 30 seconds"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Resilient queuing and state reconciliation guarantee order integrity across brief IT/OT hiccups."
+      "feedback": "Correct. Resilient queuing and state reconciliation guarantee order integrity across brief IT/OT hiccups.",
+      "category": "Theory & Spec"
     },
     {
       "id": 9,
@@ -123,7 +131,8 @@
         "OPC-UA eliminates the need for OT VLAN segmentation"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. OPC-UA delivers vendor-neutral data modeling with modern industrial cybersecurity."
+      "feedback": "Correct. OPC-UA delivers vendor-neutral data modeling with modern industrial cybersecurity.",
+      "category": "Theory & Spec"
     },
     {
       "id": 10,
@@ -136,7 +145,8 @@
         "Raw motor PWM duty cycles at 1 kHz"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Actionable operational KPIs let supervisors spot bottlenecks, charger shortages, and fault spikes early."
+      "feedback": "Correct. Actionable operational KPIs let supervisors spot bottlenecks, charger shortages, and fault spikes early.",
+      "category": "Theory & Spec"
     },
     {
       "id": 11,
@@ -149,7 +159,8 @@
         "MES deletes all pending production work orders immediately"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. SCADA is supervisory; comms loss must flag stale data clearly without inducing unsafe stops."
+      "feedback": "Correct. SCADA is supervisory; comms loss must flag stale data clearly without inducing unsafe stops.",
+      "category": "Theory & Spec"
     },
     {
       "id": 12,
@@ -162,7 +173,8 @@
         "Boolean bits cannot be logged by SCADA historians"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Classified alarms prevent alarm fatigue and route safety-critical events to the right responder fast."
+      "feedback": "Correct. Classified alarms prevent alarm fatigue and route safety-critical events to the right responder fast.",
+      "category": "Fault & Recovery"
     },
     {
       "id": 13,
@@ -176,7 +188,8 @@
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Category 3 / PL d requires redundant channels and diagnostic coverage so single faults are detected safely.",
-      "safetyCritical": true
+      "safetyCritical": true,
+      "category": "Safety-Critical"
     },
     {
       "id": 14,
@@ -190,7 +203,8 @@
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Controlled muting/interlocking under EN ISO 13849-1 & ISO 10218-2 prevents human entry into active robot hazards.",
-      "safetyCritical": true
+      "safetyCritical": true,
+      "category": "Safety-Critical"
     },
     {
       "id": 15,
@@ -203,7 +217,8 @@
         "Selecting PL e by default for every non-hazardous status indicator"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. PLr is derived formally from hazard severity (S), exposure frequency (F), and possibility of avoidance (P)."
+      "feedback": "Correct. PLr is derived formally from hazard severity (S), exposure frequency (F), and possibility of avoidance (P).",
+      "category": "Theory & Spec"
     },
     {
       "id": 16,
@@ -217,7 +232,8 @@
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Formal safety validation and independent review are essential whenever safety-related control functions are engineered.",
-      "safetyCritical": true
+      "safetyCritical": true,
+      "category": "Safety-Critical"
     },
     {
       "id": 17,
@@ -230,7 +246,8 @@
         "Disabling all 2.0 m warning fields inside the cell"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Off-aisle staging preserves main corridor throughput and OSHA 1910.176 pedestrian clearance."
+      "feedback": "Correct. Off-aisle staging preserves main corridor throughput and OSHA 1910.176 pedestrian clearance.",
+      "category": "Floor Situation"
     },
     {
       "id": 18,
@@ -243,7 +260,8 @@
         "Allow mixed fleets to share single-lane dead-end bays without waiting nodes"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Worst-case vehicle + load swept path plus ISO 3691-4 clearance margins must govern shared corridor geometry."
+      "feedback": "Correct. Worst-case vehicle + load swept path plus ISO 3691-4 clearance margins must govern shared corridor geometry.",
+      "category": "Floor Situation"
     },
     {
       "id": 19,
@@ -256,7 +274,8 @@
         "LFP battery cell imbalance drops to zero"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Strategic charger placement near demand centroids minimizes non-value-added deadhead travel."
+      "feedback": "Correct. Strategic charger placement near demand centroids minimizes non-value-added deadhead travel.",
+      "category": "Floor Situation"
     },
     {
       "id": 20,
@@ -269,7 +288,8 @@
         "It automatically generates hardwired Safety PLC wiring diagrams"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Simulation validates capacity and traffic flow cheaply before capital equipment is bolted down."
+      "feedback": "Correct. Simulation validates capacity and traffic flow cheaply before capital equipment is bolted down.",
+      "category": "Theory & Spec"
     },
     {
       "id": 21,
@@ -282,7 +302,8 @@
         "Connecting every robot directly to the guest Wi-Fi SSID"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Standardized interfaces, zoned routing, and scalable charging/server infrastructure allow smooth fleet growth."
+      "feedback": "Correct. Standardized interfaces, zoned routing, and scalable charging/server infrastructure allow smooth fleet growth.",
+      "category": "Theory & Spec"
     },
     {
       "id": 22,
@@ -295,7 +316,8 @@
         "Storing map backups only in browser localStorage on a single tablet"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Production OT servers require controlled patching, power protection, and tested disaster recovery."
+      "feedback": "Correct. Production OT servers require controlled patching, power protection, and tested disaster recovery.",
+      "category": "Theory & Spec"
     },
     {
       "id": 23,
@@ -308,7 +330,8 @@
         "Disable all safety checks during the firmware rollout"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Canary testing with verified rollback protects production continuity and keeps fleet versions aligned."
+      "feedback": "Correct. Canary testing with verified rollback protects production continuity and keeps fleet versions aligned.",
+      "category": "Theory & Spec"
     },
     {
       "id": 24,
@@ -321,7 +344,8 @@
         "Number of manual joystick recoveries required per hour"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Operational reliability, safety discipline, and on-time material flow measure true deployment health."
+      "feedback": "Correct. Operational reliability, safety discipline, and on-time material flow measure true deployment health.",
+      "category": "Theory & Spec"
     }
   ]
 }

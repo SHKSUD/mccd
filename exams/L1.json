@@ -19,7 +19,8 @@
         "It tracks painted optical barcodes along every aisle intersection"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. LiDAR plus SLAM replaces the fixed infrastructure that older AGV systems relied on."
+      "feedback": "Correct. LiDAR plus SLAM replaces the fixed infrastructure that older AGV systems relied on.",
+      "category": "Theory & Spec"
     },
     {
       "id": 2,
@@ -32,7 +33,8 @@
         "A-250-Lite"
       ],
       "correctAnswer": 1,
-      "feedback": "Correct. The A-600 carries 600 kg and is typically used for machine tending and part transfer."
+      "feedback": "Correct. The A-600 carries 600 kg and is typically used for machine tending and part transfer.",
+      "category": "Theory & Spec"
     },
     {
       "id": 3,
@@ -45,7 +47,8 @@
         "Navigate around a stationary pallet placed cleanly in a wide aisle"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. MoRo follows programmed logic; unplanned situations still need human judgment."
+      "feedback": "Correct. MoRo follows programmed logic; unplanned situations still need human judgment.",
+      "category": "Theory & Spec"
     },
     {
       "id": 4,
@@ -58,7 +61,8 @@
         "Operators must reprogram the SLAM map before every single shift"
       ],
       "correctAnswer": 1,
-      "feedback": "Correct. The operator's role moves toward supervision, watching for exceptions and confirming handoffs."
+      "feedback": "Correct. The operator's role moves toward supervision, watching for exceptions and confirming handoffs.",
+      "category": "Floor Situation"
     },
     {
       "id": 5,
@@ -71,7 +75,8 @@
         "The magnetic field strength of floor-mounted steel rails"
       ],
       "correctAnswer": 2,
-      "feedback": "Correct. LiDAR calculates distance from the return time of reflected laser light."
+      "feedback": "Correct. LiDAR calculates distance from the return time of reflected laser light.",
+      "category": "Theory & Spec"
     },
     {
       "id": 6,
@@ -84,7 +89,8 @@
         "A matte painted concrete wall"
       ],
       "correctAnswer": 1,
-      "feedback": "Correct. Transparent materials like glass do not reflect the laser predictably."
+      "feedback": "Correct. Transparent materials like glass do not reflect the laser predictably.",
+      "category": "Theory & Spec"
     },
     {
       "id": 7,
@@ -97,7 +103,8 @@
         "Only clear the mission queue without updating the facility map"
       ],
       "correctAnswer": 2,
-      "feedback": "Correct. Maps are not permanent and need updating when the layout changes."
+      "feedback": "Correct. Maps are not permanent and need updating when the layout changes.",
+      "category": "Theory & Spec"
     },
     {
       "id": 8,
@@ -110,7 +117,8 @@
         "±25 cm"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. MoRo is rated at ±1 cm positioning accuracy."
+      "feedback": "Correct. MoRo is rated at ±1 cm positioning accuracy.",
+      "category": "Theory & Spec"
     },
     {
       "id": 9,
@@ -123,7 +131,8 @@
         "PLC"
       ],
       "correctAnswer": 1,
-      "feedback": "Correct. ANT is the HMI used for fleet monitoring and mission control."
+      "feedback": "Correct. ANT is the HMI used for fleet monitoring and mission control.",
+      "category": "Theory & Spec"
     },
     {
       "id": 10,
@@ -136,7 +145,8 @@
         "A manual calibration pass using a handheld tape measure"
       ],
       "correctAnswer": 1,
-      "feedback": "Correct. Assigning work before diagnostics complete is a common, avoidable cause of interrupted starts."
+      "feedback": "Correct. Assigning work before diagnostics complete is a common, avoidable cause of interrupted starts.",
+      "category": "Floor Situation"
     },
     {
       "id": 11,
@@ -150,7 +160,8 @@
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Manual override never bypasses safety systems.",
-      "safetyCritical": true
+      "safetyCritical": true,
+      "category": "Safety-Critical"
     },
     {
       "id": 12,
@@ -163,7 +174,8 @@
         "Cancelling resumes from the exact breakpoint while pausing restarts from home"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. A paused mission keeps its state and resumes where it stopped."
+      "feedback": "Correct. A paused mission keeps its state and resumes where it stopped.",
+      "category": "Floor Situation"
     },
     {
       "id": 13,
@@ -176,7 +188,8 @@
         "ISO 27001 and NFPA 70E"
       ],
       "correctAnswer": 2,
-      "feedback": "Correct. ISO 3691-4 covers industrial trucks; ANSI B56.5 covers guided industrial vehicles."
+      "feedback": "Correct. ISO 3691-4 covers industrial trucks; ANSI B56.5 covers guided industrial vehicles.",
+      "category": "Theory & Spec"
     },
     {
       "id": 14,
@@ -190,7 +203,8 @@
       ],
       "correctAnswer": 1,
       "feedback": "Correct. DiFACTO's baseline interactive zone is 2 meters (verify any site-specific thresholds in your facility's safety plan).",
-      "safetyCritical": true
+      "safetyCritical": true,
+      "category": "Safety-Critical"
     },
     {
       "id": 15,
@@ -204,7 +218,8 @@
       ],
       "correctAnswer": 0,
       "feedback": "Correct. E-stop is reserved for genuine safety concerns, not routine pausing.",
-      "safetyCritical": true
+      "safetyCritical": true,
+      "category": "Safety-Critical"
     },
     {
       "id": 16,
@@ -218,7 +233,8 @@
       ],
       "correctAnswer": 2,
       "feedback": "Correct. A stationary MoRo may simply be paused, so situational awareness still applies.",
-      "safetyCritical": true
+      "safetyCritical": true,
+      "category": "Safety-Critical"
     },
     {
       "id": 17,
@@ -231,7 +247,8 @@
         "Its battery has dropped below 5% and it is powering down"
       ],
       "correctAnswer": 2,
-      "feedback": "Correct. MoRo responds to what its sensors detect, not to what a person intends."
+      "feedback": "Correct. MoRo responds to what its sensors detect, not to what a person intends.",
+      "category": "Theory & Spec"
     },
     {
       "id": 18,
@@ -244,7 +261,8 @@
         "The charging station controller, automatically"
       ],
       "correctAnswer": 2,
-      "feedback": "Correct. Judgment calls remain a human responsibility."
+      "feedback": "Correct. Judgment calls remain a human responsibility.",
+      "category": "Theory & Spec"
     },
     {
       "id": 19,
@@ -257,7 +275,8 @@
         "Press E-Stop on every passing unit until the end of the shift"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Early escalation, even of minor observations, is standard practice."
+      "feedback": "Correct. Early escalation, even of minor observations, is standard practice.",
+      "category": "Floor Situation"
     },
     {
       "id": 20,
@@ -270,7 +289,8 @@
         "Step directly across its front LiDAR scan plane to save a few steps"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Treat MoRo with the same predictable attention as any moving industrial equipment."
+      "feedback": "Correct. Treat MoRo with the same predictable attention as any moving industrial equipment.",
+      "category": "Theory & Spec"
     }
   ]
 }

@@ -20,7 +20,8 @@
       ],
       "correctAnswer": 0,
       "feedback": "Correct. DiFACTO EMG + DC Isolator requires physical isolation, EMG + DC Isolation application, and zero-energy verification before servicing.",
-      "safetyCritical": true
+      "safetyCritical": true,
+      "category": "Safety-Critical"
     },
     {
       "id": 2,
@@ -33,7 +34,8 @@
         "Technicians only clean floor lane tape and charge docks"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. L3A owns structured diagnostics, preventive/predictive maintenance, and authorized mechanical/electrical servicing."
+      "feedback": "Correct. L3A owns structured diagnostics, preventive/predictive maintenance, and authorized mechanical/electrical servicing.",
+      "category": "Floor Situation"
     },
     {
       "id": 3,
@@ -46,7 +48,8 @@
         "To automatically reset the BMS cycle counter every midnight"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Accurate maintenance logs enable trend analysis, warranty support, and safety compliance audits."
+      "feedback": "Correct. Accurate maintenance logs enable trend analysis, warranty support, and safety compliance audits.",
+      "category": "Fault & Recovery"
     },
     {
       "id": 4,
@@ -59,7 +62,8 @@
         "Turn off Fleet Manager logging for the first 24 hours"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Post-maintenance functional verification confirms safety systems and drive behavior before production release."
+      "feedback": "Correct. Post-maintenance functional verification confirms safety systems and drive behavior before production release.",
+      "category": "Theory & Spec"
     },
     {
       "id": 5,
@@ -72,7 +76,8 @@
         "Eliminate all operator pre-shift visual inspections"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Scheduled PM keeps sensors, wheels, brakes, and connectors within operating tolerances before faults occur."
+      "feedback": "Correct. Scheduled PM keeps sensors, wheels, brakes, and connectors within operating tolerances before faults occur.",
+      "category": "Theory & Spec"
     },
     {
       "id": 6,
@@ -85,7 +90,8 @@
         "Blast the optical window with high-pressure shop air and oil"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Scratching or hazing the LiDAR optics degrades obstacle detection and causes false protective stops."
+      "feedback": "Correct. Scratching or hazing the LiDAR optics degrades obstacle detection and causes false protective stops.",
+      "category": "Theory & Spec"
     },
     {
       "id": 7,
@@ -98,7 +104,8 @@
         "Inflate the solid polyurethane wheel with compressed air"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Uneven drive wheel wear degrades odometry, SLAM localization accuracy, and braking distance."
+      "feedback": "Correct. Uneven drive wheel wear degrades odometry, SLAM localization accuracy, and braking distance.",
+      "category": "Floor Situation"
     },
     {
       "id": 8,
@@ -111,7 +118,8 @@
         "Only the paint color of the plant's safety barriers"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. PM cadence scales with runtime hours, mileage, payload cycles, and floor contamination."
+      "feedback": "Correct. PM cadence scales with runtime hours, mileage, payload cycles, and floor contamination.",
+      "category": "Floor Situation"
     },
     {
       "id": 9,
@@ -124,7 +132,8 @@
         "PdM replaces physical EMG + DC Isolation with software-only pause commands"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Condition monitoring catches incipient wear (bearings, cells, drift) before it causes an unplanned stop."
+      "feedback": "Correct. Condition monitoring catches incipient wear (bearings, cells, drift) before it causes an unplanned stop.",
+      "category": "Theory & Spec"
     },
     {
       "id": 10,
@@ -137,7 +146,8 @@
         "A normal Wi-Fi roaming handoff between access points"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Rising baseline current on a constant route is a classic PdM indicator of mechanical resistance."
+      "feedback": "Correct. Rising baseline current on a constant route is a classic PdM indicator of mechanical resistance.",
+      "category": "Theory & Spec"
     },
     {
       "id": 11,
@@ -150,7 +160,8 @@
         "Numeric readings allow Fleet Manager to skip E-Stop checks"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Quantified readings (voltage, wear, temperatures) reveal drift long before a hard limit is breached."
+      "feedback": "Correct. Quantified readings (voltage, wear, temperatures) reveal drift long before a hard limit is breached.",
+      "category": "Theory & Spec"
     },
     {
       "id": 12,
@@ -163,7 +174,8 @@
         "Dust on the rear charging dock floor decal"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Any safety-system defect (LiDAR optics, E-Stop, brakes) is an immediate lock-out condition under ISO 3691-4."
+      "feedback": "Correct. Any safety-system defect (LiDAR optics, E-Stop, brakes) is an immediate lock-out condition under ISO 3691-4.",
+      "category": "Theory & Spec"
     },
     {
       "id": 13,
@@ -176,7 +188,8 @@
         "The CERT top-module limit switch needs grease"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Falling SoH and cell imbalance signal aging or stressed cells that reduce runtime and raise thermal risk."
+      "feedback": "Correct. Falling SoH and cell imbalance signal aging or stressed cells that reduce runtime and raise thermal risk.",
+      "category": "Theory & Spec"
     },
     {
       "id": 14,
@@ -189,7 +202,8 @@
         "Charge the pack to 100% immediately before pulling the main breaker"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. High-energy industrial packs require EMG + DC Isolation isolation, visual thermal/swelling checks, and appropriate PPE."
+      "feedback": "Correct. High-energy industrial packs require EMG + DC Isolation isolation, visual thermal/swelling checks, and appropriate PPE.",
+      "category": "Theory & Spec"
     },
     {
       "id": 15,
@@ -203,7 +217,8 @@
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Thermal runaway risks demand immediate isolation and site emergency/hazmat battery handling procedures.",
-      "safetyCritical": true
+      "safetyCritical": true,
+      "category": "Safety-Critical"
     },
     {
       "id": 16,
@@ -216,7 +231,8 @@
         "Debris automatically switches MoRo into Manual jog mode"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Clean, aligned (±1 cm) wireless dock surfaces prevent localized inductive heating and charging timeouts."
+      "feedback": "Correct. Clean, aligned (±1 cm) wireless dock surfaces prevent localized inductive heating and charging timeouts.",
+      "category": "Floor Situation"
     },
     {
       "id": 17,
@@ -229,7 +245,8 @@
         "Replace the drive motor before reading any fault history"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Preserving volatile fault context before resetting prevents losing root-cause evidence."
+      "feedback": "Correct. Preserving volatile fault context before resetting prevents losing root-cause evidence.",
+      "category": "Fault & Recovery"
     },
     {
       "id": 18,
@@ -242,7 +259,8 @@
         "Because Fleet Manager locks out all other menus for 30 minutes"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Single-variable testing isolates the actual failed component cleanly and reliably."
+      "feedback": "Correct. Single-variable testing isolates the actual failed component cleanly and reliably.",
+      "category": "Fault & Recovery"
     },
     {
       "id": 19,
@@ -255,7 +273,8 @@
         "Adjusting the charger's AC mains breaker"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Location-specific SLAM drops usually stem from altered floor landmarks, specular reflections, or dirty optics."
+      "feedback": "Correct. Location-specific SLAM drops usually stem from altered floor landmarks, specular reflections, or dirty optics.",
+      "category": "Floor Situation"
     },
     {
       "id": 20,
@@ -268,7 +287,8 @@
         "An empty pallet staging buffer at the shipping dock"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Motion-correlated faults frequently trace to cable strain, loose connectors, or mechanical backlash."
+      "feedback": "Correct. Motion-correlated faults frequently trace to cable strain, loose connectors, or mechanical backlash.",
+      "category": "Fault & Recovery"
     },
     {
       "id": 21,
@@ -281,7 +301,8 @@
         "It allows technicians to bypass E-Stop testing after repairs"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Decision trees standardize triage, reduce mean time to repair (MTTR), and prevent unnecessary part swaps."
+      "feedback": "Correct. Decision trees standardize triage, reduce mean time to repair (MTTR), and prevent unnecessary part swaps.",
+      "category": "Fault & Recovery"
     },
     {
       "id": 22,
@@ -294,7 +315,8 @@
         "Increase transit speed to 1.2 m/s to clear the false trip"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Contaminated optics, debris, or stray reflective wrap in the laser plane are the top causes of false protective stops."
+      "feedback": "Correct. Contaminated optics, debris, or stray reflective wrap in the laser plane are the top causes of false protective stops.",
+      "category": "Fault & Recovery"
     },
     {
       "id": 23,
@@ -307,7 +329,8 @@
         "Clear all fault memory and dispatch an unloaded test mission"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Knowing the escalation boundary protects plant safety and ensures engineering receives complete diagnostic data."
+      "feedback": "Correct. Knowing the escalation boundary protects plant safety and ensures engineering receives complete diagnostic data.",
+      "category": "Fault & Recovery"
     },
     {
       "id": 24,
@@ -320,7 +343,8 @@
         "Remove all safety-critical escalation branches to shorten the tree"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Feeding verified field resolutions back into controlled decision trees strengthens the entire team."
+      "feedback": "Correct. Feeding verified field resolutions back into controlled decision trees strengthens the entire team.",
+      "category": "Fault & Recovery"
     },
     {
       "id": 25,
@@ -333,7 +357,8 @@
         "The operator signs off without running a functional test"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Complete close-out requires verified root cause, safety re-test, functional run, and documentation."
+      "feedback": "Correct. Complete close-out requires verified root cause, safety re-test, functional run, and documentation.",
+      "category": "Fault & Recovery"
     },
     {
       "id": 26,
@@ -346,7 +371,8 @@
         "Reset the E-Stop button first without inspecting the blocked LiDAR"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Safety stabilization always precedes power recovery and network troubleshooting."
+      "feedback": "Correct. Safety stabilization always precedes power recovery and network troubleshooting.",
+      "category": "Fault & Recovery"
     },
     {
       "id": 27,
@@ -359,7 +385,8 @@
         "So the supervisor can disable reduced-speed zones for that shift"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Clear maintenance-to-operations handover prevents repeat misuse and flags early recurrence."
+      "feedback": "Correct. Clear maintenance-to-operations handover prevents repeat misuse and flags early recurrence.",
+      "category": "Theory & Spec"
     },
     {
       "id": 28,
@@ -373,7 +400,8 @@
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Any safety or EMG + DC Isolation violation is an immediate fail; referencing approved documentation is encouraged.",
-      "safetyCritical": true
+      "safetyCritical": true,
+      "category": "Safety-Critical"
     }
   ]
 }

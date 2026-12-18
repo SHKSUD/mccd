@@ -19,7 +19,8 @@
         "Sub-missions allow MoRo to exceed its rated payload limit"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Modular sub-missions keep mission libraries maintainable and easier to test across stations."
+      "feedback": "Correct. Modular sub-missions keep mission libraries maintainable and easier to test across stations.",
+      "category": "Floor Situation"
     },
     {
       "id": 2,
@@ -32,7 +33,8 @@
         "Automatic E-Stop latch bypass after 10 seconds"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Bounded retries and clear fallback/alert paths prevent silent deadlocks on the factory floor."
+      "feedback": "Correct. Bounded retries and clear fallback/alert paths prevent silent deadlocks on the factory floor.",
+      "category": "Floor Situation"
     },
     {
       "id": 3,
@@ -45,7 +47,8 @@
         "Skip dry-run logic review and test directly with a 1,200 kg load"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Staged commissioning (dry run → empty low-speed → loaded) catches waypoint and timing bugs safely."
+      "feedback": "Correct. Staged commissioning (dry run → empty low-speed → loaded) catches waypoint and timing bugs safely.",
+      "category": "Floor Situation"
     },
     {
       "id": 4,
@@ -58,7 +61,8 @@
         "It automatically configures the FANUC 24V DC I/O pins"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Descriptive, consistent naming reduces operator dispatch errors and speeds up log analysis."
+      "feedback": "Correct. Descriptive, consistent naming reduces operator dispatch errors and speeds up log analysis.",
+      "category": "Floor Situation"
     },
     {
       "id": 5,
@@ -71,7 +75,8 @@
         "Pallets absorb Wi-Fi signals permanently during mapping"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Clean static landmarks (walls, pillars, fixed machines) produce stable long-term SLAM localization."
+      "feedback": "Correct. Clean static landmarks (walls, pillars, fixed machines) produce stable long-term SLAM localization.",
+      "category": "Theory & Spec"
     },
     {
       "id": 6,
@@ -84,7 +89,8 @@
         "It increases the robot's maximum speed to 2.0 m/s"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Loop closure aligns start and end geometry so corridors and docking stations remain dimensionally accurate."
+      "feedback": "Correct. Loop closure aligns start and end geometry so corridors and docking stations remain dimensionally accurate.",
+      "category": "Floor Situation"
     },
     {
       "id": 7,
@@ -97,7 +103,8 @@
         "Disable all Keep-Out zones along the perimeter walls"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Removing transient noise while keeping fixed walls/pillars ensures high localization confidence."
+      "feedback": "Correct. Removing transient noise while keeping fixed walls/pillars ensures high localization confidence.",
+      "category": "Theory & Spec"
     },
     {
       "id": 8,
@@ -110,7 +117,8 @@
         "Delete the production mission library and start from scratch without backups"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Controlled map versioning keeps all fleet units synchronized with the physical layout."
+      "feedback": "Correct. Controlled map versioning keeps all fleet units synchronized with the physical layout.",
+      "category": "Theory & Spec"
     },
     {
       "id": 9,
@@ -123,7 +131,8 @@
         "Only on straight, wide, empty main corridors"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Speed zones enforce ISO 3691-4 / OSHA 1910.176 safe stopping margins in congested or low-visibility areas."
+      "feedback": "Correct. Speed zones enforce ISO 3691-4 / OSHA 1910.176 safe stopping margins in congested or low-visibility areas.",
+      "category": "Theory & Spec"
     },
     {
       "id": 10,
@@ -136,7 +145,8 @@
         "Disabling onboard LiDAR protective stops inside corridors"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Directional lanes and single-occupancy locks prevent nose-to-nose deadlocks in narrow passages."
+      "feedback": "Correct. Directional lanes and single-occupancy locks prevent nose-to-nose deadlocks in narrow passages.",
+      "category": "Theory & Spec"
     },
     {
       "id": 11,
@@ -149,7 +159,8 @@
         "Mark charging stations where units should dwell longest"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Forbidden zones keep autonomous path planning out of physical hazards and restricted workcells."
+      "feedback": "Correct. Forbidden zones keep autonomous path planning out of physical hazards and restricted workcells.",
+      "category": "Theory & Spec"
     },
     {
       "id": 12,
@@ -162,7 +173,8 @@
         "To let MoRo exceed 0.6 m/s while entering a CNC cell"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Reduced speed allows shorter safe stopping distances required for accurate ±1 cm station docking."
+      "feedback": "Correct. Reduced speed allows shorter safe stopping distances required for accurate ±1 cm station docking.",
+      "category": "Floor Situation"
     },
     {
       "id": 13,
@@ -175,7 +187,8 @@
         "Transfer Execute → Undock → Cell Ready → Dock at ±1 cm"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Interlocked Request → Ready → Complete handshakes ensure neither machine moves while the other is in the interface."
+      "feedback": "Correct. Interlocked Request → Ready → Complete handshakes ensure neither machine moves while the other is in the interface.",
+      "category": "Theory & Spec"
     },
     {
       "id": 14,
@@ -188,7 +201,8 @@
         "MoRo clears the fault automatically and retries at full speed"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Fail-safe handshake logic halts motion on signal loss or timeout to prevent collisions or dropped loads."
+      "feedback": "Correct. Fail-safe handshake logic halts motion on signal loss or timeout to prevent collisions or dropped loads.",
+      "category": "Theory & Spec"
     },
     {
       "id": 15,
@@ -201,7 +215,8 @@
         "To bypass hardwired EN ISO 13849-1 safety relays in production"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Fault-injection testing verifies that abnormal I/O states always fail safe per EN ISO 13849-1 / ISO 10218-2."
+      "feedback": "Correct. Fault-injection testing verifies that abnormal I/O states always fail safe per EN ISO 13849-1 / ISO 10218-2.",
+      "category": "Fault & Recovery"
     },
     {
       "id": 16,
@@ -215,7 +230,8 @@
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Non-safety handshake I/O must never be relied upon as the sole protection against hazardous motion.",
-      "safetyCritical": true
+      "safetyCritical": true,
+      "category": "Safety-Critical"
     },
     {
       "id": 17,
@@ -228,7 +244,8 @@
         "Open a new TCP socket per retry without any timeout"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Idempotency and state checks prevent double-dispatches and station congestion during transient Wi-Fi glitches."
+      "feedback": "Correct. Idempotency and state checks prevent double-dispatches and station congestion during transient Wi-Fi glitches.",
+      "category": "Floor Situation"
     },
     {
       "id": 18,
@@ -241,7 +258,8 @@
         "Storing plaintext API keys inside public client-side HTML comments"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Industrial OT integrations require network segmentation, authentication, and least-privilege access."
+      "feedback": "Correct. Industrial OT integrations require network segmentation, authentication, and least-privilege access.",
+      "category": "Theory & Spec"
     },
     {
       "id": 19,
@@ -254,7 +272,8 @@
         "To allow REST calls to override an active hardware E-Stop"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. State-aware dispatching maintains fleet availability and gives MES accurate cycle-time visibility."
+      "feedback": "Correct. State-aware dispatching maintains fleet availability and gives MES accurate cycle-time visibility.",
+      "category": "Fault & Recovery"
     },
     {
       "id": 20,
@@ -267,7 +286,8 @@
         "Memorized verbally by the commissioning engineer"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. A controlled ICD ensures predictable behavior across firmware updates and shift handovers."
+      "feedback": "Correct. A controlled ICD ensures predictable behavior across firmware updates and shift handovers.",
+      "category": "Fault & Recovery"
     },
     {
       "id": 21,
@@ -280,7 +300,8 @@
         "Deploying production MES orders before building the SLAM map"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Verifying physical, network, and safety prerequisites prevents cascading commissioning delays."
+      "feedback": "Correct. Verifying physical, network, and safety prerequisites prevents cascading commissioning delays.",
+      "category": "Floor Situation"
     },
     {
       "id": 22,
@@ -293,7 +314,8 @@
         "That a single empty test mission ran once without faults"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Formal SAT sign-off verifies both operational throughput and safety compliance under real conditions."
+      "feedback": "Correct. Formal SAT sign-off verifies both operational throughput and safety compliance under real conditions.",
+      "category": "Floor Situation"
     },
     {
       "id": 23,
@@ -306,7 +328,8 @@
         "Unversioned draft notes with no map or I/O baseline"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Complete configuration backups enable fast recovery after hardware swaps or layout changes."
+      "feedback": "Correct. Complete configuration backups enable fast recovery after hardware swaps or layout changes.",
+      "category": "Floor Situation"
     },
     {
       "id": 24,
@@ -319,7 +342,8 @@
         "Remove the Keep-Out zone and turn off obstacle detection near the cell"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Mitigating specular reflection physically or geometrically preserves full ISO 3691-4 safety protection."
+      "feedback": "Correct. Mitigating specular reflection physically or geometrically preserves full ISO 3691-4 safety protection.",
+      "category": "Floor Situation"
     }
   ]
 }

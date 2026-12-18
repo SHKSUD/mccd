@@ -19,7 +19,8 @@
         "That the CNC coolant pump is running at high pressure with the door open"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Full machine-state and safe-home confirmation prevents collisions with active spindles, doors, or tending arms."
+      "feedback": "Correct. Full machine-state and safe-home confirmation prevents collisions with active spindles, doors, or tending arms.",
+      "category": "Floor Situation"
     },
     {
       "id": 2,
@@ -32,7 +33,8 @@
         "To allow MoRo to skip pre-shift SLAM localization checks"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Tight mechanical/sensor docking repeatability ensures clean part pickup and eliminates fixture jams."
+      "feedback": "Correct. Tight mechanical/sensor docking repeatability ensures clean part pickup and eliminates fixture jams.",
+      "category": "Floor Situation"
     },
     {
       "id": 3,
@@ -45,7 +47,8 @@
         "Re-insert the rejected scrap part into the next CNC cycle automatically"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Explicit quality-status routing preserves traceability and keeps suspect parts out of downstream stations."
+      "feedback": "Correct. Explicit quality-status routing preserves traceability and keeps suspect parts out of downstream stations.",
+      "category": "Theory & Spec"
     },
     {
       "id": 4,
@@ -58,7 +61,8 @@
         "The CNC disables its safety door interlock until MoRo arrives"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Asynchronous waiting states keep cycle coordination safe without violating speed or guarding limits."
+      "feedback": "Correct. Asynchronous waiting states keep cycle coordination safe without violating speed or guarding limits.",
+      "category": "Theory & Spec"
     },
     {
       "id": 5,
@@ -71,7 +75,8 @@
         "Coolant mist causes LFP batteries to charge above 100% SoC"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Floor fluids and chips affect braking friction and optical/docking targets if not controlled."
+      "feedback": "Correct. Floor fluids and chips affect braking friction and optical/docking targets if not controlled.",
+      "category": "Floor Situation"
     },
     {
       "id": 6,
@@ -84,7 +89,8 @@
         "Timers cannot be used inside Siemens or Rockwell Safety PLCs"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Sensor-confirmed state transitions prevent blind motion when a cycle pauses or runs slower than nominal."
+      "feedback": "Correct. Sensor-confirmed state transitions prevent blind motion when a cycle pauses or runs slower than nominal.",
+      "category": "Theory & Spec"
     },
     {
       "id": 7,
@@ -97,7 +103,8 @@
         "Automatically reset latched E-Stop faults every 5 seconds"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. A toggling heartbeat immediately catches silent comms freezes that static DC signals would miss."
+      "feedback": "Correct. A toggling heartbeat immediately catches silent comms freezes that static DC signals would miss.",
+      "category": "Theory & Spec"
     },
     {
       "id": 8,
@@ -111,7 +118,8 @@
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Controlled re-synchronization prevents double-loading, crashes, or unexpected restart hazards (EN ISO 13849-1).",
-      "safetyCritical": true
+      "safetyCritical": true,
+      "category": "Safety-Critical"
     },
     {
       "id": 9,
@@ -124,7 +132,8 @@
         "To bypass the hardwired dual-channel Safety_Zone_Clear loop"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Physical presence confirmation prevents ghost-part cycles and enables clean exception routing."
+      "feedback": "Correct. Physical presence confirmation prevents ghost-part cycles and enables clean exception routing.",
+      "category": "Fault & Recovery"
     },
     {
       "id": 10,
@@ -137,7 +146,8 @@
         "MoRo disables its brakes and enters freewheel mode automatically"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Power-loss/restart fail-safe testing proves predictable behavior during real plant power blips."
+      "feedback": "Correct. Power-loss/restart fail-safe testing proves predictable behavior during real plant power blips.",
+      "category": "Floor Situation"
     },
     {
       "id": 11,
@@ -150,7 +160,8 @@
         "Manual Pallet Jack and Overhead Gantry Crane"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Standard DiFACTO CERT top modules are MMT (Material Movement Top) and Lifter (Lift Only)."
+      "feedback": "Correct. Standard DiFACTO CERT top modules are MMT (Material Movement Top) and Lifter (Lift Only).",
+      "category": "Theory & Spec"
     },
     {
       "id": 12,
@@ -164,7 +175,8 @@
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Unseated loads or overhanging carts can shift during braking or trigger false safety-scanner stops.",
-      "safetyCritical": true
+      "safetyCritical": true,
+      "category": "Safety-Critical"
     },
     {
       "id": 13,
@@ -177,7 +189,8 @@
         "Assume the CERT top module adds zero weight to the chassis"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Total carried mass (top module + fixture + payload) and CoG height govern braking stability under ISO 3691-4."
+      "feedback": "Correct. Total carried mass (top module + fixture + payload) and CoG height govern braking stability under ISO 3691-4.",
+      "category": "Theory & Spec"
     },
     {
       "id": 14,
@@ -191,7 +204,8 @@
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Both electrical and gravitational (raised deck) energy must be isolated before mechanical servicing.",
-      "safetyCritical": true
+      "safetyCritical": true,
+      "category": "Safety-Critical"
     },
     {
       "id": 15,
@@ -205,7 +219,8 @@
       ],
       "correctAnswer": 0,
       "feedback": "Correct. Dynamic footprint/zone switching ensures a loaded cart never clips racks or personnel on corners.",
-      "safetyCritical": true
+      "safetyCritical": true,
+      "category": "Safety-Critical"
     },
     {
       "id": 16,
@@ -218,7 +233,8 @@
         "Disabling Fleet Manager traffic locks at 4-way intersections"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Reducing wait times, routing congestion, and empty deadhead trips boosts throughput without compromising safety."
+      "feedback": "Correct. Reducing wait times, routing congestion, and empty deadhead trips boosts throughput without compromising safety.",
+      "category": "Theory & Spec"
     },
     {
       "id": 17,
@@ -231,7 +247,8 @@
         "It lets all robots charge simultaneously at a single 1-bay dock"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Staggered opportunity charging flattens charger demand, extends cycle life, and keeps active robot count steady."
+      "feedback": "Correct. Staggered opportunity charging flattens charger demand, extends cycle life, and keeps active robot count steady.",
+      "category": "Theory & Spec"
     },
     {
       "id": 18,
@@ -244,7 +261,8 @@
         "Always dispatch the lowest-SoC unit to the longest route"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Priority queues with aging protect critical production lines while ensuring routine moves still complete."
+      "feedback": "Correct. Priority queues with aging protect critical production lines while ensuring routine moves still complete.",
+      "category": "Floor Situation"
     },
     {
       "id": 19,
@@ -257,7 +275,8 @@
         "Increase transit speed until a fault occurs and back off 5%"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Controlled before/after shift telemetry verifies genuine gains and catches unintended queuing shifts."
+      "feedback": "Correct. Controlled before/after shift telemetry verifies genuine gains and catches unintended queuing shifts.",
+      "category": "Floor Situation"
     },
     {
       "id": 20,
@@ -270,7 +289,8 @@
         "Using clean matte floor markings in wide aisles"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Clean directional loops and properly sized lock zones eliminate intersection thrashing."
+      "feedback": "Correct. Clean directional loops and properly sized lock zones eliminate intersection thrashing.",
+      "category": "Theory & Spec"
     },
     {
       "id": 21,
@@ -283,7 +303,8 @@
         "Only an unannotated screenshot of the Fleet Manager home page"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. A job-ready capstone demonstrates complete engineering rigor from safety matrix to verified commissioning."
+      "feedback": "Correct. A job-ready capstone demonstrates complete engineering rigor from safety matrix to verified commissioning.",
+      "category": "Theory & Spec"
     },
     {
       "id": 22,
@@ -296,7 +317,8 @@
         "Adding a 2-second debounce filter on a physical limit switch"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Any safety-architecture violation is a hard blocker until corrected to EN ISO 13849-1 / ISO 10218-2."
+      "feedback": "Correct. Any safety-architecture violation is a hard blocker until corrected to EN ISO 13849-1 / ISO 10218-2.",
+      "category": "Theory & Spec"
     },
     {
       "id": 23,
@@ -309,7 +331,8 @@
         "Because fault-injection replaces the need for physical E-Stop buttons"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Proving clean recovery under abnormal conditions separates lab demos from production-grade automation."
+      "feedback": "Correct. Proving clean recovery under abnormal conditions separates lab demos from production-grade automation.",
+      "category": "Fault & Recovery"
     },
     {
       "id": 24,
@@ -322,7 +345,8 @@
         "Remove all fault-code tables from the operator quick-reference card"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Sustainable automation requires clear Day-2 operational and maintenance documentation."
+      "feedback": "Correct. Sustainable automation requires clear Day-2 operational and maintenance documentation.",
+      "category": "Floor Situation"
     },
     {
       "id": 25,
@@ -335,7 +359,8 @@
         "Lock the commissioning notes behind an unshared personal account"
       ],
       "correctAnswer": 0,
-      "feedback": "Correct. Capturing field lessons improves future cell deployments and keeps academy training grounded in reality."
+      "feedback": "Correct. Capturing field lessons improves future cell deployments and keeps academy training grounded in reality.",
+      "category": "Theory & Spec"
     }
   ]
 }
