@@ -4749,7 +4749,7 @@ function readMinutes(sec) {   // about 200 words a minute, at least 1
     return Math.max(1, Math.round(((t.match(/\S+/g) || []).length) / 200));
 }
 function formatCoreConceptHTML(text) {
-    const raw = String(text || '').trim();
+    const raw = (Array.isArray(text) ? text.join('\n') : String(text || '')).trim();
     const m = raw.match(/\(\s*1\s*\)\s+/);
     if (m && /\(\s*2\s*\)\s+/.test(raw)) {
         const intro = raw.slice(0, m.index).trim();
