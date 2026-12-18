@@ -114,17 +114,17 @@
       ],
       "content": "Common payload faults include a misaligned attachment, a stalled handshake, or an unstable load. Operators do not diagnose mechanical or PLC root causes at Level 2. Never force a misaligned tray or cart into place. Stop the transfer safely, note what you observed, and escalate to your supervisor or L3A technician.",
       "microDecision": {
-        "scenario": "{name}, MoRo finishes a transfer but stops 4 cm short of the charging dock target, outside the ±1 cm docking tolerance. What is your next step?",
+        "scenario": "{name}, you are loading a 550 kg fixture onto a MoRo-A 250 unit. Should you dispatch this transfer?",
         "options": [
-          "Switch to Manual mode (<= 0.25 m/s), back MoRo out to 1.5 m clear space, and trigger a clean auto-dock.",
-          "Leave MoRo at 4 cm and force-start the next mission from ANT Fleet Manager.",
-          "Kick the rear caster to align it with the dock."
+          "Yes, as long as you drive slowly.",
+          "No — 550 kg exceeds A-250’s 250 kg limit; use an A-600 (600 kg) or A-1200 (1,200 kg) unit instead.",
+          "Yes, if you center the load."
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "consequences": [
-          "Correct: Backing out 1.5 m in <= 0.25 m/s Manual mode lets MoRo re-acquire the dock marker within ±1 cm.",
-          "Incorrect: Charging and handoff alignment require ±1 cm tolerance; forcing a mission risks a dock collision.",
-          "Incorrect: Never apply physical force to align MoRo; always use <= 0.25 m/s Manual recovery."
+          "Incorrect: Overloading compromises braking, stability, and drive motors.",
+          "Correct: Always match payload weight to variant capacity (A-250: 250 kg, A-600: 600 kg, A-1200: 1,200 kg).",
+          "Incorrect: Centering does not overcome a 250 kg rated limit."
         ]
       }
     }

@@ -117,17 +117,17 @@
       "content": "Use this safety-loop design fluency to architect and review cell interlocks; for novel or high-hazard cells, engage a certified functional safety specialist to wet-sign formal risk assessments and PL calculations.",
       "keyTerms": [],
       "microDecision": {
-        "scenario": "{name}, an MES/WMS order retry arrives with the same idempotency_key after a brief Wi-Fi drop. How should the ANT Server integration handle it?",
+        "scenario": "{name}, when interfacing MoRo with a cell Safety PLC under EN ISO 13849-1 Cat 3 / PL d, what is required?",
         "options": [
-          "Dispatch a second MoRo unit immediately so the line never waits.",
-          "Deduplicate using idempotency_key and return the existing order_id / correlation_id state without creating a duplicate mission.",
-          "Drop the message silently and wait for an operator to notice."
+          "Dual-channel safety I/O, built-in STO, EDM feedback, and documented risk assessment.",
+          "Single-channel 24V relay only.",
+          "Software-only E-Stop."
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "consequences": [
-          "Incorrect: Dispatching a duplicate mission causes traffic deadlocks and double-pickups.",
-          "Correct: Idempotent handling via idempotency_key prevents duplicate dispatches during network retries.",
-          "Incorrect: Silent drops break MES/WMS state synchronization."
+          "Correct: Dual-channel safety I/O, built-in STO, EDM feedback, and documented risk assessment.",
+          "Incorrect: Single-channel 24V relay only.",
+          "Incorrect: Software-only E-Stop."
         ]
       }
     }

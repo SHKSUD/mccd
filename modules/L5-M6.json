@@ -94,17 +94,17 @@
       "content": "Passing the L5 exam and Observed Delivery earns DiFACTO Master IMR Instructor certification. Certified instructors can train and certify MoRo operators, technicians, and engineers independently—scaling consistent, safe training across every DiFACTO customer site.",
       "keyTerms": [],
       "microDecision": {
-        "scenario": "{name}, a trainee scores 84% on a module quiz but misses one safetyCritical question about E-Stop recovery. How do you record their module result?",
+        "scenario": "{name}, a candidate’s observed delivery falls short of the rubric. What is the policy?",
         "options": [
-          "Pass them because 84% is above the 80% module pass mark.",
-          "Mark the module as Not Yet Passed and require remediation/retake until both >= 80% and 100% of safetyCritical items are passed.",
-          "Override the score manually in the cohort log."
+          "Provide specific rubric feedback and schedule a targeted re-sit.",
+          "Fail permanently.",
+          "Certify anyway."
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "consequences": [
-          "Incorrect: Missing any safetyCritical question blocks progression regardless of overall percentage.",
-          "Correct: Academy policy requires >= 80% overall AND 100% accuracy on all safetyCritical questions.",
-          "Incorrect: Manual overrides violate Master Instructor certification governance."
+          "Correct: Provide specific rubric feedback and schedule a targeted re-sit.",
+          "Incorrect: Fail permanently.",
+          "Incorrect: Certify anyway."
         ]
       }
     }

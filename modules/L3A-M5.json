@@ -117,17 +117,17 @@
       ],
       "content": "Not every fault is field-serviceable. Escalate to DiFACTO engineering when a fault code points to internal firmware or safety-controller hardware, when structured isolation cannot pinpoint the cause, or when multiple units show the same defect. Escalating early with full logs shows sound diagnostic judgment.",
       "microDecision": {
-        "scenario": "{name}, you are called to inspect a MoRo unit with an intermittent drive-wheel fault. Before opening the chassis service panel, what must you verify first?",
+        "scenario": "{name}, ANT logs D1020.2 (Front Scanner OSSD Fault). Which diagnostic domain and first check apply?",
         "options": [
-          "Open the panel while powered so you can watch the motor controller LEDs.",
-          "Execute DiFACTO EMG + Back-Drawer DC Isolator: press E-Stop, open the main DC isolator, apply your personal lock/tag, and verify 0 V DC after capacitor bleed-down.",
-          "Simply pause the mission in ANT Fleet Manager and begin unbolting."
+          "PWR/BMS — replace the LFP battery.",
+          "NAV/SLAM & Safety — inspect and clean the front LiDAR window and check safety relay / OSSD wiring.",
+          "COM/CELL — reboot the plant Wi-Fi router."
         ],
         "correctIndex": 1,
         "consequences": [
-          "Incorrect: Opening the chassis without EMG + DC Isolation exposes you to live DC bus energy and unexpected motion.",
-          "Correct: Full DiFACTO EMG + Back-Drawer DC Isolator and 0 V DC verification are mandatory before internal mechanical or electrical work.",
-          "Incorrect: A software pause is not an energy-isolation state under DiFACTO EMG + DC Isolator."
+          "Incorrect: D1020.2 is a front scanner OSSD fault, not a battery fault.",
+          "Correct: Inspect the front LiDAR optics and OSSD safety circuit first.",
+          "Incorrect: Wi-Fi does not cause a front scanner OSSD fault."
         ]
       }
     }

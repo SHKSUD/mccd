@@ -99,17 +99,17 @@
       "content": "An assessment that was well-designed initially can drift out of alignment with content over time, especially as modules get revised. Signals worth watching for include unusually high failure rates on a specific question (possibly indicating unclear wording rather than genuine difficulty) or feedback from learners pointing to ambiguity.",
       "keyTerms": [],
       "microDecision": {
-        "scenario": "{name}, a trainee scores 84% on a module quiz but misses one safetyCritical question about E-Stop recovery. How do you record their module result?",
+        "scenario": "{name}, a trainee scores 84% on a quiz but misses 1 safetyCritical E-Stop question. What is the grading rule?",
         "options": [
-          "Pass them because 84% is above the 80% module pass mark.",
-          "Mark the module as Not Yet Passed and require remediation/retake until both >= 80% and 100% of safetyCritical items are passed.",
-          "Override the score manually in the cohort log."
+          "Not Yet Passed — both >= 80% and 100% on safetyCritical items are required.",
+          "Pass them at 84%.",
+          "Override the score."
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "consequences": [
-          "Incorrect: Missing any safetyCritical question blocks progression regardless of overall percentage.",
-          "Correct: Academy policy requires >= 80% overall AND 100% accuracy on all safetyCritical questions.",
-          "Incorrect: Manual overrides violate Master Instructor certification governance."
+          "Correct: Not Yet Passed — both >= 80% and 100% on safetyCritical items are required.",
+          "Incorrect: Pass them at 84%.",
+          "Incorrect: Override the score."
         ]
       }
     }

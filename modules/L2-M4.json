@@ -100,17 +100,17 @@
       ],
       "content": "Monitoring a fleet means watching for patterns across all units rather than staring at one screen continuously. Once you know what normal fleet flow looks like, a single delayed or stalled unit stands out immediately. Use your facility's ANT fleet-overview screen to spot deviations early.",
       "microDecision": {
-        "scenario": "{name}, MoRo finishes a transfer but stops 4 cm short of the charging dock target, outside the ±1 cm docking tolerance. What is your next step?",
+        "scenario": "{name}, two MoRo units meet at a narrow single-lane intersection and both pause. What should you do?",
         "options": [
-          "Switch to Manual mode (<= 0.25 m/s), back MoRo out to 1.5 m clear space, and trigger a clean auto-dock.",
-          "Leave MoRo at 4 cm and force-start the next mission from ANT Fleet Manager.",
-          "Kick the rear caster to align it with the dock."
+          "Push one MoRo backward by hand.",
+          "Check ANT Fleet Manager for deadlock/zone hold, clear any physical obstruction, and let fleet traffic rules resolve or jog one unit in <= 0.25 m/s Manual mode.",
+          "Turn both units off and on."
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "consequences": [
-          "Correct: Backing out 1.5 m in <= 0.25 m/s Manual mode lets MoRo re-acquire the dock marker within ±1 cm.",
-          "Incorrect: Charging and handoff alignment require ±1 cm tolerance; forcing a mission risks a dock collision.",
-          "Incorrect: Never apply physical force to align MoRo; always use <= 0.25 m/s Manual recovery."
+          "Incorrect: Never push a live MoRo unit.",
+          "Correct: Use ANT Fleet Manager or <= 0.25 m/s Manual recovery to clear deadlocks safely.",
+          "Incorrect: Rebooting mid-aisle loses active mission state."
         ]
       }
     }

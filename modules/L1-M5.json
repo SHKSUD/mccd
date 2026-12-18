@@ -100,17 +100,17 @@
         }
       ],
       "microDecision": {
-        "scenario": "{name}, you are walking down an aisle and see MoRo pause 0.8 m in front of a pallet while its status light pulses amber. What do you do next?",
+        "scenario": "{name}, you are walking toward a moving MoRo unit in a narrow aisle. What is the safest way to share the space?",
         "options": [
-          "Push MoRo slightly to the side so you can squeeze past.",
-          "Stay outside the 2.0 m warning zone, keep the path clear, and let MoRo's LiDAR safety scanner hold or resume safely.",
-          "Step directly over MoRo's deck to save time."
+          "Squeeze past MoRo quickly before it stops.",
+          "Hold back outside the 2.0 m warning zone, make your path predictable, and let MoRo pass or yield safely.",
+          "Wave your hand directly in front of the LiDAR window."
         ],
         "correctIndex": 1,
         "consequences": [
-          "Incorrect: Never push or lean on a live MoRo unit; manual force can trigger a drive fault or unexpected recovery.",
-          "Correct: Staying outside the 2.0 m zone respects ISO 3691-4 safety zones and lets MoRo resume or hold safely.",
-          "Incorrect: Stepping over MoRo violates floor safety rules and risks injury if motion resumes."
+          "Incorrect: Squeezing past in tight spaces risks entering the inner stop zone.",
+          "Correct: Predictable movement outside the 2.0 m zone keeps coexistence smooth and safe.",
+          "Incorrect: Never deliberately trigger or block the LiDAR window."
         ]
       }
     }

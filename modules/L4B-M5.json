@@ -104,17 +104,17 @@
       "content": "Successfully completing the capstone, evaluated by panel review, completes the requirements for DiFACTO Certified Advanced IMR Programmer status - the highest technical certification level before L5 (Master Instructor). This status reflects genuine integration competency demonstrated through real work, consistent with how the capstone model was designed from the outset.",
       "keyTerms": [],
       "microDecision": {
-        "scenario": "{name}, during a 24V MoRo <-> FANUC cell handshake, the PLC watchdog heartbeat stops toggling for > 2.0 s. What state must the cell interface enter?",
+        "scenario": "{name}, submitting the L4B peer-reviewed capstone, what is evaluated alongside the working cell?",
         "options": [
-          "Hold the last motion command and wait 60 seconds before alerting.",
-          "Freeze the handshake state machine immediately, inhibit cell entry/handoff, and require an operator/integrator fault-clear.",
-          "Bypass the watchdog bit in the PLC so the FANUC robot keeps tending."
+          "Design decisions, testing rigor, safety compliance, and full documentation.",
+          "Only video length.",
+          "Only code line count."
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "consequences": [
-          "Incorrect: Holding motion on a stale watchdog risks a collision between MoRo and the FANUC cell.",
-          "Correct: A watchdog timeout must freeze the handshake and inhibit entry until safely cleared.",
-          "Incorrect: Never bypass a PLC watchdog; it is a core cell-synchronization safeguard."
+          "Correct: Design decisions, testing rigor, safety compliance, and full documentation.",
+          "Incorrect: Only video length.",
+          "Incorrect: Only code line count."
         ]
       }
     }

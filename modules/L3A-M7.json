@@ -104,17 +104,17 @@
       ],
       "content": "Passing this drill alongside Modules 1–6 prepares you for DiFACTO Certified IMR Technician assessment. Never close a repair until you run a functional test inside a cleared 2.0 m zone. Finally, brief the shift supervisor on the root cause, parts replaced, and safe return-to-service status.",
       "microDecision": {
-        "scenario": "{name}, you are called to inspect a MoRo unit with an intermittent drive-wheel fault. Before opening the chassis service panel, what must you verify first?",
+        "scenario": "{name}, during a timed field drill you are tempted to skip the 5-minute DC bleed-down wait after opening the back-drawer isolator. What is the rule?",
         "options": [
-          "Open the panel while powered so you can watch the motor controller LEDs.",
-          "Execute DiFACTO EMG + Back-Drawer DC Isolator: press E-Stop, open the main DC isolator, apply your personal lock/tag, and verify 0 V DC after capacitor bleed-down.",
-          "Simply pause the mission in ANT Fleet Manager and begin unbolting."
+          "Skip the wait if the LEDs are off.",
+          "Never skip the 5-minute (300 s) capacitor bleed-down and 0 V DC check—safety rules never relax under time pressure.",
+          "Use 1 minute instead."
         ],
         "correctIndex": 1,
         "consequences": [
-          "Incorrect: Opening the chassis without EMG + DC Isolation exposes you to live DC bus energy and unexpected motion.",
-          "Correct: Full DiFACTO EMG + Back-Drawer DC Isolator and 0 V DC verification are mandatory before internal mechanical or electrical work.",
-          "Incorrect: A software pause is not an energy-isolation state under DiFACTO EMG + DC Isolator."
+          "Incorrect: Capacitors can hold hazardous energy even when LEDs are off.",
+          "Correct: Full 5-minute bleed-down and 0 V DC verification are mandatory even in timed drills.",
+          "Incorrect: 5 minutes (300 s) is the confirmed DiFACTO bleed-down time."
         ]
       }
     }

@@ -108,17 +108,17 @@
         "placeholder": true
       },
       "microDecision": {
-        "scenario": "{name}, an MES/WMS order retry arrives with the same idempotency_key after a brief Wi-Fi drop. How should the ANT Server integration handle it?",
+        "scenario": "{name}, a SCADA client fails to connect to MoRo over OPC-UA. What are the first checks?",
         "options": [
-          "Dispatch a second MoRo unit immediately so the line never waits.",
-          "Deduplicate using idempotency_key and return the existing order_id / correlation_id state without creating a duplicate mission.",
-          "Drop the message silently and wait for an operator to notice."
+          "Certificate match, firewall/port rules, and OPC-UA security policy.",
+          "Replace the LiDAR.",
+          "Re-map the floor."
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "consequences": [
-          "Incorrect: Dispatching a duplicate mission causes traffic deadlocks and double-pickups.",
-          "Correct: Idempotent handling via idempotency_key prevents duplicate dispatches during network retries.",
-          "Incorrect: Silent drops break MES/WMS state synchronization."
+          "Correct: Certificate match, firewall/port rules, and OPC-UA security policy.",
+          "Incorrect: Replace the LiDAR.",
+          "Incorrect: Re-map the floor."
         ]
       }
     }

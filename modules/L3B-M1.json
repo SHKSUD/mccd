@@ -102,17 +102,17 @@
       ],
       "content": "A programmed mission should be documented with its intended purpose, waypoint logic, and any conditional behavior - not just left as a working but unexplained configuration. This matters because missions get modified over time, and whoever modifies it later (possibly not the original programmer) needs to understand the original intent to avoid breaking it.",
       "microDecision": {
-        "scenario": "{name}, a new storage rack was added along a 12% section of an existing shop-floor map. How should you update the ANT Server map?",
+        "scenario": "{name}, you are setting a new pickup waypoint in ANT. What must you verify before saving it?",
         "options": [
-          "Perform a <= 0.6 m/s guided SLAM pass of the changed area and run a partial-map merge (<= 20% change), then verify localization.",
-          "Drive at maximum speed to remap the entire plant from scratch.",
-          "Disable the safety LiDAR so the new rack does not trigger obstacles."
+          "Reachability and >= 2.0 m / aisle clearance for the variant.",
+          "Only that the name is unique.",
+          "That Wi-Fi is off."
         ],
         "correctIndex": 0,
         "consequences": [
-          "Correct: Changes <= 20% qualify for a <= 0.6 m/s partial-map merge in ANT Server without a full plant remap.",
-          "Incorrect: A full remap is unnecessary for a 12% local change and mapping must stay <= 0.6 m/s.",
-          "Incorrect: Never disable safety LiDAR; safety zones are mandatory under ISO 3691-4."
+          "Correct: Reachability and >= 2.0 m / aisle clearance for the variant.",
+          "Incorrect: Only that the name is unique.",
+          "Incorrect: That Wi-Fi is off."
         ]
       }
     }

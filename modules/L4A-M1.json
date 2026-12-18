@@ -111,17 +111,17 @@
       "content": "You will apply this 4-layer architecture across MES/WMS contracts, TLS-secured OPC-UA telemetry, EN ISO 13849-1 safety loops, multi-robot cells, and enterprise scaling toward DiFACTO Certified IMR Systems Engineer status.",
       "keyTerms": [],
       "microDecision": {
-        "scenario": "{name}, an MES/WMS order retry arrives with the same idempotency_key after a brief Wi-Fi drop. How should the ANT Server integration handle it?",
+        "scenario": "{name}, when designing plant-wide MoRo architecture, how should a single subsystem failure behave?",
         "options": [
-          "Dispatch a second MoRo unit immediately so the line never waits.",
-          "Deduplicate using idempotency_key and return the existing order_id / correlation_id state without creating a duplicate mission.",
-          "Drop the message silently and wait for an operator to notice."
+          "Degrade predictably with clear fault isolation rather than cascading across the fleet.",
+          "Halt the entire plant network.",
+          "Auto-bypass safety PLCs."
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "consequences": [
-          "Incorrect: Dispatching a duplicate mission causes traffic deadlocks and double-pickups.",
-          "Correct: Idempotent handling via idempotency_key prevents duplicate dispatches during network retries.",
-          "Incorrect: Silent drops break MES/WMS state synchronization."
+          "Correct: Degrade predictably with clear fault isolation rather than cascading across the fleet.",
+          "Incorrect: Halt the entire plant network.",
+          "Incorrect: Auto-bypass safety PLCs."
         ]
       }
     }

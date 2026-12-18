@@ -95,17 +95,17 @@
       ],
       "content": "If a brief pause clears itself and a single retry succeeds, no escalation is needed; otherwise follow this 4-step SOP:\n- Secure: verify 2.0 m clearance and check E-Stop or LiDAR Protective Stop state.\n- Classify: check the ANT alarm banner to separate operator-clearable interrupts from L3A hardware/PLC faults.\n- Clear once: clear authorized floor issues, press Safety Reset, and observe one test cycle.\n- Log & escalate: if the fault repeats, record unit ID, timestamp, alarm text, and last step for L3A.",
       "microDecision": {
-        "scenario": "{name}, MoRo finishes a transfer but stops 4 cm short of the charging dock target, outside the ±1 cm docking tolerance. What is your next step?",
+        "scenario": "{name}, ANT shows error D1019.1 (Vehicle Lost - Auto Mode) on a MoRo unit blocking a bay. What is your next step?",
         "options": [
-          "Switch to Manual mode (<= 0.25 m/s), back MoRo out to 1.5 m clear space, and trigger a clean auto-dock.",
-          "Leave MoRo at 4 cm and force-start the next mission from ANT Fleet Manager.",
-          "Kick the rear caster to align it with the dock."
+          "Switch to <= 0.25 m/s Manual mode, jog MoRo to a known landmark, relocalize in ANT, or escalate if it persists.",
+          "Force-start the mission in Auto mode.",
+          "Open the back drawer without pressing EMG."
         ],
         "correctIndex": 0,
         "consequences": [
-          "Correct: Backing out 1.5 m in <= 0.25 m/s Manual mode lets MoRo re-acquire the dock marker within ±1 cm.",
-          "Incorrect: Charging and handoff alignment require ±1 cm tolerance; forcing a mission risks a dock collision.",
-          "Incorrect: Never apply physical force to align MoRo; always use <= 0.25 m/s Manual recovery."
+          "Correct: Manual <= 0.25 m/s recovery to a known landmark lets MoRo relocalize safely.",
+          "Incorrect: Auto mode cannot run while localization is lost.",
+          "Incorrect: Operators do not open internal drawers; press EMG and escalate to L3A."
         ]
       },
       "sequenceDrill": {

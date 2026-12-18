@@ -110,17 +110,17 @@
       ],
       "content": "Decision trees aren't static - as technicians encounter new fault patterns in the field, that experience can inform updates to the decision trees used across the fleet. Documenting unusual diagnoses thoroughly, the same habit covered in Module 1, is what makes this feedback loop possible.",
       "microDecision": {
-        "scenario": "{name}, you are called to inspect a MoRo unit with an intermittent drive-wheel fault. Before opening the chassis service panel, what must you verify first?",
+        "scenario": "{name}, a MoRo unit pulls to one side and throws a drive overcurrent warning. Following the decision tree, what do you check first?",
         "options": [
-          "Open the panel while powered so you can watch the motor controller LEDs.",
-          "Execute DiFACTO EMG + Back-Drawer DC Isolator: press E-Stop, open the main DC isolator, apply your personal lock/tag, and verify 0 V DC after capacitor bleed-down.",
-          "Simply pause the mission in ANT Fleet Manager and begin unbolting."
+          "Swap the FX5 CPU immediately.",
+          "Press EMG, inspect the drive wheel/caster for wrapped debris or binding, and check the servo drive error code in the drawer.",
+          "Remap the entire plant."
         ],
         "correctIndex": 1,
         "consequences": [
-          "Incorrect: Opening the chassis without EMG + DC Isolation exposes you to live DC bus energy and unexpected motion.",
-          "Correct: Full DiFACTO EMG + Back-Drawer DC Isolator and 0 V DC verification are mandatory before internal mechanical or electrical work.",
-          "Incorrect: A software pause is not an energy-isolation state under DiFACTO EMG + DC Isolator."
+          "Incorrect: Never swap controllers before checking mechanical binding and servo drive codes.",
+          "Correct: Mechanical binding and servo drive codes isolate drive overcurrent root causes.",
+          "Incorrect: Pull-to-one-side is mechanical/drive, not a map issue."
         ]
       }
     }

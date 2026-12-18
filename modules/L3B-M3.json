@@ -106,17 +106,17 @@
       ],
       "content": "Zone configuration that worked well for a smaller fleet may need adjustment as more units are added, or as facility layout changes shift traffic patterns. Signs worth watching for - increasing congestion reports, growing deadlock frequency - indicate it's worth revisiting the zone configuration rather than treating it as a one-time setup.",
       "microDecision": {
-        "scenario": "{name}, a new storage rack was added along a 12% section of an existing shop-floor map. How should you update the ANT Server map?",
+        "scenario": "{name}, two MoRo units must cross a narrow 1.3 m corridor. How should you configure zones in ANT?",
         "options": [
-          "Perform a <= 0.6 m/s guided SLAM pass of the changed area and run a partial-map merge (<= 20% change), then verify localization.",
-          "Drive at maximum speed to remap the entire plant from scratch.",
-          "Disable the safety LiDAR so the new rack does not trigger obstacles."
+          "Configure a single-lane reserved/limit-robot zone so only one unit enters at a time.",
+          "Allow unlimited concurrent traffic.",
+          "Disable LiDAR in the corridor."
         ],
         "correctIndex": 0,
         "consequences": [
-          "Correct: Changes <= 20% qualify for a <= 0.6 m/s partial-map merge in ANT Server without a full plant remap.",
-          "Incorrect: A full remap is unnecessary for a 12% local change and mapping must stay <= 0.6 m/s.",
-          "Incorrect: Never disable safety LiDAR; safety zones are mandatory under ISO 3691-4."
+          "Correct: Configure a single-lane reserved/limit-robot zone so only one unit enters at a time.",
+          "Incorrect: Allow unlimited concurrent traffic.",
+          "Incorrect: Disable LiDAR in the corridor."
         ]
       }
     }

@@ -98,17 +98,17 @@
       "content": "Mentorship isn't indefinite - it tapers off as a new instructor demonstrates consistent, independent competence across multiple sessions. Recognizing this point is itself a mentorship skill, distinct from the formal observed delivery assessment that follows in L5-M6, which validates certification-level competency through a single structured observation.",
       "keyTerms": [],
       "microDecision": {
-        "scenario": "{name}, a trainee scores 84% on a module quiz but misses one safetyCritical question about E-Stop recovery. How do you record their module result?",
+        "scenario": "{name}, observing a new instructor’s first live session, they stumble on a minor explanation. What do you do?",
         "options": [
-          "Pass them because 84% is above the 80% module pass mark.",
-          "Mark the module as Not Yet Passed and require remediation/retake until both >= 80% and 100% of safetyCritical items are passed.",
-          "Override the score manually in the cohort log."
+          "Let them finish unless safety is at risk, then debrief self-assessment first.",
+          "Interrupt immediately in front of the cohort.",
+          "Cancel the class."
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "consequences": [
-          "Incorrect: Missing any safetyCritical question blocks progression regardless of overall percentage.",
-          "Correct: Academy policy requires >= 80% overall AND 100% accuracy on all safetyCritical questions.",
-          "Incorrect: Manual overrides violate Master Instructor certification governance."
+          "Correct: Let them finish unless safety is at risk, then debrief self-assessment first.",
+          "Incorrect: Interrupt immediately in front of the cohort.",
+          "Incorrect: Cancel the class."
         ]
       }
     }

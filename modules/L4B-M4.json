@@ -103,17 +103,17 @@
       "content": "Optimization completes your L4B engineering toolkit—combining CNC tending, PLC state machines, and CERT integration into the L4B-M5 capstone project.",
       "keyTerms": [],
       "microDecision": {
-        "scenario": "{name}, during a 24V MoRo <-> FANUC cell handshake, the PLC watchdog heartbeat stops toggling for > 2.0 s. What state must the cell interface enter?",
+        "scenario": "{name}, logged mission data shows idle waiting at a dock. How do you validate an optimization change?",
         "options": [
-          "Hold the last motion command and wait 60 seconds before alerting.",
-          "Freeze the handshake state machine immediately, inhibit cell entry/handoff, and require an operator/integrator fault-clear.",
-          "Bypass the watchdog bit in the PLC so the FANUC robot keeps tending."
+          "Measure cycle time and throughput before and after using the same logged metrics.",
+          "Guess based on one run.",
+          "Remove safety zones."
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "consequences": [
-          "Incorrect: Holding motion on a stale watchdog risks a collision between MoRo and the FANUC cell.",
-          "Correct: A watchdog timeout must freeze the handshake and inhibit entry until safely cleared.",
-          "Incorrect: Never bypass a PLC watchdog; it is a core cell-synchronization safeguard."
+          "Correct: Measure cycle time and throughput before and after using the same logged metrics.",
+          "Incorrect: Guess based on one run.",
+          "Incorrect: Remove safety zones."
         ]
       }
     }

@@ -100,17 +100,17 @@
       ],
       "content": "You now have the full L1–L2 operational toolkit: floor coexistence, ANT supervision, payload checks, battery care, fleet awareness, and safe fault escalation. From here, specialists branch into L3A (Maintenance Technician) or L3B (Mission Programmer).",
       "microDecision": {
-        "scenario": "{name}, MoRo finishes a transfer but stops 4 cm short of the charging dock target, outside the ±1 cm docking tolerance. What is your next step?",
+        "scenario": "{name}, a supervisor asks you to speed up a conditional mission by editing the route speed limits in ANT Server. How do you respond?",
         "options": [
-          "Switch to Manual mode (<= 0.25 m/s), back MoRo out to 1.5 m clear space, and trigger a clean auto-dock.",
-          "Leave MoRo at 4 cm and force-start the next mission from ANT Fleet Manager.",
-          "Kick the rear caster to align it with the dock."
+          "Edit the route speed limits yourself.",
+          "Report the cycle-time bottleneck—route and speed tuning belongs to L3B Mission Programmers.",
+          "Switch MoRo to Manual mode for the whole shift."
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "consequences": [
-          "Correct: Backing out 1.5 m in <= 0.25 m/s Manual mode lets MoRo re-acquire the dock marker within ±1 cm.",
-          "Incorrect: Charging and handoff alignment require ±1 cm tolerance; forcing a mission risks a dock collision.",
-          "Incorrect: Never apply physical force to align MoRo; always use <= 0.25 m/s Manual recovery."
+          "Incorrect: Operators monitor and dispatch missions; L3B Programmers tune routes and speeds.",
+          "Correct: Escalate route/speed optimization to L3B while logging cycle-time observations.",
+          "Incorrect: Manual mode is for <= 0.25 m/s recovery only."
         ]
       }
     }

@@ -111,17 +111,17 @@
       "content": "Given how central this use case is, validation should extend beyond a handful of test cycles. Run an extended continuous test period instead - one that surfaces issues only visible after many repetitions. This is similar in principle to the repeated-cycle testing emphasized for handshake configuration in L3B-M4, but applied to the full tending cycle over a longer duration.",
       "keyTerms": [],
       "microDecision": {
-        "scenario": "{name}, during a 24V MoRo <-> FANUC cell handshake, the PLC watchdog heartbeat stops toggling for > 2.0 s. What state must the cell interface enter?",
+        "scenario": "{name}, in continuous CNC machine tending, a part fails inspection mid-cycle. What must the cell logic do?",
         "options": [
-          "Hold the last motion command and wait 60 seconds before alerting.",
-          "Freeze the handshake state machine immediately, inhibit cell entry/handoff, and require an operator/integrator fault-clear.",
-          "Bypass the watchdog bit in the PLC so the FANUC robot keeps tending."
+          "Execute an explicit exception branch (quarantine/reject) without stalling the tending loop.",
+          "Drop the part on the floor.",
+          "Ignore the inspection bit."
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "consequences": [
-          "Incorrect: Holding motion on a stale watchdog risks a collision between MoRo and the FANUC cell.",
-          "Correct: A watchdog timeout must freeze the handshake and inhibit entry until safely cleared.",
-          "Incorrect: Never bypass a PLC watchdog; it is a core cell-synchronization safeguard."
+          "Correct: Execute an explicit exception branch (quarantine/reject) without stalling the tending loop.",
+          "Incorrect: Drop the part on the floor.",
+          "Incorrect: Ignore the inspection bit."
         ]
       }
     }
