@@ -4866,6 +4866,7 @@ function renderSection(index) {
                 <div class="core-concept-label"><span class="core-concept-dot" aria-hidden="true"></span>Core Concept</div>
                 ${audioReaderControlsHTML()}
             </div>
+            ${guidedMode ? `<div class="md-feedback" style="margin-bottom:12px;font-size:13px;"><strong>Guided Mode:</strong> Read the steps below, then complete the expanded practice check.</div>` : ''}
             ${coreBodyHTML}
             ${sopHTML}
         </section>`;
