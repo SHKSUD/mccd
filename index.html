@@ -3246,7 +3246,8 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
     <div class="drawer-body" id="drawerBody"></div>
     <div class="drawer-footer" id="drawerFooter">
         <div class="finish-seg drawer-finish-seg" id="drawerFinishSeg" role="radiogroup" aria-label="Appearance finish"></div>
-        <button class="drawer-lock drawer-offline" id="drawerFloorLookup" onclick="openFloorLookup('leds')">Floor Lookup</button>
+        <button class="drawer-lock drawer-offline" id="drawerVault" onclick="openDiFactoVault()">DiFACTO Vault</button>
+<button class="drawer-lock drawer-offline" id="drawerFloorLookup" onclick="openFloorLookup('leds')">Floor Lookup</button>
 <button class="drawer-lock drawer-offline" id="drawerOffline" onclick="menuOffline(event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Use offline</button>
         <a class="drawer-lock drawer-site" href="https://www.difacto.com/" target="_top" rel="noopener" data-difacto-site onclick="return leaveForDifacto(event)">DiFACTO website</a>
         <button class="drawer-lock drawer-welcome" id="drawerWelcome" onclick="menuWelcome()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>Welcome screen</button>
@@ -4342,12 +4343,12 @@ function renderModule(data, resumeIndex, visitedSections) {
     const sidebarSections = data.sections.map((sec, i) => `
         <div class="nav-item${i === resumeIndex ? ' active' : ''}" id="nav-${i}" onclick="goSection(${i})">
             <span class="nav-dot${visitedSections.includes(i) ? ' visited' : ''}" id="nav-dot-${i}"></span>
-            <div class="nav-num">${String(i + 1).padStart(2, '0')}</div>
+            <div class="nav-num">S${i + 1}</div>
             <div class="nav-text">${sec.title}</div>
         </div>`).join('');
     const quizNavItem = `
         <div class="nav-item" id="nav-quiz" onclick="goSection('quiz')">
-            <div class="nav-num">${String(data.sections.length + 1).padStart(2, '0')}</div>
+            <div class="nav-num">QC</div>
             <div class="nav-text">Knowledge Check</div>
         </div>`;
     document.getElementById('sidebarNav').innerHTML = sidebarSections + quizNavItem;
@@ -6272,6 +6273,19 @@ const ANT_ALARMS_DATA = [
     ['D1022.4 / B54', 'NOTICE', 'Manual Mode — <=0.25 m/s jog active; deadman required.'],
     ['D1024.1-5 / B71-B75', 'INFO', 'Motion State (Forward/Back/Turn) — Normal autonomous motion telemetry.']
 ];
+function openDiFactoVault() {
+    try {
+        if (sessionStorage.getItem('moroVaultOk') === '1') { window.open('./vault/', '_blank', 'noopener'); return; }
+    } catch (e) {}
+    const code = window.prompt('Enter DiFACTO Vault passcode:');
+    if (code === null) return;
+    if (String(code).trim() === '4488') {
+        try { sessionStorage.setItem('moroVaultOk', '1'); } catch (e) {}
+        window.open('./vault/', '_blank', 'noopener');
+    } else {
+        window.alert('Incorrect passcode.');
+    }
+}
 function openFloorLookup(tab) {
     const ov = document.getElementById('floorLookupOverlay');
     if (!ov) return;
@@ -6860,7 +6874,7 @@ function renderCourseMenu(query) {
             const isDone = completed.includes(mid);
             const isCurrent = mid === currentId;
             items += `<button class="drawer-item${isCurrent ? ' current' : ''}${isDone ? ' done' : ''}" style="--i:${n++}" onclick="menuGoTo('${mid}')"${isCurrent ? ' aria-current="true"' : ''}>
-                <span class="drawer-item-num">${isDone ? '\u2713' : String(i + 1).padStart(2, '0')}</span>
+                <span class="drawer-item-num">${isDone ? '\u2713' : `M${i + 1}`}</span>
                 <span>${escapeHtml(title)}</span>
             </button>`;
         });
