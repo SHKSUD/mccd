@@ -3563,7 +3563,7 @@ function resolvedThemeNow() {
     if (readTheme === 'titanium') return 'titanium';
     if (readTheme === 'obsidian') return 'obsidian';
     if (readTheme === 'auto') return (!!window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'obsidian' : 'silver';
-    return 'obsidian';
+    return 'silver';
 }
 function darkNow() { return resolvedThemeNow() === 'obsidian'; }
 function renderFinishPills() {
