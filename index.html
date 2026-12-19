@@ -2755,16 +2755,19 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
             html[data-theme="obsidian"] .nav-item:hover {
                 background: rgba(96, 165, 250, 0.14) !important;
             }
-            /* Tone down bright white .sec-rail arrow buttons on dark themes */
+            /* Whisper-quiet .sec-rail: no chunky dot circles, soft fade until hover */
+            .sec-rail { opacity: 0.40; transition: opacity 220ms ease; }
+            .sec-rail:hover { opacity: 1; }
             html[data-theme="silver"] .sec-rail button,
             html[data-theme="obsidian"] .sec-rail button {
-                background: rgba(255, 255, 255, 0.10) !important;
-                color: #CBD5E1 !important;
-                border-color: rgba(148, 163, 184, 0.28) !important;
+                background: transparent !important;
+                border: none !important;
+                box-shadow: none !important;
+                color: #94A3B8 !important;
             }
             html[data-theme="silver"] .sec-rail button:hover,
             html[data-theme="obsidian"] .sec-rail button:hover {
-                background: rgba(96, 165, 250, 0.22) !important;
+                background: rgba(96, 165, 250, 0.16) !important;
                 color: #FFFFFF !important;
             }
             /* Remove solid black backing box behind Previous/Next bar in Midnight mode */
