@@ -2767,6 +2767,11 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
                 background: rgba(96, 165, 250, 0.22) !important;
                 color: #FFFFFF !important;
             }
+            /* Remove solid black backing box behind Previous/Next bar in Midnight mode */
+            html[data-theme="silver"] .sticky-actions,
+            html[data-theme="silver"] .section-footer {
+                background: transparent !important;
+            }
 
             /* Whole-App Surface, Card, Drawer, Modal & Simulator Propagation */
             html body :is(.b-card,.pg,.b-cont,.b-altbox,.b-track,.b-role,.vid-card,.b-rolechange details,.moro-widget,.moro-lab-card,.moro-lab-rubric,.moro-viz-stage,.moro-dual-card,.gl-card,.gl-search input,.ex-row,.cert-row,.question-block,.option,.assessment-intro,.gate-lock-card,.bd-view) {
