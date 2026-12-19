@@ -2743,8 +2743,17 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
                 border-color: var(--border-hairline) !important;
             }
             html[data-theme="obsidian"] body:not(.ob-mode) .header .hdr-difacto,
-            html[data-theme="obsidian"] body:not(.ob-mode) .header .hdr-moro {
+            html[data-theme="obsidian"] body:not(.ob-mode) .header .hdr-moro,
+            html[data-theme="silver"] body:not(.ob-mode) .header .hdr-difacto,
+            html[data-theme="silver"] body:not(.ob-mode) .header .hdr-moro {
                 filter: none; box-sizing: content-box; padding: 4px 7px; margin: -4px 0; background: #FFFFFF; border-radius: 8px;
+            }
+            /* Quiet inactive sidebar items + clean dark hover for Midnight/Obsidian */
+            .nav-item:not(.active) { opacity: 0.48; transition: opacity 180ms ease, background 180ms ease; }
+            .nav-item:hover, .nav-item.active { opacity: 1; }
+            html[data-theme="silver"] .nav-item:hover,
+            html[data-theme="obsidian"] .nav-item:hover {
+                background: rgba(96, 165, 250, 0.14) !important;
             }
 
             /* Whole-App Surface, Card, Drawer, Modal & Simulator Propagation */
