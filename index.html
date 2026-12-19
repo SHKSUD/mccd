@@ -4889,13 +4889,26 @@ function renderSection(index) {
 
     const coreBodyHTML = formatCoreConceptHTML(sec.content);
     const sopHTML = sopChecklistHTML(sec.sopSteps);
+    const gName = (() => { try { return (localStorage.getItem('moroLearnerName') || '').trim(); } catch (e) { return ''; } })();
+    const gRole = (() => { try { return (localStorage.getItem('moroRole') || '').trim().toUpperCase(); } catch (e) { return ''; } })();
+    const gLead = gName ? `${escapeHtml(gName)} — ` : '';
+    const gCue = (gRole === 'L3A' || gRole === 'L3B')
+        ? `${gLead}focus on the fault threshold, indicator state, and escalation step:`
+        : (gRole === 'L4A' || gRole === 'L4B' || gRole === 'L5')
+            ? `${gLead}focus on configuration logic, parameters, and fleet impact:`
+            : `${gLead}focus on what you'll check before dispatching MoRo:`;
+    const guidedBannerHTML = guidedMode ? `
+        <div class="md-feedback" style="margin-bottom:14px;font-size:13px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+            <span><strong>Guided:</strong> ${gCue}</span>
+            <span style="font-size:12px;opacity:0.85;white-space:nowrap;"><strong>1.</strong> Read &rarr; <strong>2.</strong> Practice &rarr; <strong>3.</strong> Check</span>
+        </div>` : '';
     const coreConceptCardHTML = `
         <section class="core-concept-card" id="coreConceptCard" aria-label="Core Concept">
             <div class="core-concept-head">
                 <div class="core-concept-label"><span class="core-concept-dot" aria-hidden="true"></span>Core Concept</div>
                 ${audioReaderControlsHTML()}
             </div>
-            ${guidedMode ? `<div class="md-feedback" style="margin-bottom:12px;font-size:13px;"><strong>Guided Mode:</strong> Read the steps below, then complete the expanded practice check.</div>` : ''}
+            ${guidedBannerHTML}
             ${coreBodyHTML}
             ${sopHTML}
         </section>`;
