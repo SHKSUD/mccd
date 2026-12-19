@@ -3147,7 +3147,7 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
         <div class="faq">
             <details class="faq-item"><summary>Where should I start?</summary><p>Everyone starts with Level 1, then Level 2. After that, choose the track that matches your role: Technician (Levels 3A and 4A) or Programmer (Levels 3B and 4B). Level 5 is for people who will train others.</p></details>
             <details class="faq-item"><summary>Do I need a technical background?</summary><p>Not for Level 1, which is open to everyone and assumes none. Later levels are written for specific roles, such as maintenance technicians and automation programmers.</p></details>
-            <details class="faq-item"><summary>Which MoRo models does this cover?</summary><p>One curriculum covers the A-250, A-500 and A-1000. Where the models differ in ways that matter, such as payload rating and top modules, the modules say so.</p></details>
+            <details class="faq-item"><summary>Which MoRo models does this cover?</summary><p>One curriculum covers the A-250, A-600 and A-1200. Where the models differ in ways that matter, such as payload rating and top modules, the modules say so.</p></details>
             <details class="faq-item"><summary>How is the training delivered?</summary><p>Theory is online, at your own pace. From Level 2 upward, learning is combined with hands-on practice on a MoRo unit.</p></details>
             <details class="faq-item"><summary>How do I pass a module?</summary><p>Each module ends with a knowledge check. Score 80% or more (and answer all safety-critical questions correctly) to complete it and unlock the next module. You can retake it as many times as you need.</p></details>
             <details class="faq-item"><summary>Do I get a certificate?</summary><p>You can download a certificate of completion for every module you pass, and all 7 level exams across Levels 1&ndash;5 (including the 3A/4A Technician and 3B/4B Programmer tracks) are live once you complete the modules in each level.</p></details>
@@ -4993,8 +4993,8 @@ function renderSection(index) {
 // ── MoRo Product-Centric Interactive Widgets (Brief 2.0) ──
 const MORO_SPECS = {
     'A-250-MMT': { model: 'MoRo A-250-MMT', payload: '250 kg', accuracy: '±1 cm', nav: 'LiDAR SLAM (ANT)', software: 'Fleet Manager', top: 'CERT MMT (Training Unit)', role: 'Academy lab unit & mobile machine-tending / tray transport', img: 'images/moro-a250-mmt.png', theme: 'dark', cap: 'MoRo A-250-MMT (CERT Lab Unit)' },
-    'A-500':     { model: 'MoRo A-500', payload: '500 kg', accuracy: '±1 cm', nav: 'LiDAR SLAM (ANT)', software: 'Fleet Manager', top: 'CERT MMT & Lifter', role: 'Mid-payload line feeding & cell-to-cell transfer', img: 'images/moro-a250-lifter.png', theme: 'light', cap: 'MoRo Lifter Architecture (A-250 Lifter shown)' },
-    'A-1000':    { model: 'MoRo A-1000', payload: '1,000 kg', accuracy: '±1 cm', nav: 'LiDAR SLAM (ANT)', software: 'Fleet Manager', top: 'CERT Lifter (Heavy Rack)', role: 'Heavy-duty pallet & rack logistics across wide aisles', img: 'images/moro-a250-lifter.png', theme: 'light', cap: 'MoRo Heavy Lifter Series (A-250 Lifter shown)' }
+    'A-600':     { model: 'MoRo A-600', payload: '600 kg', accuracy: '±1 cm', nav: 'LiDAR SLAM (ANT)', software: 'Fleet Manager', top: 'CERT MMT & Lifter', role: 'Mid-payload line feeding & cell-to-cell transfer', img: 'images/moro-a250-lifter.png', theme: 'light', cap: 'MoRo Lifter Architecture (A-250 Lifter shown)' },
+    'A-1200':    { model: 'MoRo A-1200', payload: '1,200 kg', accuracy: '±2 cm', nav: 'LiDAR SLAM (ANT)', software: 'Fleet Manager', top: 'CERT Lifter (Heavy Rack)', role: 'Heavy-duty pallet & rack logistics across wide aisles', img: 'images/moro-a250-lifter.png', theme: 'light', cap: 'MoRo Heavy Lifter Series (A-250 Lifter shown)' }
 };
 const MORO_LEDS = {
     green: { label: 'Solid Green', color: '#16A34A', meaning: 'Normal autonomous travel or mission ready.', action: 'Keep clear of the marked travel lane and allow MoRo to complete its route.', escalate: 'No escalation needed.' },
@@ -5060,8 +5060,8 @@ function moroProductWidgetHTML(moduleId, secIdx, secObj) {
             <div class="moro-w-body">
                 <div class="moro-tabs">
                     <button type="button" class="moro-tab moro-spec-tab active" data-k="A-250-MMT" onclick="switchMoroSpec('A-250-MMT')">A-250-MMT (Lab Unit)</button>
-                    <button type="button" class="moro-tab moro-spec-tab" data-k="A-500" onclick="switchMoroSpec('A-500')">A-500 (500 kg)</button>
-                    <button type="button" class="moro-tab moro-spec-tab" data-k="A-1000" onclick="switchMoroSpec('A-1000')">A-1000 (1,000 kg)</button>
+                    <button type="button" class="moro-tab moro-spec-tab" data-k="A-600" onclick="switchMoroSpec('A-600')">A-600 (600 kg)</button>
+                    <button type="button" class="moro-tab moro-spec-tab" data-k="A-1200" onclick="switchMoroSpec('A-1200')">A-1200 (1,200 kg)</button>
                 </div>
                 <div id="moroSpecBody">${renderMoroSpecInner(s)}</div>
             </div>
@@ -5074,7 +5074,7 @@ function moroProductWidgetHTML(moduleId, secIdx, secObj) {
                 <div class="moro-dual-grid">
                     <div class="moro-dual-card">
                         <div class="moro-img-frame dark" style="border:none;border-radius:0;"><img src="images/moro-a250-mmt.png" alt="MoRo A-250-MMT" loading="lazy"></div>
-                        <div class="moro-dual-meta"><strong>CERT MMT (Material Movement Top)</strong>A-250 / A-500 platform combining the MoRo AMR base with an integrated Material Movement Top module for tray and cell-to-cell parts handover.</div>
+                        <div class="moro-dual-meta"><strong>CERT MMT (Material Movement Top)</strong>A-250 / A-600 platform combining the MoRo AMR base with an integrated Material Movement Top module for tray and cell-to-cell parts handover.</div>
                     </div>
                     <div class="moro-dual-card">
                         <div class="moro-img-frame light" style="border:none;border-radius:0;"><img src="images/moro-a250-lifter.png" alt="MoRo A-250 Lifter" loading="lazy"></div>
@@ -5359,7 +5359,7 @@ const MORO_CONCEPT_DIAGRAMS = {
             { label: 'Safety Boundary (PL d)', color: '#DC2626', detail: 'Hardwired dual-channel E-Stop & Safety_Zone_Clear run on EN ISO 13849-1 PL d / Cat 3 circuits—NEVER substitute 24V process I/O.' }
         ],
         svg: `<svg viewBox="0 0 520 160" role="img" aria-label="24V DC MoRo to FANUC handshake and hardwired safety boundary">
-            <rect x="16" y="14" width="130" height="84" rx="10" fill="var(--surface-card)" stroke="var(--accent-primary)" stroke-width="1.8"/><text x="81" y="48" text-anchor="middle" fill="var(--ink-primary)" font-size="12" font-weight="700">MoRo A-500</text><text x="81" y="66" text-anchor="middle" fill="var(--ink-secondary)" font-size="10">±1 cm Docked</text>
+            <rect x="16" y="14" width="130" height="84" rx="10" fill="var(--surface-card)" stroke="var(--accent-primary)" stroke-width="1.8"/><text x="81" y="48" text-anchor="middle" fill="var(--ink-primary)" font-size="12" font-weight="700">MoRo A-600</text><text x="81" y="66" text-anchor="middle" fill="var(--ink-secondary)" font-size="10">±1 cm Docked</text>
             <rect x="374" y="14" width="130" height="84" rx="10" fill="var(--surface-card)" stroke="var(--accent-primary)" stroke-width="1.8"/><text x="439" y="48" text-anchor="middle" fill="var(--ink-primary)" font-size="12" font-weight="700">FANUC Cell</text><text x="439" y="66" text-anchor="middle" fill="var(--ink-secondary)" font-size="10">24V DC I/O</text>
             <path d="M148 30 H370" stroke="var(--accent-primary)" stroke-width="2"/><text x="260" y="24" text-anchor="middle" fill="var(--ink-primary)" font-size="10" font-weight="600">DO1 In_Position &rarr; DO2 Request &rarr;</text>
             <path d="M148 56 H370" stroke="var(--status-pass, #16A34A)" stroke-width="2"/><text x="260" y="50" text-anchor="middle" fill="var(--status-pass, #16A34A)" font-size="10" font-weight="600">&larr; DI1 Cell_Ready / DI2 Permit</text>
@@ -5475,15 +5475,15 @@ function setPlcFault(key) {
 }
 
 function renderCertEnvelopeWidget() {
-    return `<div class="moro-widget" id="moroCertEnvSim"><div class="moro-w-head"><div class="moro-w-title">&#9878; CERT Lifter &amp; MMT Envelope / CoG Checker</div><span class="moro-w-tag">L4B Payload Sim</span></div><div class="moro-w-body"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px;font-size:13px;"><label>Variant: <select id="certVar" onchange="evalCertEnvelope()"><option value="250">A-250 (250 kg)</option><option value="500" selected>A-500 (500 kg)</option><option value="1000">A-1000 (1,000 kg)</option></select></label><label>Top Module: <select id="certTop" onchange="evalCertEnvelope()"><option value="MMT">CERT MMT</option><option value="Lifter">CERT Lifter</option></select></label><label>Load: <strong id="certMassVal">420 kg</strong> <input type="range" id="certMass" min="50" max="1100" step="10" value="420" oninput="evalCertEnvelope()"></label><label class="moro-chk-item" style="margin:0;padding:5px 9px;"><input type="checkbox" id="certRaised" onchange="evalCertEnvelope()"><span>Mast Raised / Active</span></label><label class="moro-chk-item" style="margin:0;padding:5px 9px;"><input type="checkbox" id="certOverhang" onchange="evalCertEnvelope()"><span>Fixture Overhang (&gt; Base)</span></label></div><div class="moro-triage-panel" id="moroCertPanel" style="border-left-color:#16A34A"><div style="font-weight:700;color:#16A34A;margin-bottom:4px;">ENVELOPE VALID — Sensor-Gated Handshake Ready</div><div>Travel profile: standard variant speed cap with confirmed latch/home limit switch. CERT MMT: confirm &plusmn;1 cm dock alignment and mechanical latch sensor TRUE before Transfer_Complete.</div></div></div></div>`;
+    return `<div class="moro-widget" id="moroCertEnvSim"><div class="moro-w-head"><div class="moro-w-title">&#9878; CERT Lifter &amp; MMT Envelope / CoG Checker</div><span class="moro-w-tag">L4B Payload Sim</span></div><div class="moro-w-body"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px;font-size:13px;"><label>Variant: <select id="certVar" onchange="evalCertEnvelope()"><option value="250">A-250 (250 kg)</option><option value="600" selected>A-600 (600 kg)</option><option value="1200">A-1200 (1,200 kg)</option></select></label><label>Top Module: <select id="certTop" onchange="evalCertEnvelope()"><option value="MMT">CERT MMT</option><option value="Lifter">CERT Lifter</option></select></label><label>Load: <strong id="certMassVal">420 kg</strong> <input type="range" id="certMass" min="50" max="1300" step="10" value="420" oninput="evalCertEnvelope()"></label><label class="moro-chk-item" style="margin:0;padding:5px 9px;"><input type="checkbox" id="certRaised" onchange="evalCertEnvelope()"><span>Mast Raised / Active</span></label><label class="moro-chk-item" style="margin:0;padding:5px 9px;"><input type="checkbox" id="certOverhang" onchange="evalCertEnvelope()"><span>Fixture Overhang (&gt; Base)</span></label></div><div class="moro-triage-panel" id="moroCertPanel" style="border-left-color:#16A34A"><div style="font-weight:700;color:#16A34A;margin-bottom:4px;">ENVELOPE VALID — Sensor-Gated Handshake Ready</div><div>Travel profile: standard variant speed cap with confirmed latch/home limit switch. CERT MMT: confirm &plusmn;1 cm dock alignment and mechanical latch sensor TRUE before Transfer_Complete.</div></div></div></div>`;
 }
 function evalCertEnvelope() {
     const varEl = document.getElementById('certVar'); if (!varEl) return;
     const cap = parseInt(varEl.value, 10), top = document.getElementById('certTop').value, mass = parseInt(document.getElementById('certMass').value, 10), raised = document.getElementById('certRaised').checked, overhang = document.getElementById('certOverhang').checked;
     const mv = document.getElementById('certMassVal'); if (mv) mv.textContent = mass + ' kg';
-    const invalidCombo = (cap === 1000 && top === 'MMT'), overload = mass > cap, blocked = invalidCombo || overload;
+    const invalidCombo = (cap === 1200 && top === 'MMT'), overload = mass > cap, blocked = invalidCombo || overload;
     const color = blocked ? '#DC2626' : (raised || overhang ? '#D97706' : '#16A34A');
-    const title = invalidCombo ? 'BLOCKED — A-1000 supports CERT Lifter only (not CERT MMT)' : (overload ? `BLOCKED — Payload (${mass} kg) exceeds ${cap} kg rated limit` : 'ENVELOPE VALID — Sensor-Gated Handshake Ready');
+    const title = invalidCombo ? 'BLOCKED — A-1200 supports CERT Lifter only (not CERT MMT)' : (overload ? `BLOCKED — Payload (${mass} kg) exceeds ${cap} kg rated limit` : 'ENVELOPE VALID — Sensor-Gated Handshake Ready');
     const rules = [];
     if (!blocked) {
         rules.push(raised ? 'Mast raised: enforce <= 0.5 m/s speed cap and reduced acceleration profile.' : 'Travel profile: standard variant speed cap with confirmed latch/home limit switch.');
