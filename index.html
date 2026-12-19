@@ -2768,9 +2768,12 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
                 color: #FFFFFF !important;
             }
             /* Remove solid black backing box behind Previous/Next bar in Midnight mode */
+            html[data-theme="silver"] body.inner-y:not(.home-mode):not(.ob-mode) :is(.back-bar, .sticky-actions),
             html[data-theme="silver"] .sticky-actions,
             html[data-theme="silver"] .section-footer {
                 background: transparent !important;
+                border-color: transparent !important;
+                backdrop-filter: none !important;
             }
 
             /* Whole-App Surface, Card, Drawer, Modal & Simulator Propagation */
