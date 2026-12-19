@@ -63,7 +63,7 @@
         "Understand safety considerations unique to MMT and Lifter actuation",
         "Recognize how this extends the general loaded-payload safety principles from L2-M2"
       ],
-      "content": "Beyond standard payload clearance rules, CERT MMT and Lifter deployments require vertical and dock-entry envelope checks. Overhanging payload racks or raised lift platforms extend past the base chassis and can occlude LiDAR visibility unless the safety-zone footprint covers the full actuated envelope.",
+      "content": "When you use an MMT or Lifter top module, the load can stick out wider or taller than MoRo itself.\n\nCheck two extra things before you run it:\n- Overhead height clearance.\n- Clearance when entering a dock.\n\nIf a rack sticks out or the lift is raised, it can block the LiDAR sensors — unless you expand the safety zone to cover the full size of the load at its biggest position.",
       "keyTerms": [
         {
           "term": "actuated envelope",
