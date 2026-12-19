@@ -6269,21 +6269,15 @@ function injectFloorReadinessCard() {
     card.style.cssText = 'margin:0 0 22px;padding:16px 20px;';
     const pct = Math.min(100, Math.round((done.length / totalMods) * 100));
     card.innerHTML = `
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;">
             <div>
-                <div class="mod-lp-kicker" style="margin-bottom:2px;">Academic Readiness &middot; ${pct}%</div>
-                <div style="font-size:15px;font-weight:700;color:var(--ink-primary);">Status: ${escapeHtml(r.tier)}</div>
+                <div class="mod-lp-kicker" style="margin-bottom:2px;">Academic Readiness &middot; ${pct}% &middot; ${escapeHtml(r.tier)}</div>
+                <div style="font-size:13px;color:var(--ink-secondary);">${done.length}/${totalMods} modules &middot; ${decCount} Decisions &middot; ${sopCount} SOPs &middot; Next: ${escapeHtml(r.next)}</div>
             </div>
-            <button type="button" class="btn btn-primary" onclick="loadModule('${escapeHtml(nextMod)}')">Recommended Next Step (${escapeHtml(nextMod)}) &rarr;</button>
+            <button type="button" class="btn btn-primary" onclick="loadModule('${escapeHtml(nextMod)}')">Continue ${escapeHtml(nextMod)} &rarr;</button>
         </div>
-        <div style="height:6px;border-radius:999px;background:var(--border-hairline);overflow:hidden;margin-bottom:12px;" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
+        <div style="height:6px;border-radius:999px;background:var(--border-hairline);overflow:hidden;" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
             <div style="height:100%;width:${pct}%;background:var(--accent-primary, #0071E3);border-radius:999px;transition:width 0.3s ease;"></div>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;font-size:13px;">
-            <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border-hairline);"><strong>Modules Passed</strong><br>${done.length} / ${totalMods}</div>
-            <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border-hairline);"><strong>Safety-Critical Gate</strong><br>80% + 100% Safety</div>
-            <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border-hairline);"><strong>Decisions &amp; SOPs</strong><br>${decCount} Decisions &middot; ${sopCount} SOPs</div>
-            <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border-hairline);"><strong>Next Milestone</strong><br>${escapeHtml(r.next)}</div>
         </div>`;
     bTop.insertAdjacentElement('afterend', card);
 }
