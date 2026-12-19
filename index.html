@@ -4779,7 +4779,7 @@ function goSection(index) {
             mc.style.transition = 'none';
             mc.style.opacity = '0';
             requestAnimationFrame(() => {
-                mc.style.transition = 'opacity 200ms ease';
+                mc.style.transition = 'opacity 340ms cubic-bezier(0.22, 1, 0.36, 1)';
                 mc.style.opacity = '1';
             });
         }
