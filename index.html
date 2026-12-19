@@ -2595,7 +2595,7 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
             --accent-primary: #3B82F6;
             --accent-hover: #60A5FA;
             --accent-ink: #FFFFFF;
-            --border-hairline: rgba(148, 163, 184, 0.18);
+            --border-hairline: rgba(96, 165, 250, 0.22);
             --bg-canvas: var(--surface-page);
             --bg-surface: var(--surface-card);
             --bg-elevated: var(--surface-elevated);
@@ -2603,8 +2603,11 @@ body.inner-y:not(.home-mode):not(.ob-mode) .drawer-item.current { border-left-co
             --text-secondary: var(--ink-primary);
             --text-muted: var(--ink-secondary);
             --border-subtle: var(--border-hairline);
-            --border-strong: rgba(148, 163, 184, 0.34);
+            --border-strong: rgba(96, 165, 250, 0.42);
             color-scheme: dark;
+        }
+        html[data-theme="silver"] body {
+            background: radial-gradient(circle at 20% 0%, #152147 0%, #0A1026 45%, #070914 100%) fixed !important;
         }
         html[data-theme="titanium"] {
             --surface-page: #E8E6E1;
