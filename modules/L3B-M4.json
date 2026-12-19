@@ -17,7 +17,7 @@
         "Recall the handshake concept introduced in L2-M2",
         "Understand the Programmer's role in configuring FANUC integration"
       ],
-      "content": "L2-M2 introduced the handshake concept at an operator level - recognizing when a signal exchange has stalled. As a Programmer, you configure the handshake itself, specifically for FANUC robotic systems MoRo commonly integrates with. This integration reflects DiFACTO's position as an integrator of both systems.",
+      "content": "L2-M2 introduced the handshake concept at an operator level - recognizing when a signal exchange has stalled.\n\nAs a Programmer, you configure the handshake itself, specifically for FANUC robotic systems MoRo commonly integrates with. This integration reflects DiFACTO's position as an integrator of both systems.",
       "keyTerms": [
         {
           "term": "FANUC",
@@ -37,7 +37,7 @@
         "Understand the general structure of the FANUC I/O handshake",
         "Recognize the purpose of each signal in the sequence"
       ],
-      "content": "The MoRo-to-FANUC handshake follows a strict Request / Ready / Complete sequence. MoRo signals arrival and readiness, the FANUC controller confirms it is clear and ready, and a complete signal closes the cycle. Always verify exact timing and debounce values against your cell integration specification.",
+      "content": "The MoRo-to-FANUC handshake follows a strict Request / Ready / Complete sequence.\n\nMoRo signals arrival and readiness, the FANUC controller confirms it is clear and ready, and a complete signal closes the cycle.\n\nAlways verify exact timing and debounce values against your cell integration specification.",
       "keyTerms": [
         {
           "term": "request/ready/complete sequence",
@@ -53,7 +53,7 @@
         "Understand the general concept of digital I/O configuration for this integration",
         "Recognize why correct I/O mapping matters for reliable handshake behavior"
       ],
-      "content": "Map the MoRo-to-FANUC 24V DC handshake across five standard digital I/O signals:\n- DO1 `MoRo_In_Position` & DO2 `MoRo_Transfer_Request`: asserted by MoRo once docked within ±1 cm with brakes engaged.\n- DI1 `FANUC_Cell_Ready` & DI2 `FANUC_Transfer_Permit`: asserted by FANUC when the arm is clear and ready for exchange.\n- DI3 `FANUC_Cycle_Complete`: closes the transfer cycle; any mid-cycle drop on DI1 or `Safety_Zone_Clear` halts motion immediately.\n- Safety boundary: 24V process I/O coordinates timing only and never replaces hardwired dual-channel E-stop or EN ISO 13849-1 PL d / Cat 3 safety circuits.",
+      "content": "Map the MoRo-to-FANUC 24V DC handshake across five standard digital I/O signals:\n- DO1 `MoRo_In_Position` & DO2 `MoRo_Transfer_Request`: asserted by MoRo once docked within ±1 cm with brakes engaged.\n\n- DI1 `FANUC_Cell_Ready` & DI2 `FANUC_Transfer_Permit`: asserted by FANUC when the arm is clear and ready for exchange.\n\n- DI3 `FANUC_Cycle_Complete`: closes the transfer cycle; any mid-cycle drop on DI1 or `Safety_Zone_Clear` halts motion immediately.\n\n- Safety boundary: 24V process I/O coordinates timing only and never replaces hardwired dual-channel E-stop or EN ISO 13849-1 PL d / Cat 3 safety circuits.",
       "keyTerms": [
         {
           "term": "Digital I/O point",

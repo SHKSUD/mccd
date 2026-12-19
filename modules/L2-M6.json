@@ -17,7 +17,7 @@
         "Understand how mission complexity can extend beyond simple point-to-point tasks",
         "Recognize this module's place as the capstone of L2"
       ],
-      "content": "Everything in L2 so far has built toward operating MoRo reliably day-to-day. This final L2 module looks at more complex mission patterns and introduces thinking about performance - not just whether a mission completes, but how efficiently. This is the bridge between operating MoRo and starting to optimize how it's used.",
+      "content": "Everything in L2 so far has built toward operating MoRo reliably day-to-day.\n\nThis final L2 module looks at more complex mission patterns and introduces thinking about performance - not just whether a mission completes, but how efficiently.\n\nThis is the bridge between operating MoRo and starting to optimize how it's used.",
       "keyTerms": [
         {
           "term": "ANT",
@@ -58,7 +58,7 @@
         "Understand basic performance metrics relevant to mission execution",
         "Recognize why performance awareness matters at you level"
       ],
-      "content": "Performance tracks two simple numbers: cycle time (how long one mission takes) and throughput (how many loads move per shift). You do not tune these at Level 2. Still, if a routine mission suddenly takes much longer than usual, report it—slowdowns often signal congestion or early wear.",
+      "content": "Performance tracks two simple numbers: cycle time (how long one mission takes) and throughput (how many loads move per shift).\n\nYou do not tune these at Level 2. Still, if a routine mission suddenly takes much longer than usual, report it—slowdowns often signal congestion or early wear.",
       "keyTerms": [
         {
           "term": "cycle time",
@@ -78,7 +78,7 @@
         "Understand at a conceptual level how routing choices affect efficiency",
         "Recognize this as an area that deepens significantly at L3B"
       ],
-      "content": "Route layout and speed limits are tuned by L3B Mission Programmers. At Level 2, remember that paths and speeds are chosen deliberately for safety zones and shared fleet traffic. A route that looks longer on the floor is often avoiding a blind corner or busy intersection."
+      "content": "Route layout and speed limits are tuned by L3B Mission Programmers.\n\nAt Level 2, remember that paths and speeds are chosen deliberately for safety zones and shared fleet traffic. A route that looks longer on the floor is often avoiding a blind corner or busy intersection."
     },
     {
       "sectionId": 5,
@@ -88,7 +88,7 @@
         "Understand that MoRo records operational data automatically",
         "Recognize the general purpose of this data"
       ],
-      "content": "MoRo logs data during operation - mission timing, completion status, and related metrics - automatically, without requiring operator action. This data supports the kind of performance analysis and troubleshooting covered at higher levels. At L2, you don't need to access or interpret this data directly; just be aware that it exists and that unusual events are generally captured."
+      "content": "MoRo logs data during operation - mission timing, completion status, and related metrics - automatically, without requiring operator action.\n\nThis data supports the kind of performance analysis and troubleshooting covered at higher levels.\n\nAt L2, you don't need to access or interpret this data directly; just be aware that it exists and that unusual events are generally captured."
     },
     {
       "sectionId": 6,

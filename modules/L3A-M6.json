@@ -92,7 +92,7 @@
         "Understand what to do when following a decision tree doesn't lead to a clear cause",
         "Recognize this as a signal for escalation, not a failure of you"
       ],
-      "content": "Decision trees cover known, repeatable fault patterns, not every edge case. If you reach the end of a branch without isolating a confident root cause, stop guessing. Tag the unit out of service, attach full diagnostic logs, and escalate per L3A-M5.",
+      "content": "Decision trees cover known, repeatable fault patterns, not every edge case.\n\nIf you reach the end of a branch without isolating a confident root cause, stop guessing. Tag the unit out of service, attach full diagnostic logs, and escalate per L3A-M5.",
       "keyTerms": [
         {
           "term": "Root cause",

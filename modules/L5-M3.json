@@ -48,7 +48,7 @@
         "Understand the pedagogical challenge of teaching a system with two distinct origins",
         "Recognize strategies for building a coherent mental model across both sides"
       ],
-      "content": "Teaching an integrated MoRo–FANUC cell is harder than teaching either robot alone. Learners need one connected mental model, not two disconnected checklists. Always explain what MoRo signals, how the FANUC controller responds, and why the interlock protects both.",
+      "content": "Teaching an integrated MoRo–FANUC cell is harder than teaching either robot alone.\n\nLearners need one connected mental model, not two disconnected checklists. Always explain what MoRo signals, how the FANUC controller responds, and why the interlock protects both.",
       "keyTerms": [
         {
           "term": "mental model",
@@ -64,7 +64,7 @@
         "Recognize typical areas where learners struggle with integrated systems",
         "Know that anticipating this confusion and addressing it early helps"
       ],
-      "content": "Learners new to integrated systems often struggle most with handshake timing. They need to understand that MoRo and FANUC are each waiting on signals from the other, not acting independently. Anticipating this confusion and addressing it early, with the handshake concept already introduced in L3B-M4, gives Master Instructors a known point to reinforce rather than leaving it as an implicit assumption.",
+      "content": "Learners new to integrated systems often struggle most with handshake timing.\n\nThey need to understand that MoRo and FANUC are each waiting on signals from the other, not acting independently.\n\nAnticipating this confusion and addressing it early, with the handshake concept already introduced in L3B-M4, gives Master Instructors a known point to reinforce rather than leaving it as an implicit assumption.",
       "keyTerms": [],
       "video": {
         "id": "V044",
@@ -84,7 +84,7 @@
         "Understand what co-delivery with a FANUC-side trainer might involve",
         "Recognize that co-delivery by two instructors may be more effective for advanced troubleshooting"
       ],
-      "content": "Co-deliver complex cell workshops with a FANUC specialist using clear, pre-agreed instructional boundaries:\n- DiFACTO trainer: owns MoRo safety zones, ±1 cm docking, and ANT tags.\n- FANUC trainer: owns teach-pendant jog, cell guarding, and robot I/O.\n- Joint safety brief: both instructors brief E-stop locations together and run the `Cell_Ready` -> `Transfer_Execute` fault drill.",
+      "content": "Co-deliver complex cell workshops with a FANUC specialist using clear, pre-agreed instructional boundaries:\n- DiFACTO trainer: owns MoRo safety zones, ±1 cm docking, and ANT tags.\n\n- FANUC trainer: owns teach-pendant jog, cell guarding, and robot I/O. - Joint safety brief: both instructors brief E-stop locations together and run the `Cell_Ready` -> `Transfer_Execute` fault drill.",
       "keyTerms": [
         {
           "term": "co-delivery",

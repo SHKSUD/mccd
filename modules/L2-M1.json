@@ -17,7 +17,7 @@
         "Understand the shift in responsibility from L1 to L2",
         "Recognize what operating MoRo actually involves day to day"
       ],
-      "content": "L1 built coexistence and interface awareness. L2 is where you begin operating MoRo directly - assigning work, monitoring execution, and maintaining throughput. The fundamental unit of that work is the mission. Every task MoRo performs in a shift is structured as one mission after another.",
+      "content": "L1 built coexistence and interface awareness.\n\nL2 is where you begin operating MoRo directly - assigning work, monitoring execution, and maintaining throughput. The fundamental unit of that work is the mission.\n\nEvery task MoRo performs in a shift is structured as one mission after another.",
       "keyTerms": [
         {
           "term": "ANT",
@@ -33,7 +33,7 @@
         "Define a mission in operational terms",
         "Understand the basic components of mission structure"
       ],
-      "content": "A mission is a defined task with a clear origin, destination, and completion condition - move from point A to point B, execute a handoff, follow a multi-stop route. In DiFACTO ANT deployments, mission types are organized in the interface according to your site's configured workflow templates. The underlying principle holds regardless: every mission has a defined start, a defined objective, and a defined end state.",
+      "content": "A mission is a defined task with a clear origin, destination, and completion condition - move from point A to point B, execute a handoff, follow a multi-stop route.\n\nIn DiFACTO ANT deployments, mission types are organized in the interface according to your site's configured workflow templates.\n\nThe underlying principle holds regardless: every mission has a defined start, a defined objective, and a defined end state.",
       "keyTerms": [
         {
           "term": "mission",
@@ -87,7 +87,7 @@
         "Understand what effective monitoring involves",
         "Recognize indicators of normal versus abnormal progress"
       ],
-      "content": "Monitoring isn't continuous observation - it's knowing what normal execution looks like well enough to notice deviation. A mission progressing normally moves steadily and completes within an expected window. A stall, an unexpected pause, or a status that doesn't update as anticipated is the signal to check in. Most L2 operation is this kind of light supervision, not constant hands-on control."
+      "content": "Monitoring isn't continuous observation - it's knowing what normal execution looks like well enough to notice deviation.\n\nA mission progressing normally moves steadily and completes within an expected window. A stall, an unexpected pause, or a status that doesn't update as anticipated is the signal to check in.\n\nMost L2 operation is this kind of light supervision, not constant hands-on control."
     },
     {
       "sectionId": 5,
@@ -107,7 +107,7 @@
         "Recognize general categories of mission failure",
         "Know the appropriate first response"
       ],
-      "content": "Missions fail when an aisle is blocked, a condition is unmet, or hardware faults—run this 3-point check before trying one safe retry:\n- Confirm the path and destination bay are physically clear.\n- Verify all E-stops are unlatched with no active hardware alarm in ANT.\n- Check that the payload sits securely; if the cause stays unclear or the retry fails, escalate to L3A.",
+      "content": "Missions fail when an aisle is blocked, a condition is unmet, or hardware faults—run this 3-point check before trying one safe retry:\n- Confirm the path and destination bay are physically clear.\n\n- Verify all E-stops are unlatched with no active hardware alarm in ANT. - Check that the payload sits securely; if the cause stays unclear or the retry fails, escalate to L3A.",
       "microDecision": {
         "scenario": "{name}, you are about to dispatch MoRo on a new mission in ANT Fleet Manager, and see its battery is at 18% SoC. What should you do?",
         "options": [

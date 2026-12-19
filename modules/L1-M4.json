@@ -46,7 +46,7 @@
         "Know the interactive zone distance used in this course (currently 2 meters)",
         "Understand how MoRo's behavior changes within this zone"
       ],
-      "content": "MoRo maintains an interactive zone of 2 meters around itself, detected continuously through onboard sensors. Within this zone, MoRo's behavior shifts automatically — reducing speed or stopping, depending on proximity — without requiring a human to intervene. This 2-meter figure represents DiFACTO's standard baseline clearance; always follow your site's deployed safety configuration for facility-specific zone limits.",
+      "content": "MoRo maintains an interactive zone of 2 meters around itself, detected continuously through onboard sensors.\n\nWithin this zone, MoRo's behavior shifts automatically — reducing speed or stopping, depending on proximity — without requiring a human to intervene.\n\nThis 2-meter figure represents DiFACTO's standard baseline clearance; always follow your site's deployed safety configuration for facility-specific zone limits.",
       "keyTerms": [
         {
           "term": "interactive zone",
@@ -79,7 +79,7 @@
         "Know what emergency stop does and when to use it",
         "Understand that E-stop is a last resort, not routine control"
       ],
-      "content": "Pressing an Emergency Stop (E-stop) cuts drive power and halts MoRo immediately in any mode:\n- Where to find it: red mushroom buttons with yellow collars sit on MoRo's front and rear chassis corners.\n- When to press: push firmly inward during any real safety emergency—a person in danger, unexpected motion, or a collision risk.\n- Never reset it yourself: step clear and wait for an authorized L2 operator to inspect the area and twist-release the button.\n- Emergency use only: never use E-stop for routine mission pauses or shift shutdowns.",
+      "content": "Pressing an Emergency Stop (E-stop) cuts drive power and halts MoRo immediately in any mode:\n- Where to find it: red mushroom buttons with yellow collars sit on MoRo's front and rear chassis corners.\n\n- When to press: push firmly inward during any real safety emergency—a person in danger, unexpected motion, or a collision risk.\n\n- Never reset it yourself: step clear and wait for an authorized L2 operator to inspect the area and twist-release the button.\n\n- Emergency use only: never use E-stop for routine mission pauses or shift shutdowns.",
       "keyTerms": [
         {
           "term": "E-stop",
@@ -115,7 +115,7 @@
         "Identify personal behaviors that support safe coexistence with MoRo",
         "Understand that engineered safety systems complement, not replace, situational awareness"
       ],
-      "content": "MoRo's sensors carry the main safety load, but floor safety is shared by everyone in the aisle:\n- Stay alert around active lanes and watch MoRo's LEDs and chimes.\n- Never assume a stationary MoRo is finished—it may only be paused and ready to move.\n- Never cover, bump, or block onboard LiDAR windows.",
+      "content": "MoRo's sensors carry the main safety load, but floor safety is shared by everyone in the aisle:\n- Stay alert around active lanes and watch MoRo's LEDs and chimes.\n\n- Never assume a stationary MoRo is finished—it may only be paused and ready to move. - Never cover, bump, or block onboard LiDAR windows.",
       "keyTerms": [
         {
           "term": "situational awareness",
@@ -154,7 +154,7 @@
         "Recognize that MoRo uses audible alarms to communicate specific states",
         "Understand that different alarm patterns carry different meanings"
       ],
-      "content": "MoRo uses audible tones so nearby workers notice state changes without looking at a screen:\n- Soft steady chime: normal autonomous travel—give way outside 2.0 meters.\n- Repeated warning pulse: obstacle detected in the warning zone, turning, or docking—step back.\n- Urgent continuous alarm: protective stop, E-stop, or fault—stay clear and notify the operator.\n\nConfirm site-specific tones in your facility's hardware manual.",
+      "content": "MoRo uses audible tones so nearby workers notice state changes without looking at a screen:\n- Soft steady chime: normal autonomous travel—give way outside 2.0 meters.\n\n- Repeated warning pulse: obstacle detected in the warning zone, turning, or docking—step back. - Urgent continuous alarm: protective stop, E-stop, or fault—stay clear and notify you.\n\nConfirm site-specific tones in your facility's hardware manual.",
       "keyTerms": [
         {
           "term": "audible alarm",
@@ -170,7 +170,7 @@
         "Identify workplace safety habits aligned with OSHA floor-safety principles",
         "Apply a simple 3-step risk check before entering a shared robot zone"
       ],
-      "content": "Alongside ISO 3691-4 and ANSI B56.5, follow everyday OSHA floor habits—keep walkways separate, wear required PPE, and stay clear of pinch points—and run this 3-step check near active lanes:\n- Spot hazards: watch for blind corners, wet floors, or overhanging loads.\n- Keep clear: stay outside the 2-meter interactive zone.\n- Report early: notify the shift operator of any lane blockage before entering.",
+      "content": "Alongside ISO 3691-4 and ANSI B56.5, follow everyday OSHA floor habits—keep walkways separate, wear required PPE, and stay clear of pinch points—and run this 3-step check near active lanes:\n- Spot hazards: watch for blind corners, wet floors, or overhanging loads.\n\n- Keep clear: stay outside the 2-meter interactive zone. - Report early: notify the shift operator of any lane blockage before entering.",
       "keyTerms": [
         {
           "term": "OSHA floor safety",

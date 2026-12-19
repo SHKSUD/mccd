@@ -58,7 +58,7 @@
         "Define SLAM and its two component processes",
         "Understand why SLAM enables navigation without fixed infrastructure"
       ],
-      "content": "SLAM (Simultaneous Localization and Mapping) is the process combining two tasks MoRo performs at once: localization (determining its own position) and mapping (building a representation of its surroundings). Neither happens in isolation — MoRo uses what it's mapped to figure out where it is, and uses its estimated position to keep refining the map. This is what eliminates the need for floor tape, magnetic strips, or any other physical infrastructure that older AGV systems required.",
+      "content": "SLAM (Simultaneous Localization and Mapping) is the process combining two tasks MoRo performs at once: localization (determining its own position) and mapping (building a representation of its surroundings).\n\nNeither happens in isolation — MoRo uses what it's mapped to figure out where it is, and uses its estimated position to keep refining the map.\n\nThis is what eliminates the need for floor tape, magnetic strips, or any other physical infrastructure that older AGV systems required.",
       "keyTerms": [
         {
           "term": "SLAM (Simultaneous Localization and Mapping)",
@@ -94,7 +94,7 @@
         "Understand the general process of building an initial map",
         "Know that maps need updating when the factory layout changes"
       ],
-      "content": "Before MoRo runs autonomously, an engineer drives a mapping pass so LiDAR captures a baseline map of walls and fixed machines. MoRo relies on this stored map for every future mission. If machines or racks are permanently moved, the map must be updated to match the new layout. Outdated maps degrade navigation accuracy."
+      "content": "Before MoRo runs autonomously, an engineer drives a mapping pass so LiDAR captures a baseline map of walls and fixed machines.\n\nMoRo relies on this stored map for every future mission. If machines or racks are permanently moved, the map must be updated to match the new layout.\n\nOutdated maps degrade navigation accuracy."
     },
     {
       "sectionId": 6,
@@ -104,7 +104,7 @@
         "Understand the practical implication of sensor-based navigation for floor personnel",
         "Recognize what to be mindful of given LiDAR's known limitations"
       ],
-      "content": "Because MoRo's navigation depends on LiDAR detecting solid surfaces, be mindful of what it may not reliably register — transparent barriers, highly reflective surfaces, and very low-profile floor obstructions. This isn't a flaw to be anxious about; it's simply how the sensing technology works. Understanding the technology builds appropriate trust — not blind trust, not undue suspicion.",
+      "content": "Because MoRo's navigation depends on LiDAR detecting solid surfaces, be mindful of what it may not reliably register — transparent barriers, highly reflective surfaces, and very low-profile floor obstructions.\n\nThis isn't a flaw to be anxious about; it's simply how the sensing technology works. Understanding the technology builds appropriate trust — not blind trust, not undue suspicion.",
       "microDecision": {
         "scenario": "{name}, you notice a clear glass partition and a shiny pallet wrap along MoRo’s aisle. Why should you flag this?",
         "options": [

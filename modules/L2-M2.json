@@ -46,7 +46,7 @@
         "Know that a payload attachment must be confirmed secure and correctly configured before a mission is assigned",
         "Know why attachment verification matters before mission assignment"
       ],
-      "content": "Before starting any material transfer, confirm the payload and CERT top module are secure using this 3-point pre-flight check:\n- Rated weight: verify total payload plus CERT dead weight stays within unit limits (A-250: 250 kg, A-600: 600 kg, A-1200: 1,200 kg).\n- Datum & clearance: confirm the tray or cart sits flush inside datum pins with zero overhang into the LiDAR plane.\n- Sensor lock: verify the top-module seated sensor reads TRUE in Fleet Manager.",
+      "content": "Before starting any material transfer, confirm the payload and CERT top module are secure using this 3-point pre-flight check:\n- Rated weight: verify total payload plus CERT dead weight stays within unit limits (A-250: 250 kg, A-600: 600 kg, A-1200: 1,200 kg).\n\n- Datum & clearance: confirm the tray or cart sits flush inside datum pins with zero overhang into the LiDAR plane. - Sensor lock: verify the top-module seated sensor reads TRUE in Fleet Manager.",
       "diagram": "chassis-xray",
       "sopSteps": [
         "Confirm the payload weight is within variant limits (A-250: 250 kg, A-600: 600 kg, A-1200: 1,200 kg).",
@@ -64,7 +64,7 @@
         "Understand the concept of a handshake in machine coordination",
         "Recognize you-level implication of handshake states"
       ],
-      "content": "When MoRo transfers parts at a CNC or conveyor, both machines exchange a handshake—a sequence of ready, permit, and complete signals. Neither machine should move until the other confirms it is safe. At Level 2, you do not program this logic. Instead, check the ANT Station/Cell Status panel and cell stack light so you can spot and flag a stalled handshake right away.",
+      "content": "When MoRo transfers parts at a CNC or conveyor, both machines exchange a handshake—a sequence of ready, permit, and complete signals.\n\nNeither machine should move until the other confirms it is safe. At Level 2, you do not program this logic.\n\nInstead, check the ANT Station/Cell Status panel and cell stack light so you can spot and flag a stalled handshake right away.",
       "keyTerms": [
         {
           "term": "handshake",
@@ -93,7 +93,7 @@
         "Understand how a loaded payload changes MoRo's operating behavior",
         "Know the additional awareness required around a loaded unit"
       ],
-      "content": "A loaded MoRo handles differently from an empty one because added mass shifts its center of gravity. This affects stopping distance and stability, especially with a raised Lifter deck or heavy MMT load. Keep at least 2.0 m clearance around loaded units per ISO 3691-4 and OSHA 1910.176. Never reach in to steady or adjust a moving load."
+      "content": "A loaded MoRo handles differently from an empty one because added mass shifts its center of gravity.\n\nThis affects stopping distance and stability, especially with a raised Lifter deck or heavy MMT load. Keep at least 2.0 m clearance around loaded units per ISO 3691-4 and OSHA 1910.176.\n\nNever reach in to steady or adjust a moving load."
     },
     {
       "sectionId": 5,
@@ -103,7 +103,7 @@
         "Understand the general principle of timing in machine-to-machine handoffs",
         "Recognize your role during a coordinated handoff"
       ],
-      "content": "Timing matters whenever MoRo exchanges loads with fixed equipment. Even though handshake signals run automatically, an operator watching a handoff should verify that both MoRo and the machine show a ready or completing state. Never walk away assuming the transfer succeeded just because MoRo stopped at the station."
+      "content": "Timing matters whenever MoRo exchanges loads with fixed equipment.\n\nEven though handshake signals run automatically, an operator watching a handoff should check that both MoRo and the machine show a ready or completing state.\n\nNever walk away assuming the transfer succeeded just because MoRo stopped at the station."
     },
     {
       "sectionId": 6,
@@ -113,7 +113,7 @@
         "Recognize common categories of payload-related issues",
         "Know the appropriate operator-level response"
       ],
-      "content": "Common payload faults include a misaligned attachment, a stalled handshake, or an unstable load. Operators do not diagnose mechanical or PLC root causes at Level 2. Never force a misaligned tray or cart into place. Stop the transfer safely, note what you observed, and escalate to your supervisor or L3A technician.",
+      "content": "Common payload faults include a misaligned attachment, a stalled handshake, or an unstable load.\n\nOperators do not diagnose mechanical or PLC root causes at Level 2. Never force a misaligned tray or cart into place.\n\nStop the transfer safely, note what you observed, and escalate to your supervisor or L3A technician.",
       "microDecision": {
         "scenario": "{name}, you are loading a 550 kg fixture onto a MoRo-A 250 unit. Should you dispatch this transfer?",
         "options": [

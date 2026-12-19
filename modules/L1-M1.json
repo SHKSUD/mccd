@@ -17,7 +17,7 @@
         "Understand what an Intelligent Mobile Robot (IMR) is",
         "Understand the operational problem MoRo is designed to solve"
       ],
-      "content": "MoRo is an Intelligent Mobile Robot (IMR) that moves materials across the factory floor on its own. Unlike conveyors or taped AGVs, it needs no fixed floor tracks or magnetic tape. Instead, it navigates using your factory's existing layout and scales easily by adding more units. For floor teams, work shifts from manual pushing and hauling to supervising safe, automated moves.",
+      "content": "MoRo is an Intelligent Mobile Robot (IMR) that moves materials across the factory floor on its own.\n\nUnlike conveyors or taped AGVs, it needs no fixed floor tracks or magnetic tape. Instead, it navigates using your factory's existing layout and scales easily by adding more units.\n\nFor floor teams, work shifts from manual pushing and hauling to supervising safe, automated moves.",
       "keyTerms": [
         {
           "term": "IMR (Intelligent Mobile Robot)",
@@ -50,7 +50,7 @@
         "State MoRo's official definition and what each part of it means",
         "Identify what MoRo can and cannot do"
       ],
-      "content": "MoRo is an Autonomous Mobile Robot (AMR) built by DiFACTO for repeatable floor transport:\n- Autonomous: plans routes without a driver.\n- Mobile: travels independently between workstations.\n- Programmed rules: navigates, avoids obstacles, coordinates with machines, reports faults, and charges itself—but never improvises outside programmed safety limits.",
+      "content": "MoRo is an Autonomous Mobile Robot (AMR) built by DiFACTO for repeatable floor transport:\n- Autonomous: plans routes without a driver.\n\n- Mobile: travels independently between workstations.\n\n- Programmed rules: navigates, avoids obstacles, coordinates with machines, reports faults, and charges itself—but never improvises outside programmed safety limits.",
       "keyTerms": [
         {
           "term": "autonomous",
@@ -70,7 +70,7 @@
         "Identify the three MoRo variants and their typical applications",
         "Understand that operating principles are consistent across all three"
       ],
-      "content": "DiFACTO builds three MoRo variants using the same navigation and safety principles:\n- A-250 (250 kg payload, faster travel): built for light assembly and small-part delivery.\n- A-600 (600 kg payload, most widely deployed): built for CNC machine tending and general part transfer.\n- A-1200 (1,200 kg payload, slower travel): built for heavy pallet transfer and forklift replacement.\n\nSafety zones, status lights, and floor habits work the same across all three models.",
+      "content": "DiFACTO builds three MoRo variants using the same navigation and safety principles:\n- A-250 (250 kg payload, faster travel): built for light assembly and small-part delivery.\n\n- A-600 (600 kg payload, most widely deployed): built for CNC machine tending and general part transfer. - A-1200 (1,200 kg payload, slower travel): built for heavy pallet transfer and forklift replacement.\n\nSafety zones, status lights, and floor habits work the same across all three models.",
       "keyTerms": [
         {
           "term": "variant",
@@ -96,7 +96,7 @@
         "Understand how MoRo determines its position without floor markers",
         "Understand the basic mission execution process"
       ],
-      "content": "MoRo navigates using LiDAR, a laser sensor that measures distances to walls, pillars, and machines in real time. As it moves, it matches live LiDAR scans against its stored map to track its exact position. This process is called SLAM (Simultaneous Localization and Mapping). When assigned a mission, MoRo plans a route on its map and reroutes automatically if an obstacle blocks its path.",
+      "content": "MoRo navigates using LiDAR, a laser sensor that measures distances to walls, pillars, and machines in real time.\n\nAs it moves, it matches live LiDAR scans against its stored map to track its exact position. This process is called SLAM (Simultaneous Localization and Mapping).\n\nWhen assigned a mission, MoRo plans a route on its map and reroutes automatically if an obstacle blocks its path.",
       "keyTerms": [
         {
           "term": "LiDAR",
@@ -120,7 +120,7 @@
         "Know the interactive zone distance used in this course (currently 2 meters)",
         "Understand the basic safe-behavior rules around an active MoRo unit"
       ],
-      "content": "MoRo monitors a 2-meter interactive zone around itself using onboard sensors. When you enter this zone, MoRo slows down or stops automatically. Wait for it to clear or step aside—never push, pull, or step over a stopped unit. If MoRo halts unexpectedly or sounds an alarm, stay clear and notify the shift operator. Always verify site-specific clearances against your facility's safety plan.",
+      "content": "MoRo monitors a 2-meter interactive zone around itself using onboard sensors.\n\nWhen you enter this zone, MoRo slows down or stops automatically. Wait for it to clear or step aside—never push, pull, or step over a stopped unit.\n\nIf MoRo halts unexpectedly or sounds an alarm, stay clear and notify the shift operator. Always verify site-specific clearances against your facility's safety plan.",
       "keyTerms": [
         {
           "term": "interactive zone",
@@ -136,7 +136,7 @@
         "Understand how MoRo changes the nature of floor work",
         "Recognize the shift from manual labor to supervision"
       ],
-      "content": "MoRo removes repetitive manual walking and load pushing so floor teams can focus on higher-value work. Your role shifts from moving carts by hand to supervising automated transfers, confirming handoffs, and flagging exceptions early. Next, you will learn how MoRo maps the floor, signals its status, and shares aisles safely."
+      "content": "MoRo removes repetitive manual walking and load pushing so floor teams can focus on higher-value work.\n\nYour role shifts from moving carts by hand to supervising automated transfers, confirming handoffs, and flagging exceptions early.\n\nNext, you will learn how MoRo maps the floor, signals its status, and shares aisles safely."
     },
     {
       "sectionId": 7,
@@ -146,7 +146,7 @@
         "Recognize how MoRo (mobile transport) pairs with fixed FANUC robotic cells",
         "State the safety rule when MoRo pauses at a FANUC cell"
       ],
-      "content": "In many DiFACTO cells, MoRo works alongside fixed FANUC robotic arms for machine tending, assembly, or palletizing. MoRo handles floor transport between stations, while the FANUC arm loads or processes parts inside its cell. When MoRo docks at a cell, both machines exchange signals and may wait on each other. Treat the handoff area as active equipment and never step between MoRo and the cell.",
+      "content": "In many DiFACTO cells, MoRo works alongside fixed FANUC robotic arms for machine tending, assembly, or palletizing.\n\nMoRo handles floor transport between stations, while the FANUC arm loads or processes parts inside its cell. When MoRo docks at a cell, both machines exchange signals and may wait on each other.\n\nTreat the handoff area as active equipment and never step between MoRo and the cell.",
       "keyTerms": [
         {
           "term": "FANUC cell pairing",

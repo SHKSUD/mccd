@@ -50,7 +50,7 @@
         "Identify the main categories of information on the dashboard",
         "Know where to find MoRo's current status versus its assigned tasks"
       ],
-      "content": "The ANT dashboard is a real-time window into what each MoRo unit is doing across the floor:\n- Unit state: whether the robot is ready, running, paused, or faulted.\n- Active mission: where MoRo is heading and which task is queued next.\n- Battery & alerts: current charge level and any active warnings.\n\nKnowing how to read these three areas helps you tell normal fleet movement from a stalled unit, so you can give right-of-way and notify an operator quickly when an alert appears.",
+      "content": "The ANT dashboard is a real-time window into what each MoRo unit is doing across the floor:\n- Unit state: whether the robot is ready, running, paused, or faulted.\n\n- Active mission: where MoRo is heading and which task is queued next. - Battery & alerts: current charge level and any active warnings.\n\nKnowing how to read these three areas helps you tell normal fleet movement from a stalled unit, so you can give right-of-way and notify an operator quickly when an alert appears.",
       "keyTerms": [
         {
           "term": "fleet status",
@@ -71,7 +71,7 @@
         "List the startup sequence: visual check, power on, wait for the ready state, then assign a mission",
         "Understand why the ready state matters before assigning work"
       ],
-      "content": "Before dispatching MoRo, a trained operator waits for its internal startup diagnostic to confirm a Ready state:\n- Walkaround check: the operator inspects the chassis, wheels, unlatched E-stop buttons, and clean LiDAR windows.\n- 45–60 second boot: onboard computers and LiDAR sensors initialize after power-on.\n- Ready confirmation: the operator presses Safety Reset if prompted and verifies a steady Ready light, >= 25% battery charge, and valid map localization in ANT.\n\nFor floor staff, never step into MoRo's path or place loads on it during startup—wait until the Ready light is steady and the operator clears the bay.",
+      "content": "Before dispatching MoRo, a trained operator waits for its internal startup diagnostic to confirm a Ready state:\n- Walkaround check: you inspects the chassis, wheels, unlatched E-stop buttons, and clean LiDAR windows.\n\n- 45–60 second boot: onboard computers and LiDAR sensors initialize after power-on.\n\n- Ready confirmation: you presses Safety Reset if prompted and verifies a steady Ready light, >= 25% battery charge, and valid map localization in ANT.\n\nFor floor staff, never step into MoRo's path or place loads on it during startup—wait until the Ready light is steady and you clears the bay.",
       "keyTerms": [
         {
           "term": "internal diagnostic",
@@ -161,7 +161,7 @@
         "Describe the basic mission lifecycle: load, start, monitor, pause, resume",
         "Understand what happens to a paused mission"
       ],
-      "content": "Every MoRo mission follows a predictable lifecycle: loaded, started, monitored, and paused or resumed when needed. Pausing a mission holds MoRo safely in place so it can resume from the exact same point once the path is clear, whereas cancelling aborts the task completely.\n\nIf you see a MoRo stopped mid-aisle with a paused mission, do not push it, step over it, or remove its load—keep the 2.0 m zone clear and let the operator resume or clear the route."
+      "content": "Every MoRo mission follows a predictable lifecycle: loaded, started, monitored, and paused or resumed when needed. Pausing a mission holds MoRo safely in place so it can resume from the exact same point once the path is clear, whereas cancelling aborts the task completely.\n\nIf you see a MoRo stopped mid-aisle with a paused mission, do not push it, step over it, or remove its load—keep the 2.0 m zone clear and let you resume or clear the route."
     },
     {
       "sectionId": 6,

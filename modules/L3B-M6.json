@@ -50,7 +50,7 @@
         "Understand what needs evaluating before beginning a commissioning process",
         "Recognize site-specific factors that affect commissioning approach"
       ],
-      "content": "Before driving a mapping pass, audit four site-readiness fundamentals:\n- Floor & clearances: verify flatness, aisle widths, and turning radii for the deployed variant.\n- Fixed equipment: confirm CNC/conveyor positions and charging dock power.\n- Network & safety: validate OT VLAN Wi-Fi roaming and pedestrian lane markings."
+      "content": "Before driving a mapping pass, audit four site-readiness fundamentals:\n- Floor & clearances: verify flatness, aisle widths, and turning radii for the deployed variant.\n\n- Fixed equipment: confirm CNC/conveyor positions and charging dock power. - Network & safety: validate OT VLAN Wi-Fi roaming and pedestrian lane markings."
     },
     {
       "sectionId": 3,
@@ -102,7 +102,7 @@
         "Understand the transition from commissioning to live operation",
         "Know that operators must understand the live configuration and that commissioning decisions must be documented"
       ],
-      "content": "Close out site commissioning cleanly before handing keys to plant operations:\n- Train floor teams: verify L1–L2 operators can dispatch, monitor, and clear authorized floor interrupts.\n- Pass SAT: complete a formal Site Acceptance Test under realistic production load.\n- Archive baseline: hand over the validated SLAM map, mission library, zone config, and I/O mapping table.",
+      "content": "Close out site commissioning cleanly before handing keys to plant operations:\n- Train floor teams: verify L1–L2 operators can dispatch, monitor, and clear authorized floor interrupts.\n\n- Pass SAT: complete a formal Site Acceptance Test under realistic production load. - Archive baseline: hand over the validated SLAM map, mission library, zone config, and I/O mapping table.",
       "microDecision": {
         "scenario": "{name}, before handing over a newly commissioned site to L1/L2 staff, what must be complete?",
         "options": [

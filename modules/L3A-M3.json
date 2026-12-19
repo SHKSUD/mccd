@@ -17,7 +17,7 @@
         "Distinguish predictive maintenance from the preventive maintenance covered in Module 2",
         "Understand why predictive maintenance requires closer observation, not just scheduling"
       ],
-      "content": "Preventive maintenance follows a fixed time or usage schedule. Predictive maintenance (PdM) responds to real-time signs of wear, such as rising motor current or drifting charge times. PdM requires watching condition trends closely rather than waiting for the next calendar date.",
+      "content": "Preventive maintenance follows a fixed time or usage schedule.\n\nPredictive maintenance (PdM) responds to real-time signs of wear, such as rising motor current or drifting charge times.\n\nPdM requires watching condition trends closely rather than waiting for the next calendar date.",
       "keyTerms": [
         {
           "term": "Predictive maintenance",
@@ -46,7 +46,7 @@
         "Understand general categories of early warning signs",
         "Recognize that predictive indicators are often subtle, not dramatic"
       ],
-      "content": "Predictive maintenance spots gradual degradation before a shift-stopping failure occurs:\n- Drive motor current: a 15–20% rise on the same route points to bearing drag, flat-spotted wheels, or wrapped debris.\n- Docking retries: ±1 cm alignment retries climbing above zero per shift signal optical or wheel drift.\n- Charge duration: slowly lengthening LFP charge times indicate contact resistance or cell aging.",
+      "content": "Predictive maintenance spots gradual degradation before a shift-stopping failure occurs:\n- Drive motor current: a 15–20% rise on the same route points to bearing drag, flat-spotted wheels, or wrapped debris.\n\n- Docking retries: ±1 cm alignment retries climbing above zero per shift signal optical or wheel drift. - Charge duration: slowly lengthening LFP charge times indicate contact resistance or cell aging.",
       "keyTerms": [
         {
           "term": "Vibration",
@@ -66,7 +66,7 @@
         "Understand the purpose of a structured inspection checklist",
         "Recognize how to use a checklist as a tool for comparison over time, not just a one-time pass/fail"
       ],
-      "content": "Standardized checklists work best when technicians record exact measurements instead of just 'OK' or 'Not OK'. Numeric readings—like motor current, wheel diameter, or cell voltage delta—make degradation visible over time. During weekly and quarterly PMs, also record drive motor current spikes, ±1 cm docking drift, wheel wear, and LiDAR window clarity.",
+      "content": "Standardized checklists work best when technicians record exact measurements instead of just 'OK' or 'Not OK'.\n\nNumeric readings—like motor current, wheel diameter, or cell voltage delta—make degradation visible over time.\n\nDuring weekly and quarterly PMs, also record drive motor current spikes, ±1 cm docking drift, wheel wear, and LiDAR window clarity.",
       "keyTerms": [
         {
           "term": "Inspection checklist",

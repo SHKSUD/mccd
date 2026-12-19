@@ -58,7 +58,7 @@
         "Understand the general process of establishing a new training lab",
         "Recognize validation steps before the lab is used for actual training"
       ],
-      "content": "Setting up a lab means more than just acquiring the required equipment. It means validating it works as an integrated environment - confirming network connectivity, testing the mapped floor space, and running through representative training scenarios before learners arrive. A lab that technically has all required components but hasn't been validated end-to-end risks disrupting an actual training session.",
+      "content": "Setting up a lab means more than just acquiring the required equipment.\n\nIt means validating it works as an integrated environment - confirming network connectivity, testing the mapped floor space, and running through representative training scenarios before learners arrive.\n\nA lab that technically has all required components but hasn't been validated end-to-end risks disrupting an actual training session.",
       "keyTerms": []
     },
     {
@@ -85,7 +85,7 @@
         "Understand considerations when DiFACTO's instructor network operates multiple labs",
         "Recognize the value of consistency across lab locations"
       ],
-      "content": "As DiFACTO's training program scales across multiple sites or partner locations, consistency across labs matters. A learner certified at one lab should have had a comparable training experience to one certified at another. Master Instructors play a role in maintaining this consistency, whether setting up a new lab location or auditing an existing one against the minimum specification.",
+      "content": "As DiFACTO's training program scales across multiple sites or partner locations, consistency across labs matters.\n\nA learner certified at one lab should have had a comparable training experience to one certified at another.\n\nMaster Instructors play a role in maintaining this consistency, whether setting up a new lab location or auditing an existing one against the minimum specification.",
       "keyTerms": []
     },
     {
@@ -96,7 +96,7 @@
         "Understand common categories of lab-specific technical issues",
         "Recognize the added pressure of troubleshooting with learners present"
       ],
-      "content": "Lab environment issues - network connectivity problems, a demonstration unit behaving unexpectedly - need quick resolution, since they directly disrupt a live training session. A production issue might tolerate a slower diagnostic pace; a live session can't. Having backup plans - alternate demonstration approaches, a secondary unit - for common failure points is part of being prepared to deliver training reliably.",
+      "content": "Lab environment issues - network connectivity problems, a demonstration unit behaving unexpectedly - need quick resolution, since they directly disrupt a live training session.\n\nA production issue might tolerate a slower diagnostic pace; a live session can't.\n\nHaving backup plans - alternate demonstration approaches, a secondary unit - for common failure points is part of being prepared to deliver training reliably.",
       "keyTerms": [],
       "microDecision": {
         "scenario": "{name}, setting up a new L2+ training lab, what is the minimum physical safety setup?",

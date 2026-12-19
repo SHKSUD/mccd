@@ -17,7 +17,7 @@
         "Understand why REST API access exists beyond the standard ANT interface",
         "Recognize which kinds of facilities and systems typically need custom integration"
       ],
-      "content": "Most sites run entirely through the standard ANT interface. However, some plants need MoRo tied to custom dashboards, third-party WMS platforms, or automated reporting tools. MoRo's REST API provides programmatic read and control access for those custom integrations.",
+      "content": "Most sites run entirely through the standard ANT interface.\n\nHowever, some plants need MoRo tied to custom dashboards, third-party WMS platforms, or automated reporting tools. MoRo's REST API provides programmatic read and control access for those custom integrations.",
       "keyTerms": [
         {
           "term": "REST API",
@@ -37,7 +37,7 @@
         "Understand the general categories of functionality available via the API",
         "Recognize the distinction between read access and control access"
       ],
-      "content": "The Fleet Manager REST API offers read endpoints (fleet status, mission history, battery health) and control endpoints (assigning or canceling missions). Authenticate on the dedicated OT VLAN using least-privilege tokens per your site's ANT API Reference. Always attach unique idempotency keys to dispatch requests, poll robot state (`idle`, `charging`, `faulted`), and verify buffer readiness so network retries never spawn duplicate missions.",
+      "content": "The Fleet Manager REST API offers read endpoints (fleet status, mission history, battery health) and control endpoints (assigning or canceling missions).\n\nAuthenticate on the dedicated OT VLAN using least-privilege tokens per your site's ANT API Reference.\n\nAlways attach unique idempotency keys to dispatch requests, poll robot state (`idle`, `charging`, `faulted`), and verify buffer readiness so network retries never spawn duplicate missions.",
       "keyTerms": [
         {
           "term": "Read access",
@@ -70,7 +70,7 @@
         "Understand the general principle of API authentication",
         "Recognize why access control matters for a system with physical-world control capability"
       ],
-      "content": "Because control-level API calls move physical robots on the floor, security is mandatory. Authenticate over an isolated OT VLAN using scoped, least-privilege API tokens per your site's ANT API Reference. Grant control access only to authorized production servers.",
+      "content": "Because control-level API calls move physical robots on the floor, security is mandatory.\n\nAuthenticate over an isolated OT VLAN using scoped, least-privilege API tokens per your site's ANT API Reference. Grant control access only to authorized production servers.",
       "keyTerms": [
         {
           "term": "Authentication",
@@ -86,7 +86,7 @@
         "Understand typical use cases for custom API integration",
         "Recognize when API integration is the right tool versus when it's unnecessary complexity"
       ],
-      "content": "Typical API uses include feeding fleet KPIs to plant dashboards or triggering missions from external WMS events. Do not build custom APIs if standard ANT workflows or 24V FANUC handshakes already cover the job. Keep integration complexity only where a clear gap exists."
+      "content": "Typical API uses include feeding fleet KPIs to plant dashboards or triggering missions from external WMS events.\n\nDo not build custom APIs if standard ANT workflows or 24V FANUC handshakes already cover the job. Keep integration complexity only where a clear gap exists."
     },
     {
       "sectionId": 5,
@@ -96,7 +96,7 @@
         "Understand the principle of testing API-triggered actions before production use",
         "Recognize the elevated risk of control-access testing compared to read-access testing"
       ],
-      "content": "Testing read-only API calls carries minimal risk, while testing control calls can move physical equipment. Always validate control-access integrations in a supervised, low-speed test window first. Follow the same caution taught in L2-M1, since external software sits further from direct floor visibility."
+      "content": "Testing read-only API calls carries minimal risk, while testing control calls can move physical equipment.\n\nAlways validate control-access integrations in a supervised, low-speed test window first. Follow the same caution taught in L2-M1, since external software sits further from direct floor visibility."
     },
     {
       "sectionId": 6,
@@ -106,7 +106,7 @@
         "Understand that an integration isn't a one-time build",
         "Recognize ongoing responsibilities once an integration is live"
       ],
-      "content": "Custom integrations require ongoing monitoring for failed requests, schema changes, or network timeouts. Treat them as maintained production systems, not one-off scripts. Document every REST payload schema, HTTP error code, retry rule, and webhook endpoint in the Site Integration Spec.",
+      "content": "Custom integrations require ongoing monitoring for failed requests, schema changes, or network timeouts.\n\nTreat them as maintained production systems, not one-off scripts. Document every REST payload schema, HTTP error code, retry rule, and webhook endpoint in the Site Integration Spec.",
       "microDecision": {
         "scenario": "{name}, a custom REST integration needs to trigger missions externally. What is mandatory before production use?",
         "options": [

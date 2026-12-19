@@ -17,7 +17,7 @@
         "Understand why multiple MoRo units are deployed together",
         "Recognize the operational shift from single-unit to fleet thinking"
       ],
-      "content": "Everything so far has addressed operating a single MoRo unit. Many deployments run multiple units simultaneously - for throughput (more units moving more material) or redundancy (coverage continues if one unit is down for maintenance). Fleet management is about thinking at the level of the whole operation, not just one robot.",
+      "content": "Everything so far has addressed operating a single MoRo unit.\n\nMany deployments run multiple units simultaneously - for throughput (more units moving more material) or redundancy (coverage continues if one unit is down for maintenance).\n\nFleet management is about thinking at the level of the whole operation, not just one robot.",
       "keyTerms": [
         {
           "term": "ANT",
@@ -42,7 +42,7 @@
         "Understand the general principle of multi-robot collision avoidance",
         "Recognize that this is handled automatically, not by you"
       ],
-      "content": "When multiple MoRo units share a floor, Fleet Manager tracks every unit's position and coordinates paths automatically. Operators do not manually steer units around each other. Your role is simply to understand that fleet-wide collision avoidance runs continuously in the background."
+      "content": "When multiple MoRo units share a floor, Fleet Manager tracks every unit's position and coordinates paths automatically.\n\nOperators do not manually steer units around each other. Your role is simply to understand that fleet-wide collision avoidance runs continuously in the background."
     },
     {
       "sectionId": 3,
@@ -52,7 +52,7 @@
         "Understand the general principle of how work gets distributed across units",
         "Know that fleet-level task assignment is largely automatic"
       ],
-      "content": "With multiple units available, Fleet Manager distributes missions based on factors like proximity, availability, and current load - again, largely automatic rather than something the operator manually assigns unit-by-unit. Refer to your site's ANT fleet documentation for the specific dashboard layout and dispatch rules configured for your deployment."
+      "content": "With multiple units available, Fleet Manager distributes missions based on factors like proximity, availability, and current load - again, largely automatic rather than something you manually assigns unit-by-unit. Refer to your site's ANT fleet documentation for the specific dashboard layout and dispatch rules configured for your deployment."
     },
     {
       "sectionId": 4,
@@ -82,7 +82,7 @@
         "Understand what a deadlock is in a multi-robot context",
         "Know that the system is designed to resolve deadlocks automatically"
       ],
-      "content": "A deadlock happens when two or more units wait on each other and neither can move. Fleet Manager normally detects this and reroutes one unit automatically. However, if two units remain stalled for more than 60–90 seconds, do not assume it will clear itself. Pause the lower-priority unit in ANT Fleet Manager or escalate to your line supervisor.",
+      "content": "A deadlock happens when two or more units wait on each other and neither can move.\n\nFleet Manager normally detects this and reroutes one unit automatically. However, if two units remain stalled for more than 60–90 seconds, do not assume it will clear itself.\n\nPause the lower-priority unit in ANT Fleet Manager or escalate to your line supervisor.",
       "keyTerms": [
         {
           "term": "deadlock",
@@ -98,7 +98,7 @@
         "Understand the general concept of a fleet-wide dashboard view",
         "Recognize the shift in monitoring approach at fleet scale"
       ],
-      "content": "Monitoring a fleet means watching for patterns across all units rather than staring at one screen continuously. Once you know what normal fleet flow looks like, a single delayed or stalled unit stands out immediately. Use your facility's ANT fleet-overview screen to spot deviations early.",
+      "content": "Monitoring a fleet means watching for patterns across all units rather than staring at one screen continuously.\n\nOnce you know what normal fleet flow looks like, a single delayed or stalled unit stands out immediately. Use your facility's ANT fleet-overview screen to spot deviations early.",
       "microDecision": {
         "scenario": "{name}, two MoRo units meet at a narrow single-lane intersection and both pause. What should you do?",
         "options": [

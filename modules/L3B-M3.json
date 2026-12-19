@@ -37,7 +37,7 @@
         "Understand how to assess a facility for zone configuration needs",
         "Recognize factors that suggest a dedicated zone is needed"
       ],
-      "content": "Zone design starts with real floor traffic patterns. Identify high-density intersections, narrow single-lane corridors, and time-critical production routes. Light-traffic floors need minimal zoning, while busy multi-robot cells rely on clear speed and priority rules.",
+      "content": "Zone design starts with real floor traffic patterns.\n\nIdentify high-density intersections, narrow single-lane corridors, and time-critical production routes.\n\nLight-traffic floors need minimal zoning, while busy multi-robot cells rely on clear speed and priority rules.",
       "video": {
         "id": "V024",
         "src": "videos/V024.mp4",
@@ -88,7 +88,7 @@
         "Understand how to validate zone configuration before full operational reliance",
         "Know that congestion or deadlock tendencies may only appear once more units are active"
       ],
-      "content": "Test zone configurations under realistic multi-unit traffic before releasing them to production. A layout that runs smoothly with one robot can deadlock when three units meet at a corridor. Load-testing exposes queuing bottlenecks early.",
+      "content": "Test zone configurations under realistic multi-unit traffic before releasing them to production.\n\nA layout that runs smoothly with one robot can deadlock when three units meet at a corridor. Load-testing exposes queuing bottlenecks early.",
       "keyTerms": [
         {
           "term": "Deadlock",

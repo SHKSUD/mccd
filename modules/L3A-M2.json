@@ -17,7 +17,7 @@
         "Understand the economic logic of preventive maintenance",
         "Recognize the relationship between scheduled maintenance and uptime"
       ],
-      "content": "Preventive maintenance (PM) prevents expensive unplanned downtime. Waiting for a part to fail costs more in lost production and secondary damage than servicing it early. The goal is steady, scheduled care that keeps the fleet predictable."
+      "content": "Preventive maintenance (PM) prevents expensive unplanned downtime.\n\nWaiting for a part to fail costs more in lost production and secondary damage than servicing it early. The goal is steady, scheduled care that keeps the fleet predictable."
     },
     {
       "sectionId": 2,
@@ -28,7 +28,8 @@
         "Recognize that schedules are typically based on usage, not just calendar time"
       ],
       "content": [
-        "PM intervals combine calendar time with actual usage, such as operating hours and completed cycles. A unit running three shifts needs service sooner than a single-shift unit on the same calendar schedule. Always verify exact component intervals in your unit's DiFACTO Maintenance Manual."
+        "PM intervals combine calendar time with actual usage, such as operating hours and completed cycles.",
+        "A unit running three shifts needs service sooner than a single-shift unit on the same calendar schedule. Always verify exact component intervals in your unit's DiFACTO Maintenance Manual."
       ],
       "keyTerms": [
         {
@@ -49,7 +50,7 @@
         "Understand the general categories of mechanical inspection",
         "Know which mechanical components are checked for wear"
       ],
-      "content": "Mechanical PM checks protect traction, docking repeatability, and CERT hardware across A-250, A-600, and A-1200 units:\n- Daily: clean LiDAR windows with lint-free optical cloth, test E-stops, and clear wheel debris.\n- Weekly: verify ±1 cm docking repeatability, clean charging contacts, and test holding brakes.\n- Quarterly (500-hr): inspect wheel tread, caster bearings, CERT fastener torque, and harness strain reliefs per the Maintenance Manual.\n\nConfirmed DiFACTO PM intervals: clean LiDAR optics every 24 hours (environment-dependent), torque-check chassis fasteners every 90 days, and replace drive wheels every 365 days."
+      "content": "Mechanical PM checks protect traction, docking repeatability, and CERT hardware across A-250, A-600, and A-1200 units:\n- Daily: clean LiDAR windows with lint-free optical cloth, test E-stops, and clear wheel debris.\n\n- Weekly: verify ±1 cm docking repeatability, clean charging contacts, and test holding brakes.\n\n- Quarterly (500-hr): inspect wheel tread, caster bearings, CERT fastener torque, and harness strain reliefs per the Maintenance Manual.\n\nConfirmed DiFACTO PM intervals: clean LiDAR optics every 24 hours (environment-dependent), torque-check chassis fasteners every 90 days, and replace drive wheels every 365 days."
     },
     {
       "sectionId": 4,

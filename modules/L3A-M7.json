@@ -17,7 +17,7 @@
         "Understand the purpose of a timed field drill as a capstone assessment",
         "Recognize the difference between knowing procedures and performing them under pressure"
       ],
-      "content": "The L3A field drill tests your full technician toolkit under realistic pressure:\n- Diagnose unfamiliar fault presentations without step-by-step prompts.\n- Work safely under time pressure while maintaining DiFACTO EMG + Back-Drawer DC Isolator discipline.\n- Decide accurately when to repair in the field versus escalate to DiFACTO engineering.",
+      "content": "The L3A field drill tests your full technician toolkit under realistic pressure:\n- Diagnose unfamiliar fault presentations without step-by-step prompts.\n\n- Work safely under time pressure while maintaining DiFACTO EMG + Back-Drawer DC Isolator discipline. - Decide accurately when to repair in the field versus escalate to DiFACTO engineering.",
       "keyTerms": [
         {
           "term": "IMR (Intelligent Mobile Robot)",
@@ -102,7 +102,7 @@
         "Understand how this module completes the L3A certification requirement",
         "Recognize what DiFACTO Certified IMR Technician status represents"
       ],
-      "content": "Passing this drill alongside Modules 1–6 prepares you for DiFACTO Certified IMR Technician assessment. Never close a repair until you run a functional test inside a cleared 2.0 m zone. Finally, brief the shift supervisor on the root cause, parts replaced, and safe return-to-service status.",
+      "content": "Passing this drill alongside Modules 1–6 prepares you for DiFACTO Certified IMR Technician assessment.\n\nNever close a repair until you run a functional test inside a cleared 2.0 m zone. Finally, brief the shift supervisor on the root cause, parts replaced, and safe return-to-service status.",
       "microDecision": {
         "scenario": "{name}, during a timed field drill you are tempted to skip the 5-minute DC bleed-down wait after opening the back-drawer isolator. What is the rule?",
         "options": [

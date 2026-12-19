@@ -17,7 +17,7 @@
         "Understand the distinct skill set required to teach, separate from technical competency",
         "Recognize why L5 requires senior practitioner status as a prerequisite"
       ],
-      "content": "Being highly skilled at MoRo operation, maintenance, or programming doesn't automatically make someone a good instructor. Teaching is a distinct skill. L5 exists to build that skill deliberately in people who already have deep technical competency - hence the L4A/L4B prerequisite - rather than assuming expertise transfers automatically to teaching ability.",
+      "content": "Being highly skilled at MoRo operation, maintenance, or programming doesn't automatically make someone a good instructor.\n\nTeaching is a distinct skill.\n\nL5 exists to build that skill deliberately in people who already have deep technical competency - hence the L4A/L4B prerequisite - rather than assuming expertise transfers automatically to teaching ability.",
       "keyTerms": []
     },
     {
@@ -28,7 +28,7 @@
         "Understand general principles of adult learning relevant to technical training",
         "Know that adults engage best with material connected to their actual job"
       ],
-      "content": "Adult learners generally engage best with material connected to practical relevance. Why does this matter for their actual job? That question matters more than abstract theory for its own sake. This curriculum has consistently used this principle - real-world comparisons, role-specific content. Understanding why that approach works is foundational to teaching it effectively to others, not just following the pattern without understanding it.",
+      "content": "Adult learners generally engage best with material connected to practical relevance.\n\nWhy does this matter for their actual job? That question matters more than abstract theory for its own sake.\n\nThis curriculum has consistently used this principle - real-world comparisons, role-specific content.\n\nUnderstanding why that approach works is foundational to teaching it effectively to others, not just following the pattern without understanding it.",
       "keyTerms": [
         {
           "term": "adult learning",
@@ -69,7 +69,7 @@
         "Understand common signs that a learner is struggling with material",
         "Know that asking learners to explain back is one way to detect struggle"
       ],
-      "content": "Learner struggle often shows up as hesitation, repeated questions on the same point, or avoidance of hands-on practice. These are signals worth addressing directly, rather than moving on and hoping understanding catches up. Effective instructors check for understanding actively - asking learners to explain back, not just asking 'any questions?' - rather than assuming silence means comprehension.",
+      "content": "Learner struggle often shows up as hesitation, repeated questions on the same point, or avoidance of hands-on practice.\n\nThese are signals worth addressing directly, rather than moving on and hoping understanding catches up.\n\nEffective instructors check for understanding actively - asking learners to explain back, not just asking 'any questions?' - rather than assuming silence means comprehension.",
       "keyTerms": [
         {
           "term": "checking for understanding",
@@ -85,7 +85,7 @@
         "Understand principles of effective feedback during skills training",
         "Know that effective feedback is specific and given close to the action"
       ],
-      "content": "Effective feedback is specific, pointing to exactly what to adjust rather than vague encouragement or criticism. It's also timely, given close to the action rather than saved for a general summary later. The goal is helping a learner improve their next attempt, not just evaluating their last one. Feedback framed this way tends to be received better and acted on more effectively.",
+      "content": "Effective feedback is specific, pointing to exactly what to adjust rather than vague encouragement or criticism.\n\nIt's also timely, given close to the action rather than saved for a general summary later. The goal is helping a learner improve their next attempt, not just evaluating their last one.\n\nFeedback framed this way tends to be received better and acted on more effectively.",
       "keyTerms": [
         {
           "term": "corrective feedback",

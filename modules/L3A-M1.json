@@ -33,7 +33,7 @@
         "Distinguish between preventive, predictive, and corrective maintenance",
         "Understand why a mix of approaches is used rather than one alone"
       ],
-      "content": "Maintenance work falls into three distinct categories:\n- Preventive (PM): scheduled service based on calendar time and operating hours.\n- Predictive (PdM): early intervention triggered by wear trends before breakdown.\n- Corrective: repairing or replacing a component after it fails.\n\nA disciplined program leans on preventive and predictive care so corrective repairs stay rare.",
+      "content": "Maintenance work falls into three distinct categories:\n- Preventive (PM): scheduled service based on calendar time and operating hours.\n\n- Predictive (PdM): early intervention triggered by wear trends before breakdown. - Corrective: repairing or replacing a component after it fails.\n\nA disciplined program leans on preventive and predictive care so corrective repairs stay rare.",
       "keyTerms": [
         {
           "term": "preventive maintenance",
@@ -67,7 +67,9 @@
         "Recognize that different component categories need different maintenance approaches"
       ],
       "content": [
-        "MoRo maintenance covers four primary subsystems, each with distinct wear behavior:\n- Mechanical: drive wheels, casters, fasteners, and CERT actuators (gradual physical wear).\n- Sensing: safety LiDAR windows and encoders (contamination or alignment drift).\n- Power: LFP battery packs and wireless charging contacts (thermal and cycle aging).\n- Software/firmware: periodic ANT and controller updates (binary pass/fail behavior)."
+        "MoRo maintenance covers four primary subsystems, each with distinct wear behavior:\n- Mechanical: drive wheels, casters, fasteners, and CERT actuators (gradual physical wear).",
+        "- Sensing: safety LiDAR windows and encoders (contamination or alignment drift). - Power: LFP battery packs and wireless charging contacts (thermal and cycle aging).",
+        "- Software/firmware: periodic ANT and controller updates (binary pass/fail behavior)."
       ]
     },
     {
@@ -78,7 +80,7 @@
         "Understand the role of maintenance records in technician work",
         "Know what a complete maintenance record typically includes"
       ],
-      "content": "Every maintenance action—preventive, predictive, or corrective—must be logged with what was done, when, and why. Consistent records turn single repairs into fleet-wide insight. Over time, those logs reveal recurring wear patterns that no isolated visit would show."
+      "content": "Every maintenance action—preventive, predictive, or corrective—must be logged with what was done, when, and why.\n\nConsistent records turn single repairs into fleet-wide insight. Over time, those logs reveal recurring wear patterns that no isolated visit would show."
     },
     {
       "sectionId": 5,
@@ -88,7 +90,7 @@
         "Understand how safety procedures during maintenance differ from operational safety",
         "Recognize EMG + Back-Drawer DC Isolation as a foundational maintenance safety practice"
       ],
-      "content": "Isolate all hazardous energy before opening covers or servicing harnesses using the 4-point DiFACTO EMG + Back-Drawer DC Isolator sequence:\n- De-queue & chock: remove MoRo from the ANT Fleet Manager dispatch queue, park in the maintenance bay, and chock the wheels.\n- Zero mechanical potential: lower any CERT Lifter or MMT deck to its mechanical rest position.\n- Lock & tag DC power: switch the main DC breaker OFF and attach your personal EMG + DC Isolation padlock and tag.\n- Verify 0 V DC: let drive bus capacitors bleed down and confirm 0 V DC with a calibrated meter at service terminals.",
+      "content": "Isolate all hazardous energy before opening covers or servicing harnesses using the 4-point DiFACTO EMG + Back-Drawer DC Isolator sequence:\n- De-queue & chock: remove MoRo from the ANT Fleet Manager dispatch queue, park in the maintenance bay, and chock the wheels.\n\n- Zero mechanical potential: lower any CERT Lifter or MMT deck to its mechanical rest position. - Lock & tag DC power: switch the main DC breaker OFF and attach your personal EMG + DC Isolation padlock and tag.\n\n- Verify 0 V DC: let drive bus capacitors bleed down and confirm 0 V DC with a calibrated meter at service terminals.",
       "keyTerms": [
         {
           "term": "EMG + DC Isolation (EMG + Back-Drawer DC Isolation)",

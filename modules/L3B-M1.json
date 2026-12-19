@@ -17,7 +17,7 @@
         "Understand how the Programmer role differs from the Operator role",
         "Recognize the scope of this track relative to L2's mission coverage"
       ],
-      "content": "L2 taught you to assign, monitor, and work with missions that already existed. The Programmer track teaches you to build them - defining new missions, mapping new spaces, and commissioning MoRo for use at new sites. This is a creation and configuration role, not just an operational one.",
+      "content": "L2 taught you to assign, monitor, and work with missions that already existed.\n\nThe Programmer track teaches you to build them - defining new missions, mapping new spaces, and commissioning MoRo for use at new sites. This is a creation and configuration role, not just an operational one.",
       "keyTerms": [
         {
           "term": "ANT",
@@ -33,7 +33,7 @@
         "Understand the building blocks of a programmed mission",
         "Recognize how waypoints and conditions combine into a complete mission"
       ],
-      "content": "Programmed missions connect map waypoints in a defined sequence, often using conditional logic from L2-M6. In ANT Fleet Manager, package repetitive moves like pickup, dock, or charge into reusable sub-missions. Use clear STATION_ACTION_STATE names (such as CNC02_LOAD_RAW) so operators and logs identify intent immediately.",
+      "content": "Programmed missions connect map waypoints in a defined sequence, often using conditional logic from L2-M6.\n\nIn ANT Fleet Manager, package repetitive moves like pickup, dock, or charge into reusable sub-missions.\n\nUse clear STATION_ACTION_STATE names (such as CNC02_LOAD_RAW) so operators and logs identify intent immediately.",
       "keyTerms": [
         {
           "term": "waypoint",
@@ -58,7 +58,7 @@
         "Describe what a waypoint must satisfy: reachability and clearance",
         "Recognize considerations for reliable waypoint placement"
       ],
-      "content": "Setting a waypoint means marking a specific location on MoRo's map as a reference point a mission can use - a pickup station, a drop point, a staging area. Reliable waypoint placement considers factors like reachability (can MoRo actually navigate to and stop precisely at this location) and clearance (is there enough space for the operation intended at that point). Follow your facility's ANT Server programming guide for the exact waypoint-creation workflow on your deployed version.",
+      "content": "Setting a waypoint means marking a specific location on MoRo's map as a reference point a mission can use - a pickup station, a drop point, a staging area.\n\nReliable waypoint placement considers factors like reachability (can MoRo actually navigate to and stop precisely at this location) and clearance (is there enough space for the operation intended at that point).\n\nFollow your facility's ANT Server programming guide for the exact waypoint-creation workflow on your deployed version.",
       "keyTerms": [
         {
           "term": "Reachability",
@@ -90,7 +90,7 @@
         "Know that a newly programmed mission is tested and refined iteratively before routine use",
         "Understand what additional scrutiny a newly programmed mission needs compared to a pre-existing one"
       ],
-      "content": "Newly programmed missions require disciplined iteration—adjusting waypoints, timeouts, and sequences—before routine shift use; follow this 3-stage validation order:\n- Unloaded dry run: verify logic and waypoint reachability without a live load.\n- Supervised single-unit run: confirm smooth transit, ±1 cm docking, and obstacle behavior on the floor.\n- Controlled fleet rollout: release to production units only after repeatable clean passes."
+      "content": "Newly programmed missions require disciplined iteration—adjusting waypoints, timeouts, and sequences—before routine shift use; follow this 3-stage validation order:\n- Unloaded dry run: verify logic and waypoint reachability without a live load.\n\n- Supervised single-unit run: confirm smooth transit, ±1 cm docking, and obstacle behavior on the floor. - Controlled fleet rollout: release to production units only after repeatable clean passes."
     },
     {
       "sectionId": 6,
