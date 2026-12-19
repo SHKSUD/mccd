@@ -79,7 +79,7 @@
         "Understand how MMT and Lifter modules coordinate with fixed stations",
         "Recognize handshake timing and latch-verification requirements"
       ],
-      "content": "MMT docking and Lifter transfers require precise positioning and confirmed mechanical engagement at fixed stations. Handshake timing from L3B-M4 must wait for verified limit-switch or sensor confirmation that lift positioning or MMT latching is complete before signaling ready. Otherwise you risk a premature signal exchange or a dropped transfer.",
+      "content": "MMT docking and Lifter transfers require precise positioning and confirmed mechanical engagement at fixed stations.\n\nHandshake timing from L3B-M4 must wait for verified limit-switch or sensor confirmation that lift positioning or MMT latching is complete before signaling ready.\n\nOtherwise you risk a premature signal exchange or a dropped transfer.",
       "keyTerms": []
     },
     {

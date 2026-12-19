@@ -28,7 +28,7 @@
         "Understand general factors influencing how many units a cell requires",
         "Recognize the trade-offs involved in fleet sizing decisions"
       ],
-      "content": "Model cell fleet size from real shift demand instead of guessing, balancing three engineering inputs:\n- Hourly move demand: calculate peak cycles per hour and route travel plus dock dwell times.\n- Physical footprint: size aisles, turning radii, and off-aisle staging pockets around the largest deployed variant (`A-250`, `A-600`, or `A-1200`) plus ISO 3691-4 margins.\n- Redundancy & charging: place opportunity chargers near peak-demand hubs and size spare capacity for PM windows.",
+      "content": "Model cell fleet size from real shift demand instead of guessing, balancing three engineering inputs:\n- Hourly move demand: calculate peak cycles per hour and route travel plus dock dwell times.\n\n- Physical footprint: size aisles, turning radii, and off-aisle staging pockets around the largest deployed variant (`A-250`, `A-600`, or `A-1200`) plus ISO 3691-4 margins.\n\n- Redundancy & charging: place opportunity chargers near peak-demand hubs and size spare capacity for PM windows.",
       "keyTerms": [
         {
           "term": "throughput",
@@ -57,7 +57,7 @@
         "Understand spatial design considerations specific to multiple coordinated units",
         "Recognize how this connects to zone management (shared paths and reserved routes)"
       ],
-      "content": "Spatial design for a multi-robot cell builds directly on zone management - the shared paths and reserved routes that Programmers configure in L3B-M3. That means identifying where shared paths and reserved routes make sense given the physical layout. It also means ensuring adequate clearance for multiple units operating simultaneously, without creating chronic congestion points.",
+      "content": "Spatial design for a multi-robot cell builds directly on zone management - the shared paths and reserved routes that Programmers configure in L3B-M3.\n\nThat means identifying where shared paths and reserved routes make sense given the physical layout.\n\nIt also means ensuring adequate clearance for multiple units operating simultaneously, without creating chronic congestion points.",
       "keyTerms": []
     },
     {
@@ -68,7 +68,7 @@
         "Understand the added complexity when multiple units interact with the same fixed equipment",
         "Recognize queuing and sequencing considerations"
       ],
-      "content": "When multiple MoRo units need to interact with the same fixed machine - the same CNC station, for example - the cell design needs to handle queuing. Units need to wait their turn appropriately rather than conflicting. This builds on the request-ready-complete handshake used with fixed machines (taught to Programmers in L3B-M4), now applied where multiple units compete for the same resource.",
+      "content": "When multiple MoRo units need to interact with the same fixed machine - the same CNC station, for example - the cell design needs to handle queuing.\n\nUnits need to wait their turn appropriately rather than conflicting.\n\nThis builds on the request-ready-complete handshake used with fixed machines (taught to Programmers in L3B-M4), now applied where multiple units compete for the same resource.",
       "keyTerms": [
         {
           "term": "CNC (Computer Numerical Control)",
@@ -88,7 +88,7 @@
         "Understand the principle of graceful degradation in multi-robot cell design",
         "Recognize why this matters for operational resilience"
       ],
-      "content": "A well-designed multi-robot cell continues operating at reduced capacity if one unit goes offline for maintenance or a fault. The entire cell's throughput shouldn't collapse just because one unit is down. Designing for this means avoiding single points of failure, where the whole cell's function depends on every unit being simultaneously available.",
+      "content": "A well-designed multi-robot cell continues operating at reduced capacity if one unit goes offline for maintenance or a fault.\n\nThe entire cell's throughput shouldn't collapse just because one unit is down.\n\nDesigning for this means avoiding single points of failure, where the whole cell's function depends on every unit being simultaneously available.",
       "keyTerms": [
         {
           "term": "single point of failure",
@@ -108,7 +108,7 @@
         "Know to validate a cell design in steps, starting with fewer units, before full deployment",
         "Recognize the value of phased rollout for multi-unit deployments"
       ],
-      "content": "Validating a multi-robot cell design benefits from a phased approach. Start with fewer units than the final target. Confirm coordination behaves as expected. Then scale up incrementally, rather than deploying the full fleet size at once. This mirrors the broader principle of validating incrementally, consistent with testing practices covered throughout this curriculum.",
+      "content": "Validating a multi-robot cell design benefits from a phased approach.\n\nStart with fewer units than the final target. Confirm coordination behaves as expected.\n\nThen scale up incrementally, rather than deploying the full fleet size at once.\n\nThis mirrors the broader principle of validating incrementally, consistent with testing practices covered throughout this curriculum.",
       "keyTerms": [],
       "microDecision": {
         "scenario": "{name}, in a multi-robot cell serving one CNC, how do you prevent queue deadlocks?",

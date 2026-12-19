@@ -53,7 +53,7 @@
         "Understand the general concept of performance level under EN ISO 13849",
         "Recognize that safety design requirements scale with assessed risk"
       ],
-      "content": "EN ISO 13849-1 defines Performance Levels (PL a–e) from hazard severity, exposure, and avoidance; MoRo industrial cells typically target PL d / Category 3:\n- Dual-channel inputs: OSSD safety LiDARs (2.0 m warn / 0.8 m stop) and dual-channel E-stops feed a cross-monitored Safety PLC.\n- Redundant outputs: the Safety PLC drives redundant contactors K1/K2 with External Device Monitoring (EDM) into Safe Torque Off (STO).\n- Contactor-weld detection: if K1 welds closed, EDM stays FALSE and blocks Safety Reset until K1 is replaced.",
+      "content": "EN ISO 13849-1 defines Performance Levels (PL a–e) from hazard severity, exposure, and avoidance; MoRo industrial cells typically target PL d / Category 3:\n- Dual-channel inputs: OSSD safety LiDARs (2.0 m warn / 0.8 m stop) and dual-channel E-stops feed a cross-monitored Safety PLC.\n\n- Redundant outputs: the Safety PLC drives redundant contactors K1/K2 with External Device Monitoring (EDM) into Safe Torque Off (STO).\n\n- Contactor-weld detection: if K1 welds closed, EDM stays FALSE and blocks Safety Reset until K1 is replaced.",
       "keyTerms": [
         {
           "term": "performance level",
@@ -77,7 +77,7 @@
         "Understand the general approach to connecting MoRo's safety behavior with a cell's safety PLC",
         "Recognize why this integration needs careful design, not just functional connection"
       ],
-      "content": "Inside an automated cell, MoRo's E-stop and safety zones must link cleanly with the cell's Safety PLC. For example, pressing a cell E-stop must halt both fixed machinery and MoRo. Engineers must validate that the combined loop—not just each device alone—achieves the required Performance Level.",
+      "content": "Inside an automated cell, MoRo's E-stop and safety zones must link cleanly with the cell's Safety PLC.\n\nFor example, pressing a cell E-stop must halt both fixed machinery and MoRo. Engineers must validate that the combined loop—not just each device alone—achieves the required Performance Level.",
       "keyTerms": [
         {
           "term": "safety PLC",
@@ -103,7 +103,7 @@
         "Understand what safety design documentation typically requires",
         "Recognize why this documentation matters for compliance and audit purposes"
       ],
-      "content": "Safety PLC engineering requires formal compliance documentation under EN ISO 13849. Record the task-based risk assessment, target Performance Level, circuit architecture, and validation test results. This dossier gives auditors and future engineers proof that the cell stays safe after any modification.",
+      "content": "Safety PLC engineering requires formal compliance documentation under EN ISO 13849.\n\nRecord the task-based risk assessment, target Performance Level, circuit architecture, and validation test results.\n\nThis dossier gives auditors and future engineers proof that the cell stays safe after any modification.",
       "keyTerms": []
     },
     {

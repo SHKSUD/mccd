@@ -40,7 +40,7 @@
         "Understand the general cycle of a CNC machine tending operation",
         "Recognize where the handshake sits within this cycle"
       ],
-      "content": "In a CNC tending cycle, MoRo delivers raw blanks, executes the L3B-M4 handshake, waits for machining, and retrieves finished parts; verify six interlocks before asserting `Cell_Ready` -> `Transfer_Execute` -> `Transfer_Complete`:\n- CNC state: machining cycle complete and spindle confirmed at 0 RPM.\n- Cell safety: guard door interlocked and FANUC tending arm at Safe Home.\n- Floor & dock: bay clear of coolant or chips, MoRo docked within ±1 cm with holding brakes engaged.",
+      "content": "In a CNC tending cycle, MoRo delivers raw blanks, executes the L3B-M4 handshake, waits for machining, and retrieves finished parts; verify six interlocks before asserting `Cell_Ready` -> `Transfer_Execute` -> `Transfer_Complete`:\n- CNC state: machining cycle complete and spindle confirmed at 0 RPM.\n\n- Cell safety: guard door interlocked and FANUC tending arm at Safe Home. - Floor & dock: bay clear of coolant or chips, MoRo docked within ±1 cm with holding brakes engaged.",
       "keyTerms": [
         {
           "term": "handshake",
@@ -76,7 +76,7 @@
         "Understand how cycle timing affects overall production throughput",
         "Recognize the relationship between MoRo's cycle time and CNC processing time"
       ],
-      "content": "MoRo's tending cycle repeats continuously alongside the CNC's own processing cycle, so timing matters significantly. If MoRo's cycle is slower than the CNC's processing time, MoRo becomes the bottleneck. If it's much faster, MoRo sits idle waiting. Optimizing this relationship, connecting to the cycle time concepts introduced in L2-M6, is central to getting real throughput value from the integration.",
+      "content": "MoRo's tending cycle repeats continuously alongside the CNC's own processing cycle, so timing matters significantly.\n\nIf MoRo's cycle is slower than the CNC's processing time, MoRo becomes the bottleneck. If it's much faster, MoRo sits idle waiting.\n\nOptimizing this relationship, connecting to the cycle time concepts introduced in L2-M6, is central to getting real throughput value from the integration.",
       "keyTerms": [
         {
           "term": "cycle time",
@@ -92,7 +92,7 @@
         "Understand common exception scenarios in machine tending",
         "Know that good exception handling pauses cleanly and alerts appropriately"
       ],
-      "content": "A continuous tending cycle needs explicit handling for exceptions - a part that fails quality inspection, a CNC fault mid-cycle, a material shortage. Well-designed exception handling keeps these scenarios from cascading into larger production disruptions. It pauses cleanly and alerts appropriately, rather than leaving the cell in an ambiguous state.",
+      "content": "A continuous tending cycle needs explicit handling for exceptions - a part that fails quality inspection, a CNC fault mid-cycle, a material shortage.\n\nWell-designed exception handling keeps these scenarios from cascading into larger production disruptions. It pauses cleanly and alerts appropriately, rather than leaving the cell in an ambiguous state.",
       "keyTerms": [
         {
           "term": "exception handling",
@@ -108,7 +108,7 @@
         "Know that a continuous-cycle setup needs an extended continuous test period",
         "Understand what extended validation looks like for this use case"
       ],
-      "content": "Given how central this use case is, validation should extend beyond a handful of test cycles. Run an extended continuous test period instead - one that surfaces issues only visible after many repetitions. This is similar in principle to the repeated-cycle testing emphasized for handshake configuration in L3B-M4, but applied to the full tending cycle over a longer duration.",
+      "content": "Given how central this use case is, validation should extend beyond a handful of test cycles.\n\nRun an extended continuous test period instead - one that surfaces issues only visible after many repetitions.\n\nThis is similar in principle to the repeated-cycle testing emphasized for handshake configuration in L3B-M4, but applied to the full tending cycle over a longer duration.",
       "keyTerms": [],
       "microDecision": {
         "scenario": "{name}, in continuous CNC machine tending, a part fails inspection mid-cycle. What must the cell logic do?",

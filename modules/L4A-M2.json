@@ -37,7 +37,7 @@
         "Understand the general pattern of event-triggered mission assignment",
         "Recognize common production events that might trigger a MoRo mission"
       ],
-      "content": "When an MES finishes a production run or a WMS releases an order, that event triggers a MoRo mission automatically—removing manual dispatch. Under the MoRo integration contract, MES owns order priority and inventory state, while ANT Fleet Manager owns physical traffic and charging. Publish milestones (`accepted`, `arrived_pickup`, `load_confirmed`, `arrived_dropoff`, `completed`, `faulted`) with store-and-forward reconciliation across IT glitches.",
+      "content": "When an MES finishes a production run or a WMS releases an order, that event triggers a MoRo mission automatically—removing manual dispatch.\n\nUnder the MoRo integration contract, MES owns order priority and inventory state, while ANT Fleet Manager owns physical traffic and charging.\n\nPublish milestones (`accepted`, `arrived_pickup`, `load_confirmed`, `arrived_dropoff`, `completed`, `faulted`) with store-and-forward reconciliation across IT glitches.",
       "keyTerms": [],
       "video": {
         "id": "V026",
@@ -57,7 +57,7 @@
         "Understand the reverse direction of integration - MoRo reporting into MES/WMS",
         "Recognize why this reporting matters for production visibility"
       ],
-      "content": "MES/WMS integration works in two directions. Production events trigger MoRo missions downward, and MoRo sends completion or fault updates back upward. That closed loop keeps inventory and production records accurate without manual data entry.",
+      "content": "MES/WMS integration works in two directions.\n\nProduction events trigger MoRo missions downward, and MoRo sends completion or fault updates back upward. That closed loop keeps inventory and production records accurate without manual data entry.",
       "keyTerms": [
         {
           "term": "system of record",
@@ -93,7 +93,7 @@
         "Understand why integration failure handling needs explicit design",
         "Recognize the risk of an integration that fails silently"
       ],
-      "content": "Networks and servers drop briefly on real plant floors, so integrations must recover without ghost missions or stranded robots. Suppose MES hits a 90-second HTTP 503 outage while an A-600 tends CNC-02. Unique `idempotency_key` values block duplicate dispatches when MES retries. Meanwhile, ANT buffers `IN_PROGRESS` and `COMPLETED` webhooks locally and replays them once HTTP 200 returns.",
+      "content": "Networks and servers drop briefly on real plant floors, so integrations must recover without ghost missions or stranded robots.\n\nSuppose MES hits a 90-second HTTP 503 outage while an A-600 tends CNC-02. Unique `idempotency_key` values block duplicate dispatches when MES retries.\n\nMeanwhile, ANT buffers `IN_PROGRESS` and `COMPLETED` webhooks locally and replays them once HTTP 200 returns.",
       "keyTerms": []
     },
     {
@@ -104,7 +104,7 @@
         "Know that MES/WMS integration testing covers both directions: triggering and reporting",
         "Recognize the importance of testing both trigger and reporting directions"
       ],
-      "content": "Validate MES/WMS integration in both directions before production go-live. First confirm that production events trigger the right ANT missions. Separately confirm that mission completion and fault webhooks update MES/WMS records cleanly.",
+      "content": "Validate MES/WMS integration in both directions before production go-live.\n\nFirst confirm that production events trigger the right ANT missions. Separately confirm that mission completion and fault webhooks update MES/WMS records cleanly.",
       "keyTerms": [],
       "microDecision": {
         "scenario": "{name}, an MES/WMS order retry arrives with the same idempotency_key after a brief Wi-Fi drop. How should the ANT Server integration handle it?",

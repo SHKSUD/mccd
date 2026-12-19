@@ -28,7 +28,7 @@
         "Understand general architectural considerations that change at multi-plant scale",
         "Recognize the difference between a pattern that works for one cell and one that scales"
       ],
-      "content": "A single-cell setup rarely survives 10-plant rollout unchanged; scale cleanly from 3 to 30+ units with four architecture rules:\n- Standardized interfaces: enforce uniform station handshakes and zoned traffic locks across sites.\n- High availability: run UPS-backed Fleet Manager servers with automated nightly map and config backups.\n- Canary rollouts: validate firmware updates on 1–2 pilot units before fleet-wide deployment.",
+      "content": "A single-cell setup rarely survives 10-plant rollout unchanged; scale cleanly from 3 to 30+ units with four architecture rules:\n- Standardized interfaces: enforce uniform station handshakes and zoned traffic locks across sites.\n\n- High availability: run UPS-backed Fleet Manager servers with automated nightly map and config backups. - Canary rollouts: validate firmware updates on 1–2 pilot units before fleet-wide deployment.",
       "keyTerms": []
     },
     {
@@ -39,7 +39,7 @@
         "Understand how network and infrastructure considerations change across multiple sites",
         "Recognize centralized versus distributed infrastructure trade-offs"
       ],
-      "content": "Scaling across multiple factories requires separating real-time floor control from enterprise reporting:\n- Local site autonomy: run a dedicated ANT Fleet Manager on each plant's isolated OT VLAN so WAN outages or latency never stall live traffic or opportunity charging.\n- Centralized enterprise rollup: stream read-only utilization, MTBF/MTTR, and alarm summaries upward via TLS-secured APIs or OPC-UA gateways.\n- Site standard baseline: match network VLANs, Wi-Fi roaming (802.11r/k/v), and backup runbooks to DiFACTO's Site Integration Specification.",
+      "content": "Scaling across multiple factories requires separating real-time floor control from enterprise reporting:\n- Local site autonomy: run a dedicated ANT Fleet Manager on each plant's isolated OT VLAN so WAN outages or latency never stall live traffic or opportunity charging.\n\n- Centralized enterprise rollup: stream read-only utilization, MTBF/MTTR, and alarm summaries upward via TLS-secured APIs or OPC-UA gateways.\n\n- Site standard baseline: match network VLANs, Wi-Fi roaming (802.11r/k/v), and backup runbooks to DiFACTO's Site Integration Specification.",
       "keyTerms": [
         {
           "term": "centralized infrastructure",
@@ -84,7 +84,7 @@
         "Understand the basic components of an ROI case for multi-plant deployment",
         "Recognize how this connects to the throughput and payback projections made when a deployment is proposed"
       ],
-      "content": "Scaling decisions require both an engineering case and a business case. Account for hardware and integration cost per site, throughput gains, labor redeployment, and payback period. As Systems Engineer, you will verify those ROI projections against real post-launch fleet data.",
+      "content": "Scaling decisions require both an engineering case and a business case.\n\nAccount for hardware and integration cost per site, throughput gains, labor redeployment, and payback period. As Systems Engineer, you will verify those ROI projections against real post-launch fleet data.",
       "keyTerms": [
         {
           "term": "ROI modeling",

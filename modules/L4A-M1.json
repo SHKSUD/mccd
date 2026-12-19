@@ -54,7 +54,7 @@
         "Understand the concept of system architecture in this context",
         "Recognize the components a MoRo-integrated architecture typically includes"
       ],
-      "content": "A system architecture maps data flows, triggers, and failure boundaries across MoRo's 4-layer automation stack:\n- Enterprise layer: MES/WMS sends production orders via REST API.\n- Supervisory layer: Plant SCADA reads fleet KPIs and alarm severities via OPC-UA.\n- Fleet layer: ANT Fleet Manager handles traffic locks and opportunity charging on an isolated OT VLAN.\n- Safety layer: ISO 3691-4 onboard LiDAR pairs with a hardwired EN ISO 13849-1 PL d / Cat 3 Safety PLC.",
+      "content": "A system architecture maps data flows, triggers, and failure boundaries across MoRo's 4-layer automation stack:\n- Enterprise layer: MES/WMS sends production orders via REST API.\n\n- Supervisory layer: Plant SCADA reads fleet KPIs and alarm severities via OPC-UA. - Fleet layer: ANT Fleet Manager handles traffic locks and opportunity charging on an isolated OT VLAN.\n\n- Safety layer: ISO 3691-4 onboard LiDAR pairs with a hardwired EN ISO 13849-1 PL d / Cat 3 Safety PLC.",
       "keyTerms": [
         {
           "term": "system architecture",
@@ -70,7 +70,7 @@
         "Understand the general layering of industrial automation systems",
         "Recognize where MoRo typically sits within this layering"
       ],
-      "content": "Industrial automation separates floor control, plant supervision, and enterprise scheduling:\n- Floor layer: MoRo, PLCs, and CNCs execute real-time physical moves.\n- Supervisory layer: SCADA monitors live fleet health and alarms.\n- Enterprise layer: MES/ERP schedules orders and consumes mission completion events.",
+      "content": "Industrial automation separates floor control, plant supervision, and enterprise scheduling:\n- Floor layer: MoRo, PLCs, and CNCs execute real-time physical moves.\n\n- Supervisory layer: SCADA monitors live fleet health and alarms. - Enterprise layer: MES/ERP schedules orders and consumes mission completion events.",
       "keyTerms": [
         {
           "term": "ERP (Enterprise Resource Planning)",
@@ -86,7 +86,7 @@
         "Understand general principles that support reliable system integration",
         "Recognize tight coupling as a common integration pitfall"
       ],
-      "content": "Reliable architectures rely on predictable failure modes and loose coupling. If one upstream server drops offline, MoRo should degrade safely rather than halting the entire floor. Loosely coupled components with clear interfaces are also far easier to diagnose and upgrade independently.",
+      "content": "Reliable architectures rely on predictable failure modes and loose coupling.\n\nIf one upstream server drops offline, MoRo should degrade safely rather than halting the entire floor. Loosely coupled components with clear interfaces are also far easier to diagnose and upgrade independently.",
       "keyTerms": []
     },
     {
@@ -97,7 +97,7 @@
         "Understand what architecture documentation typically includes",
         "Recognize why this documentation matters for long-term maintainability"
       ],
-      "content": "Always document the system architecture with a component diagram, interface contracts, and the reasoning behind key choices. Integrated cells often outlive the original commissioning team. Clear documentation lets future engineers maintain or expand the deployment without guessing original design intent.",
+      "content": "Always document the system architecture with a component diagram, interface contracts, and the reasoning behind key choices.\n\nIntegrated cells often outlive the original commissioning team. Clear documentation lets future engineers maintain or expand the deployment without guessing original design intent.",
       "keyTerms": []
     },
     {

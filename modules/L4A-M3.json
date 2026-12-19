@@ -17,7 +17,7 @@
         "Understand what OPC-UA is and why it's widely used in industrial settings",
         "Recognize how this connects to the SCADA layer introduced in L4A-M1"
       ],
-      "content": "OPC-UA is a vendor-neutral industrial protocol that lets machines and SCADA platforms share data in a standard format. Without OPC-UA, every plant connection would require custom driver code. Using OPC-UA makes MoRo fleet telemetry immediately readable across standard SCADA systems.",
+      "content": "OPC-UA is a vendor-neutral industrial protocol that lets machines and SCADA platforms share data in a standard format.\n\nWithout OPC-UA, every plant connection would require custom driver code. Using OPC-UA makes MoRo fleet telemetry immediately readable across standard SCADA systems.",
       "keyTerms": [
         {
           "term": "OPC-UA (Open Platform Communications Unified Architecture)",
@@ -37,7 +37,7 @@
         "Understand the general concept of data exposure via OPC-UA",
         "Recognize the kind of MoRo data typically made available this way"
       ],
-      "content": "OPC-UA exposes MoRo telemetry as structured, read-only nodes for plant SCADA—unlike the REST API in L3B-M5, which handles custom command workflows. Expose TLS-authenticated tags for utilization, active/faulted counts, queue wait time, charger occupancy, and alarm severity (`Info`, `Warning`, `Critical/Safety`). Follow standard node paths (`MoRo/Fleet/Units/{id}/State`, `QueueDepth`, `Alarms/Severity`). SCADA comms loss must never trigger unsafe robot stops.",
+      "content": "OPC-UA exposes MoRo telemetry as structured, read-only nodes for plant SCADA—unlike the REST API in L3B-M5, which handles custom command workflows.\n\nExpose TLS-authenticated tags for utilization, active/faulted counts, queue wait time, charger occupancy, and alarm severity (`Info`, `Warning`, `Critical/Safety`).\n\nFollow standard node paths (`MoRo/Fleet/Units/{id}/State`, `QueueDepth`, `Alarms/Severity`). SCADA comms loss must never trigger unsafe robot stops.",
       "keyTerms": [
         {
           "term": "REST API",
@@ -96,7 +96,7 @@
         "Understand the decision criteria between OPC-UA and REST API integration approaches",
         "Recognize this as a design choice, not a universal rule"
       ],
-      "content": "OPC-UA suits integration with established industrial systems (SCADA, many PLC platforms) that natively expect it. Custom REST API integration suits more bespoke application needs - a custom dashboard, an unusual reporting requirement. Systems Engineers choose based on what the receiving system actually expects, not a fixed preference for one approach over the other.",
+      "content": "OPC-UA suits integration with established industrial systems (SCADA, many PLC platforms) that natively expect it.\n\nCustom REST API integration suits more bespoke application needs - a custom dashboard, an unusual reporting requirement.\n\nSystems Engineers choose based on what the receiving system actually expects, not a fixed preference for one approach over the other.",
       "keyTerms": [],
       "video": {
         "id": "V035",

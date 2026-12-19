@@ -37,7 +37,7 @@
         "Know that logged mission data reveals where genuine inefficiency exists",
         "Recognize the role of data logging (from L2-M6) in this process"
       ],
-      "content": "Base every fleet optimization on logged ANT telemetry rather than guesswork:\n- Target bottlenecks: cut station handshake latency, replace two-way pinch points with one-way loops, and stagger opportunity charging.\n- Smart queuing: apply priority-with-aging dispatch so urgent starvation orders preempt routine moves without starving low-priority jobs.\n- Hard safety boundary: never shrink ISO 3691-4 safety fields or exceed zone speed limits to chase cycle time.",
+      "content": "Base every fleet optimization on logged ANT telemetry rather than guesswork:\n- Target bottlenecks: cut station handshake latency, replace two-way pinch points with one-way loops, and stagger opportunity charging.\n\n- Smart queuing: apply priority-with-aging dispatch so urgent starvation orders preempt routine moves without starving low-priority jobs.\n\n- Hard safety boundary: never shrink ISO 3691-4 safety fields or exceed zone speed limits to chase cycle time.",
       "keyTerms": [
         {
           "term": "congestion point",
@@ -53,7 +53,7 @@
         "Understand general approaches to improving route efficiency",
         "Recognize trade-offs involved in route optimization decisions"
       ],
-      "content": "Route tuning adjusts waypoints, speed zones (from L3B-M3), or mission order to trim wasted travel. Every change involves trade-offs: a shortcut for one route may slow down cross-traffic elsewhere. Always test route edits against realistic shift variation rather than one best-case run.",
+      "content": "Route tuning adjusts waypoints, speed zones (from L3B-M3), or mission order to trim wasted travel.\n\nEvery change involves trade-offs: a shortcut for one route may slow down cross-traffic elsewhere. Always test route edits against realistic shift variation rather than one best-case run.",
       "keyTerms": []
     },
     {
@@ -80,7 +80,7 @@
         "Understand how to validate that an optimization change actually improved performance",
         "Recognize the risk of assuming improvement without measurement"
       ],
-      "content": "Measure every tuning edit against the exact same full-shift KPIs recorded before the change:\n- Throughput & dwell: completed missions per hour and station dwell latency (seconds).\n- Traffic efficiency: deadhead travel percentage and intersection queue wait time.\n- Energy stability: opportunity-charge SoC band across the shift.",
+      "content": "Measure every tuning edit against the exact same full-shift KPIs recorded before the change:\n- Throughput & dwell: completed missions per hour and station dwell latency (seconds).\n\n- Traffic efficiency: deadhead travel percentage and intersection queue wait time. - Energy stability: opportunity-charge SoC band across the shift.",
       "keyTerms": [],
       "video": {
         "id": "V040",
