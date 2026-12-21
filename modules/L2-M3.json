@@ -106,12 +106,12 @@
     {
       "sectionId": 5,
       "eyebrow": "Level 2 - Module 3 - Section 05",
-      "title": "Monitoring Battery Health",
+      "title": "Charging Status & Shift Handover",
       "learningObjectives": [
-        "Understand what battery health monitoring involves at you level",
-        "Know the general signs worth flagging"
+        "Confirm active wireless charging using the chassis LED and ANT Fleet Manager",
+        "Complete a quick charging check before handing MoRo to the next shift"
       ],
-      "content": "At Level 2, battery monitoring is observational.\n\nWatch for units that drain faster than normal, charge slowly, or fail to show active charging on the dock. Detailed cell and BMS diagnostics belong to L3A technicians.\n\nYour job is to spot early warning signs and report them promptly."
+      "content": "Before you leave a docked MoRo or hand it over to the next shift, check two quick indicators.\n\n- Confirm the chassis LED shows **White blink** (charging / pause / manual) and ANT Fleet Manager shows active charging.\n- Confirm battery **SoC is at least 25%** before you dispatch a new production mission.\n\nIf a unit fails to charge after one clean re-dock, leave it parked safely and log it for L3A Maintenance."
     },
     {
       "sectionId": 6,
