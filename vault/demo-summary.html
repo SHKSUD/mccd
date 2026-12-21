@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoRo IMR Training Academy — Demo Version Summary</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0F172A; background: #FFFFFF; margin: 0; padding: 28px 34px; line-height: 1.5; max-width: 900px; }
+  h1 { font-size: 22px; margin: 0 0 4px; color: #0F172A; }
+  .sub { font-size: 13px; color: #475569; margin: 0 0 18px; border-bottom: 1px solid #E2E8F0; padding-bottom: 12px; }
+  h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; color: #1E293B; margin: 20px 0 8px; }
+  ul { margin: 4px 0 10px 18px; padding: 0; font-size: 13.5px; }
+  li { margin-bottom: 5px; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 13px; }
+  th, td { border: 1px solid #CBD5E1; padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: #1E293B; color: #FFFFFF; font-weight: 600; }
+  tr:nth-child(even) td { background: #F8FAFC; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #DCFCE7; color: #166534; font-size: 12px; font-weight: 600; }
+</style>
+</head>
+<body>
+  <h1>MoRo IMR Training Academy — Demo Version Summary</h1>
+  <p class="sub">DiFACTO Robotics &amp; Automation &middot; Updated: December 21, 2026 &middot; Live Academy: <a href="https://mccd-v121.vercel.app/" target="_blank">https://mccd-v121.vercel.app/</a></p>
+
+  <h2>1. Technical &amp; Specification Accuracy</h2>
+  <ul>
+    <li>Confirmed MoRo lineup synced across all modules, exams, FAQ, and the interactive Envelope / CoG Checker: <strong>MoRo-A 250</strong> (250 kg), <strong>MoRo-A 600</strong> (600 kg), and <strong>MoRo-A 1200</strong> (1,200 kg).</li>
+    <li>LFP BMS thresholds: <strong>70% SoH</strong> cutoff, <strong>100 mV</strong> delta, <strong>1,000 cycles</strong>, <strong>55&deg;C</strong> thermal cutoff, and <strong>5-minute (300 s)</strong> back-drawer DC isolator bleed-down.</li>
+    <li>DiFACTO EMG + Back-Drawer DC Isolator procedure replaces legacy OSHA LOTO wording across all learner-facing text.</li>
+    <li>Confirmed PM intervals (24 hr LiDAR clean / 90 d fasteners / 365 d drive wheels), <strong>FX5 CPU I/O</strong> (X0&ndash;X17 / Y0&ndash;Y37), Chassis LED codes, and searchable ANT Alarm bitmaps (D1018&ndash;D1024).</li>
+  </ul>
+
+  <h2>2. Curriculum Scope &amp; Interactive Floor Tools</h2>
+  <table>
+    <thead><tr><th>Deliverable / Feature</th><th>Count / Coverage</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Modules &amp; Sections</td><td>41 modules / 249 sections</td><td>All 41 standardized 10-field Module Cards integrated</td></tr>
+      <tr><td>Practical Labs (L2&ndash;L5)</td><td>36 / 36 modules</td><td>Structured hands-on sign-off cards</td></tr>
+      <tr><td>Interactive SOP Checklists</td><td>14 checklists</td><td>Tickable step-by-step floor verification</td></tr>
+      <tr><td>Sequence Drills (Drag / Touch)</td><td>13 drills</td><td>Includes L1-M4, L3A-M1, L3A-M7, L3B-M4, L3B-M6, L4B-M1, L5-M4</td></tr>
+      <tr><td>Floor Decisions</td><td>45 unique scenarios</td><td>0 duplicates across all modules</td></tr>
+      <tr><td>Exam Bank (4-Option MCQs)</td><td>175 questions (7 levels)</td><td>Theory (91), Floor (46), Safety (21), Fault (17); inside Vault</td></tr>
+      <tr><td>1-Tap Floor Lookup Modal</td><td>LEDs + D1018&ndash;D1024</td><td>Searchable alarms with first floor action</td></tr>
+      <tr><td>Interactive Diagrams</td><td>Chassis X-Ray &amp; ANT Sim</td><td>Clickable hotspots synced to brochure &amp; SME specs</td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. New Learner Features &amp; Readability Pass</h2>
+  <ul>
+    <li><strong>&ldquo;Can You Do This?&rdquo; Objective Check:</strong> Added to every Module Summary right before the Knowledge Check, with 1-tap <em>Review S#</em> links straight back to the exact section that teaches each objective.</li>
+    <li><strong>Module Summary + Quick Practice:</strong> 4-question ungraded warm-up with <em>Show Hint</em> across all 41 modules.</li>
+    <li><strong>Plain-English Readability Pass:</strong> All 41 modules (249 sections) updated to short, one-core-idea-per-paragraph blocks with plain 2nd-person (&ldquo;you / your&rdquo;) wording.</li>
+  </ul>
+
+  <h2>4. UI / UX Polish &amp; Reviewer Access</h2>
+  <ul>
+    <li><strong>3 Distinct Finishes:</strong> Midnight (deep navy), Obsidian (default dark slate), and Titanium (daylight option) with clean hover states and crisp logo pills.</li>
+    <li><strong>Calm Reading Experience:</strong> Smooth 340 ms section transitions with preserved scroll position, whisper-quiet side rail, slim Academic Readiness bar, and dynamic per-section Guided Mode cues.</li>
+    <li><strong>DiFACTO Vault:</strong> Accessible inside the Modules drawer (<strong>passcode: 4488</strong>) containing the 175-question bank and this Demo Summary.</li>
+  </ul>
+
+  <h2>5. Automated QA Status</h2>
+  <p style="font-size:13.5px;"><span class="badge">ALL GATES PASSED</span> &nbsp; <code>validate_sow1.py</code> (0 errors) &middot; <code>test_sow1_dom.js</code> (6 / 6 test suites passed)</p>
+</body>
+</html>
