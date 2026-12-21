@@ -116,6 +116,15 @@
           "Incorrect: Only the initial SLAM pass.",
           "Incorrect: Only Wi-Fi setup."
         ]
+      },
+      "sequenceDrill": {
+        "prompt": "Arrange the 4-step new site commissioning sequence before production go-live:",
+        "steps": [
+          "Walk the floor, verify aisle widths, dock clearances, and map obstacles before LiDAR scanning.",
+          "Build the ANT map, define speed/safety zones, and confirm dock alignment within ±1 cm.",
+          "Run dry test missions and verify every PLC / FANUC handshake signal under normal and fault cases.",
+          "Complete operator handover training, verify floor lookup readiness, and sign off go-live."
+        ]
       }
     }
   ],

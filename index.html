@@ -5607,10 +5607,10 @@ function renderModuleSummary(data) {
     stopAudioReader();
     const objs = [];
     const seen = new Set();
-    (data.sections || []).forEach(s => {
+    (data.sections || []).forEach((s, si) => {
         (s.learningObjectives || []).forEach(o => {
             const c = String(o || '').trim();
-            if (c && !seen.has(c.toLowerCase())) { seen.add(c.toLowerCase()); objs.push(c); }
+            if (c && !seen.has(c.toLowerCase())) { seen.add(c.toLowerCase()); objs.push({ text: c, secIdx: si }); }
         });
     });
     let sopDone = false, decDone = false, learnerName = 'Operator';
@@ -5645,9 +5645,9 @@ function renderModuleSummary(data) {
             <p class="body-text" style="margin:6px 0 0;">Hi ${escapeHtml(learnerName)}, you&rsquo;ve just covered <strong>${escapeHtml(data.title)}</strong>. Review your takeaways or try an ungraded warm-up below.</p>
             <div class="mod-launchpad">
                 <div class="mod-lp-panel">
-                    <div class="mod-lp-kicker">Key Takeaways Covered</div>
-                    <ul class="body-text" style="margin:0 0 0 18px;padding:0;line-height:1.65;">
-                        ${objs.slice(0, 5).map(o => `<li style="margin-bottom:6px;">${escapeHtml(o)}</li>`).join('')}
+                    <div class="mod-lp-kicker">Can You Do This? (Objective Check)</div>
+                    <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;">
+                        ${objs.slice(0, 5).map(o => `<li style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;font-size:13.5px;line-height:1.45;"><label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;flex:1;"><input type="checkbox" style="margin-top:3px;flex-shrink:0;"><span>${escapeHtml(o.text)}</span></label><button type="button" onclick="goSection(${o.secIdx})" style="background:none;border:none;color:var(--accent-primary,#3B82F6);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;padding:0;margin-top:1px;">Review S${o.secIdx + 1} &#8599;</button></li>`).join('')}
                     </ul>
                 </div>
                 <div class="mod-lp-panel">

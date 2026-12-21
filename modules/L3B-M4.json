@@ -43,7 +43,16 @@
           "term": "request/ready/complete sequence",
           "note": "The three-stage signal exchange between MoRo and the FANUC controller: request, ready, and complete."
         }
-      ]
+      ],
+      "sequenceDrill": {
+        "prompt": "Arrange the 4-step Request / Ready / Complete I/O handshake sequence:",
+        "steps": [
+          "MoRo docks within ±1 cm and sends Request_Transfer to the station PLC / FANUC controller.",
+          "The station checks interlocks and sends Ready_To_Transfer once safe to hand over.",
+          "Transfer runs while watching limit/latch sensors (never blind timers).",
+          "Both sides confirm sensor completion and exchange Transfer_Complete before MoRo departs."
+        ]
+      }
     },
     {
       "sectionId": 3,

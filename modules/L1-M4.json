@@ -105,6 +105,15 @@
           "Correct: Twist-releasing alone does not clear E-Stop; press the small physical Reset button after clearing the hazard.",
           "Incorrect: A physical Reset button press is required after twist-release."
         ]
+      },
+      "sequenceDrill": {
+        "prompt": "Arrange the 4-step emergency stop and safe recovery sequence for MoRo:",
+        "steps": [
+          "Press the nearest Emergency Stop (EMG) button immediately if you see an unsafe condition.",
+          "Keep the aisle clear and do not step inside the 2.0 m zone around the stopped unit.",
+          "Confirm the hazard is resolved and alert the supervisor or L3A Maintenance if needed.",
+          "Twist to release the EMG button only when clear, then verify HMI / LED shows normal ready state."
+        ]
       }
     },
     {

@@ -55,6 +55,15 @@
         "duration": "0:30",
         "transcript": "The machine tending cycle, in 30 seconds. MoRo delivers raw material to the CNC machine. A handshake confirms the machine is ready. The CNC completes its machining operation. MoRo retrieves the finished part. Then it delivers the next raw material. The cycle repeats, so handshake reliability matters.",
         "placeholder": true
+      },
+      "sequenceDrill": {
+        "prompt": "Arrange the 4-step CNC machine tending handover cycle:",
+        "steps": [
+          "Wait for the CNC machine to signal door open and ready for unload/load.",
+          "Confirm MoRo is docked within ±1 cm and mechanically latched before transfer begins.",
+          "Complete part exchange and verify part-present / latch sensors read TRUE.",
+          "Send Transfer_Complete, unlatch cleanly, and release MoRo to the next station."
+        ]
       }
     },
     {

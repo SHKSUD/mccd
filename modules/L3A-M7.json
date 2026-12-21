@@ -92,6 +92,15 @@
         "duration": "0:30",
         "transcript": "Safety under pressure. Time pressure never justifies skipping safety. Lockout and tagout before physical maintenance work. Proper E-stop use during testing. Careful handling around powered systems. A correct fix that bypasses safety does not pass.",
         "placeholder": true
+      },
+      "sequenceDrill": {
+        "prompt": "Arrange the 4-step safe field fault triage sequence under shift time pressure:",
+        "steps": [
+          "Press the EMG button and confirm MoRo is completely stationary before opening any panel.",
+          "Turn the back-drawer DC isolator off and wait the full 5 minutes (300 s) for bleed-down.",
+          "Read the active alarm code (D1018–D1024 / servo drive), diagnose the root cause, and apply the fix.",
+          "Restore the DC isolator, release EMG, and verify no active alarms remain on HMI or ANT."
+        ]
       }
     },
     {

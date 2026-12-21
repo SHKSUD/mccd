@@ -59,7 +59,16 @@
         "Recognize validation steps before the lab is used for actual training"
       ],
       "content": "Setting up a lab means more than just acquiring the required equipment.\n\nIt means validating it works as an integrated environment - confirming network connectivity, testing the mapped floor space, and running through representative training scenarios before learners arrive.\n\nA lab that technically has all required components but hasn't been validated end-to-end risks disrupting an actual training session.",
-      "keyTerms": []
+      "keyTerms": [],
+      "sequenceDrill": {
+        "prompt": "Arrange the 4-step training lab pre-session setup sequence:",
+        "steps": [
+          "Inspect the lab floor for clear aisles, dock alignment markers, and clean LiDAR lenses.",
+          "Confirm MoRo battery SoC is adequate for the session and wireless charging dock powers on.",
+          "Verify the ANT tablet/screen, Floor Lookup modal, and EMG buttons all respond cleanly.",
+          "Brief learners on safety zones and emergency stop rules before starting practical drills."
+        ]
+      }
     },
     {
       "sectionId": 4,
