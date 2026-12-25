@@ -122,6 +122,16 @@
           "Incorrect: Never disable safety LiDAR; safety zones are mandatory under ISO 3691-4."
         ]
       }
+    },
+    {
+      "sectionId": "L3B-M2-S7",
+      "eyebrow": "ANT Lab",
+      "title": "ANT Lab Mapping, Node Actions & Mission Scripts",
+      "learningObjectives": [
+        "Collect a clean floor map using ANT lite+ and a manual joystick.",
+        "Configure node events and Notepad mission scripts for external PLC control."
+      ],
+      "content": "Use ANT Lab (ANT lite+) to connect to MoRo (192.168.0.180 / .181), collect maps, and build mission paths.\n\nSafety note for joystick driving: Hold the Dead Man Switch (DMS) continuously while jogging. Releasing it stops MoRo immediately. Scanner safety signals are bypassed during manual joystick mode, so keep the area clear.\n\nTo capture a clean map:\n• Open Localization > Maps > New, then right-click and choose Create Map With Vehicle.\n• Confirm the home start position, leave Laser on Front Laser (default), and click Collect.\n• Drive slowly around the full loop and park back at the exact same start position and angle.\n• Click Process and wait until download hits 100% — do not switch tabs or close ANT Lab.\n• On the map, blue lines are fixed objects and red lines are temporary obstacles.\n\nConfigure node actions for external PLC handshaking:\n• On Departure: Set Vehicle I/O eip_GP10 = 0 (reset signal when leaving).\n• On Transit: Set Motion Control velocity or distance for that segment.\n• On Arrival: Set Vehicle I/O eip_GP10 = 1 (signal the PLC that MoRo has arrived).\n\nNotepad mission scripts use a simple three-number format stored in the project Scripts folder: 2 (Move There With Path Follower), the target Node ID, and -1 (End/Stop). Send the script to the vehicle and switch the file filter to All files when running it."
     }
   ],
   "quiz": {

@@ -77,7 +77,7 @@
         "Understand the general approach to connecting MoRo's safety behavior with a cell's safety PLC",
         "Recognize why this integration needs careful design, not just functional connection"
       ],
-      "content": "Inside an automated cell, MoRo's E-stop and safety zones must link cleanly with the cell's Safety PLC.\n\nFor example, pressing a cell E-stop must halt both fixed machinery and MoRo. Engineers must validate that the combined loop—not just each device alone—achieves the required Performance Level.",
+      "content": "Inside an automated cell, MoRo's E-stop and safety zones must link cleanly with the cell's Safety PLC.\n\nFor example, pressing a cell E-stop must halt both fixed machinery and MoRo. Engineers must validate that the combined loop—not just each device alone—achieves the required Performance Level.\n\nOn MoRo's front and rear SICK nanoScan3 laser scanners (275° scan angle, configured in SICK Safety Designer):\n• Keep the scan cycle at 30 ms and response time at 70 ms under Monitoring Plane.\n• Assign OSSD outputs to the Protective Field stop signal and universal outputs (UO) to the Warning Field slowdown signal.\n• Set static control inputs (A, B, C, D…) to complementary mode — two wired inputs give up to 2² = 4 switchable field sets in Monitoring Cases.",
       "keyTerms": [
         {
           "term": "safety PLC",

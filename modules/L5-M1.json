@@ -59,7 +59,16 @@
           "term": "procedural knowledge",
           "note": "Knowing how to do something, as opposed to knowing facts about it."
         }
-      ]
+      ],
+      "sequenceDrill": {
+        "prompt": "Arrange the 4-step hands-on coaching sequence for teaching a MoRo floor task:",
+        "steps": [
+          "Explain the goal, safety rules, and why the task matters in plain language.",
+          "Demonstrate the task once at normal speed while calling out each key check.",
+          "Coach the learner through their first attempt, correcting unsafe habits gently.",
+          "Verify the learner can repeat the task independently and answer one quick check."
+        ]
+      }
     },
     {
       "sectionId": 4,

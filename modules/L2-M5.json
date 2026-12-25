@@ -63,7 +63,7 @@
         "Recognize general symptoms of a sensor-related issue",
         "Understand the appropriate operator response"
       ],
-      "content": "Sensor issues (LiDAR obstruction, unexpected stops in areas that should be clear) often present as MoRo behaving overly cautious or stopping where it shouldn't need to. Check for obvious causes first - something physically blocking a sensor - but don't attempt sensor cleaning or adjustment yourself unless specifically trained and authorized to do so; escalate instead."
+      "content": "Sensor issues (LiDAR obstruction, unexpected stops in areas that should be clear) often present as MoRo behaving overly cautious or stopping where it shouldn't need to.\n\nCheck for obvious causes first — something physically blocking a sensor — but don't attempt sensor cleaning or adjustment yourself unless specifically trained and authorized to do so; escalate instead.\n\nUse MoRo's Banner Pro-Series LED strips (Left L1: Y1 Brown, Y2 Black, Y3 White; Right R2: Y4 Brown, Y5 Black, Y6 White) as a quick status check:\n• Red (M800, Y1+Y4): Fault\n• Amber (M805, Y1+Y3+Y4+Y6): Light warning\n• White (M808 / M809 / M5217, Y1–Y6): Mission paused, Manual mode, or Charging\n• Cyan (M803, Y1+Y2+Y4+Y5): Moving or turning\n• Green (M807, Y2+Y3+Y5+Y6): Mission running\n• Blue (M806, Y2+Y5): All errors OK"
     },
     {
       "sectionId": 4,

@@ -52,7 +52,7 @@
         "Understand the general principle of how work gets distributed across units",
         "Know that fleet-level task assignment is largely automatic"
       ],
-      "content": "With multiple units available, Fleet Manager distributes missions based on factors like proximity, availability, and current load - again, largely automatic rather than something you manually assigns unit-by-unit. Refer to your site's ANT fleet documentation for the specific dashboard layout and dispatch rules configured for your deployment."
+      "content": "With multiple units available, Fleet Manager distributes missions based on factors like proximity, availability, and current load — largely automatic rather than something you manually assign unit-by-unit. Refer to your site's ANT fleet documentation for the specific dashboard layout and dispatch rules configured for your deployment.\n\nIf the central ANT Server is unavailable, you can run a stored local mission script directly from the HMI:\n• Open Operation Screen > MISSION MODE and log in before the session timer runs out.\n• Flip the toggle to FROM MISSION SCRIPTS and open MISSION CONTROL (SCRIPTS).\n• Confirm MISSION RUNNING is OFF (if not, tap ABORT MISSION first).\n• Enter your mission ID, tap FAULT RESET, and press MISSION START."
     },
     {
       "sectionId": 4,

@@ -59,6 +59,12 @@
           "term": "passing threshold",
           "note": "The minimum score or standard a candidate must reach to pass."
         }
+      ],
+      "sopSteps": [
+        "Confirm the learner has completed the safety briefing before starting the practical check.",
+        "State the exact pass/fail criteria and objective being assessed up front.",
+        "Observe silently during the run; intervene immediately only for an unsafe action.",
+        "Record the result objectively and share one strength plus one clear improvement tip."
       ]
     },
     {

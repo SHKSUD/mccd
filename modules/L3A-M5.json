@@ -33,7 +33,7 @@
         "Understand the general purpose of the diagnostic interface, distinct from you-level ANT dashboard",
         "Know what kind of information the diagnostic view exposes"
       ],
-      "content": "While the L1/L2 ANT dashboard shows mission status, you diagnostic interface exposes live sensor data, subsystem health, and fault logs.\n\nUse it to inspect wheel odometry, LiDAR point clouds, and BMS telemetry during troubleshooting. Refer to DiFACTO's technician manual for exact screen navigation.",
+      "content": "While the L1/L2 ANT dashboard shows mission status, your diagnostic interface exposes live sensor data, subsystem health, and fault logs.\n\nUse it to inspect wheel odometry, LiDAR point clouds, and BMS telemetry during troubleshooting. Refer to DiFACTO's technician manual for exact screen navigation.\n\nWhen checking the MELSEC iQ-F safety modules directly inside the cabinet, verify these hardware settings first:\n• Safety Main Module (FX5-SF-MU4T5): FUNCTION dial = 0, DELAY dial = 0. If the ERROR LED stays lit, hold the front ENTER button for up to 5 seconds to reset.\n• Safety Input Module (FX5-SF-8DI4): INPUT A dial = 0, INPUT B dial = 8 (matches MoRo's AND/OR safety input program).\n• E-Stop and drawer LED check (I0–I7): With all E-Stops released and drawers closed, all eight LEDs must be ON (I0/I1 Front E-Stop SAX10–11, I2/I3 Rear E-Stop SAX12–13, I4/I5 Cobot E-Stop SAX14–15, I6 Front Drawer SAX16, I7 Rear Drawer SAX17).",
       "keyTerms": [
         {
           "term": "diagnostic interface",
@@ -130,6 +130,26 @@
           "Incorrect: Wi-Fi does not cause a front scanner OSSD fault."
         ]
       }
+    },
+    {
+      "sectionId": "L3A-M5-S7",
+      "eyebrow": "Commissioning",
+      "title": "PLC, HMI & Servo Commissioning (GX Works3 & SSCNET III/H)",
+      "learningObjectives": [
+        "Back up and restore the FX5U PLC program safely with GX Works3.",
+        "Verify servo unit settings and complete the 5-step post-replacement checklist."
+      ],
+      "content": "MoRo uses a Mitsubishi FX5U PLC (Slot 1: FX5-40SSC-S Simple Motion Module, Slot 2: FX5-ENET/IP) connected to the drive-wheel servo amplifiers over SSCNET III/H fiber-optic cable.\n\nAlways take a PLC backup before editing logic or replacing hardware:\n• Open GX Works3 > Online > Read from PLC (Series: FX5CPU, Type: FX5U).\n• Run Connection Test to the PLC IP (192.168.0.120), select Select All, and click Execute.\n• Save the .gx3 file with the AMR name and today’s date.\n\nWhen checking the HMI (GOT Panel, 192.168.0.140), open COMMS. STATUS and confirm ANT MODULE, SERVO READY, and ROBOT COMM. all show Green.\n\nKey servo unit settings (Pr.1) for the HG-KR336 motor and MR-J4W2 amplifier:\n• Wheel diameter: 200 mm (circumference ≈ 628.3 mm per load rotation)\n• Gearbox reduction ratio: 1:30\n• Limits: Pr.7 Bias speed = 0, Pr.8 Speed limit = max safe speed, Pr.9 Accel = 1000 ms, Pr.10 Decel = 1000 ms\n\nAfter replacing any servo motor or drive, follow these 5 steps in order:\n• 1. Disable Auto Speed Switch on the HMI (HOME TEACH tab).\n• 2. Jog slowly in Position Mode to align MoRo with its home mark.\n• 3. Press HOME TEACH to zero Axis #1 and Axis #2.\n• 4. Re-enable Auto Speed Switch.\n• 5. Restart MoRo and confirm SERVO READY with zero alarm codes."
+    },
+    {
+      "sectionId": "L3A-M5-S8",
+      "eyebrow": "Wiring Check",
+      "title": "CAN Bus, Battery Comm & Key Switch Wiring (Sheet 016)",
+      "learningObjectives": [
+        "Verify the DB9 battery communication wiring between the IoT Gateway and Key Switch.",
+        "Run continuity and short-circuit checks safely before powering on."
+      ],
+      "content": "The onboard IoT Gateway reads live battery data over a CAN bus connected to the battery female DB9 port (0.5 sqmm Blue wires, Schematic Sheet 016).\n\nConfirm these five connections before testing:\n• CAN-H: IoT Gateway Pin 23 to DB9 CAN-H\n• CAN-L: IoT Gateway Pin 24 to DB9 CAN-L\n• GND: IoT Gateway Pin 22 to DB9 GND and Key Switch\n• LEADER: DB9 Battery Connector to Key Switch / Battery Enable\n• MODULE-ON: Key Switch (POWER ON) to DB9 MODULE-ON\n\nAlways power off and check with a multimeter before restoring voltage:\n• Continuity: Probe CAN-H to DB9 CAN-H and CAN-L to DB9 CAN-L — both should read ~0 Ω (beep).\n• No shorts: Probe CAN-H to CAN-L, and each CAN wire to GND — confirm there is no dead short.\n• Key Switch: Probe GND to MODULE-ON — open (no beep) when OFF, closed (beep) when ON.\n• Live check: Power on, turn the Key Switch ON, and confirm live voltage and percentage appear on the HMI BMS screen."
     }
   ],
   "quiz": {

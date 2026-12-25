@@ -43,7 +43,13 @@
         "duration": "0:30",
         "transcript": "Observed delivery, in 30 seconds. An experienced evaluator watches you teach. Senior faculty, working alongside DiFACTO. A real or representative session. Not just technical accuracy: teaching skills. Structure, checking understanding, feedback, environment. An unsuccessful attempt is feedback, not final.",
         "placeholder": true
-      }
+      },
+      "sopSteps": [
+        "Confirm lab floor, MoRo battery SoC, ANT display, and EMG buttons are ready before learners arrive.",
+        "Open the session with safety rules, learning objectives, and how the practical check works.",
+        "Balance short explanations with live demonstration and hands-on learner practice.",
+        "Close with a quick objective check, Q&A, and clear sign-off / next-step notes."
+      ]
     },
     {
       "sectionId": 3,
@@ -65,7 +71,16 @@
         "Recognize this as an application of the rubric design principles from L5-M2"
       ],
       "content": "Evaluators score Observed Delivery using DiFACTO's standardized instructor competency rubric—applying the exact observable criteria from L5-M2 so certification stays consistent across sites.",
-      "keyTerms": []
+      "keyTerms": [],
+      "sequenceDrill": {
+        "prompt": "Arrange the 4-step observed delivery sequence for an L5 certification session:",
+        "steps": [
+          "Prep the lab, MoRo unit, Floor Lookup tool, and safety briefing notes before class.",
+          "Brief learners on session objectives, safety zones, and emergency stop rules.",
+          "Deliver the lesson with live demo, supervised hands-on practice, and real-time coaching.",
+          "Run the practical evaluation, debrief the learner, and submit the certification sign-off."
+        ]
+      }
     },
     {
       "sectionId": 5,
