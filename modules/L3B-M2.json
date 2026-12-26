@@ -81,7 +81,7 @@
         "Understand what reviewing a completed map involves",
         "Know what issues to look for before considering a map finalized"
       ],
-      "content": "Always review a raw SLAM map before placing production waypoints.\n\nCheck for coverage gaps, distorted walls, and ghost obstacles left by shiny stainless-steel machine guards.\n\nClean transient noise in ANT Map Editor, and mitigate reflective guards with Keep-Out masking, matte target strips, or adjusted routing.",
+      "content": "Always review a raw SLAM map before placing production waypoints.\n\nCheck for coverage gaps, distorted walls, and ghost obstacles left by shiny stainless-steel machine guards.\n\nClean transient noise in ANT Map Editor, and reduce reflective guards with Keep-Out masking, matte target strips, or adjusted routing.",
       "keyTerms": [
         {
           "term": "Map artifact",
@@ -124,7 +124,7 @@
       }
     },
     {
-      "sectionId": "L3B-M2-S7",
+      "sectionId": 7,
       "eyebrow": "ANT Lab",
       "title": "ANT Lab Mapping, Node Actions & Mission Scripts",
       "learningObjectives": [

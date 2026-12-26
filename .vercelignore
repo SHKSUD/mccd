@@ -1,2 +1,11 @@
 scripts/
 exports/
+docs/
+.agent/
+Finalfiles_Latest_*/
+*.xlsx
+*.docx
+*.csv
+MoRo_*.pdf
+DiFacto_*.pdf
+STPI_*.pdf

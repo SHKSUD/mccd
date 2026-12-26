@@ -236,6 +236,54 @@ def check_sync():
         ok(f"sync_curriculum.py --check passed ({res.stdout.strip()})")
 
 
+def check_hardening_and_ios():
+    print("\n6. Hardening, Regression Guardrails & iOS Readiness")
+    # 1. Integer sectionId check across all 41 modules
+    bad_sids = []
+    for p in sorted((ROOT / "modules").glob("*.json")):
+        d = json.loads(p.read_text(encoding="utf-8"))
+        for idx, s in enumerate(d.get("sections", []), 1):
+            if not isinstance(s.get("sectionId"), int):
+                bad_sids.append(f"{p.stem}-S{idx}:{s.get('sectionId')}")
+    if bad_sids:
+        err(f"Non-integer sectionId values found: {bad_sids}")
+    else:
+        ok("All module sections use integer sectionId schema")
+
+    # 2. canonical-specs.json self-contradiction check
+    specs = json.loads((ROOT / "canonical-specs.json").read_text(encoding="utf-8"))
+    variants = set((specs.get("variants") or {}).keys())
+    forbidden = set(specs.get("forbiddenStrings") or [])
+    clash = variants & forbidden
+    if clash:
+        err(f"canonical-specs.json variants also in forbiddenStrings: {sorted(clash)}")
+    else:
+        ok("canonical-specs.json variants and forbiddenStrings are consistent")
+
+    # 3. Orphan video file check
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    vidx = (ROOT / "videos-index.json").read_text(encoding="utf-8")
+    orphans = [p.name for p in sorted((ROOT / "videos").iterdir()) if p.is_file() and p.name not in html and p.name not in vidx]
+    if orphans:
+        err(f"Unreferenced orphan files in videos/: {orphans}")
+    else:
+        ok("Zero unreferenced orphan files in videos/")
+
+    # 4. Hidden-module progression guard + iOS & Vercel Vault framing
+    if "HIDDEN_MODULES" not in html or "activeLevelCount" not in html:
+        err("index.html missing HIDDEN_MODULES / activeLevelCount deadlock guard")
+    elif "viewport-fit=cover" not in html or "isIOSDevice" not in html:
+        err("index.html missing iOS viewport-fit=cover or isIOSDevice speech guard")
+    else:
+        ok("HIDDEN_MODULES deadlock guard & iOS Safari optimizations verified")
+
+    vj = (ROOT / "vercel.json").read_text(encoding="utf-8")
+    if '"DENY"' in vj or "frame-ancestors 'none'" in vj:
+        err("vercel.json blocks same-origin DiFACTO Vault iframe")
+    else:
+        ok("vercel.json allows SAMEORIGIN framing for DiFACTO Vault")
+
+
 def main():
     print("=== MoRo SOW 1 Sign-Off Validator (release/1.2.1) ===")
     check_js_syntax()
@@ -243,6 +291,7 @@ def main():
     check_exams_and_specs()
     check_assets_and_scrub()
     check_sync()
+    check_hardening_and_ios()
     print("\n" + "=" * 52)
     if ERRORS:
         print(f"FAILED: {len(ERRORS)} error(s) found.")

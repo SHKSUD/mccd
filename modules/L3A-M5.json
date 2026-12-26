@@ -132,7 +132,7 @@
       }
     },
     {
-      "sectionId": "L3A-M5-S7",
+      "sectionId": 7,
       "eyebrow": "Commissioning",
       "title": "PLC, HMI & Servo Commissioning (GX Works3 & SSCNET III/H)",
       "learningObjectives": [
@@ -142,7 +142,7 @@
       "content": "MoRo uses a Mitsubishi FX5U PLC (Slot 1: FX5-40SSC-S Simple Motion Module, Slot 2: FX5-ENET/IP) connected to the drive-wheel servo amplifiers over SSCNET III/H fiber-optic cable.\n\nAlways take a PLC backup before editing logic or replacing hardware:\n• Open GX Works3 > Online > Read from PLC (Series: FX5CPU, Type: FX5U).\n• Run Connection Test to the PLC IP (192.168.0.120), select Select All, and click Execute.\n• Save the .gx3 file with the AMR name and today’s date.\n\nWhen checking the HMI (GOT Panel, 192.168.0.140), open COMMS. STATUS and confirm ANT MODULE, SERVO READY, and ROBOT COMM. all show Green.\n\nKey servo unit settings (Pr.1) for the HG-KR336 motor and MR-J4W2 amplifier:\n• Wheel diameter: 200 mm (circumference ≈ 628.3 mm per load rotation)\n• Gearbox reduction ratio: 1:30\n• Limits: Pr.7 Bias speed = 0, Pr.8 Speed limit = max safe speed, Pr.9 Accel = 1000 ms, Pr.10 Decel = 1000 ms\n\nAfter replacing any servo motor or drive, follow these 5 steps in order:\n• 1. Disable Auto Speed Switch on the HMI (HOME TEACH tab).\n• 2. Jog slowly in Position Mode to align MoRo with its home mark.\n• 3. Press HOME TEACH to zero Axis #1 and Axis #2.\n• 4. Re-enable Auto Speed Switch.\n• 5. Restart MoRo and confirm SERVO READY with zero alarm codes."
     },
     {
-      "sectionId": "L3A-M5-S8",
+      "sectionId": 8,
       "eyebrow": "Wiring Check",
       "title": "CAN Bus, Battery Comm & Key Switch Wiring (Sheet 016)",
       "learningObjectives": [

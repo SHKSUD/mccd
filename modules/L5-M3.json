@@ -100,7 +100,7 @@
         "Know what completing this module signals about a Master Instructor",
         "Recognize the value this adds to DiFACTO's instructor network"
       ],
-      "content": "Completing L5-M3 qualifies you to train teams on integrated MoRo + FANUC cells rather than standalone mobile units.",
+      "content": "Completing L5-M3 qualifies you to train and assess teams on integrated MoRo + FANUC cells rather than standalone mobile units.\n\nYour sign-off confirms that each learner can safely verify cell interlocks, E-stop loops, and handshake states before entering production — keep every cohort rubric logged for plant safety audits and annual recertification.",
       "keyTerms": [],
       "microDecision": {
         "scenario": "{name}, co-teaching an integrated MoRo-FANUC cell, where do learners struggle most?",

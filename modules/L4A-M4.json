@@ -93,7 +93,16 @@
         "Confirm built-in STO and EDM feedback wiring on MoRo traction drives.",
         "Test cell-wide E-Stop propagation and verify safe stop before reset.",
         "Document risk assessment and commissioning sign-off."
-      ]
+      ],
+      "sequenceDrill": {
+        "title": "Order the SICK nanoScan3 Safety-Zone Commissioning Sequence",
+        "steps": [
+          "Set Application Type to Mobile and verify 30 ms scan / 70 ms response in Monitoring Plane.",
+          "Draw Protective (red) and Warning (yellow) field sets in SICK Safety Designer.",
+          "Assign OSSD outputs to Protective stop and set static control inputs to complementary mode.",
+          "Transfer to scanner and physically test Warning slowdown and Protective OSSD stop."
+        ]
+      }
     },
     {
       "sectionId": 5,

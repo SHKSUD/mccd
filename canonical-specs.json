@@ -106,7 +106,8 @@
     "cards/l5-cohort-closeout-log.pdf"
   ],
   "forbiddenStrings": [
-    "A-1200",
+    "A-500",
+    "A-1000",
     "Material Movement Trolley",
     "Lift & Rotate"
   ],

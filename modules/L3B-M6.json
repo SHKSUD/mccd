@@ -128,7 +128,7 @@
       }
     },
     {
-      "sectionId": "L3B-M6-S7",
+      "sectionId": 7,
       "eyebrow": "Networking",
       "title": "Static IP Map & MOXA Wi-Fi Bridge Setup",
       "learningObjectives": [

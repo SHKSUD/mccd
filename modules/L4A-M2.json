@@ -119,6 +119,15 @@
           "Correct: Idempotent handling via idempotency_key prevents duplicate dispatches during network retries.",
           "Incorrect: Silent drops break MES/WMS state synchronization."
         ]
+      },
+      "sequenceDrill": {
+        "title": "Order the MES/WMS to ANT Integration Test Sequence",
+        "steps": [
+          "Verify station_id and order_id field mapping in a non-production sandbox.",
+          "Send a duplicate dispatch POST with the same idempotency_key to confirm no twin mission spawns.",
+          "Simulate an HTTP 5xx webhook timeout and verify local buffering without halting MoRo.",
+          "Run a live end-to-end pick-and-drop cycle and confirm QUEUED to COMPLETED callbacks."
+        ]
       }
     }
   ],
