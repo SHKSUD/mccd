@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoRo AMR — Shop-Floor Commissioning Quick-Reference</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0F172A; background: #FFFFFF; margin: 0; padding: 24px 28px; line-height: 1.45; max-width: 960px; font-size: 13px; }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 2px solid #0F172A; padding-bottom: 10px; margin-bottom: 16px; }
+  h1 { font-size: 20px; margin: 0 0 3px; color: #0F172A; }
+  .sub { font-size: 12px; color: #475569; margin: 0; }
+  .print-btn { padding: 7px 14px; border-radius: 8px; border: 1px solid #CBD5E1; background: #0F172A; color: #FFF; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; }
+  .card { border: 1px solid #CBD5E1; border-radius: 10px; padding: 12px 14px; break-inside: avoid; }
+  h2 { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.05em; color: #1E293B; margin: 0 0 8px; padding-bottom: 4px; border-bottom: 1px solid #E2E8F0; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { border: 1px solid #E2E8F0; padding: 5px 7px; text-align: left; vertical-align: top; }
+  th { background: #1E293B; color: #FFFFFF; font-weight: 600; }
+  tr:nth-child(even) td { background: #F8FAFC; }
+  ul { margin: 4px 0 0 16px; padding: 0; }
+  li { margin-bottom: 4px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; background: #F1F5F9; padding: 1px 4px; border-radius: 4px; }
+  .note { margin-top: 14px; padding: 9px 12px; background: #FEF3C7; border: 1px solid #F59E0B; border-radius: 8px; font-size: 12px; color: #78350F; }
+  @media print {
+    body { padding: 8px 12px; font-size: 11px; }
+    .print-btn { display: none; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <h1>MoRo AMR — Commissioning Quick-Reference Sheet</h1>
+      <p class="sub">DiFACTO Robotics &amp; Automation &middot; Sanitized Shop-Floor Reference (Use Site Commissioning Sheet for Assigned Passwords &amp; SSIDs)</p>
+    </div>
+    <button type="button" class="print-btn" onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>1. Static Ethernet IP Map (192.168.0.x)</h2>
+      <table>
+        <thead><tr><th>Device</th><th>Static IP</th></tr></thead>
+        <tbody>
+          <tr><td>Front LiDAR (SICK nanoScan3)</td><td><code>192.168.0.20</code></td></tr>
+          <tr><td>Rear LiDAR (SICK nanoScan3)</td><td><code>192.168.0.40</code></td></tr>
+          <tr><td>MOXA Client (Onboard AMR)</td><td><code>192.168.0.80</code></td></tr>
+          <tr><td>ANT LITE EIP</td><td><code>192.168.0.100</code></td></tr>
+          <tr><td>AMR PLC (Mitsubishi FX5U)</td><td><code>192.168.0.120</code></td></tr>
+          <tr><td>HMI (GOT Panel)</td><td><code>192.168.0.140</code></td></tr>
+          <tr><td>AMR EIP Module (FX5-ENET/IP)</td><td><code>192.168.0.160</code></td></tr>
+          <tr><td>ANT LITE LAB (Vehicle Import)</td><td><code>192.168.0.180</code> / <code>.181</code></td></tr>
+          <tr><td>MOXA Host / Access Point</td><td><code>192.168.0.220</code></td></tr>
+          <tr><td>MOXA Factory Default</td><td><code>192.168.127.253</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>2. Banner Pro-Series LEDs &amp; PLC Bits</h2>
+      <table>
+        <thead><tr><th>PLC Bit</th><th>Outputs</th><th>Color</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>M800</code></td><td>Y1 + Y4</td><td><strong>Red</strong></td><td>AMR Fault</td></tr>
+          <tr><td><code>M805</code></td><td>Y1+Y3+Y4+Y6</td><td><strong>Amber</strong></td><td>Light Warning</td></tr>
+          <tr><td><code>M808/809/5217</code></td><td>Y1&ndash;Y6</td><td><strong>White</strong></td><td>Paused / Manual / Charging</td></tr>
+          <tr><td><code>M803</code></td><td>Y1+Y2+Y4+Y5</td><td><strong>Cyan</strong></td><td>Moving / Turning</td></tr>
+          <tr><td><code>M807</code></td><td>Y2+Y3+Y5+Y6</td><td><strong>Green</strong></td><td>Mission Running</td></tr>
+          <tr><td><code>M806</code></td><td>Y2 + Y5</td><td><strong>Blue</strong></td><td>All Errors OK</td></tr>
+          <tr><td><code>M804</code></td><td>Y3 + Y6</td><td><strong>White+Green</strong></td><td>Steady State</td></tr>
+        </tbody>
+      </table>
+      <p style="margin:6px 0 0;font-size:11.5px;color:#475569;"><strong>Wires:</strong> Left (L1) Y1 Brown, Y2 Black, Y3 White &middot; Right (R2) Y4 Brown, Y5 Black, Y6 White.</p>
+    </section>
+
+    <section class="card">
+      <h2>3. MELSEC iQ-F Safety Modules (Sheets 013 &amp; 014)</h2>
+      <ul>
+        <li><strong>Main Module (<code>FX5-SF-MU4T5</code>):</strong> <code>FUNCTION = 0</code>, <code>DELAY = 0</code>, Node <code>X8/X0</code>. Hold front <code>ENTER</code> up to 5 s to reset ERROR LED.</li>
+        <li><strong>Input Module (<code>FX5-SF-8DI4</code>):</strong> <code>INPUT A = 0</code>, <code>INPUT B = 8</code> (AND/OR program), Node <code>X1/X9</code>.</li>
+      </ul>
+      <table style="margin-top:6px;">
+        <thead><tr><th>LED / Term</th><th>Signal</th><th>Device Connected</th></tr></thead>
+        <tbody>
+          <tr><td><code>I0 / I1</code></td><td>SAX10 / SAX11</td><td>Front E-Stop (CH1 / CH2)</td></tr>
+          <tr><td><code>I2 / I3</code></td><td>SAX12 / SAX13</td><td>Rear E-Stop (CH1 / CH2)</td></tr>
+          <tr><td><code>I4 / I5</code></td><td>SAX14 / SAX15</td><td>Cobot E-Stop (CH1 / CH2)</td></tr>
+          <tr><td><code>I6 / I7</code></td><td>SAX16 / SAX17</td><td>Front / Rear Drawer Proximity</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>4. CAN Bus &amp; Key Switch Wiring (Sheet 016)</h2>
+      <table>
+        <thead><tr><th>Signal</th><th>From (IoT / Switch)</th><th>To (Battery DB9 Female)</th></tr></thead>
+        <tbody>
+          <tr><td><code>CAN-H</code></td><td>IoT Pin 23</td><td>DB9 CAN-H (0.5 sqmm Blue)</td></tr>
+          <tr><td><code>CAN-L</code></td><td>IoT Pin 24</td><td>DB9 CAN-L (0.5 sqmm Blue)</td></tr>
+          <tr><td><code>GND</code></td><td>IoT Pin 22</td><td>DB9 GND &amp; Key Switch</td></tr>
+          <tr><td><code>LEADER</code></td><td>DB9 Connector</td><td>Key Switch / Battery Enable</td></tr>
+          <tr><td><code>MODULE-ON</code></td><td>Key Switch (ON)</td><td>DB9 MODULE-ON</td></tr>
+        </tbody>
+      </table>
+      <p style="margin:6px 0 0;font-size:11.5px;color:#475569;"><strong>Multimeter:</strong> ~0 &Omega; continuity on CAN-H/L, no dead shorts to GND, Key Switch open (OFF) / closed (ON).</p>
+    </section>
+
+    <section class="card">
+      <h2>5. Servo Motion &amp; SICK nanoScan3 Settings</h2>
+      <ul>
+        <li><strong>PLC Slots:</strong> Slot 1 <code>FX5-40SSC-S</code> (SSCNET III/H), Slot 2 <code>FX5-ENET/IP</code>.</li>
+        <li><strong>Unit Math (<code>Pr.1</code>):</strong> <code>200 mm</code> wheel (&approx; <code>628.3 mm</code>/rev), <code>1:30</code> gearbox.</li>
+        <li><strong>Limits:</strong> <code>Pr.7</code> Bias = <code>0</code>, <code>Pr.9/10</code> Accel/Decel = <code>1000 ms</code>.</li>
+        <li><strong>After Servo Replace:</strong> Disable Auto Speed Switch &rarr; Position Jog &rarr; <code>HOME TEACH</code> &rarr; Re-enable Auto Speed &rarr; Restart.</li>
+        <li><strong>SICK nanoScan3 (275&deg;):</strong> Mobile, <code>30 ms</code> scan / <code>70 ms</code> response, <code>OSSD</code> Protective, <code>UO</code> Warning, complementary static inputs (<code>2&sup2; = 4</code> field sets).</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>6. MOXA Wi-Fi &amp; ANT Lab Quick Rules</h2>
+      <ul>
+        <li><strong>MOXA <code>AWK-1137C-EU</code>:</strong> Enable LAN1 + LAN2, Indoor, <code>N Only (5GHz)</code>, <code>20 MHz</code>, WPA2 Personal (AES). Verify with <code>ping 192.168.0.220</code>.</li>
+        <li><strong>Joystick Safety:</strong> Hold <code>DMS</code> continuously — area scanner safety signals are bypassed during manual joystick jog.</li>
+        <li><strong>ANT Lab Node Actions:</strong> <code>On Departure</code> set <code>eip_GP10 = 0</code>; <code>On Transit</code> set velocity; <code>On Arrival</code> set <code>eip_GP10 = 1</code>.</li>
+        <li><strong>Notepad Mission Script:</strong> <code>2</code> (Path Follower), <code>&lt;Node ID&gt;</code>, <code>-1</code> (Stop).</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="note">
+    <strong>Safety First:</strong> Always press an E-Stop, isolate the back-drawer 24V / DC power where required (wait 5 min / 300 s bleed-down), and confirm MoRo is stationary before inspecting terminals, safety modules, servo drives, or harnesses.
+  </div>
+</body>
+</html>

@@ -3428,9 +3428,10 @@ body:not(.home-mode):not(.ob-mode) .section-title { margin-bottom: 10px; }
     <div class="fb-modal" role="dialog" aria-modal="true" aria-labelledby="vaultTitle" style="max-width:900px;width:94vw;">
         <div class="fb-modal-head">
             <h2 id="vaultTitle" style="margin:0;font-size:18px;">DiFACTO Vault</h2>
-            <div style="display:flex;gap:8px;align-items:center;">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                <button type="button" class="btn btn-secondary" style="min-height:36px;padding:4px 12px;font-size:12.5px;" onclick="const f=document.getElementById('vaultFrame');if(f)f.src='./vault/commissioning-reference.html';">Commissioning Sheet</button>
                 <button type="button" class="btn btn-secondary" style="min-height:36px;padding:4px 12px;font-size:12.5px;" onclick="const f=document.getElementById('vaultFrame');if(f)f.src='./vault/demo-summary.html';">Demo Summary</button>
-                <button type="button" class="btn btn-secondary" style="min-height:36px;padding:4px 12px;font-size:12.5px;" onclick="const f=document.getElementById('vaultFrame');if(f)f.src='./vault/question-bank.html';">Question Bank (175)</button>
+                <button type="button" class="btn btn-secondary" style="min-height:36px;padding:4px 12px;font-size:12.5px;" onclick="const f=document.getElementById('vaultFrame');if(f)f.src='./vault/question-bank.html';">Question Bank (185)</button>
                 <a href="./vault/" target="_blank" rel="noopener" class="btn btn-secondary" style="min-height:36px;padding:4px 12px;font-size:12.5px;text-decoration:none;">Open in New Tab &#8599;</a>
                 <button type="button" class="btn btn-secondary" style="min-height:36px;padding:4px 12px;font-size:12.5px;" onclick="closeVaultModal()">&larr; Back</button>
             </div>
