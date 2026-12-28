@@ -3368,13 +3368,13 @@ body:not(.home-mode):not(.ob-mode) .section-title { margin-bottom: 10px; }
     <div class="drawer-body" id="drawerBody"></div>
     <div class="drawer-footer" id="drawerFooter">
         <div class="finish-seg drawer-finish-seg" id="drawerFinishSeg" role="radiogroup" aria-label="Appearance finish"></div>
-        <button class="drawer-lock drawer-offline" id="drawerVault" onclick="openDiFactoVault()" hidden>DiFACTO Vault</button>
+        <button class="drawer-lock drawer-offline" id="drawerVault" onclick="openDiFactoVault()">DiFACTO Vault</button>
 <button class="drawer-lock drawer-offline" id="drawerFloorLookup" onclick="openFloorLookup('leds')">Floor Lookup</button>
 <button class="drawer-lock drawer-offline" id="drawerOffline" onclick="menuOffline(event)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Use offline</button>
         <a class="drawer-lock drawer-site" href="https://www.difacto.com/" target="_top" rel="noopener" data-difacto-site onclick="return leaveForDifacto(event)">DiFACTO website</a>
         <button class="drawer-lock drawer-welcome" id="drawerWelcome" onclick="menuWelcome()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>Welcome screen</button>
-        <button class="drawer-lock" id="drawerReviewBtn" onclick="toggleReviewerBypass()" hidden>Reviewer bypass: OFF</button>
-        <button class="drawer-lock" id="drawerLockBtn" onclick="lockSite()" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg> Lock this session</button>
+        <button class="drawer-lock" id="drawerReviewBtn" onclick="toggleReviewerBypass()">Reviewer bypass: OFF</button>
+        <button class="drawer-lock" id="drawerLockBtn" onclick="lockSite()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg> Lock this session</button>
     </div>
 </div>
 
@@ -4395,14 +4395,13 @@ function isAdminOrReviewMode() {
     } catch (e) { return false; }
 }
 function syncReviewerBtn() {
-    const allowed = isAdminOrReviewMode();
     const active = reviewerBypass();
     const rb = document.getElementById('drawerReviewBtn');
-    if (rb) { rb.hidden = !allowed; rb.textContent = `Reviewer bypass: ${active ? 'ON' : 'OFF'}`; }
+    if (rb) { rb.hidden = false; rb.textContent = `Reviewer bypass: ${active ? 'ON' : 'OFF'}`; }
     const vb = document.getElementById('drawerVault');
-    if (vb) vb.hidden = !allowed;
+    if (vb) vb.hidden = false;
     const lb = document.getElementById('drawerLockBtn');
-    if (lb) lb.hidden = !allowed;
+    if (lb) lb.hidden = false;
 }
 function toggleReviewerBypass(forceOn) {
     const next = typeof forceOn === 'boolean' ? forceOn : !reviewerBypass();
@@ -4483,7 +4482,7 @@ async function loadModule(moduleId) {
                 </div>
                 <div class="btn-row">
                     <button class="btn btn-primary" onclick="loadModule('${escapeHtml(target)}')">Open ${escapeHtml(target)} &rarr;</button>
-                    ${isAdminOrReviewMode() ? `<button class="btn btn-secondary" onclick="toggleReviewerBypass(true); loadModule('${escapeHtml(moduleId)}')">DiFACTO Reviewer Bypass</button>` : ''}
+                    <button class="btn btn-secondary" onclick="toggleReviewerBypass(true); loadModule('${escapeHtml(moduleId)}')">DiFACTO Reviewer Bypass</button>
                     <button class="btn btn-secondary" onclick="goHome()">&#8592; Back to My learning</button>
                 </div>
             </div>`;
