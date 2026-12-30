@@ -90,6 +90,12 @@
           "term": "co-delivery",
           "note": "Two trainers, such as a MoRo instructor and a FANUC-side trainer, delivering one session together."
         }
+      ],
+      "sopSteps": [
+        "Confirm both trainers have agreed roles: DiFACTO owns MoRo/ANT, FANUC specialist owns robot pendant/cell.",
+        "Brief all learners on every E-Stop location (MoRo corners + FANUC cell perimeter) before powering on.",
+        "Verify the >= 2.0 m learner standoff line and guarded FANUC cell boundary are clearly marked.",
+        "Test one controlled stop and handshake hold before starting live learner exercises."
       ]
     },
     {

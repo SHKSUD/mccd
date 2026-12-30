@@ -70,7 +70,7 @@
         "Understand the general layering of industrial automation systems",
         "Recognize where MoRo typically sits within this layering"
       ],
-      "content": "Industrial automation separates floor control, plant supervision, and enterprise scheduling:\n- Floor layer: MoRo, PLCs, and CNCs execute real-time physical moves.\n\n- Supervisory layer: SCADA monitors live fleet health and alarms. - Enterprise layer: MES/ERP schedules orders and consumes mission completion events.",
+      "content": "Industrial automation separates floor control, plant supervision, and enterprise scheduling:\n- Floor layer: MoRo, PLCs, and CNCs execute real-time physical moves.\n\n- Supervisory layer: SCADA monitors live fleet health and alarms. - Enterprise layer: MES/ERP schedules orders and consumes mission completion events.\n\nComing from hardware maintenance (L3A)? Before you design APIs in L4A-M2, align with your plant IT and Controls team on three basics: static IP VLANs, who owns order IDs (MES/WMS), and what happens if the plant network drops for 60 seconds.",
       "keyTerms": [
         {
           "term": "ERP (Enterprise Resource Planning)",

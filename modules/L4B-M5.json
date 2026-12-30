@@ -59,7 +59,13 @@
         "Recognize why documentation quality is itself part of the assessment"
       ],
       "content": "A capstone submission isn't just a working solution - it includes documentation of the design decisions made, the integration approach taken, and the testing performed to validate it. This mirrors what's actually expected of an Advanced Programmer in the field: a working system that nobody else can understand or maintain isn't considered complete work.",
-      "keyTerms": []
+      "keyTerms": [],
+      "sopSteps": [
+        "Attach the final site map, mission set, and PLC/I/O handshake state diagram.",
+        "Document CERT top-module envelope limits, speed caps, and expanded safety-zone settings.",
+        "Include cycle-time before/after logs and exception-recovery test results.",
+        "Complete peer-review sign-off with zero open safety or interlock defects."
+      ]
     },
     {
       "sectionId": 4,

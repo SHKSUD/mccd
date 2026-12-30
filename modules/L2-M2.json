@@ -103,7 +103,21 @@
         "Understand the general principle of timing in machine-to-machine handoffs",
         "Recognize your role during a coordinated handoff"
       ],
-      "content": "Timing matters whenever MoRo exchanges loads with fixed equipment.\n\nEven though handshake signals run automatically, an operator watching a handoff should check that both MoRo and the machine show a ready or completing state.\n\nNever walk away assuming the transfer succeeded just because MoRo stopped at the station."
+      "content": "Timing matters whenever MoRo exchanges loads with fixed equipment.\n\nEven though handshake signals run automatically, an operator watching a handoff should check that both MoRo and the machine show a ready or completing state.\n\nNever walk away assuming the transfer succeeded just because MoRo stopped at the station.",
+      "microDecision": {
+        "scenario": "{name}, MoRo is docked at a CNC station, but the transfer has not started after 90 seconds. What should you do?",
+        "options": [
+          "Reach into the cell and slide the tray onto MoRo by hand.",
+          "Check the ANT handshake status (Request / Ready) from outside the guarded zone, verify the station is clear, and escalate if the interlock stays stalled.",
+          "Cancel the mission immediately and send MoRo to another station while the tray is half-engaged."
+        ],
+        "correctIndex": 1,
+        "consequences": [
+          "Incorrect: Reaching into an active cell bypasses machine guarding and creates a severe crush hazard.",
+          "Correct: Verify handshake status safely from outside the cell; never override or bypass a stalled interlock.",
+          "Incorrect: Moving MoRo while a load is partially engaged risks dropping the payload and damaging the dock."
+        ]
+      }
     },
     {
       "sectionId": 6,

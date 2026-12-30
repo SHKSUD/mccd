@@ -54,6 +54,16 @@
     },
     {
       "sectionId": 3,
+      "eyebrow": "Networking",
+      "title": "Static IP Map & MOXA Wi-Fi Bridge Setup",
+      "learningObjectives": [
+        "Look up the assigned static IP address for every onboard MoRo device.",
+        "Configure the Host (AP) and Client MOXA wireless bridges on 5 GHz."
+      ],
+      "content": "Every MoRo unit uses static IP addresses on the 192.168.0.x subnet so the PLC, HMI, LiDAR scanners, and ANT server stay reliably connected.\n\nStandard MoRo static IP map:\n• Front LiDAR (SICK nanoScan3): 192.168.0.20\n• Rear LiDAR (SICK nanoScan3): 192.168.0.40\n• MOXA Client (onboard AMR): 192.168.0.80\n• ANT LITE EIP: 192.168.0.100\n• AMR PLC (FX5U): 192.168.0.120\n• HMI (GOT Panel): 192.168.0.140\n• AMR EIP Module (FX5-ENET/IP): 192.168.0.160\n• ANT LITE LAB: 192.168.0.180 (alt: .181)\n• MOXA Host / Access Point: 192.168.0.220\n\nWhen setting up the MOXA AWK-1137C-EU wireless bridges (Host as AP, onboard as Client):\n• Enable both LAN 1 and LAN 2 under General Setup > Interface On/Off.\n• Assign the static IP and subnet mask (255.255.255.0).\n• Set Indoor, RF Type = N Only (5GHz), Channel width = 20 MHz, and WPA2 Personal (AES).\n• Enter the site-assigned SSID and password from your commissioning sheet.\n• Save and Restart, wait 45–60 seconds, then run ping 192.168.0.220 from a laptop to confirm the link."
+    },
+    {
+      "sectionId": 4,
       "eyebrow": "Level 3B · Module 6 · Section 03",
       "title": "Building the Initial Map",
       "learningObjectives": [
@@ -69,7 +79,7 @@
       ]
     },
     {
-      "sectionId": 4,
+      "sectionId": 5,
       "eyebrow": "Level 3B · Module 6 · Section 04",
       "title": "Programming the Initial Mission Set",
       "learningObjectives": [
@@ -79,7 +89,7 @@
       "content": "Once the map exists, initial missions should cover the facility's core, highest-value use cases first - not every conceivable task. Starting narrow and validated, then expanding mission complexity once the basics are proven reliable, reduces risk during the most vulnerable phase of a new deployment: the first weeks of live operation."
     },
     {
-      "sectionId": 5,
+      "sectionId": 6,
       "eyebrow": "Level 3B · Module 6 · Section 05",
       "title": "Integrating With Existing Machines",
       "learningObjectives": [
@@ -95,7 +105,7 @@
       ]
     },
     {
-      "sectionId": 6,
+      "sectionId": 7,
       "eyebrow": "Level 3B · Module 6 · Section 06",
       "title": "Go-Live and Handoff",
       "learningObjectives": [
@@ -126,16 +136,6 @@
           "Complete operator handover training, verify floor lookup readiness, and sign off go-live."
         ]
       }
-    },
-    {
-      "sectionId": 7,
-      "eyebrow": "Networking",
-      "title": "Static IP Map & MOXA Wi-Fi Bridge Setup",
-      "learningObjectives": [
-        "Look up the assigned static IP address for every onboard MoRo device.",
-        "Configure the Host (AP) and Client MOXA wireless bridges on 5 GHz."
-      ],
-      "content": "Every MoRo unit uses static IP addresses on the 192.168.0.x subnet so the PLC, HMI, LiDAR scanners, and ANT server stay reliably connected.\n\nStandard MoRo static IP map:\n• Front LiDAR (SICK nanoScan3): 192.168.0.20\n• Rear LiDAR (SICK nanoScan3): 192.168.0.40\n• MOXA Client (onboard AMR): 192.168.0.80\n• ANT LITE EIP: 192.168.0.100\n• AMR PLC (FX5U): 192.168.0.120\n• HMI (GOT Panel): 192.168.0.140\n• AMR EIP Module (FX5-ENET/IP): 192.168.0.160\n• ANT LITE LAB: 192.168.0.180 (alt: .181)\n• MOXA Host / Access Point: 192.168.0.220\n\nWhen setting up the MOXA AWK-1137C-EU wireless bridges (Host as AP, onboard as Client):\n• Enable both LAN 1 and LAN 2 under General Setup > Interface On/Off.\n• Assign the static IP and subnet mask (255.255.255.0).\n• Set Indoor, RF Type = N Only (5GHz), Channel width = 20 MHz, and WPA2 Personal (AES).\n• Enter the site-assigned SSID and password from your commissioning sheet.\n• Save and Restart, wait 45–60 seconds, then run ping 192.168.0.220 from a laptop to confirm the link."
     }
   ],
   "quiz": {

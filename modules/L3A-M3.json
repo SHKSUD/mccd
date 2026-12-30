@@ -82,7 +82,7 @@
         "Know that reading a trend across inspections is a skill that comes with experience",
         "Recognize the difference between normal variation and a meaningful trend"
       ],
-      "content": "A single inspection reading rarely proves a fault; compare trends across multiple PM cycles to separate normal variation from real degradation. Consistent numeric logging lets you spot true drift early."
+      "content": "A single inspection reading rarely proves a fault; compare trends across multiple PM cycles to separate normal variation from real degradation. Consistent numeric logging lets you spot true drift early.\n\nWatch for three clear red-flag trends across shifts:\n• Rising drive-motor current on the same route (points to wheel wear, debris, or bearing drag).\n• Shorter runtime per charge under normal loads (signals early battery pack or charger drift).\n• Recurring docking retries beyond ±1 cm tolerance (indicates dirty LiDAR lenses or shifted dock markers)."
     },
     {
       "sectionId": 5,

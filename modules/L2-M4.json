@@ -88,7 +88,21 @@
           "term": "deadlock",
           "note": "A situation where two or more units are each waiting on the other, with neither able to proceed."
         }
-      ]
+      ],
+      "microDecision": {
+        "scenario": "{name}, two MoRo units stop nose-to-nose in a narrow corridor and neither moves after 30 seconds. What should you do?",
+        "options": [
+          "Pause one unit in ANT Fleet Manager, clear its path or reroute it to a passing bay, then let the second unit proceed.",
+          "Walk between the two robots to trigger their LiDAR so one backs up.",
+          "Press the E-Stop on both robots and leave them in the corridor."
+        ],
+        "correctIndex": 0,
+        "consequences": [
+          "Correct: Pausing and rerouting one unit through Fleet Manager resolves the deadlock cleanly and keeps traffic moving.",
+          "Incorrect: Stepping between active units creates a pinch hazard and will not resolve a fleet deadlock.",
+          "Incorrect: E-Stop is for hazards, not routine traffic deadlocks, and leaves the aisle blocked."
+        ]
+      }
     },
     {
       "sectionId": 6,

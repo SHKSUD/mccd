@@ -83,7 +83,27 @@
         "Recall the categories of mission failure introduced in L2-M1",
         "Apply the structured approach to mission failures specifically"
       ],
-      "content": "Whenever a mission fails, follow the L2 rule—note, assess safety, and escalate—and always capture where it stopped:\n- At the start: points to readiness, dock, or dispatch-condition issues.\n\n- Mid-route: points to aisle obstacles, traffic deadlocks, or SLAM drift. - At destination: points to station blockage, ±1 cm dock offset, or handshake timeout."
+      "content": "Whenever a mission fails, follow the L2 rule—note, assess safety, and escalate—and always capture where it stopped:\n- At the start: points to readiness, dock, or dispatch-condition issues.\n\n- Mid-route: points to aisle obstacles, traffic deadlocks, or SLAM drift. - At destination: points to station blockage, ±1 cm dock offset, or handshake timeout.\n\nIf you must clear a stalled MoRo out of an aisle, use Safe Manual Recovery (<= 0.25 m/s) — never push an energized unit:\n• Clear people and carts from the aisle first (area scanner safety signals are bypassed during manual joystick mode).\n• Switch MoRo to Manual Mode and hold the Dead Man Switch (DMS) continuously while jogging slowly.\n• Release the DMS immediately if anything enters your path — MoRo stops at once.\n• Park MoRo in a safe bay, check the HMI alarm code, and escalate to L3A if the fault repeats.",
+      "sopSteps": [
+        "Clear people and obstacles from the aisle (scanner safety is bypassed during manual joystick jog).",
+        "Switch to Manual Mode and hold the Dead Man Switch (DMS) continuously while jogging at <= 0.25 m/s.",
+        "Release the DMS immediately to stop if any person or obstruction enters the path.",
+        "Park safely out of the travel lane, log the HMI alarm, and escalate to L3A if unresolved."
+      ],
+      "microDecision": {
+        "scenario": "{name}, MoRo stalls mid-aisle with a flashing fault light and blocks a forklift lane. What should you do first?",
+        "options": [
+          "Push MoRo by hand into the nearest bay to clear the aisle fast.",
+          "Clear the aisle, switch to Manual Mode, hold the Dead Man Switch (DMS), and jog MoRo slowly (<= 0.25 m/s) to a safe bay.",
+          "Cycle the main power switch twice without checking the HMI alarm."
+        ],
+        "correctIndex": 1,
+        "consequences": [
+          "Incorrect: Never push an energized robot — it can damage drive gearboxes and bypass braking safety.",
+          "Correct: Safe Manual Recovery at <= 0.25 m/s with continuous DMS hold clears the aisle safely before logging the fault.",
+          "Incorrect: Blind power cycling erases live diagnostic context and does not fix the underlying cause."
+        ]
+      }
     },
     {
       "sectionId": 6,
